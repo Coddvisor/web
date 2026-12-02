@@ -73,6 +73,9 @@ contenido. Para la base del sitio y para lo que no se escribe fijo valen
 - Nunca suba llaves, contraseñas ni documentos privados. Van en `.env` o en
   archivos `*.local.md`, que el repositorio ignora.
 - No contrate ni compre nada (planes, dominios, servicios, proyectos de base
-  de datos) sin que el fundador lo pida.
+  de datos) sin que lo pida un administrador del repositorio.
 - `main` es lo que el público ve. Cada cambio va en su rama y se une por
-  solicitud de revisión que aprueba el fundador.
+  solicitud de revisión que aprueba cualquier administrador del repositorio,
+  también quien la abrió. Quién es administrador y qué más aprueba está en
+  `arquitectura/bases/06-antes-de-unir.md` de Coddvisor/coddvisor, «Quién
+  aprueba». (Cambio del 2-dic-2026: antes aprobaba solo el fundador.)
