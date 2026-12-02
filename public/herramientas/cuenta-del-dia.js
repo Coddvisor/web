@@ -3,7 +3,7 @@
    Es la cuenta que enseñan las guías «Cómo anotar las ventas de su bodega» y «¿Cuánto gana de verdad
    su negocio?»: el bloque entre las marcas cuenta-del-dia de cada una, y la comparación de la forma 2
    de «Cómo anotar las ventas». El cierre de caja la usa y no repite ninguna fórmula. Las pruebas
-   (web/pruebas/cuenta-del-dia.test.mjs) la comparan con los casos de la guía y guardan la huella de
+   (pruebas/cuenta-del-dia.test.mjs) la comparan con los casos de la guía y guardan la huella de
    esos textos: si la guía cambia su cuenta, esta cambia en el mismo cambio.
 
    Promete:

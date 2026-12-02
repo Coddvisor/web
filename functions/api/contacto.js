@@ -2,7 +2,7 @@
 //
 // Qué promete:
 //   1. Responde «ok» SOLO cuando el pedido ya quedó guardado en la base (Supabase, proyecto
-//      «coddvisor», función sitio_registrar_pedido: web/supabase/migraciones/).
+//      «coddvisor», función sitio_registrar_pedido: supabase/migraciones/).
 //   2. El mismo pedido enviado dos veces (doble clic, red que reintenta) queda UNA sola vez:
 //      el navegador le pone un número único y la base rechaza el repetido.
 //   3. El aviso por correo va DESPUÉS de guardar y por separado: si el correo falla, el pedido
@@ -14,7 +14,7 @@
 import { llamar } from '../../servidor/supabase.js';
 import { AVISO_VERSION } from '../../servidor/privacidad.js';
 
-// Las mismas opciones del formulario y de la tabla (web/supabase/migraciones/, sitio.pedidos_contacto).
+// Las mismas opciones del formulario y de la tabla (supabase/migraciones/, sitio.pedidos_contacto).
 const PERSONAS = ['1 a 5', '6 a 15', '16 a 40'];
 const SEDES = ['1', '2 o 3', '4 o más'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;

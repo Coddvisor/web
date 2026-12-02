@@ -6,8 +6,8 @@
 // llega con el sello, un secreto que comparten esta función (variable cifrada SITIO_SELLO de
 // Cloudflare) y la base (secreto sitio_sello de la bóveda de Supabase). Sin el sello, la hoja se
 // guarda igual, pero su copia no sale. Es el diseño de la puerta del servicio del sistema
-// (sistema/aplicaciones/servicio/rutas/puerta.ts). La base lo revisa en sitio.sello_del_pedido
-// (web/supabase/migraciones/20261129000000_sitio_libro_sello.sql).
+// (sistema/aplicaciones/servicio/rutas/puerta.ts de Coddvisor/coddvisor). La base lo revisa en sitio.sello_del_pedido
+// (supabase/migraciones/20261129000000_sitio_libro_sello.sql).
 //
 // La IP sale de cf-connecting-ip, que pone Cloudflare y que el navegador no puede cambiar. Un
 // x-coddvisor-ip que mande el navegador no llega a la base: los encabezados se arman aquí, de cero.

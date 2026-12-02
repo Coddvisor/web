@@ -1,0 +1,32 @@
+# Secretos: nunca se suben. Este repositorio es público.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credenciales*
+secrets*
+
+# Notas privadas
+*.local.md
+
+# Lo que se arma o se instala
+node_modules/
+dist/
+.astro/
+
+# Del sistema operativo y del editor
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# De los asistentes
+.claude/worktrees/
+.claude/settings.local.json
+.claude/launch.json
+.codegraph/

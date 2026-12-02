@@ -2,7 +2,7 @@
 //
 // Promete: las listas de roles, rubros, regiones y tamaños con que se presenta quien pregunta, y
 // cómo se arma el texto que se ve («Rosa», y debajo «Dueña de una bodega en Arequipa, 2 a 5
-// personas»). Lo decidió la fundadora el 26-nov-2026 (arquitectura/propuestas/comunidad.md):
+// personas»). Lo decidió la fundadora el 26-nov-2026 (arquitectura/propuestas/comunidad.md de Coddvisor/coddvisor):
 // nombre de pila y rol con el negocio descrito; nunca el apellido, el distrito, el RUC ni el régimen.
 // Lo usan la función que recibe la pregunta (functions/api/pregunta.js), las guías del blog
 // (src/components/PreguntasGuia.astro), el navegador (public/preguntas.js, que recibe estas listas

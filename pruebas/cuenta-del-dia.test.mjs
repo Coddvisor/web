@@ -55,7 +55,7 @@ test('la herramienta hace la cuenta y el cuadre de la guía con que se revisó',
   assert.equal(cuadre, HUELLAS.cuadre, `El cuadre de la forma 2 cambió en la guía. ${AVISO} Si todo sigue igual, cambie HUELLAS.cuadre por «${cuadre}».`);
 });
 
-// Los días con que la guía pide comprobar cualquier cambio de su cuenta (web/pruebas/guias.test.mjs),
+// Los días con que la guía pide comprobar cualquier cambio de su cuenta (pruebas/guias.test.mjs),
 // corridos con la cuenta de la herramienta. El día base: abre con 80, vende 350 en efectivo, 120 por
 // Yape y 40 con tarjeta, y fía 25. Vende 535. Cada día se corre sin la hoja (forma 1) y con ella (forma 2).
 const BASE = { abrio: 80, hay: 430, yape: 120, tarjeta: 40, fio: 25, ventas: 350, ventasCel: 120 };

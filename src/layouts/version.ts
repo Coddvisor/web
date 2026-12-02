@@ -14,7 +14,7 @@ const huellas = new Map<string, string>();
 export function conVersion(ruta: string): string {
   let huella = huellas.get(ruta);
   if (!huella) {
-    // Astro arma el sitio desde web/, así que public/ está ahí.
+    // Astro arma el sitio desde la raíz del repositorio, así que public/ está ahí.
     const contenido = readFileSync(join(process.cwd(), 'public', ruta));
     huella = createHash('sha256').update(contenido).digest('hex').slice(0, 10);
     huellas.set(ruta, huella);

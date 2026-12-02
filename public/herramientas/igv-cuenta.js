@@ -1,7 +1,7 @@
 /* Coddvisor, herramientas gratis: la cuenta del IGV de una venta, en UN solo lugar.
    La pantalla es public/herramientas/igv.js: lee lo que escribe la persona, pide aquí la cuenta y la
    pinta. Los montos se leen y se escriben con montos.js, que la página carga antes. Las pruebas cargan
-   los dos archivos tal cual (web/pruebas/igv.test.mjs).
+   los dos archivos tal cual (pruebas/igv.test.mjs).
 
    Promete:
    - Los montos entran y salen en céntimos y las tasas en centésimas de punto (18 % = 1800), todo

@@ -41,7 +41,7 @@ export function solesCortos(c: number): string {
 // ---------- El período de cada calculadora ----------
 // Cada calculadora laboral cuenta un período, y sus fechas viven aquí, no en su programa. La página
 // las usa en su texto y se las pasa al programa con define:vars (window.CODDVISOR_PERIODO). Cambian
-// dos veces al año, cuando la página pasa al período siguiente: vea el calendario de web/LEEME.md.
+// dos veces al año, cuando la página pasa al período siguiente: vea el calendario de LEEME.md.
 // Fechas AAAA-MM-DD.
 
 export type Semestre = {

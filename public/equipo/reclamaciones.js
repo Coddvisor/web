@@ -225,7 +225,7 @@
     var queHacer = ' Envíe otra vez la copia solo de las hojas de las que llegó a equipo@coddvisor.com el aviso «Sin sello:»; las demás pudo dejarlas un robot: márquelas «No es un reclamo».';
     if (sello) {
       sello.textContent = d.sello_listo === false
-        ? 'Las copias del libro no salen: falta el sello del sitio en la bóveda de Supabase (sitio_sello). Las hojas se guardan igual. Avise a quien administra; los pasos están en web/LEEME.md, «Libro de reclamaciones».' + queHacer
+        ? 'Las copias del libro no salen: falta el sello del sitio en la bóveda de Supabase (sitio_sello). Las hojas se guardan igual. Avise a quien administra; los pasos están en el LEEME.md del sitio, «Libro de reclamaciones».' + queHacer
         : pendientes > 0
           ? hojas(pendientes) + ' que llegaron sin el sello del sitio: se guardaron, pero su copia no salió. Si alguna es de una persona, avise a quien administra: el sello de Cloudflare y el de la bóveda no coinciden.' + queHacer
           : '';

@@ -2,7 +2,7 @@
 //
 // Qué promete:
 //   1. Responde «ok» SOLO cuando la pregunta ya quedó guardada (Supabase, función
-//      sitio_registrar_pregunta: web/supabase/migraciones/20261126120000_sitio_preguntas.sql).
+//      sitio_registrar_pregunta: supabase/migraciones/20261126120000_sitio_preguntas.sql).
 //   2. La misma pregunta enviada dos veces queda UNA sola vez: el navegador le pone un número único.
 //   3. Nada se publica aquí: la pregunta espera la respuesta del equipo en el panel /equipo/.
 //   4. El enlace propio de la pregunta lo genera el navegador; aquí solo pasa a la base, que guarda

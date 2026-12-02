@@ -3,7 +3,7 @@
    - Lo que queda en este navegador es la sesión que entrega Supabase: un pase que vence en una hora
      y se renueva solo mientras se use. «Salir» la cierra también en Supabase.
    - Las cifras se piden a funciones de la base que revisan, cada vez, que la sesión sea de un
-     colaborador activo (web/supabase/migraciones/). Ningún dato del panel queda guardado aquí. */
+     colaborador activo (supabase/migraciones/). Ningún dato del panel queda guardado aquí. */
 (function () {
   'use strict';
   var CLAVE = 'coddvisor-equipo-sesion';

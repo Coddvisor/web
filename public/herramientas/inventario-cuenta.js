@@ -1,7 +1,7 @@
 /* Coddvisor, herramientas gratis: la cuenta del conteo de inventario por talla y color, en UN solo lugar.
    La pantalla es public/herramientas/inventario.js: arma la hoja, guarda lo escrito y pinta. Lee la coma
    y escribe los soles con montos.js, que la página carga antes. Las pruebas cargan los dos archivos tal
-   cual (web/pruebas/inventario.test.mjs).
+   cual (pruebas/inventario.test.mjs).
 
    Un modelo es { id, nombre, costo, tallas, colores, c }. costo va en céntimos, o null si no se anotó.
    c guarda cada celda con la clave color + SEP + talla: { n: lo que contó, d: lo que debería haber },
