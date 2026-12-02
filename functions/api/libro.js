@@ -3,7 +3,7 @@
 // Qué promete:
 //   1. Responde «ok» SOLO cuando la hoja ya quedó guardada, con su número correlativo, su fecha y
 //      hora y su plazo (Supabase, función sitio_registrar_reclamacion:
-//      web/supabase/migraciones/20261128235000_sitio_libro_de_reclamaciones.sql).
+//      supabase/migraciones/20261128235000_sitio_libro_de_reclamaciones.sql).
 //   2. La misma hoja enviada dos veces queda UNA sola vez, con el mismo número: el navegador le pone
 //      un número único y lo guarda hasta que la hoja entra.
 //   3. La copia al correo de la persona la encola la base en la misma transacción que la hoja. Aquí
@@ -19,7 +19,7 @@
 //   8. Si un tope de copias retiene la copia, el equipo recibe UN aviso por día de ese tope, con la
 //      primera hoja que retuvo ese día: tres como mucho (las copias del día, las de un mismo correo y
 //      las de un mismo grupo de direcciones). La base marca esa hoja (aviso_de_tope, en
-//      web/supabase/migraciones/20261129010000_sitio_libro_aviso_de_tope.sql). Las demás no avisan
+//      supabase/migraciones/20261129010000_sitio_libro_aviso_de_tope.sql). Las demás no avisan
 //      por correo: las cuenta el panel. Así un robot que pasa los topes no llena equipo@ ni gasta
 //      la cuota de Resend, y gastar temprano el aviso del tope de un correo no apaga el de las
 //      copias del día, que es el que deja sin copia a las personas.

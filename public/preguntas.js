@@ -20,7 +20,7 @@
   var REVISADO = 'coddvisor-preguntas-revisado';
   var CADA = 30 * 60000;
 
-  // ---------- La firma (la misma regla de web/servidor/firma.js; la prueba compara las dos) ----------
+  // ---------- La firma (la misma regla de servidor/firma.js; la prueba compara las dos) ----------
   function firmaTexto(f, listas) {
     function buscar(lista, codigo) {
       for (var i = 0; i < lista.length; i++) if (lista[i].codigo === codigo) return lista[i];

@@ -1,0 +1,86 @@
+# Revisa en cada cambio que el sitio pasa sus pruebas y se arma, y que sigue
+# calzando con lo que el sistema (Coddvisor/coddvisor) lee de él. Si algo
+# falla, el cambio no se puede unir a main.
+#
+# Corre en TODA solicitud de revisión, sin filtrar por carpetas, para que se pueda
+# marcar como obligatoria: con un filtro, una solicitud que no toque lo filtrado
+# quedaría esperando para siempre una revisión que nunca arranca. Tarda poco.
+name: Revisión del sitio
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# En una solicitud, un cambio nuevo reemplaza la revisión anterior. En main no se
+# cancela ni se reemplaza ninguna: cada cambio tiene su propio grupo (la misma
+# forma que Coddvisor/coddvisor, donde el 28-nov-2026 se perdió la revisión de un
+# cambio de main por compartir un grupo para toda la rama).
+concurrency:
+  group: revision-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Sus pruebas, con un PostgreSQL de prueba que aplica las migraciones de la base
+  # del sitio, y su armado: lo mismo que npm run verificar en una computadora.
+  sitio:
+    name: 'Sitio: pruebas y armado'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Las acciones van fijadas a una versión exacta por su huella.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run verificar
+
+  # Lo que el sistema lee del sitio (las guías, los temas, la firma de quien
+  # pregunta, el responsable ante la ley y las migraciones), comparado por las
+  # pruebas del sistema: este cambio del sitio contra el main de
+  # Coddvisor/coddvisor. Allá corren las mismas contra el main de este
+  # repositorio. Ver LEEME.md, «Este repositorio y el del sistema».
+  acuerdos:
+    name: Acuerdos con el sistema
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: sitio
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Coddvisor/coddvisor
+          ref: main
+          persist-credentials: false
+          path: coddvisor
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: coddvisor/sistema/.nvmrc
+          cache: npm
+          cache-dependency-path: coddvisor/sistema/package-lock.json
+      - run: npm ci --ignore-scripts
+        working-directory: coddvisor/sistema
+      - name: Las pruebas del sistema que leen el sitio
+        working-directory: coddvisor/sistema
+        env:
+          CODDVISOR_SITIO: ${{ github.workspace }}/sitio
+        run: |
+          if node -e "process.exit(require('./package.json').scripts['verificar:acuerdos-con-el-sitio'] ? 0 : 1)"; then
+            npm run verificar:acuerdos-con-el-sitio
+          elif [ -d ../web ]; then
+            # Solo durante la mudanza del 2-dic-2026: Coddvisor/coddvisor todavía trae
+            # su carpeta web/ y no tiene estas pruebas. Se avisa sin detener el cambio.
+            echo "::warning::Coddvisor/coddvisor todavía trae web/: esta revisión no comparó nada."
+          else
+            echo "::error::Coddvisor/coddvisor ya no trae web/ y le falta npm run verificar:acuerdos-con-el-sitio."
+            exit 1
+          fi

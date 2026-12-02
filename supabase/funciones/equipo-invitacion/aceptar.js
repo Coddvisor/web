@@ -1,7 +1,7 @@
 // Aceptar una invitación al panel del equipo: crea la cuenta con la contraseña que eligió la persona
 // (o se la cambia, si el enlace era para restablecerla) y le da el acceso con su rol.
 // Lo usa la función de Supabase equipo-invitacion (index.ts) y lo prueban las pruebas del sitio
-// (web/pruebas/invitacion.test.mjs). Solo usa `fetch`: corre igual en Supabase y en Node.
+// (pruebas/invitacion.test.mjs). Solo usa `fetch`: corre igual en Supabase y en Node.
 //
 // Qué promete:
 //   1. Solo actúa con un enlace vigente: la base lo revisa (sitio_invitacion_cuenta) y lo marca usado

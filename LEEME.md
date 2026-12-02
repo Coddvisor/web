@@ -1,4 +1,4 @@
-# Sitio público de Coddvisor (`web/`)
+# Sitio público de Coddvisor
 
 El sitio se arma con **Astro**, un programa que toma las piezas (menú, pie,
 páginas) y genera páginas HTML normales. Al visitante no le llega ningún
@@ -8,6 +8,27 @@ programa extra: recibe HTML, CSS y `sitio.js`, igual que antes.
 herramientas gratis, blog). Sin Astro, el menú y el pie se copiarían a mano en
 cada página y alguna quedaría desactualizada. Con Astro viven en un solo lugar.
 
+## Este repositorio y el del sistema
+
+Este repositorio, `Coddvisor/web`, es solo el sitio público. El sistema de gestión, la marca
+(colores, letras y logotipo) y las bases de arquitectura viven en `Coddvisor/coddvisor`. Hasta el
+2-dic-2026 el sitio estaba en la carpeta `web/` de ese repositorio; se separó con toda su historia
+para que cada uno tenga sus permisos, sus revisiones y su despliegue. La decisión está en
+`arquitectura/propuestas/sitio-en-su-repositorio.md` de Coddvisor/coddvisor.
+
+Los dos comparten unas pocas piezas. Cada una tiene un solo dueño y una prueba que avisa si dejan
+de calzar:
+
+| Pieza | Dónde manda | Quién avisa si no calza |
+|-------|-------------|--------------------------|
+| Las letras (`public/fuentes/`) y los colores (`public/colores.css`) | `marca/` de Coddvisor/coddvisor. Aquí van copias que se reemplazan enteras, no se editan | Las letras, la prueba del sistema que las compara byte a byte |
+| La firma de quien pregunta (`servidor/firma.js`), los temas (`src/datos/temas.ts`), las guías (`src/articulos/`, `src/datos/herramientas.ts`) y el responsable ante la ley (`servidor/titular.js`) | Este repositorio | El sistema los lee para la comunidad y su aviso de privacidad, y sus pruebas los comparan |
+| Las migraciones de la base del sitio (`supabase/migraciones/`) | Este repositorio | Las copias de respaldo del sistema las leen |
+
+Esas pruebas corren a los dos lados: aquí, en la revisión «Acuerdos con el sistema», contra el
+`main` de Coddvisor/coddvisor; allá, contra el `main` de este repositorio. Si un cambio toca una de
+estas piezas, primero se une el lado que acepta la forma vieja y la nueva, y después el otro.
+
 | Carpeta o archivo        | Qué es                                                       |
 |--------------------------|--------------------------------------------------------------|
 | `src/pages/`             | Las páginas. Cada archivo es una dirección: `index.astro` es la portada, `nosotros.astro` es `/nosotros/`, `404.astro` es la página de error |
@@ -16,7 +37,7 @@ cada página y alguna quedaría desactualizada. Con Astro viven en un solo lugar
 | `src/layouts/Base.astro` | El molde de todas las páginas: `<head>`, íconos, correo y WhatsApp, cabecera y pie |
 | `src/components/`        | Piezas del molde: `Cabecera` (con el menú), `Pie` y `Logotipo` |
 | `public/`                | Lo que se publica tal cual, sin pasar por Astro:             |
-| `public/colores.css`     | Los colores de marca. Copia fiel del archivo de marca: no se edita aquí |
+| `public/colores.css`     | Los colores de marca. Copia del archivo `marca/colores.css` de Coddvisor/coddvisor: no se edita aquí |
 | `public/estilos.css`     | Tonos de apoyo, qué color usa cada pieza, letras, espacios, celular |
 | `public/sitio.js`        | El movimiento: panel de la portada, pestañas, formularios y aparición al bajar |
 | `public/tablas.js`       | La tabla de un artículo que no cabe recibe el foco del teclado, también en Safari. Lo cargan los artículos (ver «Las tablas y el teclado») |
@@ -37,8 +58,8 @@ cada página y alguna quedaría desactualizada. Con Astro viven en un solo lugar
 | `migrations/`            | La tabla de pedidos que se usó en Cloudflare D1 antes de pasar a Supabase (historia) |
 | `pruebas/`               | Las pruebas de todo lo anterior (`npm run probar`), con un PostgreSQL de prueba |
 | `public/favicon*`, `public/apple-touch-icon.png` | Los íconos de la pestaña y del iPhone |
-| `public/vista-previa.png`| La imagen que sale al compartir el enlace (WhatsApp, redes). Copia de `marca/logo/redes/coddvisor-vista-previa-enlace.png` |
-| `public/fuentes/`       | Space Grotesk y Space Mono, servidas desde el sitio (no desde Google). Licencia en `LICENCIA.txt` |
+| `public/vista-previa.png`| La imagen que sale al compartir el enlace (WhatsApp, redes). Copia de `marca/logo/redes/coddvisor-vista-previa-enlace.png` de Coddvisor/coddvisor |
+| `public/fuentes/`       | Space Grotesk y Space Mono, servidas desde el sitio (no desde Google). Licencia en `LICENCIA.txt`. Copia fiel de `marca/fuentes/` de Coddvisor/coddvisor: no se editan aquí |
 | `public/robots.txt`      | Les dice a los buscadores que pueden leer todo el sitio      |
 | `package.json`           | Qué versión de Astro usa el sitio, y la de Sätteri, que viene con Astro (ver «La versión de Astro va fija»). Van **fijas** (sin `^`) |
 | `astro.config.mjs`       | La configuración de Astro. También pone cada tabla de un artículo en una caja que se desliza de lado, y deja «S/» y «%» junto a su número en todas las páginas (ver «Artículos del blog sin calculadora») |
@@ -46,7 +67,7 @@ cada página y alguna quedaría desactualizada. Con Astro viven en un solo lugar
 
 ## Manifiesto y Constitución
 
-Las dos páginas salen de textos que viven fuera de `web/` (los borradores de la Constitución) y se
+Las dos páginas salen de textos que viven fuera de este repositorio (los borradores de la Constitución) y se
 **generan**: si el texto cambia, se regeneran y se revisan de nuevo; no se editan a ratos.
 
 Publicadas el 21-nov-2026 por decisión del fundador. **Pendiente:** la revisión de un abogado
@@ -147,7 +168,7 @@ costo real de un integrante.
 
 Todas comparten `public/herramientas/herramienta.css` (se carga solo en esas páginas, con
 `<link slot="cabeza">`) y `public/herramientas/guia.js` (la guía de abajo). La propuesta original,
-con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/`.
+con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de Coddvisor/coddvisor.
 
 - **La herramienta** va en una tarjeta grande (`.lienzo`). Botones de un toque (`.seg`) en lugar de
   menús; el resultado cuenta hasta su valor; en celular y tableta, el resultado viaja en una barra
@@ -296,7 +317,7 @@ cambia con el modo oscuro del teléfono, porque ya tiene su propio ritmo.
 
 ## Verlo en tu computadora
 
-Necesitas Node 24 (el archivo `.nvmrc` lo dice). La primera vez, dentro de `web/`:
+Necesitas Node 24 (el archivo `.nvmrc` lo dice). La primera vez, en la carpeta del repositorio:
 
 ```bash
 npm ci
@@ -388,7 +409,7 @@ mantiene el sitio para insertarlo. Hecho eso, la base D1 y su conexión en Pages
 ## Preguntas en las guías
 
 Decisión de la fundadora del 26-nov-2026. La propuesta completa, y cómo sigue hacia la comunidad,
-está en `arquitectura/propuestas/comunidad.md`.
+está en `arquitectura/propuestas/comunidad.md` de Coddvisor/coddvisor.
 
 Al final de cada guía (las seis herramientas con guía y todos los artículos de `src/articulos/`):
 
@@ -540,7 +561,7 @@ se guarda el correo de aviso (60). Cada ajuste con número tiene su rango en `si
 ### Pendiente en el aviso: si se encienden las copias en GitHub
 
 Las copias semanales de las dos bases en GitHub (solicitud 165,
-`arquitectura/propuestas/copias-de-respaldo.md`) están construidas y **apagadas**: la fundadora lo
+`arquitectura/propuestas/copias-de-respaldo.md` de Coddvisor/coddvisor) están construidas y **apagadas**: la fundadora lo
 decidió el 29-nov-2026. El aviso no las nombra, porque no existen. Antes de encenderlas, el aviso
 tiene que decirlo, con una versión nueva en `servidor/privacidad.js`. Este es el texto que ya se
 revisó, para `src/pages/privacidad.astro`:
@@ -673,7 +694,7 @@ una falta. Las hojas sin el sello tienen su propio tope (10 por día).
 llamar a la base sin pasar por el sitio. Por eso la copia de una hoja sale solo si la hoja trae el
 sello: un secreto que conocen solo la función de Cloudflare (`SITIO_SELLO`) y la bóveda de Supabase
 (`sitio_sello`). Es el diseño de la puerta del servicio del sistema
-(`sistema/aplicaciones/servicio/rutas/puerta.ts`).
+(`sistema/aplicaciones/servicio/rutas/puerta.ts` de Coddvisor/coddvisor).
 
 El sello decide si sale el correo, no si se guarda la hoja. Si se rompe (un salto de línea de más
 no lo rompe, pero sí perder la variable o cambiarlo en un solo lugar), la hoja entra igual con su
@@ -870,7 +891,7 @@ botón ámbar «Crear mi contraseña» y el enlace de respaldo), más una versi�
 no ve diseño. El asunto, el texto y el HTML son filas de la tabla `sitio.correos` (`invitacion` y
 `contrasena_nueva`), con marcas como `{{nombre}}`, `{{rol}}`, `{{url}}` y `{{plazo}}`: se cambian sin
 tocar el programa (migración `20261128210000_sitio_correo_de_invitacion.sql`). El logotipo del correo
-es `public/correo/coddvisor-logotipo-fondo-oscuro.png`, hecho de `marca/logo/png/`.
+es `public/correo/coddvisor-logotipo-fondo-oscuro.png`, hecho de `marca/logo/png/` de Coddvisor/coddvisor.
 
 **Entrar sin sesión:** quien abre `/equipo/` sin haber entrado va directo a «Entrar», antes de que se
 vea nada del panel. Con una sesión guardada, el panel queda oculto hasta que la base la confirma.
@@ -1108,24 +1129,14 @@ Son las cuatro llaves de tu presencia pública: con la contraseña de cualquiera
 alguien podría cambiar tu sitio o leer los correos de los interesados. La
 verificación en dos pasos lo impide aunque tenga la contraseña.
 
-### Paso 1: Llevar el sitio a `main` en GitHub
+### Paso 1: El repositorio en GitHub
 
-El repositorio ya existe en GitHub (`Coddvisor/coddvisor`, público) y el sitio
-está en la rama `web/sitio-inicial`.
+El sitio vive en `Coddvisor/web` (público). Lo que está en `main` es lo que se publica. Cada cambio
+va en su rama y entra por una solicitud de revisión (*pull request*) que revisas y apruebas tú.
 
-1. Sube los últimos cambios de la rama (solo cuando tú lo decidas):
-
-```bash
-git push origin web/sitio-inicial
-```
-
-2. En GitHub abre un *pull request* (solicitud de revisión) de
-   `web/sitio-inicial` hacia `main`. Revísalo y apruébalo tú.
-
-**Por qué así:** Cloudflare va a publicar solo lo que está en `main`. La
-solicitud de revisión es la puerta: nada llega a la vitrina sin que tú lo veas
-antes. Las demás ramas reciben una dirección de prueba, como el probador de la
-tienda: ves la prenda puesta antes de sacarla a vitrina.
+**Por qué así:** Cloudflare publica solo lo que está en `main`. La solicitud de revisión es la
+puerta: nada llega a la vitrina sin que tú lo veas antes. Las demás ramas reciben una dirección de
+prueba, como el probador de la tienda: ves la prenda puesta antes de sacarla a vitrina.
 
 ### Paso 2: Crear el sitio en Cloudflare Pages
 
@@ -1134,37 +1145,60 @@ tienda: ves la prenda puesta antes de sacarla a vitrina.
    (Si la pantalla te ofrece crear un "Worker", busca la opción de **Pages**:
    es la que sirve aquí.)
 3. Conecta GitHub. Cuando GitHub pregunte a qué repositorios puede entrar
-   Cloudflare, elige **Only select repositories → `coddvisor`**, no todos.
-4. Elige el repositorio `coddvisor` y completa así:
-   - **Project name:** `coddvisor` (la dirección de prueba será
-     `coddvisor.pages.dev`; si ese nombre está tomado, Cloudflare propone otro).
+   Cloudflare, elige **Only select repositories → `web`**, no todos.
+4. Elige el repositorio `web` y completa así:
+   - **Project name:** `coddvisor-web` (la dirección de prueba será
+     `coddvisor-web.pages.dev`; si ese nombre está tomado, Cloudflare propone otro).
    - **Production branch:** `main`.
    - **Framework preset:** `Astro`.
    - **Build command:** `npm run build`.
    - **Build output directory:** `dist`.
-   - **Root directory (advanced):** `web` ← lo más importante. El repositorio
-     tiene otras carpetas (arquitectura, documentos) que no deben publicarse.
-5. **Save and Deploy.** En un minuto te da la dirección `coddvisor.pages.dev`.
+   - **Root directory (advanced):** vacío. El sitio está en la raíz del repositorio.
+   - La versión de Node sale de `.nvmrc`: no hace falta una variable.
+5. **Variables and secrets:** las que lee el sitio son `RESEND_API_KEY` y `SITIO_SELLO`
+   (secretos: ver los pasos 5 y «Libro de reclamaciones»), y si se quieren cambiar, `AVISO_DE`,
+   `AVISO_PARA`, `SUPABASE_URL` y `SUPABASE_LLAVE_PUBLICA`. Las cuatro últimas tienen su valor en el
+   programa y solo se agregan para reemplazarlo.
+6. **Save and Deploy.** En un minuto te da la dirección `coddvisor-web.pages.dev`.
    Ábrela en el celular y en la computadora, y prueba el botón "Escríbanos".
 
-### Paso 2b: Si el proyecto de Cloudflare ya existía sin Astro
+### Paso 2b: La mudanza desde el repositorio anterior (2-dic-2026, una sola vez)
 
-Hay que cambiar la configuración **antes** de aprobar el PR que trae Astro, en
-este orden:
+Hasta el 2-dic-2026 el sitio se publicaba desde la carpeta `web/` de `Coddvisor/coddvisor`, con el
+proyecto `coddvisor` de Pages. Cloudflare no deja cambiar el repositorio de un proyecto, así que se
+crea uno nuevo y se le pasa el dominio. En este orden, y sin unir cambios del sitio mientras dura:
 
-1. En Cloudflare: tu proyecto → **Settings → Build** → edita la configuración
-   y deja los cuatro campos del paso 2 (preset `Astro`, `npm run build`,
-   `dist`, raíz `web`). En **Variables and secrets** no hace falta nada: la
-   versión de Node sale de `web/.nvmrc`.
-2. Ve a **Deployments**, busca la rama del PR y pulsa **Retry deployment**. Esa
-   dirección de prueba ya muestra el sitio armado con Astro: revísalo ahí.
-3. Recién entonces aprueba el PR.
-
-**Por qué en ese orden:** si cambias la configuración primero, `main` todavía
-no tiene Astro y su armado falla, pero Cloudflare **deja publicado el último
-sitio que sí funcionó**: nadie ve un error. Si aprobaras el PR primero,
-Cloudflare publicaría la carpeta `web` sin armar y el sitio mostraría una
-página en blanco hasta que cambies la configuración.
+1. **Anota lo del proyecto viejo.** `coddvisor` → **Settings → Variables and secrets**: los nombres
+   de cada variable (los valores de los secretos no se pueden leer). **Settings → Runtime**: la
+   fecha y las marcas de compatibilidad (*compatibility date* y *flags*).
+2. **Crea el proyecto nuevo** como en el paso 2, con las mismas variables y el mismo *Runtime*:
+   - `RESEND_API_KEY`: una clave nueva en Resend (**API Keys → Create API key**, permiso
+     **Sending access**, dominio `coddvisor.com`). Cuando el sitio nuevo esté en el dominio, borra
+     la vieja en Resend.
+   - `SITIO_SELLO`: el mismo valor que `sitio_sello` en Supabase (**Integrations → Vault**, en el
+     proyecto del sitio). Cópialo de ahí; nunca en un archivo ni en un chat.
+   - Las demás, con el mismo valor que tenían.
+3. **Pruébalo en `coddvisor-web.pages.dev`:** la portada, una guía con su «¿Le sirvió?», una
+   herramienta, `/equipo/` (entrar) y el formulario de contacto. La dirección de prueba usa la base
+   de verdad: el pedido de prueba es un pedido real; archívalo en el panel después.
+4. **Apaga los despliegues del proyecto viejo:** `coddvisor` → **Settings → Build → Branch
+   control**: apaga los despliegues automáticos de `main` y deja las vistas previas en **None**. El
+   sitio publicado no cambia (Cloudflare sigue mostrando el último despliegue). Así, cuando
+   `Coddvisor/coddvisor` quite su carpeta `web/`, el proyecto viejo no intenta armarla.
+5. **Pasa el dominio, en una hora tranquila** (el sitio puede no responder unos minutos):
+   1. Proyecto viejo `coddvisor` → **Custom domains** → `www.coddvisor.com` → **Remove**.
+   2. Proyecto nuevo `coddvisor-web` → **Custom domains → Set up a custom domain** →
+      `www.coddvisor.com` → la opción de **CNAME** (configurar el registro tú mismo).
+   3. GoDaddy → **DNS** de `coddvisor.com` → edita el `CNAME` de nombre `www` y pon el valor que
+      muestre Cloudflare (normalmente `coddvisor-web.pages.dev`). No toques nada más: ni `MX`, ni
+      `TXT`, ni el reenvío de `coddvisor.com`.
+   4. Espera a que Cloudflare marque el dominio como activo, con candado. Si el navegador sigue
+      mostrando el sitio viejo o un error, compara con `dig @8.8.8.8 www.coddvisor.com` antes de
+      cambiar algo: tu router puede guardar la respuesta vieja hasta una hora.
+6. **Une la solicitud de `Coddvisor/coddvisor` que quita `web/`.** Recién ahora: antes, el sitio
+   publicado todavía dependía de esa carpeta.
+7. **Una semana después**, si todo anda, borra el proyecto viejo: `coddvisor` → **Settings →
+   Delete project**. No borra la base D1 `coddvisor-contacto` ni nada de Supabase.
 
 ### Paso 3: Apuntar coddvisor.com (sin tocar el correo)
 
@@ -1181,7 +1215,7 @@ cosas:
    muestra un error hasta que Cloudflare lo reconozca.
 2. En GoDaddy: **Mis productos → coddvisor.com → DNS → Administrar registros**.
    Edita el registro `CNAME` de nombre `www` (o créalo si no existe) y pon como
-   valor **el que te muestre Cloudflare** (normalmente `coddvisor.pages.dev`).
+   valor **el que te muestre Cloudflare** (normalmente `coddvisor-web.pages.dev`).
 3. Espera. Suele tardar de minutos a unas horas. Cloudflare marca el dominio
    como activo y pone el candado (HTTPS) solo, sin costo.
 
@@ -1285,7 +1319,7 @@ Lo que falta, una sola vez:
 
 ## Lo que cuesta
 
-- **GitHub** (organización gratuita, repositorio público): gratis.
+- **GitHub** (organización gratuita, repositorios públicos): gratis.
 - **Cloudflare Pages:** gratis, y sus condiciones permiten uso comercial.
   Integrantes adicionales en la cuenta tampoco cuestan.
 - **GoDaddy:** ya pagaste el dominio; el reenvío del dominio es gratis.
@@ -1295,7 +1329,7 @@ Lo que falta, una sola vez:
   pedidos, las visitas, las preguntas y el libro de reclamaciones. El plan es de la organización
   (US$ 25 al mes, junto con `coddvisor-sistema`); el cómputo de cada proyecto se cobra aparte. Trae
   una copia diaria de la base, que se guarda 7 días y no se pausa por falta de uso. La copia propia
-  semanal está construida y apagada (`arquitectura/propuestas/copias-de-respaldo.md`). (Corregido
+  semanal está construida y apagada (`arquitectura/propuestas/copias-de-respaldo.md` de Coddvisor/coddvisor). (Corregido
   el 29-nov-2026: antes decía plan gratis y sin copias, que ya no es cierto.)
 - **Cuándo revisar:** cuando llegue el sistema de Coddvisor al mismo proyecto (excepción D30, ver
   «Visitas y panel del equipo») o si el sitio pasa de unas 100 000 páginas vistas al día.
