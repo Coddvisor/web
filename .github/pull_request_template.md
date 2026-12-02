@@ -56,3 +56,6 @@ cuántos se corrigieron y cuáles se descartaron, con su motivo. Si no hubo, esc
 **Para la persona que lo lee**
 - [ ] ¿Se probó en un teléfono de gama baja y en una computadora?
 - [ ] ¿Cada error dice qué pasó y qué hacer?
+
+**Las reglas**
+- [ ] ¿Alguna regla impidió una forma mejor? Entonces esta solicitud propone cambiarla.
