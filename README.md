@@ -28,7 +28,9 @@ Y abrir `http://localhost:4321`.
 - **`main` es la vitrina.** Cloudflare Pages publica `main` en www.coddvisor.com
   y cada rama en una dirección de prueba. Nadie escribe directo en `main`.
 - **Cada cambio va en su propia rama** y entra por una solicitud de revisión
-  (*pull request*) que aprueba el fundador.
+  (*pull request*) que aprueba un administrador del repositorio. Puede ser
+  también quien la abrió (`arquitectura/bases/06-antes-de-unir.md` de
+  Coddvisor/coddvisor, «Quién aprueba»).
 - **Antes de dar un cambio por terminado:** `npm run verificar` (pruebas y
   armado). La revisión automática de cada solicitud corre lo mismo y, además,
   «Acuerdos con el sistema»: que el sistema siga leyendo bien lo que toma del

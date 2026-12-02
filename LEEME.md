@@ -115,7 +115,7 @@ Reglas de toda herramienta:
 4. **Las fórmulas laborales citan la norma** (ley y artículo) y muestran la
    fecha en que se compararon contra ella, con el aviso «Revísela con su
    contador». Cuando haya un revisor colegiado, su nombre reemplaza el aviso.
-5. **Entra a la lista solo cuando funciona y fue revisada con el fundador.**
+5. **Entra a la lista solo cuando funciona y fue revisada con un administrador del repositorio.**
 6. **La cuenta vive aparte de la pantalla, y tiene sus pruebas.** La cuenta va
    en un archivo propio que expone sus funciones en `window`, y sus funciones
    de cálculo no tocan la página: reciben datos y devuelven números. La del
@@ -582,7 +582,8 @@ revisó, para `src/pages/privacidad.astro`:
 Eso solo es cierto con un contrato que obligue a GitHub como la ley (reglamento de la Ley 29733,
 art. 20.1). Hoy no está: el índice de términos de GitHub (`github.com/customer-terms`) dice que su
 acuerdo de protección de datos aplica a Enterprise, Teams y Copilot, y la organización está en el plan
-gratis. Lo que la fundadora decida para tenerlo va primero; después, el aviso; al final, encender.
+gratis. Lo que decida un administrador del repositorio para tenerlo va primero; después, el aviso;
+al final, encender.
 Y la inscripción de los bancos de datos (solicitud 161) suma a GitHub en el mismo cambio.
 
 ## Libro de reclamaciones
@@ -741,7 +742,7 @@ Cloudflare cambia las IPv6 por IPv4 inventadas y el cupo por grupo pierde sentid
    `supabase/migraciones/20261128235000_sitio_libro_de_reclamaciones.sql`,
    `supabase/migraciones/20261129000000_sitio_libro_sello.sql` y
    `supabase/migraciones/20261129010000_sitio_libro_aviso_de_tope.sql`. Se aplican como las demás del
-   sitio, con la aprobación de la fundadora. Hasta aplicar la primera, la página se ve
+   sitio, con la aprobación de un administrador. Hasta aplicar la primera, la página se ve
    y al enviar muestra la hoja para mandarla por correo. La del libro se aplicó el 28-nov-2026. La del
    sello se aplica en este paso **recién cuando el paso 3 esté completo**: el sello en los dos
    lugares y el sitio publicado de nuevo. Si se aplica antes, todas las hojas cuentan como sin sello:
@@ -1132,10 +1133,12 @@ verificación en dos pasos lo impide aunque tenga la contraseña.
 ### Paso 1: El repositorio en GitHub
 
 El sitio vive en `Coddvisor/web` (público). Lo que está en `main` es lo que se publica. Cada cambio
-va en su rama y entra por una solicitud de revisión (*pull request*) que revisas y apruebas tú.
+va en su rama y entra por una solicitud de revisión (*pull request*) que revisa y aprueba un
+administrador del repositorio: tú o cualquiera del equipo con ese rol, también quien la abrió
+(desde el 2-dic-2026; antes, solo tú).
 
 **Por qué así:** Cloudflare publica solo lo que está en `main`. La solicitud de revisión es la
-puerta: nada llega a la vitrina sin que tú lo veas antes. Las demás ramas reciben una dirección de
+puerta: nada llega a la vitrina sin que un administrador lo vea antes. Las demás ramas reciben una dirección de
 prueba, como el probador de la tienda: ves la prenda puesta antes de sacarla a vitrina.
 
 ### Paso 2: Crear el sitio en Cloudflare Pages

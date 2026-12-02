@@ -8,7 +8,7 @@ archivo, llénelo y páselo con `gh pr create --body-file`.
 
 <!-- En palabras de dueño de negocio: qué cambia para quien visita el sitio, y por qué. -->
 
-## Qué decide la fundadora
+## Qué decide quien aprueba
 
 <!-- Una casilla por decisión, con la opción que se recomienda y lo que pasa si no responde.
 Si no hay ninguna, escriba: «Nada: solo revisar y unir». -->
