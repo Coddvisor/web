@@ -1095,7 +1095,12 @@ cabecera oscura, el gato en ámbar y la palabra clara (como manda la guía de ma
 la i siempre es ámbar. La palabra es un dibujo, no una tipografía: no la
 reescribas con Space Grotesk. Alto mínimo: 24 px.
 
-## Reglas de contenido (no se negocian)
+## Reglas de contenido
+
+Son las de hoy. Si una estorba una forma mejor, se cambia en la misma solicitud
+que trae la mejora (`CLAUDE.md`, «Cómo se usan estas reglas»). Las que protegen
+al público (lo que se promete, la información privada) se cambian con más
+cuidado.
 
 1. **Nada que prometa lo que no existe.** Lo que todavía no funciona va marcado
    «En desarrollo».

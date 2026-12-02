@@ -3,7 +3,29 @@
 Este repositorio es el sitio público www.coddvisor.com: Astro, publicado por
 Cloudflare Pages, con una base propia en Supabase. El sistema de gestión vive
 en `Coddvisor/coddvisor`, junto con las bases de arquitectura, que valen
-también aquí. Lo que dice este archivo manda sobre la costumbre.
+también aquí. Dice lo que se decidió hasta hoy y por qué. No es la última
+palabra.
+
+## Cómo se usan estas reglas
+
+Las reglas se escribieron con lo que se sabía en su momento. Son el punto de
+partida, no un límite. En el camino aparecen herramientas y formas mejores, y
+una regla que en su momento pareció bien no puede impedirlas.
+
+- **Se recomienda por mérito.** Primero, qué escala mejor (cien mil visitas al
+  día, un equipo grande, un millón de filas) con lo que hay hoy. Después, la
+  regla que existe, como contexto. «Ya se decidió así» o «la regla lo pide»
+  nunca es el argumento: se busca por qué se escribió y se comprueba si sigue
+  valiendo.
+- **Si una regla estorba una mejora, se cambia la regla**, en la misma
+  solicitud que trae la mejora, como dice `06-antes-de-unir.md` de
+  Coddvisor/coddvisor.
+- **Lo que revisa una máquina no se salta a escondidas.** Se cambia a la
+  vista, con su revisión y su prueba, para que nadie se sorprenda.
+- **Las protecciones del repositorio, de la base real y de la ley** (las
+  llaves fuera del repositorio, nada de SQL a mano en una base real, quién une
+  a `main`, lo que el sitio promete al público) se cumplen mientras existan.
+  También se puede proponer cambiarlas.
 
 ## Antes de escribir código
 
@@ -12,7 +34,7 @@ contenido. Para la base del sitio y para lo que no se escribe fijo valen
 `arquitectura/bases/` de Coddvisor/coddvisor (en especial `02-base-de-datos.md`,
 `03-nada-fijo-en-el-codigo.md` y `04-experiencia.md`).
 
-## Las reglas que no se negocian
+## Las reglas de hoy
 
 1. **Todo se piensa para crecer.** Antes de escribir algo, pregúntese qué pasa
    con cien mil visitas al día, un segundo país y un millón de filas.
@@ -27,7 +49,8 @@ contenido. Para la base del sitio y para lo que no se escribe fijo valen
 6. **Las piezas que lee el sistema** (`LEEME.md`, «Este repositorio y el del
    sistema») no cambian de forma sin avisar: si un cambio las toca, primero se
    une el lado que acepta la forma vieja y la nueva.
-7. **Una regla no se salta en silencio.** Si estorba, se propone cambiarla.
+7. **Una regla que estorba se cambia, no se salta en silencio.** Vea «Cómo
+   se usan estas reglas», arriba. (Cambio del 2-dic-2026.)
 
 ## Idioma y trato
 
