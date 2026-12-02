@@ -1185,13 +1185,18 @@ crea uno nuevo y se le pasa el dominio. En este orden, y sin unir cambios del si
    control**: apaga los despliegues automáticos de `main` y deja las vistas previas en **None**. El
    sitio publicado no cambia (Cloudflare sigue mostrando el último despliegue). Así, cuando
    `Coddvisor/coddvisor` quite su carpeta `web/`, el proyecto viejo no intenta armarla.
-5. **Pasa el dominio, en una hora tranquila** (el sitio puede no responder unos minutos):
-   1. Proyecto viejo `coddvisor` → **Custom domains** → `www.coddvisor.com` → **Remove**.
+5. **Pasa el dominio, en una hora tranquila** (el sitio puede no responder unos minutos). El
+   DNS de `coddvisor.com` está en Cloudflare (paso 3), así que todo se hace ahí: GoDaddy no se toca.
+   1. Proyecto viejo `coddvisor` → **Custom domains**: anota qué dominios tiene. Si además de
+      `www.coddvisor.com` está `coddvisor.com` (sin www), se mueve igual que `www`. Después,
+      `www.coddvisor.com` → **Remove**.
    2. Proyecto nuevo `coddvisor-web` → **Custom domains → Set up a custom domain** →
-      `www.coddvisor.com` → la opción de **CNAME** (configurar el registro tú mismo).
-   3. GoDaddy → **DNS** de `coddvisor.com` → edita el `CNAME` de nombre `www` y pon el valor que
-      muestre Cloudflare (normalmente `coddvisor-web.pages.dev`). No toques nada más: ni `MX`, ni
-      `TXT`, ni el reenvío de `coddvisor.com`.
+      `www.coddvisor.com`. Como el dominio está en la misma cuenta de Cloudflare, ofrece hacer el
+      registro solo: acéptalo.
+   3. Cloudflare → `coddvisor.com` → **DNS → Records**: el registro `www` tiene que apuntar a
+      `coddvisor-web.pages.dev`, con la nube naranja (*Proxied*). Si todavía dice
+      `coddvisor.pages.dev`, edítalo. No toques nada más: ni `MX`, ni `TXT` (Zoho, Resend y
+      DMARC), ni los registros de `coddvisor.com`, ni la regla que lo lleva a `www`.
    4. Espera a que Cloudflare marque el dominio como activo, con candado. Si el navegador sigue
       mostrando el sitio viejo o un error, compara con `dig @8.8.8.8 www.coddvisor.com` antes de
       cambiar algo: tu router puede guardar la respuesta vieja hasta una hora.
@@ -1200,41 +1205,34 @@ crea uno nuevo y se le pasa el dominio. En este orden, y sin unir cambios del si
 7. **Una semana después**, si todo anda, borra el proyecto viejo: `coddvisor` → **Settings →
    Delete project**. No borra la base D1 `coddvisor-contacto` ni nada de Supabase.
 
-### Paso 3: Apuntar coddvisor.com (sin tocar el correo)
+### Paso 3: coddvisor.com en Cloudflare (sin tocar el correo)
 
-El dominio **se queda en GoDaddy**, igual que su DNS (la libreta de direcciones
-del dominio, donde también viven los registros de Zoho). Solo se cambian dos
-cosas:
+El dominio se compró y se renueva en GoDaddy, pero su DNS (la libreta de direcciones del dominio,
+donde también viven los registros del correo de Zoho) **está en Cloudflare**: sus servidores de
+nombres son `hadlee.ns.cloudflare.com` y `ajay.ns.cloudflare.com`. Hasta el 18-nov-2026 el DNS
+estaba en GoDaddy; se mudó después. Así estaba el 2-dic-2026:
 
-**3a. `www.coddvisor.com` → Cloudflare**
+**3a. `www.coddvisor.com` → el proyecto de Pages**
 
-1. En Cloudflare: tu proyecto de Pages → **Custom domains → Set up a custom
-   domain** → escribe `www.coddvisor.com` → elige la opción de **CNAME**
-   (configurar el registro tú mismo en tu proveedor, no mover el dominio).
-   Hazlo **antes** de tocar GoDaddy: si GoDaddy apunta primero, el sitio
-   muestra un error hasta que Cloudflare lo reconozca.
-2. En GoDaddy: **Mis productos → coddvisor.com → DNS → Administrar registros**.
-   Edita el registro `CNAME` de nombre `www` (o créalo si no existe) y pon como
-   valor **el que te muestre Cloudflare** (normalmente `coddvisor-web.pages.dev`).
-3. Espera. Suele tardar de minutos a unas horas. Cloudflare marca el dominio
-   como activo y pone el candado (HTTPS) solo, sin costo.
+1. En Cloudflare: el proyecto de Pages → **Custom domains → Set up a custom domain** → escribe
+   `www.coddvisor.com`. Como el dominio está en la misma cuenta, Cloudflare hace el registro
+   `www` solo: un `CNAME` hacia `<proyecto>.pages.dev`, con la nube naranja (*Proxied*).
+2. Revísalo en Cloudflare → `coddvisor.com` → **DNS → Records**.
+3. Espera a que el dominio salga activo. Cloudflare pone el candado (HTTPS) solo, sin costo.
 
-**3b. `coddvisor.com` (sin www) → reenvío a `www`**
+**3b. `coddvisor.com` (sin www) → `www`**
 
-1. En GoDaddy, en la misma página del dominio: **Reenvío (Forwarding) →
-   Dominio → Agregar reenvío**.
-2. Destino: `https://www.coddvisor.com`. Tipo: **permanente (301)**. Sin
-   "enmascarar" (*masking*).
-3. Guarda. GoDaddy ajusta solo el registro `A` de `@`; no lo cambies a mano.
+Lo lleva a `https://www.coddvisor.com` una regla de redirección del dominio en Cloudflare (en sus
+**Rules**), permanente (301) y con la misma dirección: `coddvisor.com/blog/` termina en
+`www.coddvisor.com/blog/`. No depende del proyecto de Pages: no se toca al mover el sitio.
 
-**No toques nunca** los registros `MX` ni `TXT`: son los del correo de Zoho.
-Después de cada cambio en GoDaddy, revisa que sigan ahí.
+**No toques nunca** los registros `MX` ni `TXT`: son los del correo de Zoho (MX, SPF, DKIM
+`zmail._domainkey` y un solo `_dmarc`) y los de Resend (`send` y `resend._domainkey`). Después de
+cada cambio en el DNS, revisa que sigan ahí.
 
-**Por qué así y no "pasar el dominio a Cloudflare":** mover el DNS a Cloudflare
-obligaría a copiar los registros de Zoho. Si uno se pierde en la copia, los
-correos de los interesados dejan de llegar sin aviso. Así, Zoho no se entera
-de nada. El costo: quien escriba `coddvisor.com` terminará en
-`www.coddvisor.com`, que es normal en internet.
+**Si algo se ve raro**, compara primero con `dig @8.8.8.8 www.coddvisor.com` y
+`dig NS coddvisor.com @8.8.8.8`, antes de cambiar un registro: el router puede guardar la
+respuesta vieja hasta una hora.
 
 ### Paso 4: Probar el correo antes de anunciar el sitio
 
@@ -1265,7 +1263,7 @@ hasta copiar los pedidos de antes; después se quita en **Settings → Bindings*
 2. **Domains → Add domain** → `coddvisor.com`. Resend te muestra unos
    registros (normalmente tres: uno MX y uno TXT con nombre `send`, y un TXT
    con nombre `resend._domainkey`).
-3. En GoDaddy, en el DNS de `coddvisor.com`, **agrega** esos registros tal
+3. En Cloudflare → `coddvisor.com` → **DNS → Records**, **agrega** esos registros tal
    cual. **No borres ni cambies** los registros de Zoho: los de Resend viven en
    `send` y `resend._domainkey`, no chocan con el correo de `equipo@`.
 4. Vuelve a Resend y pulsa **Verify**. Puede tardar unos minutos.
@@ -1322,8 +1320,8 @@ Lo que falta, una sola vez:
 - **GitHub** (organización gratuita, repositorios públicos): gratis.
 - **Cloudflare Pages:** gratis, y sus condiciones permiten uso comercial.
   Integrantes adicionales en la cuenta tampoco cuestan.
-- **GoDaddy:** ya pagaste el dominio; el reenvío del dominio es gratis.
-  Revisa la fecha de renovación del dominio.
+- **GoDaddy:** solo el registro del dominio, ya pagado. Revisa la fecha de
+  renovación del dominio.
 - **Zoho Mail:** según el plan que ya tienes.
 - **Supabase** (proyecto `coddvisor-web`, en la organización `Coddvisor`, plan Pro): la base de los
   pedidos, las visitas, las preguntas y el libro de reclamaciones. El plan es de la organización
