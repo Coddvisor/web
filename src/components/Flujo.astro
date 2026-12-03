@@ -11,12 +11,14 @@
 // computadora, vertical para celular). El movimiento (aparecer en el sentido del recorrido,
 // resaltar al pasar el mouse o tocar) lo pone fluido.js.
 
+import { centimosDeSede } from '../datos/dia-de-ejemplo';
+
 type Nodo = { id: string; nombre: string; valor: number; color: string; col: number };
 // Montos en céntimos.
 const sedes: Nodo[] = [
-  { id: 'centro', nombre: 'Sede Centro', valor: 210590, color: '#1554E0', col: 0 },
-  { id: 'norte', nombre: 'Sede Norte', valor: 128460, color: '#FF8F1F', col: 0 },
-  { id: 'sur', nombre: 'Sede Sur', valor: 93000, color: '#2CB7F5', col: 0 },
+  { id: 'centro', nombre: 'Sede Centro', valor: centimosDeSede('centro'), color: '#1554E0', col: 0 },
+  { id: 'norte', nombre: 'Sede Norte', valor: centimosDeSede('norte'), color: '#FF8F1F', col: 0 },
+  { id: 'sur', nombre: 'Sede Sur', valor: centimosDeSede('sur'), color: '#2CB7F5', col: 0 },
 ];
 const medios: Nodo[] = [
   { id: 'efectivo', nombre: 'Efectivo', valor: 0, color: '#14245E', col: 1 },
@@ -29,6 +31,11 @@ const porMedio: Record<string, Record<string, number>> = {
   norte: { efectivo: 61460, yape: 47000, tarjeta: 20000 },
   sur: { efectivo: 52000, yape: 31000, tarjeta: 10000 },
 };
+// Si cambia la venta de una sede en dia-de-ejemplo.ts, el sitio no se arma hasta que sus medios cuadren.
+sedes.forEach((s) => {
+  const fila = Object.values(porMedio[s.id]).reduce((a, b) => a + b, 0);
+  if (fila !== s.valor) throw new Error(`Flujo: los medios de ${s.nombre} suman ${fila} céntimos y la sede vende ${s.valor} (src/datos/dia-de-ejemplo.ts).`);
+});
 medios.forEach((m) => { m.valor = sedes.reduce((s, x) => s + porMedio[x.id][m.id], 0); });
 const total = sedes.reduce((s, x) => s + x.valor, 0); // 432050
 const valorVenta = Math.round(total / 1.18);

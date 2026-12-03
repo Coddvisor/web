@@ -449,23 +449,36 @@ html:not(.js) form[data-form] { display:none; }
 .form-respaldo textarea { width:100%; border:2px solid var(--borde-fuerte); border-radius:14px; padding:12px 14px; font:400 14px/1.5 var(--mono); background:var(--tarjeta); color:var(--cobalto); resize:vertical; }
 
 /* ---------- 4.12 Pie ---------- */
-.pie { padding:56px 0 40px; background:var(--fondo); }
-.pie-in { display:flex; flex-wrap:wrap; justify-content:space-between; gap:32px 64px; }
-.pie-a { flex:1 1 360px; min-width:0; }
+/* Todo en una fila: la marca y, a su lado, los grupos de enlaces (tantas columnas como grupos haya
+   en navegacion.ts, --grupos lo pone Pie.astro). En tableta la marca va arriba; en el celular, dos
+   columnas. Abajo, la fuente y el © en una sola línea. */
+.pie { padding:48px 0 28px; background:var(--fondo); }
+.pie-in { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 3fr); gap:32px 56px; align-items:start; }
+.pie-a { min-width:0; }
 .pie-llamado a { text-underline-offset:3px; }
 .pie-enlace-fuerte { font-weight:600; color:var(--cobalto); }
-.pie-nav { flex:1 1 420px; min-width:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:24px 32px; }
+.pie-nav { min-width:0; display:grid; grid-template-columns:repeat(var(--grupos, 3), minmax(0, 1fr)); gap:24px 32px; }
 .pie-g-t { font:700 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--texto-2); }
-.pie-g ul { margin:10px 0 0; padding:0; list-style:none; display:grid; }
-.pie-g a { display:inline-flex; align-items:center; min-height:36px; color:var(--cobalto); text-decoration:none; font-size:15px; }
+.pie-g ul { margin:8px 0 0; padding:0; list-style:none; display:grid; }
+.pie-g a { display:inline-flex; align-items:center; min-height:32px; padding-block:4px; color:var(--cobalto); text-decoration:none; font-size:15px; line-height:1.35; }
 .pie-g a:hover { color:var(--azul-real); text-decoration:underline; text-underline-offset:3px; }
-.pie-fin { margin-top:40px; padding-top:24px; border-top:1px solid var(--borde); }
+.pie-fin { margin-top:32px; padding-top:18px; border-top:1px solid var(--borde); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 32px; }
 .pie-marca svg { height:28px; width:auto; aspect-ratio:444.95 / 67; }
-.pie-a p + p { margin-top:14px; font-size:15px; line-height:1.6; color:var(--texto-2); max-width:60ch; }
+.pie-a p + p { margin-top:12px; font-size:15px; line-height:1.6; color:var(--texto-2); max-width:60ch; }
 .fuentes { padding-left:1.2em; font-size:14px; line-height:1.6; color:var(--texto-2); }
 .fuentes a { text-underline-offset:2px; }
 .fuentes li:target { color:var(--cobalto); }
-.pie-pie { margin-top:14px; font:400 12px/1.4 var(--mono); color:var(--texto-2); }
+.pie-pie { font:400 12px/1.4 var(--mono); color:var(--texto-2); }
+/* Con el dedo, enlaces más altos para no tocar el de al lado. */
+@media (pointer:coarse) { .pie-g a { min-height:36px; } }
+@media (max-width:1024px) { .pie-in { grid-template-columns:minmax(0, 1fr); } }
+/* En el celular, dos columnas que se llenan de arriba abajo: un grupo corto no deja un hueco al lado. */
+@media (max-width:620px) {
+  .pie { padding-top:40px; }
+  .pie-nav { display:block; columns:2; column-gap:20px; }
+  .pie-g { break-inside:avoid; }
+  .pie-g:not(:last-child) { padding-bottom:24px; }
+}
 /* El libro de reclamaciones: el último enlace de su grupo, con su dibujo y su nombre en negrita. */
 .pie-g .pie-libro { gap:8px; font-weight:600; }
 .pie-libro svg { flex:none; width:18px; height:18px; }
@@ -480,6 +493,11 @@ html:not(.js) form[data-form] { display:none; }
 .rpaso-dato b { font:700 18px/1.1 var(--mono); color:var(--cobalto); }
 .rpaso:first-child .rpaso-dato { background:var(--ambar-claro); }
 .rpaso p { margin-top:14px; font-size:16px; line-height:1.55; color:var(--texto-2); }
+/* Las tarjetas de una misma fila comparten sus filas: si un título ocupa dos líneas, los recuadros y
+   los textos de las demás bajan con él y quedan a la misma altura. Sin subgrid, cada una va sola. */
+@supports (grid-template-rows:subgrid) {
+  .rpaso { display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0; }
+}
 .recorrido .maqueta-rot { text-align:left; }
 /* Enlace a /como-funciona/: botón secundario (hielo y azul), no compite con «Quiero probarlo». */
 .recorrido-mas { margin-top:28px; display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 20px; border-radius:14px; background:var(--hielo); color:var(--azul-real); font-weight:600; text-decoration:none; }

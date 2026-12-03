@@ -3,10 +3,33 @@
 import Base from '../layouts/Base.astro';
 // Piezas de la capa fluida: solo se ven con la clase fluido en <html> (ver LEEME, «La capa fluida»).
 import Hilos from '../components/Hilos.astro';
+// Efectos de la portada: sus datos viven en un solo lugar (src/datos/dia-de-ejemplo.ts), y efectos.css
+// y efectos.js los mueven.
+import { conVersion } from '../layouts/version';
+import {
+  sedesDelDia, acumuladoPorHora, horaApertura, horaAhora,
+  ventaEjemplo, totalVenta, baseVenta, igvVenta, soles, cifra,
+  ventasDelRecorrido, horaDelRecorrido, pasosDeLaVenta,
+  marcacionesDeEjemplo, tardanzasDeEjemplo, capasDelSistema,
+} from '../datos/dia-de-ejemplo';
+const diaDeLasSedes = JSON.stringify({
+  desde: horaApertura,
+  hasta: horaAhora,
+  sedes: sedesDelDia.map((s) => ({ id: s.id, nombre: s.nombre, puntos: acumuladoPorHora(s) })),
+});
+const mediosDePago = ['Yape', 'Plin', 'Efectivo', 'Tarjeta'];
+// «Se registra una vez»: la primera venta va escrita en la página; efectos.js pasa a las siguientes.
+const pasosDelRecorrido = ventasDelRecorrido.map(pasosDeLaVenta);
+const [primeraVenta] = pasosDelRecorrido;
 ---
 <Base
   titulo="Coddvisor: software de gestión para micro y pequeñas empresas del Perú"
   descripcion="Coddvisor reúne la venta, la caja, el inventario y la planilla en un solo lugar. Estamos empezando y buscamos los primeros negocios que quieran probarlo.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/efectos.css')}>
+<script slot="cabeza" is:inline src={conVersion('/efectos.js')} defer></script>
+
+<!-- Efectos de la portada: el fondo vivo de las secciones claras (efectos.css, «El fondo»). -->
+<div class="fondo-vivo" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
 
 <!-- 4.2 Portada -->
 <section class="portada osc" id="inicio" aria-labelledby="portada-t">
@@ -95,6 +118,14 @@ import Hilos from '../components/Hilos.astro';
           </div>
         </div>
       </div>
+      <!-- Efectos de la portada: la sede que se abre en su día. Vive fuera del panel porque sitio.js lo
+           rehace en cada vuelta; efectos.js la abre al pasar por una fila y dibuja la curva. -->
+      <div class="sede-dia" aria-hidden="true" data-dia={diaDeLasSedes}>
+        <div class="sede-dia-cab"><span class="sede-dia-n"><i class="hilo"></i><span data-sd="nombre"></span></span><span class="sede-dia-hoy">HOY</span></div>
+        <p class="sede-dia-l">A las <b data-sd="hora"></b> llevaba <b data-sd="monto"></b></p>
+        <svg class="sede-dia-g" data-sd="curva"></svg>
+        <p class="sede-dia-nota"><span class="mouse">Mueva el mouse por la fila para recorrer el día.</span><span class="toque">Deslice el dedo por la curva para recorrer el día.</span></p>
+      </div>
       <p class="maqueta-rot">Maqueta con datos inventados; no es una captura.</p>
     </div>
   </div>
@@ -141,6 +172,18 @@ import Hilos from '../components/Hilos.astro';
       <h2 class="titular titular--xl" id="producto-t">Tres partes del negocio, <span class="az">una sola fuente de verdad.</span></h2>
     </div>
 
+    <!-- Efectos de la portada: el sistema en capas. Se separa al aparecer, una luz las cruza de la base
+         hacia arriba (lo que se registra en una llega a las otras) y sale la capa de la pestaña abierta. -->
+    <div class="capas" aria-hidden="true">
+      <div class="pila">
+        <div class="capa capa--base" style="--i:0"><p><em>{capasDelSistema.base[0]}</em><b>{capasDelSistema.base[1]}</b></p><span>Una sola fuente de verdad</span></div>
+        <div class="capa" data-capa="2" style="--i:1"><p><em>{capasDelSistema.planilla[0]}</em><b>{capasDelSistema.planilla[1]}</b></p><span>Planilla</span></div>
+        <div class="capa" data-capa="1" style="--i:2"><p><em>{capasDelSistema.inventario[0]}</em><b>{capasDelSistema.inventario[1]}</b></p><span>Inventario</span></div>
+        <div class="capa" data-capa="0" style="--i:3"><p><em>{capasDelSistema.venta[0]}</em><b>{capasDelSistema.venta[1]}</b></p><span>Venta y caja</span></div>
+        <i class="haz"></i><i class="chispa"></i>
+      </div>
+    </div>
+
     <div class="producto-cuerpo" id="producto-cuerpo">
       <div class="pestanas">
         <div class="pestana es-activa" id="vender">
@@ -185,18 +228,41 @@ import Hilos from '../components/Hilos.astro';
       <div class="pantallas-caja">
         <!-- Pantallas de ejemplo: maquetas con datos inventados. -->
         <div class="pantallas" aria-hidden="true">
-          <div class="pantalla" data-pantalla="0">
+          <div class="pantalla pantalla--boleta" data-pantalla="0">
             <div class="pt">
-              <div class="pt-cab"><span class="pt-tit">Vender</span><span class="chip">Sede Centro</span></div>
-              <div class="pt-linea"><span>Blusa Emma, talla M</span><span>S/ 89.90</span></div>
-              <div class="pt-linea"><span>Casaca denim, talla L</span><span>S/ 159.90</span></div>
-              <div class="pt-linea pt-total"><span>Total</span><span>S/ 249.80</span></div>
-              <div class="pt-metodos"><span class="sel">Yape</span><span>Plin</span><span>Efectivo</span><span>Tarjeta</span></div>
+              <div class="pt-cab"><span class="pt-tit">Vender</span><span class="chip">{ventaEjemplo.sede}</span></div>
+              {ventaEjemplo.lineas.map((l) => <div class="pt-linea"><span>{l.producto}, talla {l.talla}</span><span>{soles(l.centimos)}</span></div>)}
+              <div class="pt-linea pt-total"><span>Total</span><span>{soles(totalVenta)}</span></div>
+              <div class="pt-metodos">{mediosDePago.map((m) => <span class:list={[{ sel: m === ventaEjemplo.medio }]}>{m}</span>)}</div>
               <div class="pt-boton">Cobrar y emitir boleta</div>
               <div class="pt-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Comprobante electrónico listo para enviar</div>
             </div>
+            <!-- Efectos de la portada: la boleta sale de la impresora cada vez que se muestra esta pantalla.
+                 Mismos datos de la venta; el IGV se separa como en la herramienta (venta ÷ 1.18). -->
+            <div class="impresora">
+              <div class="ranura"></div>
+              <div class="salida">
+                <div class="papel">
+                  <p class="c"><b>Tienda de ejemplo</b></p>
+                  <p class="c">{ventaEjemplo.sede}</p>
+                  <hr>
+                  <p class="c"><b>Boleta de venta electrónica</b></p>
+                  <p class="c">{ventaEjemplo.serie}</p>
+                  <p><span>Hoy</span><span>{ventaEjemplo.hora}</span></p>
+                  <hr>
+                  {ventaEjemplo.lineas.map((l) => <p><span>{l.producto}, {l.talla}</span><span>{cifra(l.centimos)}</span></p>)}
+                  <hr>
+                  <p><span>Op. gravada</span><span>{cifra(baseVenta)}</span></p>
+                  <p><span>IGV</span><span>{cifra(igvVenta)}</span></p>
+                  <p class="tot"><span>Total S/</span><span>{cifra(totalVenta)}</span></p>
+                  <hr>
+                  <p><span>Pagó con</span><span>{ventaEjemplo.medio}</span></p>
+                  <p class="c">Gracias por su compra</p>
+                </div>
+              </div>
+            </div>
             <!-- Aviso flotante (capa fluida): solo se ve con la clase fluido. Mismos datos de la maqueta. -->
-            <span class="pt-flota pt-flota--abajo"><i class="pt-flota-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Boleta emitida por S/ 249.80</span>
+            <span class="pt-flota pt-flota--abajo"><i class="pt-flota-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Boleta emitida por {soles(totalVenta)}</span>
           </div>
           <div class="pantalla" data-pantalla="1" hidden>
             <div class="pt pt--ancha">
@@ -219,13 +285,13 @@ import Hilos from '../components/Hilos.astro';
                 <span class="pt-codigo-tx">Cambia en la pantalla de la sede. Sin huellas ni fotos.</span>
               </div>
               <div class="pt-lista">
-                <div><span>Ingreso 8:58</span><span class="ok">A tiempo</span></div>
-                <div><span>Ingreso 9:01</span><span class="ok">A tiempo</span></div>
-                <div><span>Ingreso 9:17</span><span class="mal">Tardanza</span></div>
+                {marcacionesDeEjemplo.map((m) => (
+                  <div><span>Ingreso {m.hora}</span>{m.aTiempo ? <span class="ok">A tiempo</span> : <span class="mal">Tardanza</span>}</div>
+                ))}
                 <div class="fin"><span>Planilla de noviembre</span><span>Lista</span></div>
               </div>
             </div>
-            <span class="pt-flota pt-flota--abajo"><i class="pt-flota-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>3 marcaciones hoy, 1 tardanza</span>
+            <span class="pt-flota pt-flota--abajo"><i class="pt-flota-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>{marcacionesDeEjemplo.length} marcaciones hoy, {tardanzasDeEjemplo} {tardanzasDeEjemplo === 1 ? 'tardanza' : 'tardanzas'}</span>
           </div>
         </div>
         <p class="maqueta-rot maqueta-rot--claro">Maqueta con datos inventados; no es una captura.</p>
@@ -253,32 +319,38 @@ import Hilos from '../components/Hilos.astro';
       <p class="rotulo">Cómo una venta mueve todo el negocio</p>
       <h2 class="titular titular--ancho" id="recorrido-t">Se registra una vez. <span class="az">Llega sola a donde tiene que llegar.</span></h2>
     </div>
+    <!-- Efectos de la portada: una venta tras otra vuela del paso 1 a los otros tres (lienzo) y queda escrita
+         en la bitácora. data-ventas: lo que muestra cada paso con cada venta (src/datos/dia-de-ejemplo.ts). -->
+    <div class="llega" data-ventas={JSON.stringify(pasosDelRecorrido)}>
+    <canvas class="llega-lienzo" aria-hidden="true"></canvas>
     <ol class="recorrido-pasos">
       <li class="rpaso" data-aparece>
         <span class="rpaso-n">01</span>
         <h3 class="rpaso-t">Se vende</h3>
-        <div class="rpaso-dato" aria-hidden="true"><span>Blusa Emma, talla M</span><b>S/ 89.90</b></div>
-        <p>La caja cobra con Yape y emite la boleta electrónica en el mismo momento.</p>
+        <div class="rpaso-dato" aria-hidden="true"><span>{primeraVenta[0][0]}</span><b>{primeraVenta[0][1]}</b></div>
+        <p>La caja cobra con cualquier medio de pago y emite la boleta electrónica en el mismo momento.</p>
       </li>
       <li class="rpaso" data-aparece style="--d:.08s">
         <span class="rpaso-n">02</span>
         <h3 class="rpaso-t">Baja el stock</h3>
-        <div class="rpaso-dato" aria-hidden="true"><span>Talla M en Sede Centro</span><b>5 → 4</b></div>
+        <div class="rpaso-dato" aria-hidden="true"><span>{primeraVenta[1][0]}</span><b>{primeraVenta[1][1]}</b></div>
         <p>Se descuenta de esa talla, ese color y esa sede. Nadie lo anota en un cuaderno.</p>
       </li>
       <li class="rpaso" data-aparece style="--d:.16s">
         <span class="rpaso-n">03</span>
         <h3 class="rpaso-t">Entra a la caja</h3>
-        <div class="rpaso-dato" aria-hidden="true"><span>Caja de Sede Centro, Yape</span><b>+ S/ 89.90</b></div>
+        <div class="rpaso-dato" aria-hidden="true"><span>{primeraVenta[2][0]}</span><b>{primeraVenta[2][1]}</b></div>
         <p>Al cierre, la caja sabe cuánto debe haber en efectivo y cuánto en cada medio de pago.</p>
       </li>
       <li class="rpaso" data-aparece style="--d:.24s">
         <span class="rpaso-n">04</span>
         <h3 class="rpaso-t">Queda en las cuentas</h3>
-        <div class="rpaso-dato" aria-hidden="true"><span>Ventas del mes, Sede Centro</span><b>Al día</b></div>
+        <div class="rpaso-dato" aria-hidden="true"><span>{primeraVenta[3][0]}</span><b>{primeraVenta[3][1]}</b></div>
         <p>Los estados financieros de cada sede se arman con lo que ya pasó, sin pasar cifras a mano.</p>
       </li>
     </ol>
+    </div>
+    <ol class="bitacora" aria-hidden="true" data-hora={horaDelRecorrido}></ol>
     <p class="maqueta-rot maqueta-rot--claro">Ejemplo con datos inventados.</p>
     <!-- El detalle (a dónde va cada sol, todo lo que ya funciona y cómo se conecta) vive en
          /como-funciona/: la portada se queda con lo que convence y lleva al formulario. -->

@@ -6,7 +6,7 @@
    3. Cabecera de vidrio: gana sombra al bajar.
    4. Panel de la portada: se endereza al bajar y sigue un poco al mouse; los brillos también.
    5. Dato que abre: la cifra cuenta desde cero y las palabras se encienden al bajar.
-   6. Recorrido: la línea se dibuja y cada paso se enciende al pasar.
+   6. (Ya no está: la línea del recorrido la reemplaza «la venta que llega sola», en efectos.js.)
    7. Pantallas de «Qué hace»: se inclinan un poco hacia el mouse.
    8. Cabecera clara: sobre las franjas claras, la cabecera se vuelve blanca translúcida.
    9. Barra flotante (solo en la portada): «Quiero probarlo» siempre a mano, salvo en la portada
@@ -65,8 +65,6 @@
   var portadaPanel = $('.portada-panel');
   var dato = $('.dato-tx');
   var cifra = $('.dato-num');
-  var pasos = $('.recorrido-pasos');
-  var rpasos = pasos ? $$('.rpaso', pasos) : [];
 
   /* ---------- 5. Palabras del dato: cada una en su <span> (los enlaces y <sup> quedan igual) ---------- */
   var palabras = [];
@@ -328,14 +326,6 @@
       var n = Math.round(pd * palabras.length);
       palabras.forEach(function (s, i) { s.classList.toggle('on', i < n); });
     }
-
-    // 6. Recorrido
-    if (pasos) {
-      var rp = pasos.getBoundingClientRect();
-      var pp = limitar((vh * .8 - rp.top) / (vh * .55), 0, 1);
-      pasos.style.setProperty('--avance', pp.toFixed(3));
-      rpasos.forEach(function (li, i) { li.classList.toggle('activo', pp >= (i + .35) / rpasos.length || pp === 1); });
-    }
   }
   function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(alBajar); } }
   window.addEventListener('scroll', pedir, { passive: true });
@@ -346,7 +336,10 @@
      El dibujo quieto viene armado desde Hilos.astro; aquí cada hilo se recalcula en cada cuadro.
      Ciclo de 14 s: los hilos salen dispersos (cada uno con su retraso y su velocidad), ondulan
      y llegan al centro; se quedan, se apagan y vuelve a empezar con otros tiempos.
-     El mouse empuja los hilos cercanos; al salir, vuelven solos a su lugar. */
+     El mouse empuja los hilos cercanos; al salir, vuelven solos a su lugar.
+     Ya juntos, por los hilos viajan pulsos hasta el chip de Coddvisor: la pista de la pata que recibe
+     uno se enciende y el chip se abre en una onda. Los nombres de los registros sueltos se apagan
+     mientras todo llega a un solo lugar. */
   var hilosEl = $('[data-hilos]');
   if (hilosEl && !menos && window.requestAnimationFrame) iniciarHilos(hilosEl);
 
@@ -354,6 +347,17 @@
     var svg = $('svg', el);
     var caminos = $$('.hilos-g path', el), puntos = $$('.hilos-puntos circle', el);
     var grupo = $('.hilos-g', el), fin = $('.hilos-fin', el), brillo = $('.hilos-brillo', el);
+    var pulsos = $$('.hilos-pulsos path', el).map(function (c) { return { camino: c, h: -1 }; });
+    var onda = $('.hilos-onda', el), etiquetas = $('.hilos-et', el), ondaDesde = -1e9;
+    // Cada pista del chip, por lado y por pata, con la hora del último pulso que recibió.
+    var pistas = {}, patas = {};
+    $$('.hilos-pistas path', el).forEach(function (p) {
+      pistas[p.getAttribute('data-lado') + ':' + p.getAttribute('data-pata')] = { el: p, desde: -1e9 };
+    });
+    // Cada pata, encendida cuando ya le llegó al menos uno de sus hilos.
+    $$('.hilos-patas rect', el).forEach(function (r) {
+      patas[r.getAttribute('data-lado') + ':' + r.getAttribute('data-pata')] = { el: r, llena: false };
+    });
     var W = +el.dataset.w, H = +el.dataset.h, X0 = +el.dataset.x0, P = +el.dataset.pastilla;
     var cx = W / 2, cy = H / 2;
     var M = 64, CICLO = 14000, APAGA = 11600, FUNDE = 1400;
@@ -362,7 +366,7 @@
 
     var hilos = caminos.map(function (c) {
       var lado = +c.getAttribute('data-lado'), y0 = +c.getAttribute('data-y');
-      var x0 = lado === 1 ? X0 : W - X0, ex = cx - lado * P, ey = cy + (y0 - cy) * .05;
+      var x0 = lado === 1 ? X0 : W - X0, ex = cx - lado * P, ey = +c.getAttribute('data-ey');
       var c1x = x0 + lado * 230, c2x = ex - lado * 150, base = [];
       for (var k = 0; k < M; k++) {
         var u = k / (M - 1), v = 1 - u;
@@ -371,7 +375,8 @@
           v * v * v * y0 + 3 * v * v * u * y0 + 3 * v * u * u * ey + u * u * u * ey
         ]);
       }
-      return { camino: c, base: base };
+      var clave = lado + ':' + c.getAttribute('data-pata');
+      return { camino: c, base: base, xs: new Float32Array(M), ys: new Float32Array(M), pista: pistas[clave], pata: patas[clave] };
     });
 
     function sortear() {
@@ -412,10 +417,12 @@
       raton.f += (raton.objetivo - raton.f) * .08;
       var conRaton = raton.f > .01, S2 = 2 * 75 * 75;
 
-      var llegaron = 0;
+      var llegaron = 0, enciende = t < APAGA;
+      for (var cp in patas) patas[cp].llena = false;
       hilos.forEach(function (h, n) {
         var p = limitar((t - h.retraso) / h.dura, 0, 1), avance = suave(p);
-        if (p >= 1) llegaron++;
+        h.junto = p >= 1;
+        if (h.junto) { llegaron++; if (h.pata && enciende) h.pata.llena = true; }
         puntos[n].style.opacity = p > 0 ? .75 : .22;
         if (avance <= 0) { h.camino.setAttribute('d', ''); return; }
         // Mientras avanza ondula más; al llegar se asienta, sin quedarse del todo quieto.
@@ -432,6 +439,7 @@
           }
           if (k > ult) { var r = hasta - ult; x = px + (x - px) * r; y = py + (y - py) * r; }
           d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+          h.xs[k] = x; h.ys[k] = y;
           px = x; py = y;
         }
         h.camino.setAttribute('d', d);
@@ -440,9 +448,43 @@
       var parte = llegaron / hilos.length;
       var apagado = t > APAGA ? 1 - limitar((t - APAGA) / FUNDE, 0, 1) : 1;
       var aparece = suave(limitar((parte - .35) / .5, 0, 1));
+
+      // Pulsos: salen de un hilo que ya llegó, recorren su camino y entran a la pastilla.
+      pulsos.forEach(function (pu) {
+        if (pu.h < 0) {
+          if (llegaron < 4 || t > APAGA - 1600 || Math.random() > .035) return;
+          var n = Math.floor(Math.random() * hilos.length);
+          if (!hilos[n].junto) return;
+          pu.h = n; pu.desde = ahora; pu.dura = azar(1100, 1900);
+        }
+        var q = (ahora - pu.desde) / pu.dura, h = hilos[pu.h];
+        if (q >= 1 || !h.junto) {
+          pu.camino.setAttribute('d', '');
+          if (q >= 1 && h.pista) h.pista.desde = ahora;
+          if (q >= 1 && ahora - ondaDesde > 950) ondaDesde = ahora;
+          pu.h = -1;
+          return;
+        }
+        var cabeza = q * q * (M - 1), cola = Math.max(0, cabeza - 6), d = '';
+        for (var k = Math.floor(cola); k <= Math.ceil(cabeza); k++) d += (d ? 'L' : 'M') + h.xs[k].toFixed(1) + ' ' + h.ys[k].toFixed(1);
+        pu.camino.setAttribute('d', d);
+        pu.camino.style.opacity = (Math.min(1, q * 6) * apagado).toFixed(2);
+      });
+      var o = limitar((ahora - ondaDesde) / 950, 0, 1);
+      onda.style.opacity = ((1 - o) * .7 * aparece * apagado).toFixed(3);
+      onda.style.transform = 'scale(' + (1 + .5 * suave(o)).toFixed(3) + ')';
+      for (var clave in pistas) {
+        var pi = pistas[clave], luz = limitar(1 - (ahora - pi.desde) / 700, 0, 1);
+        pi.el.style.opacity = (.35 + .65 * luz).toFixed(2);
+        pi.el.classList.toggle('viva', luz > .02);
+      }
+      etiquetas.style.opacity = (1 - .55 * aparece * apagado).toFixed(3);
+      for (var cq in patas) patas[cq].el.classList.toggle('apagada', !patas[cq].llena);
       grupo.style.opacity = apagado;
-      fin.style.opacity = aparece * apagado;
-      fin.style.transform = 'scale(' + (.82 + .18 * aparece + .02 * Math.sin(seg * 2.4) * aparece).toFixed(3) + ')';
+      // El chip no desaparece: se queda apagado (--luz 0) y se prende cuando los hilos ya llegaron.
+      var luz = aparece * apagado;
+      fin.style.setProperty('--luz', luz.toFixed(3));
+      fin.style.transform = 'scale(' + (.96 + .04 * luz + .02 * Math.sin(seg * 2.4) * luz).toFixed(3) + ')';
       brillo.style.opacity = (aparece * (.85 + .15 * Math.sin(seg * 1.7)) * apagado).toFixed(3);
     }
     requestAnimationFrame(cuadro);

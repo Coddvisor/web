@@ -115,23 +115,10 @@
 .fluido .ico40 { transition:transform .5s var(--resorte), background-color .3s; }
 .fluido .tambien-lista li:hover .ico40 { transform:translateY(-3px) scale(1.06); }
 
-/* ---------- Recorrido: una línea une los cuatro pasos y se dibuja al bajar ---------- */
-@media (min-width:1120px) {
-  .fluido .recorrido-pasos { position:relative; padding-top:34px; }
-  .fluido .recorrido-pasos::before, .fluido .recorrido-pasos::after {
-    content:""; position:absolute; top:0; left:28px; right:28px; height:2px; border-radius:2px;
-  }
-  .fluido .recorrido-pasos::before { background:var(--borde); }
-  .fluido .recorrido-pasos::after { background:var(--franja); transform-origin:0 50%; transform:scaleX(var(--avance, 0)); }
-  .fluido .rpaso::before {
-    content:""; position:absolute; top:-40px; left:24px; width:14px; height:14px; border-radius:50%;
-    background:var(--tarjeta); border:2px solid var(--borde-fuerte);
-    transition:background-color .5s var(--suave), border-color .5s var(--suave), box-shadow .5s var(--suave), scale .5s var(--resorte);
-  }
-  .fluido .rpaso.activo::before { background:var(--ambar); border-color:var(--ambar); box-shadow:0 0 0 6px color-mix(in srgb, var(--ambar) 22%, transparent); scale:1.1; }
-}
+/* ---------- Recorrido ----------
+   Antes, una línea con la franja unía los cuatro pasos y se dibujaba al bajar. La reemplaza «la venta
+   que llega sola» (efectos.css y efectos.js): la venta vuela de un paso al otro y queda en la bitácora. */
 .fluido .rpaso-dato { transition:background-color .6s var(--suave); }
-.fluido .rpaso.activo .rpaso-n { color:var(--ambar-tostado); }
 
 /* ---------- Para quién es ---------- */
 .fluido .para-vis { border-radius:24px; border-color:color-mix(in srgb, var(--borde) 70%, transparent); box-shadow:var(--sombra-suave); overflow:hidden; transition:box-shadow .6s var(--suave); }
@@ -311,13 +298,35 @@
 
 /* ---------- Líneas que se juntan (bajo el 76.5 %) ---------- */
 .hilos { margin-top:clamp(28px, 4vw, 56px); }
-.hilos svg { width:100%; height:auto; overflow:visible; }
+/* Solo el dibujo de afuera: el svg del gato, adentro, es un recorte y no lleva estas reglas. */
+.hilos > svg { width:100%; height:auto; overflow:visible; }
 .hilos-g path { stroke-linecap:round; }
-.hilos-fin { transform-box:fill-box; transform-origin:center; }
+/* --luz: 0 con el chip apagado, 1 encendido. Sin programa (o con menos movimiento) queda en 1. */
+.hilos-fin { --luz:1; transform-box:fill-box; transform-origin:center; }
 .hilos-puntos circle { fill:var(--azul-real); opacity:.55; }
 .hilos-et text { font:500 15px var(--sans); fill:var(--texto-2); }
-.hilos-fin rect { fill:var(--cobalto); }
-.hilos-fin text { font:600 15px var(--sans); fill:var(--fondo); }
+/* El chip de Coddvisor, al centro: los hilos entran por sus patas, una pista por pata lleva al gato
+   (el de #logotipo, en ámbar como sobre fondo oscuro) y un haz con la franja corre por el borde. */
+.hilos-chip { fill:var(--cobalto); stroke:var(--borde-oscuro); stroke-width:1.5; }
+.hilos-patas rect { fill:var(--celeste); transition:opacity .35s; }
+.hilos-patas rect.apagada { opacity:.3; }
+.hilos-pistas path { stroke:var(--celeste); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; opacity:.35; transition:stroke .3s; }
+.hilos-pistas path.viva { stroke:var(--ambar); }
+.hilos-nucleo { fill:var(--cobalto-profundo); stroke:color-mix(in srgb, var(--celeste) 45%, transparent); stroke-width:1.5; }
+/* Solo la cabeza del gato: el resto del logotipo queda fuera del recorte. El overflow va explícito
+   para que ninguna regla de .hilos lo abra y asome el nombre al lado. */
+.hilos .hilos-gato { --logo-gato:var(--ambar); overflow:hidden; opacity:calc(.3 + .7 * var(--luz)); }
+.hilos-haz { stroke-width:3; stroke-linecap:round; stroke-dasharray:16 34; opacity:var(--luz); }
+.hilos-fin text { font:600 16px var(--sans); fill:var(--cobalto); opacity:calc(.5 + .5 * var(--luz)); }
+/* Los pulsos: lo que se sigue registrando cada día, que viaja por los hilos hasta el chip.
+   La onda se abre del chip cada vez que recibe uno. Los dos los mueve fluido.js. */
+.hilos-pulsos path { stroke:var(--ambar); stroke-width:2.6; stroke-linecap:round; }
+.hilos-pulsos path:nth-child(3n) { stroke:var(--azul-real); }
+.hilos-onda { stroke:var(--ambar); stroke-width:2; opacity:0; transform-box:fill-box; transform-origin:center; }
+@media (prefers-reduced-motion: no-preference) {
+  .fluido .hilos-haz { animation:hazChip 4.5s linear infinite; }
+}
+@keyframes hazChip { to { stroke-dashoffset:-100; } }
 @media (max-width:620px) { .hilos-et { display:none; } }
 
 /* ---------- Bento: tarjetas grandes con una ilustración viva ---------- */
@@ -510,7 +519,7 @@
    tarjetas grandes usan menos margen para que las ilustraciones ganen ancho. */
 @media (max-width:620px) {
   .hilos { overflow:hidden; margin-inline:calc(-1 * var(--gutter)); }
-  .hilos svg { width:170%; margin-left:-35%; }
+  .hilos > svg { width:170%; margin-left:-35%; }
   .bloque { padding:20px 16px; border-radius:24px; }
   .mapa-total { left:8px; right:8px; bottom:8px; padding:10px 12px; font-size:13px; }
   .mapa-total b { font-size:15px; white-space:nowrap; }
