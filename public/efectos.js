@@ -361,14 +361,38 @@
     marcar();
     pestanas.forEach(function (p) { new MutationObserver(marcar).observe(p, { attributes: true, attributeFilter: ['class'] }); });
     // Tocar una capa abre su pestaña (y, como cualquier clic en las pestañas, detiene el avance solo).
+    // Para que se vea lo que cambió abajo: si su pantalla no está entera a la vista, la página baja
+    // hasta ella, y al llegar la pantalla se marca con el color de la capa.
+    var pantallas = cuerpo.querySelector('.pantallas');
+    var reiniciar = function (el, clase) { el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); };
     capas.addEventListener('click', function (e) {
       var c = e.target.closest('[data-capa]');
       var p = c && pestanas[Number(c.getAttribute('data-capa'))];
       if (!p) return;
-      c.classList.remove('toca');
-      void c.offsetWidth;
-      c.classList.add('toca');
+      reiniciar(c, 'toca');
       p.querySelector('.pestana-b').click();
+      if (!pantallas) return;
+      var marcarPantalla = function () {
+        pantallas.style.setProperty('--c', window.getComputedStyle(c).getPropertyValue('--c').trim());
+        reiniciar(pantallas, 'desde-capa');
+      };
+      var r = pantallas.getBoundingClientRect();
+      var arriba = parseFloat(window.getComputedStyle(raiz).scrollPaddingTop) || 0;
+      // Si la pantalla cabe bajo el encabezado, se centra; si es más alta (celular), se muestra desde arriba.
+      var cabe = r.height <= window.innerHeight - arriba;
+      var seVe = cabe ? r.top >= arriba && r.bottom <= window.innerHeight : Math.abs(r.top - arriba) < 24;
+      if (seVe) { marcarPantalla(); return; }
+      // Marca al terminar de bajar (scrollend), o a los 900 ms donde ese aviso no existe.
+      var hecho = false;
+      var alLlegar = function () {
+        if (hecho) return;
+        hecho = true;
+        window.removeEventListener('scrollend', alLlegar);
+        marcarPantalla();
+      };
+      window.addEventListener('scrollend', alLlegar);
+      setTimeout(alLlegar, 900);
+      pantallas.scrollIntoView({ block: cabe ? 'center' : 'start' });
     });
     if (quieto) return;
     // Con mouse, la pila se inclina un poco hacia donde está; al salir vuelve a su lugar.
