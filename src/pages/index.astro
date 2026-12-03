@@ -173,7 +173,8 @@ const [primeraVenta] = pasosDelRecorrido;
     </div>
 
     <!-- Efectos de la portada: el sistema en capas. Se separa al aparecer, una luz las cruza de la base
-         hacia arriba (lo que se registra en una llega a las otras) y sale la capa de la pestaña abierta. -->
+         hacia arriba (lo que se registra en una llega a las otras) y sale la capa de la pestaña abierta.
+         Al elegir una capa se abre su pestaña y la página baja hasta su pantalla (efectos.js). -->
     <div class="capas" aria-hidden="true">
       <div class="pila">
         <div class="capa capa--base" style="--i:0"><p><em>{capasDelSistema.base[0]}</em><b>{capasDelSistema.base[1]}</b></p><span>Una sola fuente de verdad</span></div>
@@ -182,6 +183,7 @@ const [primeraVenta] = pasosDelRecorrido;
         <div class="capa" data-capa="0" style="--i:3"><p><em>{capasDelSistema.venta[0]}</em><b>{capasDelSistema.venta[1]}</b></p><span>Venta y caja</span></div>
         <i class="haz"></i><i class="chispa"></i>
       </div>
+      <p class="capas-nota"><span class="mouse">Haga clic en una capa y vea abajo su pantalla.</span><span class="toque">Toque una capa y vea abajo su pantalla.</span></p>
     </div>
 
     <div class="producto-cuerpo" id="producto-cuerpo">

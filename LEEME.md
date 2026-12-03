@@ -1098,7 +1098,9 @@ los medios de pago de una sede no suman lo que vende.
   la primera venta. Las cuatro tarjetas alinean sus filas aunque un título ocupe dos líneas.
 - **El sistema en capas** (sobre las pestañas de «Qué hace»): Venta y caja, Inventario y Planilla
   sobre una sola base. Se separan al aparecer y una chispa sube por el haz de la derecha. Al tocar
-  una capa se abre su pestaña, y la capa de la pestaña abierta sube. Con mouse, la pila se inclina
+  una capa se abre su pestaña, la página baja hasta su pantalla y la marca con un anillo del color
+  de la capa. La capa de la pestaña abierta sube y las otras atenúan su dato, para que no se lea
+  como de la abierta. Una nota bajo la pila dice que se pueden tocar. Con mouse, la pila se inclina
   un poco.
 - **El fondo vivo:** detrás de las franjas claras, manchas suaves con los tonos de la franja que se
   mueven solas, se corren al bajar por la página, y una luz que sigue al mouse. Las tarjetas de

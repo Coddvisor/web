@@ -97,8 +97,10 @@
 .efectos .rpaso:nth-child(2) { --c:var(--ambar); }
 .efectos .rpaso:nth-child(3) { --c:var(--azul-real); }
 .efectos .rpaso:nth-child(4) { --c:var(--celeste-oscuro); }
-.efectos .rpaso-dato b { transition:opacity .5s var(--suave), filter .5s var(--suave); }
-.efectos .rpaso-dato.espera b { opacity:.18; filter:blur(3px); }
+/* Mientras la venta viaja, la cifra espera borrosa. Se dibuja con text-shadow y no con filter: blur,
+   que en algunas pantallas dejaba una raya de color suelta junto a la cifra. */
+.efectos .rpaso-dato b { transition:color .5s var(--suave), text-shadow .5s var(--suave); }
+.efectos .rpaso-dato.espera b { color:transparent; text-shadow:0 0 6px color-mix(in srgb, var(--cobalto) 30%, transparent); }
 /* La bitácora: las últimas líneas, la más nueva abajo con el cursor; las viejas se apagan arriba. */
 .efectos .bitacora {
   display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;
@@ -121,7 +123,13 @@
    Cada capa muestra un dato de su pantalla. A la derecha, un haz de luz las une: una chispa sube de la
    base a la venta y cada capa se enciende al pasar (lo que se registra en una llega a las otras). */
 @property --flota { syntax:'<length>'; inherits:false; initial-value:0px; }
-.fluido .capas { display:grid; place-items:center; height:450px; margin-top:60px; perspective:1300px; }
+/* Las capas se tocan como botones: el clic no selecciona su texto. */
+.fluido .capas { position:relative; display:grid; place-items:center; height:450px; margin-top:60px; perspective:1300px; -webkit-user-select:none; user-select:none; }
+/* La nota de abajo dice qué pasa al elegir una capa. Solo con efectos.js, que es el que la cumple. */
+.capas-nota { display:none; position:absolute; top:calc(100% + 10px); left:0; right:0; text-align:center; font:400 12px/1.4 var(--mono); color:var(--texto-3); }
+.efectos .capas-nota { display:block; }
+.capas-nota .toque { display:none; }
+@media (hover:none) { .capas-nota .mouse { display:none; } .capas-nota .toque { display:inline; } }
 .pila {
   --sep:1; --paso:64px; --baja:108px; --gx:0; --gy:0;
   --sube:96px;   /* cuánto suben las capas de encima de la elegida */
@@ -184,12 +192,20 @@
 }
 .capa.es-activa span::before { content:""; display:inline-block; width:10px; height:10px; margin-right:8px; border-radius:50%; background:var(--c); vertical-align:1px; }
 .capas[data-activa] .capa[data-capa]:not(.es-activa) { filter:saturate(.35) brightness(.97); }
+/* En las otras capas se apaga el dato (lo que asoma de la de abajo no se lee como de la elegida) y
+   un poco el nombre, que sigue a la vista para poder elegirla. */
+.capa > * { transition:opacity .4s var(--suave); }
+.capas[data-activa] .capa[data-capa]:not(.es-activa) > p { opacity:.35; }
+.capas[data-activa] .capa[data-capa]:not(.es-activa) > span { opacity:.75; }
 @media (hover:hover) {
   .capas[data-activa] .capa[data-capa]:not(.es-activa):hover {
     filter:none; box-shadow:0 0 0 2px color-mix(in srgb, var(--c) 70%, transparent), var(--sombra-suave);
   }
+  .capas[data-activa] .capa[data-capa]:not(.es-activa):hover > * { opacity:1; }
 }
 @media (max-width:620px) { .fluido .capas { height:320px; } .pila { --baja:80px; scale:.8; } }
+/* La pantalla que abrió una capa se marca con el color de esa capa (--c lo pone efectos.js). */
+.efectos .pantallas { outline:2px solid transparent; }
 
 /* ---------- 6. El fondo: lo claro de la página, vivo; y el foco en las tarjetas ----------
    Detrás de las secciones claras hay manchas grandes y suaves con los tonos de la franja: se mueven
@@ -236,6 +252,7 @@
   .efectos .chispa { animation:sube 4s var(--suave) infinite; }
   .efectos .capa::after { animation:nodo 4s infinite; animation-delay:calc(var(--i) * .42s); }
   .efectos .capa.toca { animation:toca .45s var(--suave); }
+  .efectos .pantallas.desde-capa { animation:anillo 1.2s var(--suave); }
   .efectos .fondo-vivo i { animation:deriva var(--v) ease-in-out infinite alternate; }
   .efectos .fondo-vivo i:nth-child(even) { animation-direction:alternate-reverse; }
 }
