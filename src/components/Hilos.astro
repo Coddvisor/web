@@ -1,27 +1,48 @@
 ---
 // Ilustración bajo el dato del 76.5 % (capa fluida): los registros sueltos de un negocio (cuaderno,
 // Excel, WhatsApp, hojas de inventario...) son hilos que salen de los dos lados, cada uno a su
-// tiempo, se tejen en el camino y terminan en «Un solo lugar», al centro.
+// tiempo, se tejen en el camino y terminan en Coddvisor, «Un solo lugar», al centro: un chip con el
+// gato, y los hilos entran por sus patas en manojos, como cables a un puerto.
 // Aquí se arma el dibujo quieto (lo que ve quien pidió menos movimiento). fluido.js lo anima:
-// cada hilo parte con su propio retraso, ondula al avanzar y se aparta un poco del mouse.
+// cada hilo parte con su propio retraso, ondula al avanzar y se aparta un poco del mouse. El chip
+// está desde el principio, apagado, para que los hilos vayan a algún lado: cada pata se enciende
+// cuando le llega su hilo y, ya juntos, se prende el gato. Después siguen llegando pulsos (los
+// registros de cada día): la pista del chip que recibe uno se enciende y el chip se abre en una onda.
 const N = 22;                    // hilos por lado
 const W = 1000, H = 380;         // tamaño del dibujo
 const cx = W / 2, cy = H / 2;    // centro: ahí se juntan
 const X0 = 190;                  // donde nacen los hilos (y su espejo a la derecha)
-const PASTILLA = 74;             // media anchura de «Un solo lugar»
+const CHIP = 50;                 // media anchura del chip
+const PATAS = 7;                 // patas por lado: cada una recibe un manojo de hilos
+const ENTRE_PATAS = 12;          // separación entre patas
+const PATA = 9;                  // largo de una pata, fuera del chip
+const PUERTO = CHIP + PATA;      // donde termina cada hilo, medido desde el centro
+const PULSOS = 16;               // pulsos que pueden ir por los hilos al mismo tiempo
 const yDe = (i: number) => 22 + (i * (H - 44)) / (N - 1);
-// Cada hilo llega a un costado de la pastilla, apenas separado de los demás.
-const llegada = (y: number) => cy + (y - cy) * 0.05;
-const curva = (x0: number, y: number, lado: 1 | -1) => {
-  const ex = cx - lado * PASTILLA, ey = llegada(y);
+// Cada hilo va a la pata que le toca según su altura, y las patas quedan parejas alrededor del centro.
+const pataDe = (i: number) => Math.round((i * (PATAS - 1)) / (N - 1));
+const yPata = (k: number) => cy + (k - (PATAS - 1) / 2) * ENTRE_PATAS;
+const curva = (x0: number, y: number, lado: 1 | -1, ey: number) => {
+  const ex = cx - lado * PUERTO;
   return `M${x0} ${y.toFixed(1)}C${x0 + lado * 230} ${y.toFixed(1)} ${ex - lado * 150} ${ey.toFixed(1)} ${ex} ${ey.toFixed(1)}`;
 };
-const hilos: { d: string; lado: 1 | -1; y: number }[] = [];
+const hilos: { d: string; lado: 1 | -1; y: number; pata: number; ey: number }[] = [];
 for (let i = 0; i < N; i++) {
-  const y = yDe(i);
-  hilos.push({ d: curva(X0, y, 1), lado: 1, y });
-  hilos.push({ d: curva(W - X0, y, -1), lado: -1, y });
+  const y = yDe(i), pata = pataDe(i), ey = yPata(pata);
+  hilos.push({ d: curva(X0, y, 1, ey), lado: 1, y, pata, ey });
+  hilos.push({ d: curva(W - X0, y, -1, ey), lado: -1, y, pata, ey });
 }
+// Las patas y, dentro del chip, la pista de cada una hasta el gato.
+const patas = ([1, -1] as const).flatMap((lado) =>
+  Array.from({ length: PATAS }, (_, k) => {
+    const y = yPata(k), borde = cx - lado * CHIP;
+    return {
+      lado, k, y,
+      x: lado === 1 ? borde - PATA : borde,
+      pista: `M${borde} ${y}H${borde + lado * 9}L${cx - lado * 25} ${(cy + (y - cy) * 0.45).toFixed(1)}`,
+    };
+  }),
+);
 const sueltos = [
   { t: 'Cuaderno', y: 0 }, { t: 'Excel', y: 7 }, { t: 'WhatsApp', y: 14 }, { t: 'Calculadora', y: 21 },
 ];
@@ -30,7 +51,7 @@ const sueltosDer = [
 ];
 ---
 <div class="hilos solo-fluido" aria-hidden="true" data-bucle data-hilos
-  data-w={W} data-h={H} data-x0={X0} data-pastilla={PASTILLA}>
+  data-w={W} data-h={H} data-x0={X0} data-pastilla={PUERTO}>
   <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet">
     <defs>
       <linearGradient id="hilo-izq" gradientUnits="userSpaceOnUse" x1={X0} y1="0" x2={cx} y2="0">
@@ -43,6 +64,15 @@ const sueltosDer = [
         <stop offset=".7" style="stop-color:var(--celeste);stop-opacity:.75" />
         <stop offset="1" style="stop-color:var(--ambar)" />
       </linearGradient>
+      <!-- El haz que corre por el borde del chip lleva la franja (sin el cobalto, que es el del chip). -->
+      <linearGradient id="hilo-franja" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" style="stop-color:var(--azul-real)" />
+        <stop offset=".22" style="stop-color:var(--celeste)" />
+        <stop offset=".42" style="stop-color:var(--celeste-claro)" />
+        <stop offset=".6" style="stop-color:var(--ambar-claro)" />
+        <stop offset=".8" style="stop-color:var(--ambar)" />
+        <stop offset="1" style="stop-color:var(--ambar-tostado)" />
+      </linearGradient>
       <radialGradient id="hilo-brillo">
         <stop offset="0" style="stop-color:var(--ambar);stop-opacity:.35" />
         <stop offset="1" style="stop-color:var(--ambar);stop-opacity:0" />
@@ -50,18 +80,34 @@ const sueltosDer = [
     </defs>
     <ellipse class="hilos-brillo" cx={cx} cy={cy} rx="230" ry="110" fill="url(#hilo-brillo)" />
     <g class="hilos-g" fill="none" stroke-width="1.2">
-      {hilos.map((h) => <path d={h.d} stroke={h.lado === 1 ? 'url(#hilo-izq)' : 'url(#hilo-der)'} data-lado={h.lado} data-y={h.y.toFixed(1)} />)}
+      {hilos.map((h) => <path d={h.d} stroke={h.lado === 1 ? 'url(#hilo-izq)' : 'url(#hilo-der)'} data-lado={h.lado} data-y={h.y.toFixed(1)} data-ey={h.ey} data-pata={h.pata} />)}
     </g>
     <g class="hilos-puntos">
       {hilos.map((h) => <circle cx={h.lado === 1 ? X0 : W - X0} cy={h.y.toFixed(1)} r="2.4" />)}
+    </g>
+    <g class="hilos-pulsos" fill="none">
+      {Array.from({ length: PULSOS }, () => <path d="" />)}
     </g>
     <g class="hilos-et">
       {sueltos.map((s) => <text x={X0 - 14} y={yDe(s.y) + 5} text-anchor="end">{s.t}</text>)}
       {sueltosDer.map((s) => <text x={W - X0 + 14} y={yDe(s.y) + 5}>{s.t}</text>)}
     </g>
+    <rect class="hilos-onda" x={cx - CHIP} y={cy - CHIP} width={CHIP * 2} height={CHIP * 2} rx="24" fill="none" />
     <g class="hilos-fin">
-      <rect x={cx - PASTILLA} y={cy - 17} width={PASTILLA * 2} height="34" rx="17" />
-      <text x={cx} y={cy + 5} text-anchor="middle">Un solo lugar</text>
+      <g class="hilos-patas">
+        {patas.map((p) => <rect x={p.x} y={p.y - 2} width={PATA} height="4" rx="2" data-lado={p.lado} data-pata={p.k} />)}
+      </g>
+      <rect class="hilos-chip" x={cx - CHIP} y={cy - CHIP} width={CHIP * 2} height={CHIP * 2} rx="24" />
+      <g class="hilos-pistas" fill="none">
+        {patas.map((p) => <path d={p.pista} data-lado={p.lado} data-pata={p.k} />)}
+      </g>
+      <circle class="hilos-nucleo" cx={cx} cy={cy} r="26" />
+      <!-- El gato del logotipo (#logotipo, Logotipo.astro), recortado a la cabeza: no se copia el dibujo. -->
+      <svg class="hilos-gato" x={cx - 19} y={cy - 19} width="38" height="38" viewBox="0 6 58 58">
+        <use href="#logotipo" width="444.95" height="67" />
+      </svg>
+      <rect class="hilos-haz" x={cx - CHIP} y={cy - CHIP} width={CHIP * 2} height={CHIP * 2} rx="24" fill="none" stroke="url(#hilo-franja)" pathLength="100" />
+      <text x={cx} y={cy + CHIP + 32} text-anchor="middle">Un solo lugar</text>
     </g>
   </svg>
 </div>

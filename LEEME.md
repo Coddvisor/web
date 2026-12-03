@@ -42,6 +42,8 @@ estas piezas, primero se une el lado que acepta la forma vieja y la nueva, y des
 | `public/sitio.js`        | El movimiento: panel de la portada, pestañas, formularios y aparición al bajar |
 | `public/tablas.js`       | La tabla de un artículo que no cabe recibe el foco del teclado, también en Safari. Lo cargan los artículos (ver «Las tablas y el teclado») |
 | `public/fluido.css`, `public/fluido.js` | La capa «fluida»: acabado (vidrio, sombras suaves, degradados) y movimiento al estilo de las páginas de Apple. Solo agrega; ver «La capa fluida» |
+| `public/efectos.css`, `public/efectos.js` | Los efectos de la portada (la boleta que se imprime, la sede en su día, la venta que recorre «Se registra una vez», el sistema en capas y el fondo vivo). Cuelgan de la capa fluida; ver «Los efectos de la portada» |
+| `src/datos/dia-de-ejemplo.ts` | El día inventado de la portada (sedes, la venta, las marcaciones, el recorrido, las capas), en un solo lugar: lo leen todas sus maquetas |
 | `functions/api/contacto.js` | Corre en el servidor: recibe el formulario de contacto, lo guarda en Supabase y avisa por correo |
 | `functions/api/pregunta.js` | Corre en el servidor: recibe «Haga su pregunta» de las guías y la guarda (ver «Preguntas en las guías») |
 | `functions/api/libro.js`, `servidor/libro.js`, `public/libro.js` | El libro de reclamaciones: recibir la hoja, qué pide y cómo se revisa, y la página que la llena (ver «Libro de reclamaciones») |
@@ -1041,7 +1043,6 @@ No borran ni reemplazan nada: todo cuelga de la clase `fluido` en `<html>` (en `
   mouse, el panel y los brillos siguen un poco al puntero.
 - **Dato que abre:** el 76.5 % cuenta desde cero y las palabras del párrafo se encienden al bajar.
 - **Tarjetas:** borde fino, sombra en capas, y se elevan al pasar el mouse.
-- **Recorrido:** en pantallas anchas, una línea une los cuatro pasos y se dibuja al bajar.
 - **Etapa:** la barra se llena hasta «hoy» cuando aparece.
 - **Preguntas:** se abren deslizando (en navegadores que ya lo permiten; en los demás, como antes).
 - **Aparición al bajar:** más recorrido, con desenfoque; también para pestañas, preguntas y contacto.
@@ -1053,7 +1054,10 @@ No borran ni reemplazan nada: todo cuelga de la clase `fluido` en `<html>` (en `
   por S/ 249.80»…). Usan los mismos datos inventados de la maqueta y solo se ven con la capa.
 
 - **Líneas bajo el 76.5 %:** los registros sueltos (cuaderno, Excel, WhatsApp...) se juntan en
-  «Un solo lugar». Las curvas se calculan en `Hilos.astro` al armar el sitio.
+  Coddvisor, «Un solo lugar»: un chip con el gato del logotipo, que está desde el principio,
+  apagado. Cada pata se enciende cuando le llega su hilo y, ya juntos, se prende el gato; después
+  siguen llegando pulsos, y la pista del chip que recibe uno se enciende. Las curvas se calculan en
+  `Hilos.astro` al armar el sitio.
 - **«A dónde va cada sol»** (`Flujo.astro`): un diagrama de Sankey con un día de ventas de ejemplo
   (sedes → medio de pago → IGV, costo, gastos y planilla, y lo que queda). Cuadra al céntimo: las
   sedes suman los S/ 4,320.50 del panel de la portada y el IGV es venta ÷ 1.18, como en la
@@ -1075,6 +1079,30 @@ logos de clientes, cifras de usuarios, reseñas, avisos de «alguien acaba de un
 cuenta regresiva: van contra las reglas de contenido de abajo.
 
 Con «menos movimiento» activado en el teléfono o la computadora, queda el acabado y nada se mueve.
+
+### Los efectos de la portada
+
+`efectos.css` y `efectos.js` se cargan solo en la portada y siguen las reglas de la capa: cuelgan
+de `fluido` (lo que necesita el programa, además, de la clase `efectos`, que pone `efectos.js`) y
+con «menos movimiento» cada pieza queda quieta en su estado final. Los textos y montos salen de
+`src/datos/dia-de-ejemplo.ts`, los mismos de las pantallas de «Qué hace», el panel y «A dónde va
+cada sol»: si cambia una venta, cambia en todas partes, y `Flujo.astro` no deja armar el sitio si
+los medios de pago de una sede no suman lo que vende.
+
+- **La sede en su día:** al pasar el mouse por una sede del panel de la portada (o el dedo por la
+  curva) se abre su día: lo vendido hora por hora hasta «ahora».
+- **La boleta:** cuando se muestra la pantalla «Vender», la boleta sale de la impresora, con el IGV
+  separado como en la herramienta (venta ÷ 1.18).
+- **«Se registra una vez»:** una venta tras otra sale del paso 1 y vuela a los otros tres, que
+  cambian su dato; cada paso queda escrito con su hora en la bitácora de abajo. Sin programa se ve
+  la primera venta. Las cuatro tarjetas alinean sus filas aunque un título ocupe dos líneas.
+- **El sistema en capas** (sobre las pestañas de «Qué hace»): Venta y caja, Inventario y Planilla
+  sobre una sola base. Se separan al aparecer y una chispa sube por el haz de la derecha. Al tocar
+  una capa se abre su pestaña, y la capa de la pestaña abierta sube. Con mouse, la pila se inclina
+  un poco.
+- **El fondo vivo:** detrás de las franjas claras, manchas suaves con los tonos de la franja que se
+  mueven solas, se corren al bajar por la página, y una luz que sigue al mouse. Las tarjetas de
+  beneficios y del recorrido llevan un foco que sigue al puntero.
 
 ## La página de error (404)
 

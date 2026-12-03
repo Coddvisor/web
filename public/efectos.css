@@ -1,0 +1,259 @@
+/* Coddvisor, efectos de la portada (ver «La capa fluida» en LEEME.md).
+   Las piezas: la boleta que se imprime, la sede que se abre en su día, la venta que llega sola,
+   el sistema en capas, y el fondo: el fondo vivo de las secciones claras y el foco que sigue al
+   mouse en las tarjetas. Solo las carga la portada.
+
+   Mismas reglas que la capa fluida (fluido.css):
+   1. Todo cuelga de .fluido en <html>. Sin esa clase, la portada se ve como antes.
+      Lo que depende del programa (efectos.js) cuelga además de .efectos, que pone ese programa.
+   2. Los colores salen de colores.css y estilos.css. Aquí no se inventa ningún color.
+   3. El movimiento vive dentro de prefers-reduced-motion: no-preference. Con «menos movimiento»
+      cada pieza se ve en su estado final, quieta.
+   4. Sin tramas de puntos ni líneas de marco. */
+
+/* Lo que no es de esta capa no se ve. */
+.impresora, .sede-dia, .llega-lienzo, .bitacora, .capas { display:none; }
+.fluido .impresora { display:none; }
+
+/* ---------- 2. La boleta que se imprime, junto a la pantalla «Vender» ---------- */
+.fluido .pantallas { container-type:inline-size; }
+/* Con la boleta al lado, la pantalla «Vender» queda un poco más alta: las tres pantallas toman esa
+   altura, para que la caja no salte al cambiar de pestaña. */
+@media (min-width:621px) { .fluido .pantallas { min-height:510px; } }
+/* Dónde va: al lado de la pantalla si caben las dos (500 px adentro de la caja), y debajo en el
+   celular. Entre medio (una laptop chica, con las pestañas al lado) no cabe al lado y debajo alargaría
+   la caja 300 px: ahí no se muestra y queda el aviso flotante de siempre. La boleta dice lo mismo
+   que ese aviso, así que donde se ve la boleta el aviso no aparece. */
+@media (max-width:620px) {
+  .fluido .impresora { display:grid; justify-items:center; width:min(100%, 230px); margin:20px auto 0; }
+  .fluido .pantalla--boleta .pt-flota { display:none; }
+}
+@container (min-width:500px) {
+  .fluido .pantalla--boleta:not([hidden]) { display:grid; grid-template-columns:minmax(0, 1fr) 200px; gap:20px; align-items:start; }
+  .fluido .pantalla--boleta .pt { margin:0; }
+  .fluido .impresora { display:grid; justify-items:center; width:auto; margin:0; }
+  .fluido .pantalla--boleta .pt-flota { display:none; }
+}
+.ranura {
+  width:100%; height:26px; border-radius:10px; position:relative; z-index:1;
+  background:linear-gradient(var(--cobalto-2), var(--cobalto)); box-shadow:inset 0 -2px 0 var(--cobalto-profundo), var(--sombra-tarjeta);
+}
+.ranura::after { content:""; position:absolute; left:16px; right:16px; bottom:6px; height:3px; border-radius:2px; background:var(--cobalto-profundo); }
+.salida { width:calc(100% - 28px); margin-top:-7px; overflow:hidden; filter:drop-shadow(0 14px 18px color-mix(in srgb, var(--cobalto) 22%, transparent)); }
+.papel {
+  background:var(--tarjeta); color:var(--cobalto); font:11px/1.5 var(--mono); padding:16px 10px 22px;
+  -webkit-mask:conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+  mask:conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+}
+.papel p { display:flex; justify-content:space-between; gap:8px; }
+.papel p span:last-child { white-space:nowrap; }
+.papel .c { justify-content:center; text-align:center; }
+.papel hr { border:0; border-top:1px dashed var(--borde-fuerte); margin:7px 0; }
+.papel .tot { font-weight:700; font-size:13px; }
+.efectos .pt-boton { transition:transform .18s var(--suave), box-shadow .18s var(--suave); }
+.efectos .pt-boton.cobra { transform:scale(.97); box-shadow:inset 0 0 0 2px var(--azul-real); }
+.efectos .pantalla--boleta .pt-ok { transition:opacity .4s var(--suave); }
+.efectos .pantalla--boleta.imprimiendo .pt-ok { opacity:0; }
+
+/* ---------- 3. La sede que se abre en su día: al pasar por una fila del panel ---------- */
+.fluido .portada-panel { position:relative; }
+.efectos .sede-dia {
+  display:block; position:absolute; z-index:3; top:0; left:0; width:320px;
+  padding:14px 16px 12px; border-radius:16px; background:var(--tarjeta); color:var(--cobalto);
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--borde) 80%, transparent), var(--sombra-alta);
+  opacity:0; visibility:hidden; transform:translateY(-6px) scale(.98); transform-origin:30% 0;
+  transition:opacity .3s var(--suave), transform .45s var(--suave), visibility 0s .45s;
+}
+.efectos .sede-dia.si { opacity:1; visibility:visible; transform:none; transition:opacity .3s var(--suave), transform .45s var(--suave), visibility 0s; }
+.sede-dia[data-sede="centro"] { --c:var(--azul-real); }
+.sede-dia[data-sede="norte"] { --c:var(--ambar); }
+.sede-dia[data-sede="sur"] { --c:var(--celeste-oscuro); }
+.sede-dia-cab { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:14px; font-weight:600; }
+.sede-dia-n { display:flex; align-items:center; gap:10px; }
+.sede-dia-n .hilo { background:var(--c); }
+.sede-dia-hoy { font:700 11px/1 var(--mono); letter-spacing:.08em; color:var(--texto-2); }
+.sede-dia-l { margin-top:8px; font-size:14px; color:var(--texto-2); font-variant-numeric:tabular-nums; }
+.sede-dia-l b { font:700 18px/1.2 var(--mono); color:var(--cobalto); white-space:nowrap; }
+.sede-dia-g { display:block; width:100%; height:120px; margin-top:6px; touch-action:pan-y; cursor:crosshair; }
+.sede-dia-g .sd-fondo { fill:none; stroke:var(--linea-clara); stroke-width:2; }
+.sede-dia-g .sd-area { fill:var(--c); fill-opacity:.14; }
+.sede-dia-g .sd-linea { fill:none; stroke:var(--c); stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round; }
+.sede-dia-g .sd-guia { stroke:var(--texto-3); stroke-dasharray:3 4; }
+.sede-dia-g .sd-punto { fill:var(--c); stroke:var(--tarjeta); stroke-width:2; }
+.sede-dia-g text { font:11px var(--mono); fill:var(--texto-2); }
+.sede-dia-nota { margin-top:4px; font:400 11px/1.4 var(--mono); color:var(--texto-3); }
+.sede-dia-nota .toque { display:none; }
+@media (hover:none) { .sede-dia-nota .mouse { display:none; } .sede-dia-nota .toque { display:inline; } }
+.efectos .sedes-fila { cursor:crosshair; transition:background-color .3s var(--suave); }
+.efectos .sedes-fila.sd-activa { background:color-mix(in srgb, var(--hielo) 70%, transparent); }
+
+/* ---------- 4. La venta que llega sola: una venta tras otra, del paso 1 a los otros tres ----------
+   Sin línea que una los pasos: lo que los une es la venta misma, que vuela de uno al otro y se repite
+   mientras la sección se ve. Cada paso tiene su color (--c): el de las partículas que le llegan y el
+   del anillo que se abre al recibirlas. */
+.fluido .llega { position:relative; }
+.efectos .llega-lienzo { display:block; position:absolute; inset:-90px -24px -24px; width:calc(100% + 48px); height:calc(100% + 114px); pointer-events:none; z-index:2; }
+.efectos .rpaso { --c:var(--ambar-tostado); outline:2px solid transparent; }
+.efectos .rpaso:nth-child(2) { --c:var(--ambar); }
+.efectos .rpaso:nth-child(3) { --c:var(--azul-real); }
+.efectos .rpaso:nth-child(4) { --c:var(--celeste-oscuro); }
+.efectos .rpaso-dato b { transition:opacity .5s var(--suave), filter .5s var(--suave); }
+.efectos .rpaso-dato.espera b { opacity:.18; filter:blur(3px); }
+/* La bitácora: las últimas líneas, la más nueva abajo con el cursor; las viejas se apagan arriba. */
+.efectos .bitacora {
+  display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;
+  list-style:none; margin:22px 0 0; padding:14px 18px; border-radius:16px; height:calc(5 * 1.75em + 28px);
+  background:var(--cobalto); color:var(--texto-claro-2); font:13px/1.75 var(--mono);
+  box-shadow:inset 0 1px 0 color-mix(in srgb, var(--fondo) 10%, transparent), var(--sombra-suave);
+  -webkit-mask:linear-gradient(to bottom, transparent 4px, #000 48%); mask:linear-gradient(to bottom, transparent 4px, #000 48%);
+}
+.bitacora li { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:14px; flex:none; opacity:.62; transition:opacity .6s var(--suave); }
+.bitacora li:last-child, .bitacora li:nth-last-child(2), .bitacora li:nth-last-child(3), .bitacora li:nth-last-child(4) { opacity:1; }
+.bitacora time { color:var(--celeste); font-variant-numeric:tabular-nums; }
+.bitacora b { color:var(--fondo); font-weight:700; }
+/* En el celular cada línea ocupa dos o tres renglones: la bitácora crece para mostrar unas cuatro. */
+@media (max-width:620px) { .efectos .bitacora { height:260px; padding:12px 14px; font-size:12px; } .bitacora li { gap:10px; } }
+.efectos .bitacora li:last-child span::after {
+  content:""; display:inline-block; width:.55em; height:1.05em; margin-left:6px; vertical-align:-.18em; background:var(--celeste);
+}
+
+/* ---------- 5. El sistema en capas: la venta, el inventario y la planilla sobre una misma base ----------
+   Cada capa muestra un dato de su pantalla. A la derecha, un haz de luz las une: una chispa sube de la
+   base a la venta y cada capa se enciende al pasar (lo que se registra en una llega a las otras). */
+@property --flota { syntax:'<length>'; inherits:false; initial-value:0px; }
+.fluido .capas { display:grid; place-items:center; height:450px; margin-top:60px; perspective:1300px; }
+.pila {
+  --sep:1; --paso:64px; --baja:108px; --gx:0; --gy:0;
+  --sube:96px;   /* cuánto suben las capas de encima de la elegida */
+  --asoma:24px;  /* cuánto sube la elegida */
+  --extra:0px;   /* cuánto subió la capa de arriba: el haz llega hasta ella */
+  position:relative; width:330px; height:198px; transform-style:preserve-3d;
+  translate:0 calc(var(--baja) + var(--flota));
+  transform:rotateX(calc(58deg - var(--gy) * 5deg)) rotateZ(calc(-38deg + var(--gx) * 7deg));
+  transition:transform 1.2s var(--suave);
+}
+/* El color de cada capa va en su fondo (una franja de 6 px a la izquierda), así sigue la curva de
+   las esquinas. La capa no recorta lo que sale de ella: el punto de la luz asoma por la derecha. */
+.capa {
+  --fondo-capa:var(--tarjeta);
+  position:absolute; inset:0; display:grid; align-content:end; gap:12px; padding:16px 18px 14px 24px; border-radius:20px;
+  background:linear-gradient(var(--c), var(--c)) 0 0 / 6px 100% no-repeat, var(--fondo-capa);
+  color:var(--cobalto); text-align:left;
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--cobalto) 12%, transparent);
+  transform:translateZ(calc(var(--i) * var(--sep) * var(--paso)));
+  transition:transform .7s var(--suave), box-shadow .4s var(--suave), filter .5s var(--suave);
+  cursor:pointer;
+}
+/* El punto por donde pasa la luz, en el borde derecho de cada capa. */
+.capa::after {
+  content:""; position:absolute; right:-7px; top:calc(50% - 7px); width:14px; height:14px; border-radius:50%;
+  background:var(--c); box-shadow:0 0 0 3px var(--fondo-capa), 0 0 0 4px color-mix(in srgb, var(--c) 40%, transparent);
+}
+.capa p { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:9px 12px; border-radius:10px; background:color-mix(in srgb, var(--c) 12%, transparent); font-size:13px; }
+.capa em { font-style:normal; color:var(--texto-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.capa b { font:700 14px/1 var(--mono); white-space:nowrap; }
+/* El nombre va en el borde de adelante, que es lo que la capa de arriba deja ver. */
+.capa span { font-size:16px; font-weight:700; white-space:nowrap; }
+.capa--base { --c:var(--ambar); --fondo-capa:var(--cobalto); background:var(--franja) 0 0 / 100% 5px no-repeat, var(--fondo-capa); color:var(--fondo); cursor:default; }
+.capa--base p { background:color-mix(in srgb, var(--fondo) 10%, transparent); }
+.capa--base em { color:var(--texto-claro-2); }
+.capa[data-capa="0"] { --c:var(--ambar); }
+.capa[data-capa="1"] { --c:var(--azul-real); --fondo-capa:var(--hielo); }
+.capa[data-capa="2"] { --c:var(--celeste-oscuro); --fondo-capa:var(--superficie); }
+/* El haz: una línea de pie que pasa por los cuatro puntos; la chispa sube por él hasta la capa de
+   arriba, también cuando la pila está abierta (--extra). */
+.pila:has(.encima) { --extra:var(--sube); }
+.pila:has([data-capa="0"].es-activa) { --extra:var(--asoma); }
+.haz, .chispa { display:block; position:absolute; pointer-events:none; }
+.haz {
+  right:-1px; top:50%; width:2px; height:calc(3 * var(--sep) * var(--paso) + var(--extra)); transform-origin:50% 0; transform:rotateX(90deg);
+  background:linear-gradient(to top, var(--ambar), var(--azul-real) 60%, var(--celeste));
+  transition:height .7s var(--suave);
+}
+.chispa { right:-6px; top:calc(50% - 6px); width:12px; height:12px; border-radius:50%; background:var(--fondo); box-shadow:0 0 14px 5px var(--ambar); opacity:0; }
+/* Mientras efectos.js las separa cuadro a cuadro, la transición solo estorbaría. */
+.pila.abriendo .capa, .pila.abriendo .haz { transition:none; }
+/* La capa elegida (la de la pestaña abierta): la pila se abre en ella (las de encima suben y la dejan
+   a la vista), sube ella también, se marca con su color y lleva un punto junto al nombre; las otras
+   dos se apagan. Todas se mueven solo hacia arriba, para que sus puntos sigan sobre el haz. Con el
+   mouse encima, una capa se asoma; al tocarla se hunde un instante, como un botón. */
+.capa.encima { transform:translateZ(calc(var(--i) * var(--sep) * var(--paso) + var(--sube))); }
+.capas[data-activa] .capa.es-activa {
+  transform:translateZ(calc(var(--i) * var(--sep) * var(--paso) + var(--asoma)));
+  box-shadow:0 0 0 3px var(--c), 0 30px 50px -18px color-mix(in srgb, var(--c) 55%, transparent), var(--sombra-alta);
+}
+.capa.es-activa span::before { content:""; display:inline-block; width:10px; height:10px; margin-right:8px; border-radius:50%; background:var(--c); vertical-align:1px; }
+.capas[data-activa] .capa[data-capa]:not(.es-activa) { filter:saturate(.35) brightness(.97); }
+@media (hover:hover) {
+  .capas[data-activa] .capa[data-capa]:not(.es-activa):hover {
+    filter:none; box-shadow:0 0 0 2px color-mix(in srgb, var(--c) 70%, transparent), var(--sombra-suave);
+  }
+}
+@media (max-width:620px) { .fluido .capas { height:320px; } .pila { --baja:80px; scale:.8; } }
+
+/* ---------- 6. El fondo: lo claro de la página, vivo; y el foco en las tarjetas ----------
+   Detrás de las secciones claras hay manchas grandes y suaves con los tonos de la franja: se mueven
+   despacio solas, se corren al bajar por la página (--avance) y una luz sigue al mouse (--fx, --fy).
+   Las secciones oscuras las tapan con su fondo; las claras que tienen fondo propio lo dejan pasar un
+   poco. Los valores los pone efectos.js; sin él, las manchas quedan quietas en su lugar. */
+.fondo-vivo { display:none; }
+.efectos .fondo-vivo { --avance:0; display:block; position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+.fondo-vivo i, .fondo-vivo b { position:absolute; border-radius:50%; will-change:transform; }
+.fondo-vivo i { width:var(--t); height:var(--t); background:radial-gradient(closest-side, var(--c), transparent); translate:calc(var(--avance) * var(--dx)) calc(var(--avance) * var(--dy)); }
+.fondo-vivo i:nth-child(1) { --t:70vmax; --c:color-mix(in srgb, var(--celeste-claro) 70%, transparent); left:-22vmax; top:-18vmax; --dx:30vw; --dy:40vh; --v:31s; }
+.fondo-vivo i:nth-child(2) { --t:62vmax; --c:color-mix(in srgb, var(--ambar-claro) 62%, transparent); right:-20vmax; top:10vh; --dx:-36vw; --dy:-10vh; --v:37s; }
+.fondo-vivo i:nth-child(3) { --t:56vmax; --c:color-mix(in srgb, var(--azul-real) 16%, transparent); left:8vw; bottom:-26vmax; --dx:44vw; --dy:-34vh; --v:29s; }
+.fondo-vivo i:nth-child(4) { --t:40vmax; --c:color-mix(in srgb, var(--celeste) 26%, transparent); right:6vw; bottom:-10vmax; --dx:-28vw; --dy:-46vh; --v:43s; }
+.fondo-vivo b { width:560px; height:560px; left:calc(var(--fx, -999px) - 280px); top:calc(var(--fy, -999px) - 280px); background:radial-gradient(closest-side, color-mix(in srgb, var(--celeste-claro) 60%, transparent), transparent); transition:left .8s var(--suave), top .8s var(--suave); }
+/* En modo oscuro el fondo es cobalto: las manchas van más tenues, como un brillo. */
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .fondo-vivo { opacity:.45; } }
+:root[data-tema="oscuro"] .fondo-vivo { opacity:.45; }
+/* Las secciones claras con fondo propio dejan ver un poco el fondo vivo. */
+.efectos .producto { background:color-mix(in srgb, var(--tarjeta) 62%, transparent); }
+.efectos .preguntas { background:color-mix(in srgb, var(--superficie) 72%, transparent); }
+@property --foco { syntax:'<percentage>'; inherits:false; initial-value:0%; }
+.efectos .beneficio, .efectos .rpaso {
+  --tono:var(--azul-real);
+  background-image:radial-gradient(320px circle at var(--sx, 50%) var(--sy, 0%), color-mix(in srgb, var(--tono) var(--foco), transparent), transparent 70%);
+  transition:translate .6s var(--suave), box-shadow .6s var(--suave), border-color .4s var(--suave), --foco .5s var(--suave);
+}
+.efectos .rpaso { --tono:var(--c); }
+.efectos .beneficio:has(.beneficio-t--ambar) { --tono:var(--ambar); }
+.efectos .beneficio:has(.beneficio-t--verde) { --tono:var(--correcto); }
+@media (hover:hover) {
+  .efectos .beneficio:hover, .efectos .rpaso:hover { --foco:13%; border-color:color-mix(in srgb, var(--tono) 50%, var(--borde)); }
+}
+
+/* ---------- Movimiento ---------- */
+@media (prefers-reduced-motion:no-preference) {
+  .efectos .rpaso-dato.llego { animation:llego 1s var(--suave); }
+  .efectos .rpaso.recibe, .efectos .rpaso.envia { animation:anillo 1.1s var(--suave); }
+  .efectos .rpaso-dato.cambia > * { animation:entra .55s var(--suave) both; }
+  .efectos .rpaso-dato.cambia > b { animation-delay:.08s; }
+  .efectos .bitacora li.nueva { animation:linea .45s var(--suave) both; }
+  .efectos .bitacora li:last-child span::after { animation:cursor 1.1s steps(1) infinite; }
+  .fluido .pila { animation:flota 7s ease-in-out infinite alternate; }
+  .efectos .chispa { animation:sube 4s var(--suave) infinite; }
+  .efectos .capa::after { animation:nodo 4s infinite; animation-delay:calc(var(--i) * .42s); }
+  .efectos .capa.toca { animation:toca .45s var(--suave); }
+  .efectos .fondo-vivo i { animation:deriva var(--v) ease-in-out infinite alternate; }
+  .efectos .fondo-vivo i:nth-child(even) { animation-direction:alternate-reverse; }
+}
+@keyframes llego { from { box-shadow:0 0 0 3px var(--c); } to { box-shadow:0 0 0 3px transparent; } }
+@keyframes anillo { from { outline-color:var(--c); outline-offset:0; } to { outline-color:transparent; outline-offset:10px; } }
+@keyframes entra { from { opacity:0; transform:translateY(8px); } }
+@keyframes linea { from { opacity:0; transform:translateX(-10px); } }
+@keyframes cursor { 50% { opacity:0; } }
+@keyframes flota { from { --flota:0px; } to { --flota:-12px; } }
+@keyframes sube {
+  0% { opacity:0; transform:translateZ(0); }
+  5% { opacity:1; }
+  34% { opacity:1; transform:translateZ(calc(3 * var(--sep) * var(--paso) + var(--extra))); }
+  44%, 100% { opacity:0; transform:translateZ(calc(3 * var(--sep) * var(--paso) + var(--extra))); }
+}
+@keyframes nodo { 0%, 12%, 100% { scale:1; } 4% { scale:1.6; } }
+@keyframes toca { 30% { scale:.93; } }
+@keyframes deriva { 0% { transform:translate(0, 0) scale(1); } 50% { transform:translate(6vw, -4vh) scale(1.08); } 100% { transform:translate(-5vw, 5vh) scale(.94); } }
+@media (prefers-reduced-motion:reduce) {
+  .capa, .pila, .sede-dia, .pt-boton, .rpaso-dato b { transition:none !important; }
+}

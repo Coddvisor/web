@@ -13,7 +13,7 @@ import EnlaceLibro from './EnlaceLibro.astro';
       <p>Software de gestión para micro y pequeñas empresas del Perú. El nombre viene de Edgar F. Codd, el creador de las bases de datos relacionales, y de <i lang="en">advisor</i>, consejero.</p>
       <p class="pie-llamado"><a class="pie-enlace-fuerte" href={llamado.href}>{llamado.texto}</a> o escríbanos a <a href="mailto:equipo@coddvisor.com" data-correo-enlace>equipo@coddvisor.com</a></p>
     </div>
-    <nav class="pie-nav" aria-label="Pie de página">
+    <nav class="pie-nav" aria-label="Pie de página" style={`--grupos:${pie.length}`}>
       {pie.map((g) => (
         <div class="pie-g">
           <p class="pie-g-t">{g.titulo}</p>
