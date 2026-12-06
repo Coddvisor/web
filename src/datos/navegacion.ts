@@ -9,6 +9,8 @@
 // «En desarrollo», sin enlace, igual que Compras en la portada. No lleva a ninguna parte, así que
 // no promete una página. Cuando exista, se le quita la marca y se le pone su `href`.
 import { herramientas } from './herramientas';
+import { caminos } from './caminos';
+import { rubros, hrefDeRubro } from './rubros';
 
 export type Enlace = {
   texto: string;
@@ -37,11 +39,20 @@ export const productos: Enlace[] = [
   { texto: 'Pague la planilla', frase: 'Asistencia con código y planilla de la pequeña empresa', href: '/#planilla' },
 ];
 
+// La primera puerta es el rubro: la persona se reconoce por lo que vende (decisión del 6-dic-2026).
+// Sale de src/datos/rubros.ts; quien vende otra cosa nos cuenta qué vende.
+export const porRubro: Enlace[] = rubros.map((r) => ({ texto: r.nombre, frase: r.frase, href: hrefDeRubro(r) }));
+
 export const menu: Grupo[] = [
+  {
+    texto: 'Rubros',
+    enlaces: porRubro,
+    recorrido: { texto: '¿Su negocio es de otro rubro? Cuéntenos', href: caminos.probar.href },
+  },
   {
     texto: 'Producto',
     enlaces: productos,
-    recorrido: { texto: 'Cómo funciona, parte por parte', href: '/como-funciona/' },
+    recorrido: { texto: 'Cómo funciona, parte por parte', href: caminos.funciona.href },
   },
   {
     texto: 'Recursos',
@@ -49,26 +60,36 @@ export const menu: Grupo[] = [
       ...herramientas.map((h) => ({ texto: h.nombre, frase: h.frase, href: h.href })),
       { texto: 'Blog', frase: 'Guías prácticas de caja, ventas, planilla y SUNAT', href: '/blog/' },
     ],
-    recorrido: { texto: 'Todas las herramientas gratis', href: '/herramientas/' },
+    recorrido: { texto: 'Todas las herramientas gratis', href: caminos.herramienta.href },
   },
-  { texto: 'Para quién es', href: '/#para' },
   { texto: 'Nosotros', href: '/nosotros/' },
-  // La bolsa de trabajo gratis (talento.coddvisor.com). Hoy es un prototipo: se anuncia sin enlace.
-  { texto: 'Talento', enDesarrollo: true },
 ];
+// Talento (la bolsa de trabajo gratis, talento.coddvisor.com) salió del menú de arriba el 6-dic-2026:
+// un lugar del menú que no lleva a nada le quita sitio a lo que sí existe. Se anuncia en el pie.
 
-// El único botón lleno del sitio (ámbar). Todo lo demás es secundario.
-export const llamado: Enlace = { texto: 'Quiero probarlo', href: '/#contacto' };
+// El único botón lleno del sitio (ámbar): el tercer camino, «Quiero probarlo» (src/datos/caminos.ts).
+export const llamado: Enlace = caminos.probar;
+
+/** Una entrada del pie: un enlace, o algo que se está construyendo (texto con su marca, sin enlace). */
+export type EntradaPie = Enlace | { texto: string; enDesarrollo: true };
 
 // Pie de página: repite el menú agrupado, para quien llega al final y no encontró lo que buscaba.
 // `conLibro`: el grupo termina con el enlace al libro de reclamaciones (EnlaceLibro). Uno solo lo lleva.
-export const pie: { titulo: string; enlaces: Enlace[]; conLibro?: boolean }[] = [
-  { titulo: 'Producto', enlaces: [...productos, { texto: 'Cómo una venta mueve todo', href: '/#recorrido' }, { texto: 'Cómo funciona', href: '/como-funciona/' }] },
+export const pie: { titulo: string; enlaces: EntradaPie[]; conLibro?: boolean }[] = [
+  {
+    titulo: 'Producto',
+    enlaces: [
+      ...porRubro.map(({ texto, href }) => ({ texto: `Para ${texto.toLowerCase()}`, href })),
+      ...productos,
+      { texto: 'Cómo una venta mueve todo', href: '/como-funciona/#recorrido' },
+      { texto: 'Cómo funciona', href: caminos.funciona.href },
+    ],
+  },
   {
     titulo: 'Herramientas gratis',
     enlaces: [
       ...herramientas.map((h) => ({ texto: h.nombre, href: h.href })),
-      { texto: 'Todas las herramientas', href: '/herramientas/' },
+      { texto: 'Todas las herramientas', href: caminos.herramienta.href },
       { texto: 'Blog', href: '/blog/' },
     ],
   },
@@ -76,10 +97,10 @@ export const pie: { titulo: string; enlaces: Enlace[]; conLibro?: boolean }[] = 
     titulo: 'Coddvisor',
     conLibro: true,
     enlaces: [
-      { texto: 'Para quién es', href: '/#para' },
       { texto: 'En qué etapa estamos', href: '/#etapa' },
       { texto: 'Preguntas frecuentes', href: '/#preguntas' },
       { texto: 'Nosotros', href: '/nosotros/' },
+      { texto: 'Talento', enDesarrollo: true },
       { texto: 'Manifiesto', href: '/manifiesto/' },
       { texto: 'Constitución', href: '/constitucion/' },
       { texto: 'Privacidad', href: '/privacidad/' },

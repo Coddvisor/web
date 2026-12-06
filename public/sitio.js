@@ -8,6 +8,7 @@
    4. Pestañas de «Qué hace»: avanzan solas cada 6.6 s hasta que la persona las toca.
    5. Aparición suave de las secciones al bajar.
    6. Menú: un grupo abierto a la vez, Escape lo cierra, y en celular se abre a pantalla completa.
+   7. El teléfono de la portada y de cada rubro: pausa, un botón por pantalla y quieto fuera de la vista.
    Si la persona pidió menos movimiento, no se anima nada: se ve el estado inicial. */
 (function () {
   'use strict';
@@ -369,4 +370,47 @@
     // Si la pantalla crece (celular girado, ventana más ancha), el menú de celular se cierra.
     window.addEventListener('resize', function () { if (abierto && !celular()) menuCelular(false); });
   }
+
+  /* ---------- 7. El teléfono que muestra el producto (Telefono.astro, piezas.css) ----------
+     Las pantallas pasan solas con CSS. Aquí: la pausa, ir a una pantalla con su botón y detenerlo
+     mientras no se ve. Con menos movimiento no pasan solas: cada botón deja fija su pantalla. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tel]'), function (caja) {
+    var pantallas = Array.prototype.slice.call(caja.querySelectorAll('[data-tel-p]'));
+    var marcas = Array.prototype.slice.call(caja.querySelectorAll('[data-tel-ir]'));
+    var pausa = caja.querySelector('[data-tel-pausa]');
+    var pausaTx = caja.querySelector('[data-tel-pausa-tx]');
+    var paso = parseFloat(window.getComputedStyle(caja).getPropertyValue('--tel-paso')) || 4.5;
+    var reiniciar = function () {
+      // Volver a poner la animación hace que arranque de nuevo, con el desfase nuevo.
+      Array.prototype.forEach.call(caja.querySelectorAll('.tel-p, .tel-marca, .tel-marca i, .tel-aviso'), function (el) {
+        el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+      });
+    };
+    var fijar = function (k) {
+      caja.classList.add('fija');
+      pantallas.forEach(function (p, i) { p.classList.toggle('es-fija', i === k); });
+      marcas.forEach(function (m, i) { m.classList.toggle('es-fija', i === k); m.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
+    };
+    var pausar = function (si) {
+      caja.classList.toggle('pausado', si);
+      if (pausa) pausa.setAttribute('aria-pressed', si ? 'true' : 'false');
+      if (pausaTx) pausaTx.textContent = si ? 'Seguir' : 'Pausar';
+    };
+    marcas.forEach(function (m, k) {
+      m.setAttribute('aria-pressed', 'false');
+      m.addEventListener('click', function () {
+        if (menosMovimiento) { fijar(k); return; }
+        // Salta a esa pantalla y el ciclo sigue desde ahí (si estaba en pausa, queda en pausa en ella).
+        caja.classList.remove('fija');
+        caja.style.setProperty('--desfase', (-k * paso) + 's');
+        reiniciar();
+      });
+    });
+    if (pausa) pausa.addEventListener('click', function () { pausar(!caja.classList.contains('pausado')); });
+    if (hayObservador) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { caja.classList.toggle('fuera', !e.isIntersecting); });
+      }).observe(caja);
+    }
+  });
 })();

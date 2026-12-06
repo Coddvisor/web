@@ -18,7 +18,9 @@ import EnlaceLibro from './EnlaceLibro.astro';
         <div class="pie-g">
           <p class="pie-g-t">{g.titulo}</p>
           <ul>
-            {g.enlaces.map((e) => <li><a href={e.href}>{e.texto}</a></li>)}
+            {g.enlaces.map((e) => 'href' in e
+              ? <li><a href={e.href}>{e.texto}</a></li>
+              : <li><span class="pie-des">{e.texto} <span class="menu-etq">En desarrollo</span></span></li>)}
             {g.conLibro && <li><EnlaceLibro /></li>}
           </ul>
         </div>

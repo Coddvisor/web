@@ -28,6 +28,12 @@ export function acumuladoPorHora(s: SedeDelDia): number[] {
   return acum;
 }
 
+/** La venta de todas las sedes a la hora de «ahora» y la meta del día, como en el panel de la portada. */
+export const ventaDelDia = sedesDelDia.reduce((a, s) => a + s.centimos, 0);
+export const metaDelDia = 500000;
+/** Cuánto de la meta lleva, en entero (el panel y el teléfono lo muestran igual). */
+export const avanceDeLaMeta = Math.floor((ventaDelDia * 100) / metaDelDia);
+
 export const centimosDeSede = (id: SedeDelDia['id']) => sedesDelDia.find((s) => s.id === id)!.centimos;
 
 /** La venta de la pantalla «Vender» y su boleta. */
@@ -65,6 +71,20 @@ export const pasosDeLaVenta = (v: VentaDelRecorrido): [string, string][] => [
   [`Ventas del mes, ${v.sede}`, 'Al día'],
 ];
 
+/** La pantalla «Inventario»: un producto, sus tallas y dónde está cada una. */
+export const stockDeEjemplo = {
+  producto: 'Casaca denim azul',
+  tallas: ['S', 'M', 'L', 'XL'],
+  filas: [
+    { donde: 'En piso', cantidades: [3, 5, 4, 0] },
+    { donde: 'Almacén', cantidades: [6, 8, 2, 1] },
+    { donde: 'Otra sede', cantidades: [2, 4, 3, 5] },
+  ],
+};
+
+/** El código que cambia en la pantalla de la sede, para marcar la asistencia. */
+export const codigoDeEjemplo = '48 21';
+
 /** La pantalla «Planilla»: las marcaciones de hoy en una sede, con su hora de ingreso. */
 export const marcacionesDeEjemplo = [
   { hora: '8:58', aTiempo: true },
@@ -84,5 +104,5 @@ export const capasDelSistema = {
   venta: [`Boleta ${ventaEjemplo.serie}`, soles(totalVenta)],
   inventario: [`${ventaEjemplo.lineas[1].producto}, talla ${ventaEjemplo.lineas[1].talla}`, '− 1'],
   planilla: [`Ingreso ${marcacionesDeEjemplo[0].hora}`, marcacionesDeEjemplo[0].aTiempo ? 'A tiempo' : 'Tardanza'],
-  base: [`Hoy, ${sedesDelDia.length} sedes`, soles(sedesDelDia.reduce((a, s) => a + s.centimos, 0))],
+  base: [`Hoy, ${sedesDelDia.length} sedes`, soles(ventaDelDia)],
 } satisfies Record<string, [string, string]>;

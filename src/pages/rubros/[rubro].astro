@@ -1,0 +1,101 @@
+---
+// Una página por rubro: /rubros/<clave>/. Se arma entera con su entrada de src/datos/rubros.ts, así
+// que sumar un rubro no pide una página nueva. Le habla al dueño de ese tipo de negocio de principio
+// a fin: lo que le pasa hoy, lo que ya hace el sistema, guías que le sirven y los tres caminos.
+import Base from '../../layouts/Base.astro';
+import Telefono from '../../components/Telefono.astro';
+import Caminos from '../../components/Caminos.astro';
+import { rubros, type Rubro } from '../../datos/rubros';
+import { productos } from '../../datos/navegacion';
+import { herramientas } from '../../datos/herramientas';
+
+export function getStaticPaths() {
+  return rubros.map((r) => ({ params: { rubro: r.clave }, props: { r } }));
+}
+const { r } = Astro.props as { r: Rubro };
+
+// El nombre y la frase de cada lectura salen de donde viven: la lista de herramientas o el
+// encabezado del artículo. Una dirección que no existe no deja armar el sitio.
+const articulos = import.meta.glob('../../articulos/*.md', { eager: true }) as Record<string, any>;
+const lecturas = r.lecturas.map((href) => {
+  const h = herramientas.find((x) => x.href === href);
+  if (h) return { href, texto: h.nombre, frase: h.frase + '.', tipo: 'Herramienta gratis' };
+  const clave = href.match(/^\/blog\/([^/]+)\/$/)?.[1];
+  const md = clave && articulos[`../../articulos/${clave}.md`];
+  if (md) return { href, texto: md.frontmatter.titulo, frase: md.frontmatter.resumen, tipo: 'Guía' };
+  throw new Error(`rubros.ts (${r.clave}): la lectura ${href} no es una herramienta ni un artículo del blog`);
+});
+---
+<Base titulo={r.titulo} descripcion={r.descripcion}>
+
+<section class="portada portada--interior portada--rubro osc" aria-labelledby="rubro-t">
+  <div class="brillo brillo--ambar" aria-hidden="true"></div>
+  <div class="enmarcado rubro-portada">
+    <div>
+      <span class="franja-sello" aria-hidden="true"></span>
+      <p class="rotulo portada-rot">Por rubro: {r.nombre.toLowerCase()}</p>
+      <h1 class="portada-t interior-t" id="rubro-t">{r.encabezado[0]} <span class="cel">{r.encabezado[1]}</span></h1>
+      <p class="portada-baj">{r.bajada}</p>
+    </div>
+    <Telefono pantallas={['stock', 'vender', 'resumen', 'asistencia']} />
+  </div>
+</section>
+
+<section class="problemas" aria-labelledby="rubro-problemas-t" data-tono="fondo">
+  <div class="col">
+    <div data-aparece>
+      <p class="rotulo">Lo que le pasa hoy</p>
+      <h2 class="titular titular--ancho" id="rubro-problemas-t">Lo que se repite en una tienda de {r.nombre.toLowerCase()}. <span class="az">Y lo que cambia.</span></h2>
+    </div>
+    <ul class="problemas-lista problemas-lista--dos">
+      {r.problemas.map((pr, k) => (
+        <li class="problema" data-aparece style={`--d:${((k % 2) * 0.06).toFixed(2)}s`}>
+          <p class="problema-dice">«{pr.dice}»</p>
+          <p class="problema-cambia">{pr.cambia}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="rubro-partes" aria-labelledby="rubro-partes-t" data-tono="durazno">
+  <div class="col">
+    <div data-aparece>
+      <p class="rotulo">Lo que ya funciona</p>
+      <h2 class="titular titular--ancho" id="rubro-partes-t">Tres partes, <span class="az">una sola tienda.</span></h2>
+    </div>
+    <ol class="rubro-partes-lista">
+      {productos.map((p, k) => (
+        <li data-aparece style={`--d:${(k * 0.08).toFixed(2)}s`}>
+          <span class="rubro-partes-n">{String(k + 1).padStart(2, '0')}</span>
+          <h3>{p.texto}</h3>
+          <p>{p.frase}.</p>
+          <a href={p.href}>Verlo en la portada <span aria-hidden="true">→</span></a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="rubro-lecturas" aria-labelledby="rubro-lecturas-t" data-tono="fondo">
+  <div class="col">
+    <div data-aparece>
+      <p class="rotulo">Para leer y usar hoy</p>
+      <h2 class="titular titular--ancho" id="rubro-lecturas-t">Guías y herramientas gratis <span class="az">para su tienda.</span></h2>
+    </div>
+    <ul class="tarjetas">
+      {lecturas.map((l) => (
+        <li class="tarjeta">
+          <p class="tarjeta-cat">{l.tipo}</p>
+          <h3 class="tarjeta-t"><a href={l.href}>{l.texto}</a></h3>
+          <p class="tarjeta-tx">{l.frase}</p>
+          <span class="tarjeta-ir" aria-hidden="true">{l.tipo === 'Guía' ? 'Leer →' : 'Usar gratis →'}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<Caminos titulo={[`¿Tiene una tienda de ${r.nombre.toLowerCase()}?`, 'Elija cómo seguir.']} />
+
+</Base>

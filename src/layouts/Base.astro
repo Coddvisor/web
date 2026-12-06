@@ -7,6 +7,7 @@ import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
 import { SUPABASE_URL, SUPABASE_LLAVE_PUBLICA } from '../../servidor/supabase.js';
 import { conVersion } from './version';
+import { llamado } from '../datos/navegacion';
 
 interface Props {
   /** Lo que se ve en la pestaña del navegador y en Google. */
@@ -69,6 +70,9 @@ const hostOficial = new URL(Astro.site!).host;
 <link rel="preload" href="/fuentes/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href={conVersion('/colores.css')}>
 <link rel="stylesheet" href={conVersion('/estilos.css')}>
+<!-- Las piezas del orden nuevo: el teléfono, los tres caminos, los problemas, los rubros y el fondo
+     que cambia de color (6-dic-2026). -->
+<link rel="stylesheet" href={conVersion('/piezas.css')}>
 <!-- Entrada del logotipo: solo la primera página de cada visita (la sesión del navegador). Si el
      navegador no deja guardar, no hay entrada y el logo queda quieto: falla hacia lo callado. -->
 <script is:inline>try{if(!sessionStorage.getItem('logo-visto')){sessionStorage.setItem('logo-visto','1');document.documentElement.classList.add('logo-intro');}}catch(e){}</script>
@@ -102,8 +106,8 @@ const hostOficial = new URL(Astro.site!).host;
 <!-- Barra superior -->
 <div class="aviso">
   <div class="col aviso-in">
-    <p><span class="aviso-punto" aria-hidden="true"></span><b>Primeros negocios.</b> <span class="aviso-largo">Estamos empezando y buscamos a los primeros que quieran probarlo.</span><span class="aviso-corto">Buscamos a los primeros que quieran probarlo.</span></p>
-    <a href="/#contacto">Obtener acceso<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    <p><span class="aviso-punto" aria-hidden="true"></span><b>Primeros negocios.</b> <span class="aviso-largo">Estamos empezando y buscamos a los primeros que quieran probarlo.</span></p>
+    <a href={llamado.href}>{llamado.texto}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
   </div>
 </div>
 

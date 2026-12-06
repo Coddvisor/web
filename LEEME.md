@@ -34,16 +34,19 @@ estas piezas, primero se une el lado que acepta la forma vieja y la nueva, y des
 | `src/pages/`             | Las páginas. Cada archivo es una dirección: `index.astro` es la portada, `nosotros.astro` es `/nosotros/`, `404.astro` es la página de error |
 | `src/pages/manifiesto.astro`, `src/pages/constitucion.astro` | El Manifiesto y la Constitución. Se **generan** de los textos aprobados: no se editan a mano |
 | `src/datos/navegacion.ts`| **El menú y el pie**: la única lista de enlaces del sitio      |
+| `src/datos/caminos.ts`   | **Los tres caminos** («Use una herramienta gratis», «Vea cómo funciona», «Quiero probarlo»): su nombre, su frase y su dirección, en un solo lugar. Ver «La portada y los tres caminos» |
+| `src/datos/rubros.ts`    | **Los rubros**: cada uno arma su página `/rubros/<clave>/` (con `src/pages/rubros/[rubro].astro`), su entrada del menú y del pie, y su fila en la portada |
 | `src/layouts/Base.astro` | El molde de todas las páginas: `<head>`, íconos, correo y WhatsApp, cabecera y pie |
-| `src/components/`        | Piezas del molde: `Cabecera` (con el menú), `Pie` y `Logotipo` |
+| `src/components/`        | Piezas del molde: `Cabecera` (con el menú), `Pie` y `Logotipo`; y piezas de página: `Telefono` (el teléfono que pasa pantallas), `Caminos` (los tres caminos al final de una página) y `Recorrido` («Se registra una vez») |
 | `public/`                | Lo que se publica tal cual, sin pasar por Astro:             |
 | `public/colores.css`     | Los colores de marca. Copia del archivo `marca/colores.css` de Coddvisor/coddvisor: no se edita aquí |
 | `public/estilos.css`     | Tonos de apoyo, qué color usa cada pieza, letras, espacios, celular |
+| `public/piezas.css`      | Las piezas del 6-dic-2026: el teléfono, los problemas del día, la franja de rubros, las herramientas de la portada, los tres caminos, la página de un rubro y los tonos del fondo que cambia. Va después de `estilos.css` |
 | `public/sitio.js`        | El movimiento: panel de la portada, pestañas, formularios y aparición al bajar |
 | `public/tablas.js`       | La tabla de un artículo que no cabe recibe el foco del teclado, también en Safari. Lo cargan los artículos (ver «Las tablas y el teclado») |
 | `public/fluido.css`, `public/fluido.js` | La capa «fluida»: acabado (vidrio, sombras suaves, degradados) y movimiento al estilo de las páginas de Apple. Solo agrega; ver «La capa fluida» |
-| `public/efectos.css`, `public/efectos.js` | Los efectos de la portada (la boleta que se imprime, la sede en su día, la venta que recorre «Se registra una vez», el sistema en capas y el fondo vivo). Cuelgan de la capa fluida; ver «Los efectos de la portada» |
-| `src/datos/dia-de-ejemplo.ts` | El día inventado de la portada (sedes, la venta, las marcaciones, el recorrido, las capas), en un solo lugar: lo leen todas sus maquetas |
+| `public/efectos.css`, `public/efectos.js` | Los efectos de la portada y de `/como-funciona/` (la boleta que se imprime, la sede en su día, la venta que recorre «Se registra una vez», el sistema en capas y el fondo vivo). Cuelgan de la capa fluida; ver «Los efectos de la portada» |
+| `src/datos/dia-de-ejemplo.ts` | El día inventado de la portada (sedes, la venta, la meta, el stock por talla, las marcaciones, el recorrido, las capas), en un solo lugar: lo leen todas sus maquetas, también el teléfono |
 | `functions/api/contacto.js` | Corre en el servidor: recibe el formulario de contacto, lo guarda en Supabase y avisa por correo |
 | `functions/api/pregunta.js` | Corre en el servidor: recibe «Haga su pregunta» de las guías y la guarda (ver «Preguntas en las guías») |
 | `functions/api/libro.js`, `servidor/libro.js`, `public/libro.js` | El libro de reclamaciones: recibir la hoja, qué pide y cómo se revisa, y la página que la llena (ver «Libro de reclamaciones») |
@@ -86,18 +89,76 @@ Para que una página aparezca en los tres, se agrega **una línea** ahí.
 - **Lo que se está construyendo se anuncia sin enlace** (28-nov-2026). Una entrada con
   `enDesarrollo: true` sale como texto con la marca «En desarrollo», igual que Compras en la
   portada: no se toca y no lleva a ninguna parte, así que no promete una página. Hoy la lleva
-  **Talento**, la bolsa de trabajo gratis, cuyo prototipo está en `talento.coddvisor.com`. Cuando
-  esté lista, se le quita la marca y se le pone su dirección en `href`.
+  **Talento**, la bolsa de trabajo gratis, cuyo prototipo está en `talento.coddvisor.com`. Desde el
+  6-dic-2026 va solo en el pie, en el grupo Coddvisor: en el menú de arriba ocupaba un lugar de
+  primera fila sin llevar a ninguna parte. Cuando esté lista, se le quita la marca, se le pone su
+  dirección en `href` y se decide si vuelve arriba.
+- **Los grupos, en el orden en que la persona decide** (6-dic-2026): Rubros, Producto, Recursos y
+  Nosotros. Rubros sale de `src/datos/rubros.ts` y cierra con «¿Su negocio es de otro rubro?
+  Cuéntenos», que lleva a Contacto. «Para quién es» dejó el pie: lo reemplaza la página del rubro.
 - **Los productos se nombran con un verbo** («Venda y cobre», «Pague la
   planilla»): la persona busca qué puede hacer, no el nombre de un módulo.
   Mientras no tengan página propia, llevan a su pestaña en la portada
   (`/#vender`, `/#inventario`, `/#planilla`). Son las mismas tres partes que muestra la portada. Cuando la tengan, solo cambia su
   dirección en la lista.
-- **Un solo botón lleno:** «Quiero probarlo», en ámbar. Lo demás es secundario.
+- **Un solo botón lleno:** «Quiero probarlo», en ámbar. Lo demás es secundario. Dice lo mismo en
+  la barra de arriba, la cabecera, la portada, el formulario y la barra flotante: sale de
+  `caminos.probar` en `src/datos/caminos.ts`. Antes había cuatro nombres para lo mismo («Quiero
+  probarlo», «Probar», «Quiero ser de los primeros», «Únase»).
 
 En celular (820 px o menos), el botón con tres rayas abre el menú a pantalla
-completa. Por debajo de 400 px, el botón de arriba dice «Probar» para que
-quepan el logotipo y el menú.
+completa. Por debajo de 440 px se esconde el botón de la cabecera, que ya está en la barra de
+arriba y en el menú: así caben el logotipo y el menú sin acortar su nombre.
+
+## La portada y los tres caminos (6-dic-2026)
+
+En celular, la portada pasó de unas dieciséis pantallas de alto a menos de catorce. Quien llega
+tiene tres caminos, de menor a mayor compromiso, y los tres se llaman igual en todo el sitio (`src/datos/caminos.ts`):
+
+1. **Use una herramienta gratis** (`/herramientas/`): sin registrarse.
+2. **Vea cómo funciona** (`/como-funciona/`): cada parte con un día de ejemplo.
+3. **Quiero probarlo** (`/#contacto`): el único botón lleno.
+
+El orden de la portada:
+
+1. **Portada:** el título, los tres caminos (dos botones y un enlace) y el teléfono que pasa
+   pantallas.
+2. **El 76.5 %:** en celular, sin las líneas que se juntan.
+3. **Seis cosas que se repiten en una tienda:** lo que dice el dueño, con sus palabras, y lo que
+   cambia. Cada una lleva a la parte del producto que la resuelve. Reemplazan a los tres beneficios.
+4. **¿Vende ropa o calzado?:** la entrada por rubro, en franja oscura. Una fila por rubro de
+   `src/datos/rubros.ts` y una última, «Otro rubro», que lleva a Contacto.
+5. **Qué hace:** las tres partes, con sus pestañas. En celular, sin el sistema en capas.
+6. **Herramientas gratis:** las tres primeras de `src/datos/herramientas.ts` y el enlace a todas.
+7. **Etapa, preguntas y contacto**, como antes.
+
+«Se registra una vez» se mudó a `/como-funciona/` (`src/components/Recorrido.astro`), que ahora
+carga los efectos y cierra con los caminos que le faltan (`Caminos.astro` con `omitir`).
+
+**La página de un rubro** (`/rubros/<clave>/`) se arma sola con su entrada en `rubros.ts`: título,
+teléfono (empieza por el stock por talla), sus problemas, las tres partes, sus lecturas y los tres
+caminos. Las lecturas se dan solo por dirección; el nombre y la frase salen de `herramientas.ts` o
+del encabezado del artículo, y el armado se detiene si una dirección no existe. Hoy hay un rubro,
+ropa y calzado: un rubro entra cuando el sistema ya sirve para él.
+
+**El teléfono** (`Telefono.astro`) es una maqueta animada con CSS, no un video: pesa poco en un
+celular barato, el texto se ve nítido y cambia solo cuando cambian los datos de ejemplo. Pasa por
+cuatro pantallas (resumen, una venta, el stock de una talla y la asistencia), cada 4.5 s. Debajo,
+un botón por pantalla y uno de pausa. Se detiene mientras no se ve. Con «menos movimiento» se queda
+en la primera pantalla y los botones la cambian. El dibujo es `aria-hidden` y lleva el rótulo
+«Maqueta con datos inventados; no es una captura.».
+
+**Los títulos** son grandes y livianos (peso 400; los de las franjas oscuras, 350), con poco
+espacio entre letras.
+
+**El fondo cambia de tono por sección** (`fluido.js`, punto 14): cada sección clara dice su tono
+con `data-tono` (`fondo`, `hielo` o `durazno`), y al pasar por la mitad de la pantalla el fondo de
+toda la página se desliza a ese tono. Una franja oscura toma el tono de la sección clara que le
+sigue. Sin programa, cada sección pinta su propio tono; con «menos movimiento», cambia sin
+deslizarse.
+
+Se pensaron y se dejaron: **fotos de fondo** (no hay fotos propias de negocios y no se compran) y
+**el modo oscuro del sitio**, que sigue siempre claro, como se decidió antes.
 
 ## Herramientas gratis y blog (un solo lugar)
 
@@ -1023,7 +1084,10 @@ su teléfono o computadora:
 
 - **Panel «¿Cómo le va hoy?»:** cuando entra en pantalla, cuenta el día (seis
   ventas y tres pendientes que se resuelven), se queda unos segundos en el estado final y
-  vuelve a empezar. Solo avanza mientras se ve.
+  vuelve a empezar. Solo avanza mientras se ve. Desde el 6-dic-2026 solo se ve en computadora:
+  en celular y tableta lo reemplaza el teléfono.
+- **El teléfono:** su pausa, sus botones y que se detenga mientras no se ve (ver «La portada y los
+  tres caminos»).
 - **Pestañas de «Qué hace»:** avanzan solas cada 6.6 s mientras se ven; se
   pausan con el mouse o el teclado encima y se detienen al primer clic.
 - **Aparición al bajar:** las secciones entran con un fundido suave.
@@ -1048,7 +1112,8 @@ No borran ni reemplazan nada: todo cuelga de la clase `fluido` en `<html>` (en `
 - **Aparición al bajar:** más recorrido, con desenfoque; también para pestañas, preguntas y contacto.
 - **Cabecera clara:** sobre las franjas claras se vuelve blanca translúcida, con logotipo y menú en
   cobalto; sobre las oscuras sigue en cobalto.
-- **Barra flotante (solo portada):** «Ver qué hace» y «Quiero probarlo» a mano después de la portada;
+- **Barra flotante (solo portada):** «Vea cómo funciona» y «Quiero probarlo» a mano después de la portada
+  (toma los textos de los botones de la portada y de la cabecera);
   se esconde al llegar a Contacto y con el menú del celular abierto.
 - **Avisos sobre las maquetas de «Qué hace»:** una cápsula flotante por pantalla («Boleta emitida
   por S/ 249.80»…). Usan los mismos datos inventados de la maqueta y solo se ven con la capa.
@@ -1074,15 +1139,15 @@ No borran ni reemplazan nada: todo cuelga de la clase `fluido` en `<html>` (en `
   (Natural Earth, dominio público). Los montos suman S/ 4,320.50, como el panel de la portada.
 - Las ilustraciones en bucle solo se mueven mientras están en pantalla.
 
-Ideas tomadas de la portada de holded.com (estructura, no estética). Se descartaron a propósito sus
-logos de clientes, cifras de usuarios, reseñas, avisos de «alguien acaba de unirse» y ofertas con
-cuenta regresiva: van contra las reglas de contenido de abajo.
+No entran logos de clientes, cifras de usuarios, reseñas, avisos de «alguien acaba de unirse» ni
+ofertas con cuenta regresiva: van contra las reglas de contenido de abajo.
 
 Con «menos movimiento» activado en el teléfono o la computadora, queda el acabado y nada se mueve.
 
 ### Los efectos de la portada
 
-`efectos.css` y `efectos.js` se cargan solo en la portada y siguen las reglas de la capa: cuelgan
+`efectos.css` y `efectos.js` se cargan solo en la portada y en `/como-funciona/` (donde vive «Se
+registra una vez» desde el 6-dic-2026), y siguen las reglas de la capa: cuelgan
 de `fluido` (lo que necesita el programa, además, de la clase `efectos`, que pone `efectos.js`) y
 con «menos movimiento» cada pieza queda quieta en su estado final. Los textos y montos salen de
 `src/datos/dia-de-ejemplo.ts`, los mismos de las pantallas de «Qué hace», el panel y «A dónde va
@@ -1103,8 +1168,8 @@ los medios de pago de una sede no suman lo que vende.
   como de la abierta. Una nota bajo la pila dice que se pueden tocar. Con mouse, la pila se inclina
   un poco.
 - **El fondo vivo:** detrás de las franjas claras, manchas suaves con los tonos de la franja que se
-  mueven solas, se corren al bajar por la página, y una luz que sigue al mouse. Las tarjetas de
-  beneficios y del recorrido llevan un foco que sigue al puntero.
+  mueven solas, se corren al bajar por la página, y una luz que sigue al mouse. Las tarjetas del
+  recorrido llevan un foco que sigue al puntero.
 
 ## La página de error (404)
 
