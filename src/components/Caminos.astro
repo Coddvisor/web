@@ -1,0 +1,47 @@
+---
+// Los tres caminos, de menor a mayor compromiso, al final de una página: una herramienta gratis,
+// cómo funciona y «Quiero probarlo». Salen de src/datos/caminos.ts, con el mismo nombre que en la
+// portada, el menú y la barra de arriba. El tercero es el único botón lleno.
+// `omitir`: el camino que lleva a la página donde ya está la persona (no se ofrece ir a donde está).
+import { caminos, caminosEnOrden } from '../datos/caminos';
+
+interface Props {
+  /** El título de la sección. La segunda parte va resaltada. */
+  titulo?: [string, string];
+  omitir?: keyof typeof caminos;
+}
+const { titulo = ['¿Por dónde quiere seguir?', 'Elija su camino.'], omitir } = Astro.props;
+const lista = caminosEnOrden.filter((c) => !omitir || c !== caminos[omitir]);
+const iconos = [
+  // Herramienta: una calculadora.
+  '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14v4"/><path d="M8 18h.01"/><path d="M12 18h.01"/>',
+  // Cómo funciona: capas.
+  '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+  // Probar: una flecha que sale.
+  '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+];
+---
+<section class="tres-caminos" aria-labelledby="tc-t" data-tono="hielo">
+  <div class="col">
+    <div data-aparece>
+      <p class="rotulo">{lista.length === 3 ? 'Tres caminos' : 'Cómo seguir'}</p>
+      <h2 class="titular titular--ancho" id="tc-t">{titulo[0]} <span class="az">{titulo[1]}</span></h2>
+    </div>
+    <ol class="tc-lista" style={`--n:${lista.length}`}>
+      {lista.map((c) => {
+        const k = caminosEnOrden.indexOf(c);
+        const lleno = c === caminos.probar;
+        return (
+          <li data-aparece style={`--d:${(k * 0.08).toFixed(2)}s`}>
+            <a class:list={['tc-camino', { 'tc-camino--lleno': lleno }]} href={c.href}>
+              <span class="tc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconos[k]} /></span>
+              <span class="tc-n" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
+              <span class="tc-texto">{c.texto}</span>
+              <span class="tc-frase">{c.frase}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>

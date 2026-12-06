@@ -432,7 +432,7 @@
         fondo.style.setProperty('--fx', Math.round(e.clientX) + 'px');
         fondo.style.setProperty('--fy', Math.round(e.clientY) + 'px');
       }
-      var t = e.target.closest && e.target.closest('.beneficio, .rpaso');
+      var t = e.target.closest && e.target.closest('.rpaso');
       if (!t) return;
       var r = t.getBoundingClientRect();
       t.style.setProperty('--sx', Math.round(e.clientX - r.left) + 'px');

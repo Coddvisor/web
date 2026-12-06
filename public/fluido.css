@@ -87,19 +87,16 @@
 .fluido .dato-tx .pal.on { color:var(--cobalto); }
 
 /* ---------- Tarjetas: borde fino, sombra en capas y se elevan al pasar ---------- */
-.fluido .beneficio, .fluido .rpaso, .fluido .promesas li, .fluido .tarjeta, .fluido .res-tarjeta {
+.fluido .rpaso, .fluido .promesas li, .fluido .tarjeta, .fluido .res-tarjeta {
   border-width:1px; border-bottom-width:1px; border-color:color-mix(in srgb, var(--borde) 80%, transparent);
   box-shadow:var(--sombra-suave);
 }
-.fluido .beneficio, .fluido .rpaso, .fluido .promesas li, .fluido .tarjeta {
+.fluido .rpaso, .fluido .promesas li, .fluido .tarjeta {
   transition:translate .6s var(--suave), box-shadow .6s var(--suave), border-color .3s;
 }
-.fluido .beneficio:hover, .fluido .rpaso:hover, .fluido .promesas li:hover, .fluido .tarjeta:hover {
+.fluido .rpaso:hover, .fluido .promesas li:hover, .fluido .tarjeta:hover {
   translate:0 -6px; box-shadow:var(--sombra-alta);
 }
-.fluido .beneficio { border-radius:28px; padding:32px; }
-.fluido .icono { transition:scale .6s var(--resorte), rotate .6s var(--resorte); }
-.fluido .beneficio:hover .icono { scale:1.1; rotate:-4deg; }
 .fluido .caja-bloque { border-width:1px; box-shadow:var(--sombra-suave); }
 
 /* ---------- Qué hace ---------- */

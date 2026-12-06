@@ -1,0 +1,93 @@
+---
+// El teléfono que muestra el producto en movimiento, como un video mudo (decisión del 6-dic-2026:
+// una animación en la página y no un video, porque pesa poco en un celular barato, el texto se ve
+// nítido y cambia solo cuando cambian los datos de ejemplo).
+// Pasa por cuatro pantallas con el día de ejemplo de src/datos/dia-de-ejemplo.ts: el resumen, una venta,
+// el stock de una talla y la asistencia. El movimiento es CSS (piezas.css); sitio.js agrega la pausa,
+// los botones de cada pantalla y lo detiene mientras no se ve. Con «menos movimiento» se queda quieto
+// en la primera pantalla y los botones cambian de pantalla.
+// Es una maqueta: el dibujo es aria-hidden y lleva su rótulo. Los botones van fuera del dibujo.
+import {
+  sedesDelDia, ventaDelDia, metaDelDia, avanceDeLaMeta, horaAhora,
+  ventaEjemplo, totalVenta, soles, stockDeEjemplo, codigoDeEjemplo,
+  marcacionesDeEjemplo,
+} from '../datos/dia-de-ejemplo';
+
+interface Props {
+  /** En qué orden muestra las cuatro pantallas (el ciclo de piezas.css cuenta con cuatro). */
+  pantallas?: ('resumen' | 'vender' | 'stock' | 'asistencia')[];
+  /** Texto del rótulo de maqueta: claro sobre fondo oscuro, o al revés. */
+  sobreOscuro?: boolean;
+}
+const { pantallas = ['resumen', 'vender', 'stock', 'asistencia'], sobreOscuro = true } = Astro.props;
+const nombres = { resumen: 'Resumen', vender: 'Vender', stock: 'Stock', asistencia: 'Asistencia' };
+const mediosDePago = ['Yape', 'Plin', 'Efectivo', 'Tarjeta'];
+const tallaSinPiso = stockDeEjemplo.tallas[stockDeEjemplo.filas[0].cantidades.indexOf(0)];
+const enAlmacen = stockDeEjemplo.filas[1].cantidades[stockDeEjemplo.tallas.indexOf(tallaSinPiso)];
+const tardanzas = marcacionesDeEjemplo.filter((m) => !m.aTiempo).length;
+---
+<div class="tel-caja" data-tel style={`--total:${pantallas.length}`}>
+  <div class="tel" aria-hidden="true">
+    <div class="tel-pantalla">
+      <div class="tel-estado"><span>{horaAhora}:00</span><i></i><span class="tel-senal"><b></b><b></b><b></b></span></div>
+      {pantallas.map((p, n) => (
+        <div class={`tel-p tel-p--${p}`} style={`--n:${n}`} data-tel-p={n}>
+          {p === 'resumen' && (<>
+            <div class="tel-cab"><b>Hoy</b><span class="chip">{sedesDelDia.length} sedes</span></div>
+            <p class="tel-et">¿Cómo le va hoy?</p>
+            <p class="tel-v">Hoy va bien.</p>
+            <div class="tel-tarjeta">
+              <p class="tel-cifra">{soles(ventaDelDia)}</p>
+              <div class="tel-barra"><i style={`width:${100 - avanceDeLaMeta}%`}></i></div>
+              <p class="tel-nota"><span>{avanceDeLaMeta} % de la meta</span><span>Meta: {soles(metaDelDia)}</span></p>
+            </div>
+            <ul class="tel-lista">
+              {sedesDelDia.map((s) => <li><span><i class={`hilo hilo--${s.id}`}></i>{s.nombre}</span><b>{soles(s.centimos)}</b></li>)}
+            </ul>
+          </>)}
+          {p === 'vender' && (<>
+            <div class="tel-cab"><b>Vender</b><span class="chip">{ventaEjemplo.sede}</span></div>
+            <ul class="tel-lista">
+              {ventaEjemplo.lineas.map((l) => <li><span>{l.producto}, talla {l.talla}</span><b>{soles(l.centimos)}</b></li>)}
+              <li class="tel-total"><span>Total</span><b>{soles(totalVenta)}</b></li>
+            </ul>
+            <div class="tel-medios">{mediosDePago.map((m) => <span class:list={[{ sel: m === ventaEjemplo.medio }]}>{m}</span>)}</div>
+            <div class="tel-boton">Cobrar y emitir boleta</div>
+            <div class="tel-aviso"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Boleta {ventaEjemplo.serie} emitida</div>
+          </>)}
+          {p === 'stock' && (<>
+            <div class="tel-cab"><b>{stockDeEjemplo.producto}</b></div>
+            <div class="tel-tallas" style={`--cols:${stockDeEjemplo.tallas.length}`}>
+              <span></span>{stockDeEjemplo.tallas.map((t) => <span class="t">{t}</span>)}
+              {stockDeEjemplo.filas.map((f) => (<>
+                <span class="r">{f.donde}</span>
+                {f.cantidades.map((c) => <span class:list={[{ cero: c === 0 }]}>{c}</span>)}
+              </>))}
+            </div>
+            <div class="tel-alerta"><b>{tallaSinPiso}:</b> no hay en el piso. Quedan {enAlmacen} en el almacén.</div>
+            <div class="tel-boton">Bajar 1 del almacén</div>
+          </>)}
+          {p === 'asistencia' && (<>
+            <div class="tel-cab"><b>Asistencia</b><span class="chip">{ventaEjemplo.sede}</span></div>
+            <div class="tel-codigo"><span>Código de la sede</span><b>{codigoDeEjemplo}</b><i></i></div>
+            <ul class="tel-lista">
+              {marcacionesDeEjemplo.map((m) => <li><span>Ingreso {m.hora}</span>{m.aTiempo ? <b class="ok">A tiempo</b> : <b class="mal">Tardanza</b>}</li>)}
+            </ul>
+            <p class="tel-nota"><span>{marcacionesDeEjemplo.length} marcaciones hoy, {tardanzas} {tardanzas === 1 ? 'tardanza' : 'tardanzas'}</span></p>
+          </>)}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="tel-mando" aria-label="Pantallas de la maqueta del teléfono" role="group">
+    {pantallas.map((p, n) => (
+      <button class="tel-marca" type="button" data-tel-ir={n} style={`--n:${n}`}><span>{nombres[p]}</span><i aria-hidden="true"></i></button>
+    ))}
+    <button class="tel-pausa" type="button" data-tel-pausa aria-pressed="false">
+      <svg class="tel-pausa-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg class="tel-seguir-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+      <span class="oculto" data-tel-pausa-tx>Pausar</span>
+    </button>
+  </div>
+  <p class:list={['maqueta-rot', { 'maqueta-rot--claro': !sobreOscuro }]}>Maqueta con datos inventados; no es una captura.</p>
+</div>

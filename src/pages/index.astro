@@ -3,13 +3,19 @@
 import Base from '../layouts/Base.astro';
 // Piezas de la capa fluida: solo se ven con la clase fluido en <html> (ver LEEME, «La capa fluida»).
 import Hilos from '../components/Hilos.astro';
+// El teléfono que muestra el producto en movimiento (Telefono.astro).
+import Telefono from '../components/Telefono.astro';
+import { caminos } from '../datos/caminos';
+import { productos, llamado } from '../datos/navegacion';
+import { rubros, hrefDeRubro } from '../datos/rubros';
+import { herramientas } from '../datos/herramientas';
 // Efectos de la portada: sus datos viven en un solo lugar (src/datos/dia-de-ejemplo.ts), y efectos.css
 // y efectos.js los mueven.
 import { conVersion } from '../layouts/version';
 import {
   sedesDelDia, acumuladoPorHora, horaApertura, horaAhora,
   ventaEjemplo, totalVenta, baseVenta, igvVenta, soles, cifra,
-  ventasDelRecorrido, horaDelRecorrido, pasosDeLaVenta,
+  ventaDelDia, metaDelDia, avanceDeLaMeta, stockDeEjemplo, codigoDeEjemplo,
   marcacionesDeEjemplo, tardanzasDeEjemplo, capasDelSistema,
 } from '../datos/dia-de-ejemplo';
 const diaDeLasSedes = JSON.stringify({
@@ -18,9 +24,19 @@ const diaDeLasSedes = JSON.stringify({
   sedes: sedesDelDia.map((s) => ({ id: s.id, nombre: s.nombre, puntos: acumuladoPorHora(s) })),
 });
 const mediosDePago = ['Yape', 'Plin', 'Efectivo', 'Tarjeta'];
-// «Se registra una vez»: la primera venta va escrita en la página; efectos.js pasa a las siguientes.
-const pasosDelRecorrido = ventasDelRecorrido.map(pasosDeLaVenta);
-const [primeraVenta] = pasosDelRecorrido;
+const [vender, inventario, planilla] = productos;
+// «Lo que le pasa hoy»: seis problemas del día a día, con las palabras del dueño, y lo que cambia.
+// Cada uno dice solo lo que el sistema ya hace hoy y lleva a la parte que lo resuelve.
+const problemas = [
+  { dice: 'Sé cuánto vendí recién cuando cierro.', cambia: 'Ve la venta del día sede por sede, mientras vende, y cuánto le falta para la meta.', ir: vender },
+  { dice: 'La caja nunca cuadra y no sé por qué.', cambia: 'Al cierre, la caja sabe cuánto debe haber en efectivo y en cada medio de pago.', ir: vender },
+  { dice: 'Me entero de que algo se acabó cuando el cliente lo pide.', cambia: 'Ve cuánto queda de cada producto, por talla y color, en el piso y en el almacén.', ir: inventario },
+  { dice: 'Anoto en un cuaderno y después lo paso a mano.', cambia: 'La venta se registra una vez: baja el stock, entra a la caja y queda en las cuentas.', ir: { texto: 'Cómo una venta mueve todo', href: '/como-funciona/#recorrido' } },
+  { dice: 'Cada sede lleva sus cuentas y nunca las veo juntas.', cambia: 'Cada sede con su caja y su stock, y un resumen de todas en una sola pantalla.', ir: caminos.funciona },
+  { dice: 'Calculo la planilla a mano y las tardanzas de memoria.', cambia: 'Asistencia con un código en la pantalla de la sede y la planilla de la pequeña empresa.', ir: planilla },
+];
+// Tres herramientas gratis en la portada; las demás, en /herramientas/.
+const herramientasDePortada = herramientas.slice(0, 3);
 ---
 <Base
   titulo="Coddvisor: software de gestión para micro y pequeñas empresas del Perú"
@@ -41,10 +57,13 @@ const [primeraVenta] = pasosDelRecorrido;
       <p class="rotulo portada-rot">Software de gestión para mypes del Perú</p>
       <h1 class="portada-t" id="portada-t">Vea <span class="cel">cada día</span> cómo le va a su negocio.</h1>
       <p class="portada-baj">Venta, caja, inventario y planilla en un solo lugar. <b>Lo que se vende descuenta el stock, entra a la caja y queda en las cuentas</b>, sede por sede.</p>
+      <!-- Los tres caminos (src/datos/caminos.ts): el lleno es el de más compromiso; el más liviano,
+           una herramienta gratis, va como enlace. -->
       <div class="portada-acc">
-        <a class="btn" href="/#contacto">Quiero probarlo</a>
-        <a class="btn-2" href="/#producto">Ver qué hace</a>
+        <a class="btn" href={llamado.href}>{llamado.texto}</a>
+        <a class="btn-2" href={caminos.funciona.href}>{caminos.funciona.texto}</a>
       </div>
+      <a class="portada-otro" href={caminos.herramienta.href}>o <span>{caminos.herramienta.texto.toLowerCase()}</span> <span aria-hidden="true">→</span></a>
       <ul class="confianza">
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Boletas y facturas electrónicas</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Varias sedes y almacén</li>
@@ -64,14 +83,14 @@ const [primeraVenta] = pasosDelRecorrido;
             <div class="panel-veredicto">
               <span class="panel-et">¿CÓMO LE VA HOY?</span>
               <p class="panel-v" data-p="veredicto">Hoy va bien.</p>
-              <p class="panel-linea" data-p="linea">Le faltan S/ 679.50 para la meta. Quedan tres cosas por resolver antes del cierre.</p>
+              <p class="panel-linea" data-p="linea">Le faltan {soles(metaDelDia - ventaDelDia)} para la meta. Quedan tres cosas por resolver antes del cierre.</p>
               <div class="medidor">
                 <div class="medidor-cab">
-                  <span class="medidor-venta" data-p="venta">S/ 4,320.50</span>
-                  <span class="medidor-pct"><span data-p="pct">86 %</span> DE LA META</span>
+                  <span class="medidor-venta" data-p="venta">{soles(ventaDelDia)}</span>
+                  <span class="medidor-pct"><span data-p="pct">{avanceDeLaMeta} %</span> DE LA META</span>
                 </div>
-                <div class="medidor-barra"><div class="medidor-resto" data-p="resto" style="width:14%"></div></div>
-                <div class="medidor-ext"><span>S/ 0</span><span>Meta del día: S/ 5,000.00</span></div>
+                <div class="medidor-barra"><div class="medidor-resto" data-p="resto" style={`width:${100 - avanceDeLaMeta}%`}></div></div>
+                <div class="medidor-ext"><span>S/ 0</span><span>Meta del día: {soles(metaDelDia)}</span></div>
               </div>
             </div>
 
@@ -126,13 +145,16 @@ const [primeraVenta] = pasosDelRecorrido;
         <svg class="sede-dia-g" data-sd="curva"></svg>
         <p class="sede-dia-nota"><span class="mouse">Mueva el mouse por la fila para recorrer el día.</span><span class="toque">Deslice el dedo por la curva para recorrer el día.</span></p>
       </div>
-      <p class="maqueta-rot">Maqueta con datos inventados; no es una captura.</p>
+      <p class="maqueta-rot panel-rot">Maqueta con datos inventados; no es una captura.</p>
+      <!-- El teléfono: en computadora va encima del panel, abajo a la izquierda; en celular y tableta
+           reemplaza al panel, que medía dos pantallas y media. -->
+      <Telefono />
     </div>
   </div>
 </section>
 
 <!-- 4.4 Dato que abre -->
-<section class="dato" aria-label="El problema">
+<section class="dato" aria-label="El problema" data-tono="fondo">
   <div class="col dato-in" data-aparece>
     <p class="dato-num">76.5<span>%</span></p>
     <p class="dato-tx">de las micro y pequeñas empresas del Perú no lleva ningún registro de sus cuentas. Tres de cada cuatro no saben cómo les va.<sup class="ref"><a href="#fuente-1" aria-label="Fuente 1">1</a></sup></p>
@@ -140,25 +162,53 @@ const [primeraVenta] = pasosDelRecorrido;
   <div class="col"><Hilos /></div>
 </section>
 
-<!-- 4.5 Tres beneficios -->
-<section class="beneficios" aria-labelledby="beneficios-t">
+<!-- 4.5 Lo que le pasa hoy: seis problemas del día a día y lo que cambia (antes, tres beneficios
+     genéricos: «Fácil de usar», «Todo conectado», «Hecho en el Perú»). -->
+<section class="problemas" aria-labelledby="problemas-t" data-tono="fondo">
   <div class="col">
-    <h2 class="oculto" id="beneficios-t">Por qué Coddvisor</h2>
-    <ul class="beneficios-lista">
-      <li class="beneficio" data-aparece>
-        <span class="icono icono--ambar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></span>
-        <h3 class="beneficio-t beneficio-t--ambar">Fácil de usar</h3>
-        <p>Pensado para que cualquiera en la tienda lo use sin que nadie se lo explique.</p>
-      </li>
-      <li class="beneficio" data-aparece style="--d:.08s">
-        <span class="icono icono--azul"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
-        <h3 class="beneficio-t beneficio-t--azul">Todo conectado</h3>
-        <p>Una venta mueve el stock, la caja y las cuentas a la vez. Nadie pasa cifras a mano.</p>
-      </li>
-      <li class="beneficio" data-aparece style="--d:.16s">
-        <span class="icono icono--verde"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <h3 class="beneficio-t beneficio-t--verde">Hecho en el Perú</h3>
-        <p>Con boleta y factura electrónica, soles, Yape y Plin, y la planilla de la pequeña empresa.</p>
+    <div data-aparece>
+      <p class="rotulo">Lo que le pasa hoy</p>
+      <h2 class="titular titular--ancho" id="problemas-t">Seis cosas que se repiten en una tienda. <span class="az">Y lo que cambia.</span></h2>
+    </div>
+    <ul class="problemas-lista">
+      {problemas.map((pr, k) => (
+        <li class="problema" data-aparece style={`--d:${((k % 3) * 0.06).toFixed(2)}s`}>
+          <p class="problema-dice">«{pr.dice}»</p>
+          <p class="problema-cambia">{pr.cambia}</p>
+          <a class="problema-ir" href={pr.ir.href}>{pr.ir.texto} <span aria-hidden="true">→</span></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- 4.5b Por rubro: la primera puerta. El color de marca a pantalla completa. Sale de src/datos/rubros.ts:
+     sumar un rubro es una entrada en esa lista. El ancla #para queda para los enlaces viejos. -->
+<section class="rubros osc" id="rubros" aria-labelledby="rubros-t">
+  <span id="para" class="ancla-vieja" aria-hidden="true"></span>
+  <div class="brillo brillo--rubro" aria-hidden="true"></div>
+  <div class="col rubros-in">
+    <div data-aparece>
+      <p class="rotulo">Por rubro</p>
+      <h2 class="titular titular--gigante" id="rubros-t">¿Vende ropa o calzado? <span class="cel">Empezamos por su rubro.</span></h2>
+      <p class="rubros-baj">Tallas y colores, piso y almacén, cambios y devoluciones: lo que pide una tienda de ropa ya está en el sistema.</p>
+    </div>
+    <ul class="rubros-lista">
+      {rubros.map((r) => (
+        <li data-aparece>
+          <a class="rubro-fila" href={hrefDeRubro(r)}>
+            <span class="rubro-nombre">{r.nombre}</span>
+            <span class="rubro-frase">{r.frase}</span>
+            <span class="rubro-ir" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+      <li data-aparece style="--d:.08s">
+        <a class="rubro-fila rubro-fila--otro" href={caminos.probar.href}>
+          <span class="rubro-nombre">Otro rubro</span>
+          <span class="rubro-frase">Cuéntenos qué vende: así sabemos cuál sigue.</span>
+          <span class="rubro-ir" aria-hidden="true">→</span>
+        </a>
       </li>
     </ul>
   </div>
@@ -224,7 +274,7 @@ const [primeraVenta] = pasosDelRecorrido;
           </div>
           <div class="pestana-prog" aria-hidden="true"><span></span></div>
         </div>
-        <a class="btn pestanas-btn" href="/#contacto">Quiero probarlo</a>
+        <a class="btn pestanas-btn" href={llamado.href}>{llamado.texto}</a>
       </div>
 
       <div class="pantallas-caja">
@@ -268,12 +318,13 @@ const [primeraVenta] = pasosDelRecorrido;
           </div>
           <div class="pantalla" data-pantalla="1" hidden>
             <div class="pt pt--ancha">
-              <div class="pt-cab"><span class="pt-tit">Casaca denim azul</span><span class="chip chip--ok">Al día</span></div>
+              <div class="pt-cab"><span class="pt-tit">{stockDeEjemplo.producto}</span><span class="chip chip--ok">Al día</span></div>
               <div class="pt-tallas">
-                <span></span><span class="t">S</span><span class="t">M</span><span class="t">L</span><span class="t">XL</span>
-                <span class="r">En piso</span><span>3</span><span>5</span><span>4</span><span class="cero">0</span>
-                <span class="r">Almacén</span><span>6</span><span>8</span><span>2</span><span>1</span>
-                <span class="r">Otra sede</span><span>2</span><span>4</span><span>3</span><span>5</span>
+                <span></span>{stockDeEjemplo.tallas.map((t) => <span class="t">{t}</span>)}
+                {stockDeEjemplo.filas.map((f) => (<>
+                  <span class="r">{f.donde}</span>
+                  {f.cantidades.map((c) => <span class:list={[{ cero: c === 0 }]}>{c}</span>)}
+                </>))}
               </div>
               <div class="pt-aviso"><span><b>XL:</b> no hay en piso.</span><span class="pt-aviso-b">Bajar 1 del almacén</span></div>
             </div>
@@ -283,7 +334,7 @@ const [primeraVenta] = pasosDelRecorrido;
             <div class="pt-doble">
               <div class="pt-codigo">
                 <span class="pt-codigo-et">CÓDIGO DE LA SEDE</span>
-                <span class="pt-codigo-n">48 21</span>
+                <span class="pt-codigo-n">{codigoDeEjemplo}</span>
                 <span class="pt-codigo-tx">Cambia en la pantalla de la sede. Sin huellas ni fotos.</span>
               </div>
               <div class="pt-lista">
@@ -313,83 +364,29 @@ const [primeraVenta] = pasosDelRecorrido;
   </div>
 </section>
 
-<!-- 4.7 Recorrido: cómo una venta mueve todo el negocio. Es la idea que une las partes del producto:
-     se registra una vez y llega sola a donde tiene que llegar. Datos inventados. -->
-<section class="recorrido" id="recorrido" aria-labelledby="recorrido-t">
+<!-- 4.7 Herramientas gratis: el camino más liviano. El recorrido «Se registra una vez» y «Para quién
+     es» salieron de la portada el 6-dic-2026: el primero abre /como-funciona/ (Recorrido.astro) y el
+     segundo lo cuentan los problemas del día y la puerta por rubro. -->
+<section class="herr-portada" id="herramientas" aria-labelledby="herr-t" data-tono="hielo">
   <div class="col">
-    <div data-aparece>
-      <p class="rotulo">Cómo una venta mueve todo el negocio</p>
-      <h2 class="titular titular--ancho" id="recorrido-t">Se registra una vez. <span class="az">Llega sola a donde tiene que llegar.</span></h2>
+    <div class="herr-cab" data-aparece>
+      <div>
+        <p class="rotulo">Herramientas gratis</p>
+        <h2 class="titular titular--ancho" id="herr-t">Empiece hoy, <span class="az">sin registrarse.</span></h2>
+      </div>
+      <p class="herr-baj">Se usan aquí mismo, en el navegador. Lo que escribe no sale de su computadora.</p>
     </div>
-    <!-- Efectos de la portada: una venta tras otra vuela del paso 1 a los otros tres (lienzo) y queda escrita
-         en la bitácora. data-ventas: lo que muestra cada paso con cada venta (src/datos/dia-de-ejemplo.ts). -->
-    <div class="llega" data-ventas={JSON.stringify(pasosDelRecorrido)}>
-    <canvas class="llega-lienzo" aria-hidden="true"></canvas>
-    <ol class="recorrido-pasos">
-      <li class="rpaso" data-aparece>
-        <span class="rpaso-n">01</span>
-        <h3 class="rpaso-t">Se vende</h3>
-        <div class="rpaso-dato" aria-hidden="true"><span>{primeraVenta[0][0]}</span><b>{primeraVenta[0][1]}</b></div>
-        <p>La caja cobra con cualquier medio de pago y emite la boleta electrónica en el mismo momento.</p>
-      </li>
-      <li class="rpaso" data-aparece style="--d:.08s">
-        <span class="rpaso-n">02</span>
-        <h3 class="rpaso-t">Baja el stock</h3>
-        <div class="rpaso-dato" aria-hidden="true"><span>{primeraVenta[1][0]}</span><b>{primeraVenta[1][1]}</b></div>
-        <p>Se descuenta de esa talla, ese color y esa sede. Nadie lo anota en un cuaderno.</p>
-      </li>
-      <li class="rpaso" data-aparece style="--d:.16s">
-        <span class="rpaso-n">03</span>
-        <h3 class="rpaso-t">Entra a la caja</h3>
-        <div class="rpaso-dato" aria-hidden="true"><span>{primeraVenta[2][0]}</span><b>{primeraVenta[2][1]}</b></div>
-        <p>Al cierre, la caja sabe cuánto debe haber en efectivo y cuánto en cada medio de pago.</p>
-      </li>
-      <li class="rpaso" data-aparece style="--d:.24s">
-        <span class="rpaso-n">04</span>
-        <h3 class="rpaso-t">Queda en las cuentas</h3>
-        <div class="rpaso-dato" aria-hidden="true"><span>{primeraVenta[3][0]}</span><b>{primeraVenta[3][1]}</b></div>
-        <p>Los estados financieros de cada sede se arman con lo que ya pasó, sin pasar cifras a mano.</p>
-      </li>
-    </ol>
-    </div>
-    <ol class="bitacora" aria-hidden="true" data-hora={horaDelRecorrido}></ol>
-    <p class="maqueta-rot maqueta-rot--claro">Ejemplo con datos inventados.</p>
-    <!-- El detalle (a dónde va cada sol, todo lo que ya funciona y cómo se conecta) vive en
-         /como-funciona/: la portada se queda con lo que convence y lleva al formulario. -->
-    <a class="recorrido-mas" href="/como-funciona/">Vea cómo funciona cada parte <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-
-<!-- 4.8 Para quién es -->
-<section class="para" id="para" aria-labelledby="para-t">
-  <div class="col">
-    <div data-aparece>
-      <p class="rotulo">Para quién es</p>
-      <h2 class="titular titular--ancho" id="para-t">De una a cuarenta personas, <span class="az">con una o varias sedes.</span></h2>
-    </div>
-    <ul class="para-lista">
-      <li data-aparece>
-        <div class="para-vis" aria-hidden="true"><div class="vis-tile"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13v8h14v-8"/></svg><span class="vis-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg></span></div></div>
-        <div class="para-tx">
-          <h3>Una tienda</h3>
-          <p>Venta con boleta y factura, caja que cuadra al cierre y el stock al día sin cuaderno.</p>
-        </div>
-      </li>
-      <li data-aparece style="--d:.08s">
-        <div class="para-vis" aria-hidden="true"><div class="vis-fila"><span class="vis-tile vis-tile--chica"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13v8h14v-8"/></svg></span><span class="vis-linea"></span><span class="vis-tile vis-tile--chica vis-tile--osc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/></svg></span><span class="vis-linea"></span><span class="vis-tile vis-tile--chica"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13v8h14v-8"/></svg></span></div></div>
-        <div class="para-tx">
-          <h3>Varias sedes</h3>
-          <p>Cada sede con su caja y su stock, traslados entre ellas y un resumen de todas en una pantalla.</p>
-        </div>
-      </li>
-      <li data-aparece style="--d:.16s">
-        <div class="para-vis" aria-hidden="true"><div class="vis-tile"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="vis-badge vis-badge--celeste"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span></div></div>
-        <div class="para-tx">
-          <h3>Con personal en planilla</h3>
-          <p>Asistencia con código, tardanzas según su reglamento y la planilla calculada en una tarde.</p>
-        </div>
-      </li>
+    <ul class="tarjetas">
+      {herramientasDePortada.map((h) => (
+        <li class="tarjeta">
+          <p class="tarjeta-cat">{h.categoria}</p>
+          <h3 class="tarjeta-t"><a href={h.href}>{h.nombre}</a></h3>
+          <p class="tarjeta-tx">{h.frase}.</p>
+          <span class="tarjeta-ir" aria-hidden="true">Usar gratis →</span>
+        </li>
+      ))}
     </ul>
+    <a class="recorrido-mas" href={caminos.herramienta.href}>Las {herramientas.length} herramientas gratis <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -425,7 +422,7 @@ const [primeraVenta] = pasosDelRecorrido;
 </section>
 
 <!-- 4.10 Preguntas frecuentes -->
-<section class="preguntas" id="preguntas" aria-labelledby="preguntas-t">
+<section class="preguntas" id="preguntas" aria-labelledby="preguntas-t" data-tono="durazno">
   <div class="col preguntas-in">
     <div class="preguntas-cab">
       <p class="rotulo">Preguntas frecuentes</p>
@@ -503,7 +500,7 @@ const [primeraVenta] = pasosDelRecorrido;
         <label for="c-sitio">No llene este campo</label>
         <input id="c-sitio" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
       </div>
-      <button class="btn form-btn" type="submit">Quiero ser de los primeros</button>
+      <button class="btn form-btn" type="submit">{llamado.texto}</button>
       <p class="form-nota">Le escribiremos por WhatsApp para responderle. No usamos sus datos para nada más. <a href="/privacidad/">Cómo los cuidamos</a>.</p>
       <p class="form-estado" data-estado="contacto" role="status"></p>
       <div class="form-respaldo" data-respaldo="contacto" hidden>

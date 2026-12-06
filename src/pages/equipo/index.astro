@@ -16,6 +16,7 @@ import { conVersion } from '../../layouts/version';
 type Titulo = { titulo: string; tipo: 'articulo' | 'herramienta' | 'pagina' };
 const titulos: Record<string, Titulo> = { '/': { titulo: 'Portada', tipo: 'pagina' } };
 for (const g of pie) for (const e of g.enlaces) {
+  if (!('href' in e)) continue; // lo que está en desarrollo no tiene página
   const ruta = e.href.split('#')[0];
   if (ruta && !titulos[ruta]) titulos[ruta] = { titulo: e.texto, tipo: 'pagina' };
 }
@@ -229,7 +230,7 @@ for (const [ruta, md] of Object.entries(archivos)) {
 <div data-panel="pedidos" class="eq-panel" hidden>
   <section class="tarjeta" aria-labelledby="q-t">
     <h2 id="q-t">Quiénes dejaron sus datos</h2>
-    <p class="nota">Lo que escribieron en el formulario «Quiero ser de los primeros» y qué páginas leyeron antes. Marque «Ya le escribimos» cuando alguien del equipo le responda, y «Se volvió cliente» cuando empiece a usar Coddvisor.</p>
+    <p class="nota">Lo que escribieron en el formulario «Quiero probarlo» y qué páginas leyeron antes. Marque «Ya le escribimos» cuando alguien del equipo le responda, y «Se volvió cliente» cuando empiece a usar Coddvisor.</p>
     <div class="seg seg--chico" role="radiogroup" aria-label="Mostrar">
       <button type="button" role="radio" aria-checked="true" data-filtro-pedidos="periodo">Del periodo</button>
       <button type="button" role="radio" aria-checked="false" data-filtro-pedidos="pendientes">Esperan respuesta <span data-pendientes-cuenta></span></button>

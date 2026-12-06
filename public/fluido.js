@@ -21,6 +21,7 @@
    11. Enlaces a una sección (#para, #contacto...): la sección queda centrada en la pantalla si
        cabe; si es más alta, su título queda justo debajo de la cabecera, sin el espacio vacío
        de arriba. También al llegar desde otra página con la dirección ya puesta.
+   14. El fondo de la página cambia de color al pasar de una sección clara a otra (data-tono).
    Si la persona pidió menos movimiento, solo queda el acabado: nada se mueve. */
 (function () {
   'use strict';
@@ -119,7 +120,7 @@
     dock.innerHTML = '<span class="dock-tx"><b>Estamos empezando.</b> Buscamos los primeros negocios.</span>' +
       (verQue ? '<a class="dock-sec"></a>' : '') + '<a class="dock-btn"></a>';
     var a = dock.querySelector('.dock-btn');
-    a.href = llamado.getAttribute('href'); a.textContent = 'Quiero probarlo';
+    a.href = llamado.getAttribute('href'); a.textContent = llamado.textContent.trim();
     if (verQue) { var b = dock.querySelector('.dock-sec'); b.href = verQue.getAttribute('href'); b.textContent = verQue.textContent; }
     document.body.appendChild(dock);
   }
@@ -332,6 +333,33 @@
   window.addEventListener('resize', pedir);
   alBajar();
 
+  /* ---------- 14. El fondo cambia de color de una sección a otra ----------
+     Las secciones claras dicen su tono (data-tono, piezas.css). Con este programa quedan transparentes
+     y el fondo de la página toma el tono de la sección que está al centro de la pantalla. Las franjas
+     oscuras no tienen tono: mientras pasan, el fondo se queda como estaba. Con menos movimiento
+     cambia sin transición (piezas.css). */
+  var conTono = $$('[data-tono]');
+  var secciones = $$('main section');
+  if (conTono.length && hayObservador) {
+    var tonoDe = function (el) { return window.getComputedStyle(el).getPropertyValue('--tono').trim(); };
+    // Una franja oscura toma el tono de la sección clara que viene después (o, al final, de la
+    // anterior): así, al volver arriba de golpe, el fondo no se queda con el tono del final.
+    var tonos = secciones.map(function (el) { return el.hasAttribute('data-tono') ? tonoDe(el) : ''; });
+    var tonoPara = function (i) {
+      for (var j = i; j < tonos.length; j++) if (tonos[j]) return tonos[j];
+      for (var k = i; k >= 0; k--) if (tonos[k]) return tonos[k];
+      return '';
+    };
+    document.body.style.setProperty('--tono-actual', tonoPara(0));
+    raiz.classList.add('tonos');
+    var alCentro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) document.body.style.setProperty('--tono-actual', tonoPara(secciones.indexOf(e.target)));
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    secciones.forEach(function (el) { alCentro.observe(el); });
+  }
+
   /* ---------- 13. Líneas que se juntan ----------
      El dibujo quieto viene armado desde Hilos.astro; aquí cada hilo se recalcula en cada cuadro.
      Ciclo de 14 s: los hilos salen dispersos (cada uno con su retraso y su velocidad), ondulan
@@ -518,4 +546,5 @@
       pantallas.style.setProperty('--ty', 0);
     });
   }
+
 })();

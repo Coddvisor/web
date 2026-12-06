@@ -1,0 +1,260 @@
+/* Coddvisor, sitio público: las piezas del orden nuevo (6-dic-2026).
+   El teléfono que muestra el producto, los tres caminos, los problemas del día, la puerta por rubro,
+   las herramientas de la portada y el fondo que cambia de color de una sección a otra.
+   Usa los colores de colores.css y los tonos de apoyo de estilos.css: aquí no se escribe ningún color
+   nuevo, solo mezclas de los de la marca. Se carga en todas las páginas, después de estilos.css.
+   Con «menos movimiento» nada se desplaza: el teléfono queda en su primera pantalla. */
+
+:root {
+  /* Los tonos claros entre los que cambia el fondo (data-tono en cada sección). */
+  --tono-fondo:var(--fondo);
+  --tono-hielo:color-mix(in srgb, var(--hielo) 70%, var(--fondo));
+  --tono-durazno:color-mix(in srgb, var(--ambar-claro) 26%, var(--fondo));
+  /* El teléfono: una pantalla cada 4.5 s. */
+  --tel-paso:4.5s;
+}
+
+/* ---------- Títulos grandes y livianos ----------
+   En el sitio, el tamaño marca la jerarquía y el peso queda bajo (el sistema, en cambio, resalta con el
+   peso). La escala gigante es para la franja de rubros, a pantalla completa. */
+.titular--gigante { max-width:20ch; font-size:clamp(44px, 4.4vw + 14px, 88px); line-height:.95; letter-spacing:-.05em; font-weight:350; }
+
+/* ---------- El fondo que cambia de color ----------
+   Sin programa, cada sección clara pinta su propio tono. Con programa (fluido.js pone .tonos), las
+   secciones quedan transparentes y es el fondo de la página el que cambia, de un tono al siguiente,
+   cuando una sección llega al centro de la pantalla. Las franjas oscuras llevan su cobalto. */
+[data-tono="fondo"] { --tono:var(--tono-fondo); }
+[data-tono="hielo"] { --tono:var(--tono-hielo); }
+[data-tono="durazno"] { --tono:var(--tono-durazno); }
+[data-tono] { background:var(--tono); }
+html.tonos [data-tono] { background:transparent; }
+html.tonos body { background-color:var(--tono-actual, var(--fondo)); }
+@media (prefers-reduced-motion: no-preference) {
+  html.tonos body { transition:background-color .6s cubic-bezier(.16,1,.3,1); }
+}
+
+/* ---------- Portada: el camino más liviano, como enlace ---------- */
+.portada-otro { display:inline-flex; align-items:center; gap:6px; margin-top:16px; min-height:44px; color:var(--texto-claro-2); text-decoration:none; font-size:16px; }
+.portada-otro span:first-child { color:var(--fondo); text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--celeste) 60%, transparent); text-underline-offset:4px; }
+.portada-otro:hover span:first-child { text-decoration-color:var(--celeste); }
+
+/* ---------- El teléfono ---------- */
+.tel-caja { --tel-w:248px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+.tel {
+  position:relative; width:var(--tel-w); aspect-ratio:9 / 18.6; padding:9px; border-radius:42px;
+  background:linear-gradient(160deg, var(--cobalto-2), var(--cobalto-profundo) 60%);
+  box-shadow:inset 0 0 0 1px var(--borde-oscuro), 0 0 0 1px color-mix(in srgb, var(--cobalto-profundo) 60%, transparent), var(--sombra-honda);
+}
+.tel-pantalla { position:relative; height:100%; overflow:hidden; border-radius:34px; background:var(--fondo); color:var(--cobalto); }
+.tel-pantalla::before { content:""; position:absolute; left:50%; top:9px; width:74px; height:20px; translate:-50% 0; border-radius:999px; background:var(--cobalto-profundo); z-index:2; }
+.tel-estado { position:absolute; inset:0 0 auto; height:38px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; font:700 11px/1 var(--sans); }
+.tel-estado i { flex:1; }
+.tel-senal { display:inline-flex; align-items:flex-end; gap:2px; height:10px; }
+.tel-senal b { width:3px; border-radius:1px; background:var(--cobalto); }
+.tel-senal b:nth-child(1) { height:4px; } .tel-senal b:nth-child(2) { height:7px; } .tel-senal b:nth-child(3) { height:10px; }
+
+.tel-p { position:absolute; inset:44px 14px 14px; display:flex; flex-direction:column; gap:9px; font-size:12px; line-height:1.35; }
+.tel-cab { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; }
+.tel-cab .chip { font-size:10px; padding:3px 8px; }
+.tel-et { font:700 9.5px/1.3 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--azul-real); }
+.tel-v { margin-top:-4px; font-size:26px; line-height:1; letter-spacing:-.04em; font-weight:500; }
+.tel-tarjeta { padding:12px; border-radius:16px; background:var(--tarjeta); border:1px solid var(--borde); }
+.tel-cifra { font-size:22px; line-height:1.1; letter-spacing:-.03em; font-weight:600; }
+.tel-barra { position:relative; margin-top:8px; height:8px; border-radius:999px; overflow:hidden; background:var(--franja); }
+.tel-barra i { position:absolute; inset:0 0 0 auto; background:var(--linea-clara); }
+.tel-nota { display:flex; justify-content:space-between; gap:6px; margin-top:6px; font:400 9.5px/1.4 var(--mono); color:var(--texto-2); }
+.tel-lista { list-style:none; margin:0; padding:0; display:grid; }
+.tel-lista li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 2px; border-bottom:1px solid var(--borde); }
+.tel-lista li span { display:inline-flex; align-items:center; gap:7px; min-width:0; }
+.tel-lista b { font-weight:600; white-space:nowrap; }
+.tel-lista .hilo { width:3px; height:14px; border-radius:2px; }
+.tel-lista .ok { color:var(--correcto); font-size:11px; }
+.tel-lista .mal { color:var(--error); font-size:11px; }
+.tel-total { border-bottom:0 !important; font-size:14px; }
+.tel-total b { font-size:15px; }
+.tel-medios { display:grid; grid-template-columns:repeat(4, 1fr); gap:5px; }
+.tel-medios span { padding:7px 0; text-align:center; border-radius:10px; border:1px solid var(--borde); font-size:10.5px; }
+.tel-medios .sel { background:var(--cobalto-2); border-color:var(--cobalto-2); color:var(--fondo); font-weight:600; }
+.tel-boton { padding:11px; border-radius:13px; text-align:center; font-weight:700; background:var(--ambar); color:var(--cobalto); box-shadow:inset 0 -3px 0 var(--ambar-tostado); }
+.tel-aviso { display:flex; align-items:center; gap:8px; padding:9px 11px; border-radius:12px; background:var(--correcto-fondo); color:var(--correcto); font-weight:600; font-size:11px; }
+.tel-aviso i { display:grid; place-items:center; width:18px; height:18px; border-radius:50%; background:var(--correcto); color:var(--fondo); flex:none; }
+.tel-tallas { display:grid; grid-template-columns:auto repeat(var(--cols), 1fr); gap:6px 4px; align-items:center; padding:12px 10px; border-radius:16px; background:var(--tarjeta); border:1px solid var(--borde); text-align:center; font:400 12px/1 var(--mono); }
+.tel-tallas .t { font-weight:700; }
+.tel-tallas .r { text-align:left; font:400 10px/1.2 var(--sans); color:var(--texto-2); }
+.tel-tallas .cero { padding:4px 0; border-radius:6px; background:var(--error-fondo); color:var(--error); font-weight:700; }
+.tel-alerta { padding:10px 11px; border-radius:12px; background:var(--aviso-fondo); color:var(--aviso); font-size:11.5px; }
+.tel-codigo { display:grid; gap:4px; justify-items:center; padding:16px 10px 14px; border-radius:16px; background:var(--cobalto); color:var(--fondo); }
+.tel-codigo span { font:700 9.5px/1.3 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--celeste-claro); }
+.tel-codigo b { font:700 34px/1.1 var(--mono); letter-spacing:.08em; color:var(--ambar); }
+.tel-codigo i { width:70%; height:3px; border-radius:2px; background:var(--celeste); transform-origin:left; }
+
+/* Los botones de cada pantalla y la pausa: fuera del dibujo, para el teclado y los lectores. */
+.tel-mando { display:flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:color-mix(in srgb, var(--cobalto-profundo) 55%, transparent); border:1px solid var(--linea-oscura); }
+.tel-marca, .tel-pausa { position:relative; display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 11px; border:0; border-radius:999px; background:transparent; color:var(--texto-claro-2); font:600 12px/1 var(--sans); cursor:pointer; overflow:hidden; }
+.tel-marca i { position:absolute; left:10px; right:10px; bottom:6px; height:2px; border-radius:2px; background:var(--ambar); transform:scaleX(0); transform-origin:left; }
+.tel-marca:hover, .tel-pausa:hover { color:var(--fondo); }
+.tel-pausa { width:36px; padding:0; background:color-mix(in srgb, var(--fondo) 10%, transparent); color:var(--fondo); }
+.tel-seguir-ico { display:none; }
+.tel-caja.pausado .tel-pausa-ico { display:none; }
+.tel-caja.pausado .tel-seguir-ico { display:block; }
+.tel-caja .maqueta-rot { margin:0; }
+
+/* El ciclo: cada pantalla aparece a su turno. Sin movimiento, solo la que está fija. */
+.tel-p { opacity:0; visibility:hidden; }
+.tel-p[data-tel-p="0"], .tel-caja.fija .tel-p.es-fija { opacity:1; visibility:visible; }
+.tel-caja.fija .tel-p:not(.es-fija) { opacity:0; visibility:hidden; }
+.tel-marca.es-fija { color:var(--fondo); background:color-mix(in srgb, var(--fondo) 12%, transparent); }
+.tel-caja:not(.fija) .tel-marca[data-tel-ir="0"] { color:var(--fondo); }
+@media (prefers-reduced-motion: reduce) {
+  .tel-pausa { display:none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tel-caja:not(.fija) .tel-p {
+    visibility:visible;
+    animation:tel-ver calc(var(--tel-paso) * var(--total)) linear infinite both;
+    animation-delay:calc(var(--n) * var(--tel-paso) + var(--desfase, 0s));
+  }
+  .tel-caja:not(.fija) .tel-marca { animation:tel-marca-tx calc(var(--tel-paso) * var(--total)) linear infinite both; animation-delay:calc(var(--n) * var(--tel-paso) + var(--desfase, 0s)); }
+  .tel-caja:not(.fija) .tel-marca i { animation:tel-marca calc(var(--tel-paso) * var(--total)) linear infinite both; animation-delay:inherit; }
+  .tel-caja:not(.fija) .tel-aviso { animation:tel-aviso calc(var(--tel-paso) * var(--total)) linear infinite both; animation-delay:inherit; }
+  .tel-caja:not(.fija) .tel-codigo i { animation:tel-codigo var(--tel-paso) linear infinite; }
+  .tel-caja.pausado .tel-p, .tel-caja.pausado .tel-marca, .tel-caja.pausado .tel-marca i, .tel-caja.pausado .tel-aviso, .tel-caja.pausado .tel-codigo i,
+  .tel-caja.fuera .tel-p, .tel-caja.fuera .tel-marca, .tel-caja.fuera .tel-marca i, .tel-caja.fuera .tel-aviso, .tel-caja.fuera .tel-codigo i { animation-play-state:paused; }
+}
+/* Cada pantalla está a la vista una cuarta parte del ciclo: el teléfono muestra siempre cuatro. */
+@keyframes tel-ver {
+  0% { opacity:0; transform:translateY(10px); }
+  3% { opacity:1; transform:none; }
+  22% { opacity:1; transform:none; }
+  25% { opacity:0; transform:translateY(-6px); }
+  100% { opacity:0; transform:translateY(-6px); }
+}
+@keyframes tel-marca { 0% { transform:scaleX(0); } 24.9% { transform:scaleX(1); } 25%, 100% { transform:scaleX(0); } }
+@keyframes tel-marca-tx { 0%, 24.9% { color:var(--fondo); } 25%, 100% { color:var(--texto-claro-2); } }
+@keyframes tel-aviso { 0%, 8% { opacity:0; transform:translateY(6px); } 10%, 22% { opacity:1; transform:none; } 25%, 100% { opacity:0; } }
+@keyframes tel-codigo { from { transform:scaleX(1); } to { transform:scaleX(0); } }
+
+/* Portada: en computadora el teléfono va sobre el panel, abajo a la izquierda; en celular y tableta
+   lo reemplaza (el panel medía dos pantallas y media de alto). */
+.portada-panel { position:relative; }
+@media (min-width:1025px) {
+  .portada-panel { padding-bottom:72px; }
+  /* El teléfono asoma por la esquina de abajo a la izquierda, sobre la lista de pendientes: así no tapa
+     los nombres de las sedes ni las cifras del panel. */
+  .portada-panel .tel-caja { position:absolute; left:-168px; bottom:-24px; z-index:3; --tel-w:208px; }
+  .portada-panel .tel-caja .maqueta-rot { display:none; }
+  .portada-panel .panel-rot { text-align:right; }
+}
+@media (max-width:1024px) {
+  .portada-panel .panel, .portada-panel .sede-dia, .portada-panel .panel-rot { display:none; }
+}
+
+/* ---------- Lo que le pasa hoy ---------- */
+.problemas { padding:var(--pad-sec) 0; }
+.problemas-lista { list-style:none; margin:clamp(28px, 4vw, 48px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+.problemas-lista--dos { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.problema { display:flex; flex-direction:column; gap:10px; padding:26px 24px 22px; border-radius:22px; background:color-mix(in srgb, var(--tarjeta) 82%, transparent); border:1px solid var(--borde); }
+.problema-dice { font-size:clamp(20px, .8vw + 13px, 25px); line-height:1.2; letter-spacing:-.02em; font-weight:400; color:var(--cobalto); text-wrap:balance; }
+.problema-cambia { color:var(--texto-2); font-size:16px; line-height:1.5; flex:1; }
+.problema-ir { align-self:flex-start; display:inline-flex; gap:6px; min-height:44px; align-items:center; font-weight:600; color:var(--azul-real); text-decoration:none; }
+.problema-ir:hover { text-decoration:underline; text-underline-offset:4px; }
+@media (max-width:980px) { .problemas-lista { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:620px) {
+  .problemas-lista, .problemas-lista--dos { grid-template-columns:minmax(0, 1fr); gap:0; border-top:1px solid var(--borde); }
+  .problema { padding:16px 0 4px; border:0; border-bottom:1px solid var(--borde); border-radius:0; background:transparent; gap:4px; }
+  .problema-dice { font-size:19px; }
+  .problema-cambia { font-size:15px; }
+}
+/* En celular el 76.5 % va solo, sin las líneas que se juntan: piden un ancho que no hay. */
+@media (max-width:620px) { .fluido .dato .hilos, .dato .hilos { display:none; } }
+/* En celular las capas de «Qué hace» son solo un dibujo (no hay mouse que las incline y las pestañas
+   ya están debajo): se quitan para acortar la portada. */
+@media (max-width:620px) { html.fluido .producto .capas { display:none; } }
+
+/* ---------- Por rubro: el color de marca a pantalla completa ---------- */
+.rubros { position:relative; overflow:clip; background:var(--cobalto); color:var(--fondo); padding:clamp(64px, 8vw, 128px) 0; }
+.ancla-vieja { position:absolute; top:0; }
+.brillo--rubro { left:50%; top:-40%; width:1200px; height:900px; translate:-50% 0; background:radial-gradient(closest-side, rgba(44,183,245,.22), rgba(21,84,224,.10) 55%, transparent); }
+.rubros-in { position:relative; }
+.rubros-baj { margin-top:24px; max-width:36em; font-size:clamp(17px, .4vw + 15px, 20px); color:var(--texto-claro-2); }
+.rubros-lista { list-style:none; margin:clamp(40px, 6vw, 72px) 0 0; padding:0; border-top:1px solid var(--linea-oscura); }
+.rubro-fila { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr) auto; align-items:center; gap:8px 32px; padding:clamp(20px, 2.4vw, 32px) 0; border-bottom:1px solid var(--linea-oscura); color:var(--fondo); text-decoration:none; }
+.rubro-nombre { font-size:clamp(28px, 2.4vw + 12px, 48px); line-height:1.05; letter-spacing:-.035em; font-weight:350; }
+.rubro-frase { color:var(--texto-claro-2); font-size:17px; }
+.rubro-ir { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; border:1px solid var(--borde-oscuro); font-size:20px; }
+.rubro-fila--otro .rubro-nombre { color:var(--celeste-claro); }
+.rubro-fila:hover .rubro-nombre { color:var(--celeste); }
+.rubro-fila:hover .rubro-ir { background:var(--ambar); border-color:var(--ambar); color:var(--cobalto); }
+@media (prefers-reduced-motion: no-preference) {
+  .rubro-ir, .rubro-nombre { transition:background-color .2s var(--curva), color .2s var(--curva), border-color .2s var(--curva); }
+}
+@media (max-width:720px) {
+  .rubro-fila { grid-template-columns:minmax(0, 1fr) auto; }
+  .rubro-frase { grid-column:1; font-size:15px; }
+  .rubro-ir { grid-row:1 / span 2; grid-column:2; width:44px; height:44px; }
+}
+
+/* ---------- Herramientas gratis en la portada ---------- */
+.herr-portada { padding:var(--pad-sec) 0; }
+.herr-cab { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 48px; margin-bottom:clamp(28px, 4vw, 44px); }
+.herr-baj { max-width:28em; color:var(--texto-2); }
+@media (max-width:620px) {
+  .herr-portada .tarjetas { gap:10px; }
+  .herr-portada .tarjeta { padding:16px 18px; border-bottom-width:3px; }
+  .herr-portada .tarjeta-cat { display:none; }
+  .herr-portada .tarjeta-t { margin-top:0; font-size:20px; }
+  .herr-portada .tarjeta-ir { margin-top:8px; }
+}
+
+/* ---------- Los tres caminos ---------- */
+.tres-caminos { padding:var(--pad-sec) 0; }
+.tc-lista { list-style:none; margin:clamp(28px, 4vw, 48px) 0 0; padding:0; display:grid; grid-template-columns:repeat(var(--n), minmax(0, 1fr)); gap:16px; }
+.tc-camino {
+  position:relative; height:100%; display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto 1fr; align-items:start; gap:6px 14px;
+  padding:26px 24px; border-radius:24px; background:var(--tarjeta); border:1px solid var(--borde); color:var(--cobalto); text-decoration:none;
+}
+.tc-ico { grid-row:1 / span 3; display:grid; place-items:center; width:48px; height:48px; border-radius:14px; background:var(--hielo); color:var(--azul-real); }
+.tc-n { font:700 11px/1.4 var(--mono); letter-spacing:.08em; color:var(--texto-3); }
+.tc-texto { font-size:clamp(21px, .6vw + 16px, 26px); line-height:1.15; letter-spacing:-.02em; font-weight:500; }
+.tc-frase { color:var(--texto-2); font-size:15.5px; line-height:1.5; }
+.tc-camino:hover { border-color:var(--azul-real); }
+.tc-camino--lleno { background:var(--ambar); border-color:var(--ambar); box-shadow:inset 0 -5px 0 var(--ambar-tostado); }
+.tc-camino--lleno .tc-ico { background:var(--cobalto); color:var(--ambar); }
+.tc-camino--lleno .tc-n, .tc-camino--lleno .tc-frase { color:var(--cobalto); }
+.tc-camino--lleno:hover { border-color:var(--ambar-tostado); }
+@media (prefers-reduced-motion: no-preference) {
+  .tc-camino { transition:transform .15s var(--curva), border-color .15s var(--curva); }
+  .tc-camino:active { transform:translateY(2px); }
+}
+@media (max-width:860px) {
+  .tc-lista { grid-template-columns:minmax(0, 1fr); gap:10px; }
+  .tc-camino { padding:18px; }
+  .tc-ico { width:44px; height:44px; }
+}
+
+/* ---------- La página de un rubro ---------- */
+.rubro-portada { padding:clamp(48px, 6vw, 88px) var(--gutter) clamp(56px, 7vw, 96px); display:grid; grid-template-columns:minmax(0, 7fr) minmax(0, 4fr); gap:48px; align-items:center; }
+.rubro-portada .interior-t { max-width:14ch; }
+@media (max-width:900px) { .rubro-portada { grid-template-columns:minmax(0, 1fr); } }
+.rubro-partes, .rubro-lecturas { padding:var(--pad-sec) 0; }
+.rubro-partes-lista { list-style:none; margin:clamp(28px, 4vw, 48px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+.rubro-partes-lista li { display:flex; flex-direction:column; gap:8px; padding:26px 24px; border-radius:22px; background:var(--tarjeta); border:1px solid var(--borde); }
+.rubro-partes-n { font:700 12px/1.4 var(--mono); color:var(--azul-real); }
+.rubro-partes-lista h3 { font-size:24px; line-height:1.15; letter-spacing:-.02em; font-weight:500; }
+.rubro-partes-lista p { color:var(--texto-2); flex:1; }
+.rubro-partes-lista a { min-height:44px; display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--azul-real); text-decoration:none; }
+@media (max-width:860px) { .rubro-partes-lista { grid-template-columns:minmax(0, 1fr); } }
+
+/* ---------- El pie: lo que está en desarrollo ---------- */
+.pie-des { color:var(--texto-3); }
+.pie .menu-etq { margin-left:4px; background:var(--hielo); border-color:transparent; color:var(--azul-real); }
+
+/* ---------- Etapa, más corta en celular ---------- */
+@media (max-width:620px) {
+  .etapa .pasos { margin-top:28px; gap:22px; }
+  .etapa .etapa-barra { margin-top:28px; }
+}
+
+/* «Se registra una vez»: el lienzo de la venta que vuela se sale 24 px por cada lado de su caja; en
+   celular eso ensanchaba la página y se podía correr de lado. Se recorta solo a lo ancho. */
+.recorrido { overflow-x:clip; }

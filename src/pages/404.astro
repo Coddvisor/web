@@ -8,11 +8,11 @@
 // visita aquí. Despierta de un salto cuando la persona se mueve (gato-vivo.js).
 import Base from '../layouts/Base.astro';
 import GatoError from '../components/GatoError.astro';
-import { productos, llamado } from '../datos/navegacion';
+import { productos, porRubro, llamado } from '../datos/navegacion';
 import { herramientas } from '../datos/herramientas';
 
 const grupos = [
-  { titulo: 'Producto', enlaces: productos.map((e) => ({ texto: e.texto, frase: e.frase, href: e.href })) },
+  { titulo: 'Producto', enlaces: [...porRubro, ...productos].map((e) => ({ texto: e.texto, frase: e.frase, href: e.href })) },
   {
     titulo: 'Herramientas gratis',
     enlaces: [

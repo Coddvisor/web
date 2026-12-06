@@ -788,7 +788,7 @@
     var filas = soloPendientes ? (pend.lista || []) : d.pedidos.lista;
     if (!filas.length) {
       lista.appendChild(el('li', 'vacio', soloPendientes ? '✓ Nadie espera respuesta. A todos los que dejaron sus datos ya les escribimos.'
-        : 'Nadie dejó sus datos en este periodo. Cuando alguien llene «Quiero ser de los primeros», aparece aquí.'));
+        : 'Nadie dejó sus datos en este periodo. Cuando alguien llene «Quiero probarlo», aparece aquí.'));
       return;
     }
     filas.forEach(function (p) {

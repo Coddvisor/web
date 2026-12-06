@@ -228,16 +228,14 @@
 .efectos .producto { background:color-mix(in srgb, var(--tarjeta) 62%, transparent); }
 .efectos .preguntas { background:color-mix(in srgb, var(--superficie) 72%, transparent); }
 @property --foco { syntax:'<percentage>'; inherits:false; initial-value:0%; }
-.efectos .beneficio, .efectos .rpaso {
+.efectos .rpaso {
   --tono:var(--azul-real);
   background-image:radial-gradient(320px circle at var(--sx, 50%) var(--sy, 0%), color-mix(in srgb, var(--tono) var(--foco), transparent), transparent 70%);
   transition:translate .6s var(--suave), box-shadow .6s var(--suave), border-color .4s var(--suave), --foco .5s var(--suave);
 }
 .efectos .rpaso { --tono:var(--c); }
-.efectos .beneficio:has(.beneficio-t--ambar) { --tono:var(--ambar); }
-.efectos .beneficio:has(.beneficio-t--verde) { --tono:var(--correcto); }
 @media (hover:hover) {
-  .efectos .beneficio:hover, .efectos .rpaso:hover { --foco:13%; border-color:color-mix(in srgb, var(--tono) 50%, var(--borde)); }
+  .efectos .rpaso:hover { --foco:13%; border-color:color-mix(in srgb, var(--tono) 50%, var(--borde)); }
 }
 
 /* ---------- Movimiento ---------- */
