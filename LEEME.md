@@ -112,7 +112,7 @@ arriba y en el menú: así caben el logotipo y el menú sin acortar su nombre.
 
 ## La portada y los tres caminos (6-dic-2026)
 
-En celular, la portada pasó de unas dieciséis pantallas de alto a menos de catorce. Quien llega
+En celular, la portada pasó de unas dieciséis pantallas de alto a unas catorce. Quien llega
 tiene tres caminos, de menor a mayor compromiso, y los tres se llaman igual en todo el sitio (`src/datos/caminos.ts`):
 
 1. **Use una herramienta gratis** (`/herramientas/`): sin registrarse.
@@ -128,7 +128,7 @@ El orden de la portada:
    cambia. Cada una lleva a la parte del producto que la resuelve. Reemplazan a los tres beneficios.
 4. **¿Vende ropa o calzado?:** la entrada por rubro, en franja oscura. Una fila por rubro de
    `src/datos/rubros.ts` y una última, «Otro rubro», que lleva a Contacto.
-5. **Qué hace:** las tres partes, con sus pestañas. En celular, sin el sistema en capas.
+5. **Qué hace:** el sistema en capas y las tres partes, con sus pestañas, también en celular.
 6. **Herramientas gratis:** las tres primeras de `src/datos/herramientas.ts` y el enlace a todas.
 7. **Etapa, preguntas y contacto**, como antes.
 
