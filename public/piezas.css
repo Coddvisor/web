@@ -167,9 +167,6 @@ html.tonos body { background-color:var(--tono-actual, var(--fondo)); }
 }
 /* En celular el 76.5 % va solo, sin las líneas que se juntan: piden un ancho que no hay. */
 @media (max-width:620px) { .fluido .dato .hilos, .dato .hilos { display:none; } }
-/* En celular las capas de «Qué hace» son solo un dibujo (no hay mouse que las incline y las pestañas
-   ya están debajo): se quitan para acortar la portada. */
-@media (max-width:620px) { html.fluido .producto .capas { display:none; } }
 
 /* ---------- Por rubro: el color de marca a pantalla completa ---------- */
 .rubros { position:relative; overflow:clip; background:var(--cobalto); color:var(--fondo); padding:clamp(64px, 8vw, 128px) 0; }
