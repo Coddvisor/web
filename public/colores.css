@@ -1,6 +1,8 @@
 /* Coddvisor: colores de marca
-   Fuente única: el sitio, el sistema y la guía de marca leen los colores de aquí.
-   Si un color cambia, se cambia en este archivo y en ningún otro lugar.
+   Fuente de los colores: la guía de marca y sistema/ los leen de aquí.
+   paquetes/tokens repite cada valor y una prueba exige que coincidan; el sitio,
+   en su propio repositorio, lleva su copia. Un cambio entra aquí y en
+   paquetes/tokens en la misma solicitud.
    El contraste de cada pareja texto/fondo está medido en la guía de marca. */
 
 :root {
@@ -16,16 +18,19 @@
   --hielo: #E3F5FE;          /* fondo de etiquetas y del botón secundario */
   --celeste-claro: #BFE8FC;  /* solo en la franja de marca; no lleva texto encima */
   --ambar-claro: #FFD3A1;    /* solo en la franja de marca; no lleva texto encima */
+  --ambar-hondo: #E87A12;    /* el botón principal presionado, con «reducir movimiento» */
 
   /* Neutros */
   --tinta: #0B1841;
   --texto-2: #3A476B;
   --texto-3: #5B6785;
   --borde-fuerte: #A7B0C6;
+  --borde-control: #798096;  /* el borde que dice dónde está un control: 3 a 1 o más (WCAG 2.2) */
   --borde: #D9DFEC;
   --superficie: #EEF1F7;
   --fondo: #F7F9FC;
   --tarjeta: #FFFFFF;
+  --blanco: #FFFFFF;         /* blanco fijo: no cambia en el modo oscuro */
 
   /* Estados: nunca dependen solo del color; siempre llevan ícono y texto */
   --correcto: #0B6B41;  --correcto-fondo: #DDF3E8;
@@ -36,8 +41,12 @@
   --enlace: var(--azul-real);
   --resalte: var(--azul-real);
   --boton: var(--ambar);            --boton-texto: var(--cobalto);
+  --boton-presionado: var(--ambar-hondo);
   --boton-2: var(--hielo);          --boton-2-texto: var(--azul-real);
-  --grafico: var(--celeste-oscuro); --grafico-hoy: var(--ambar);
+  --grafico: var(--celeste-oscuro); --grafico-hoy: var(--ambar-tostado);
+  /* El código QR: oscuro sobre claro también en el modo oscuro, porque las apps
+     de códigos leen mal un QR al revés. Por eso estos dos no cambian abajo. */
+  --qr: var(--cobalto);             --qr-fondo: var(--blanco);
   color-scheme: light;
 }
 
@@ -48,24 +57,24 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
     --tinta: #EEF2FF; --texto-2: #A9B4D6; --texto-3: #8794BC;
-    --borde-fuerte: #2C3C80; --borde: #1C2A66; --superficie: #060B22; --fondo: #080F2E; --tarjeta: #0B1841;
+    --borde-fuerte: #2C3C80; --borde-control: #8890AA; --borde: #1C2A66; --superficie: #060B22; --fondo: #080F2E; --tarjeta: #0B1841;
     --hielo: #14245E; --boton-2: var(--hielo);
     --correcto: #6FD3A5; --correcto-fondo: #0E2A22;
     --aviso: #FFE08A;    --aviso-fondo: #2A2410;
     --error: #FF9CAE;    --error-fondo: #3A1220;
     --enlace: var(--celeste); --resalte: var(--celeste);
-    --boton-2-texto: var(--celeste); --grafico: var(--celeste);
+    --boton-2-texto: var(--celeste); --grafico: var(--celeste); --grafico-hoy: var(--ambar);
     color-scheme: dark;
   }
 }
 [data-tema="oscuro"] {
   --tinta: #EEF2FF; --texto-2: #A9B4D6; --texto-3: #8794BC;
-  --borde-fuerte: #2C3C80; --borde: #1C2A66; --superficie: #060B22; --fondo: #080F2E; --tarjeta: #0B1841;
+  --borde-fuerte: #2C3C80; --borde-control: #8890AA; --borde: #1C2A66; --superficie: #060B22; --fondo: #080F2E; --tarjeta: #0B1841;
   --hielo: #14245E; --boton-2: var(--hielo);
   --correcto: #6FD3A5; --correcto-fondo: #0E2A22;
   --aviso: #FFE08A;    --aviso-fondo: #2A2410;
   --error: #FF9CAE;    --error-fondo: #3A1220;
   --enlace: var(--celeste); --resalte: var(--celeste);
-  --boton-2-texto: var(--celeste); --grafico: var(--celeste);
+  --boton-2-texto: var(--celeste); --grafico: var(--celeste); --grafico-hoy: var(--ambar);
   color-scheme: dark;
 }
