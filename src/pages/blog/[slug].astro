@@ -24,6 +24,7 @@ import { llamado } from '../../datos/navegacion';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { ubicar } from '../../datos/temas';
 import { conVersion } from '../../layouts/version';
+import { yaVencio } from '../../datos/vence';
 
 const nombreDe = (ruta: string) => ruta.split('/').pop()!.replace(/\.md$/, '');
 
@@ -45,8 +46,7 @@ const Contenido = md.Content;
 // El índice: los h2 del artículo, con el id que les pone el markdown.
 const indice: { slug: string; text: string }[] = md.getHeadings().filter((h: { depth: number }) => h.depth === 2);
 // Si el sitio se vuelve a publicar después del vencimiento, el aviso ya sale visible desde el servidor.
-const hoy = new Date().toISOString().slice(0, 10);
-const vencidoYa = a.vence && hoy > a.vence;
+const vencidoYa = yaVencio(a.vence);
 
 // «Siga leyendo»: tres lecturas, primero las del mismo tema y lo más nuevo primero.
 type Lectura = { titulo: string; categoria: string; publicada: string; lectura: number; href: string };

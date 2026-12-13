@@ -18,6 +18,7 @@ import TarjetaLectura from '../../components/TarjetaLectura.astro';
 import { herramientas } from '../../datos/herramientas';
 import { temas, minimoPublicados, ubicar } from '../../datos/temas';
 import { llamado } from '../../datos/navegacion';
+import { yaVencio } from '../../datos/vence';
 
 type Item = {
   titulo: string; resumen: string; categoria: string; subtema: string;
@@ -64,7 +65,6 @@ const secciones = [
 // Los fondos alternan: la portada es gris azulado, la primera sección blanca, y así.
 const fondo = (i: number) => (i % 2 === 0 ? 'seccion' : 'seccion seccion--alterna');
 
-const hoy = new Date().toISOString().slice(0, 10);
 ---
 <Base
   titulo="Blog: guías prácticas para llevar su negocio | Coddvisor"
@@ -92,7 +92,7 @@ const hoy = new Date().toISOString().slice(0, 10);
       </div>
       <ul class="lecturas">
         {s.items.map((x) => (
-          <TarjetaLectura href={x.href} titulo={x.titulo} tema={x.categoria} etiqueta={s.etiqueta(x)} publicada={x.publicada} lectura={x.lectura} vence={x.vence} vencida={!!x.vence && hoy > x.vence} />
+          <TarjetaLectura href={x.href} titulo={x.titulo} tema={x.categoria} etiqueta={s.etiqueta(x)} publicada={x.publicada} lectura={x.lectura} vence={x.vence} vencida={yaVencio(x.vence)} />
         ))}
       </ul>
     </div>
