@@ -23,7 +23,8 @@ const diaDe = (año, mes, dia) => DIAS[new Date(Date.UTC(año, mes, dia)).getUTC
 
 /**
  * Cada «<día de la semana> <número>» del texto, con el mes (y el año, si lo dice) que lo sigue en
- * la misma frase. Así se leen también «jueves 25 y viernes 26 de marzo».
+ * la misma frase. Así se leen también «jueves 25 y viernes 26 de marzo». Lee además la forma
+ * invertida, «el 15 de julio es jueves».
  */
 export function fechasConDia(t, añoPorOmision) {
   const halladas = [];
@@ -39,6 +40,16 @@ export function fechasConDia(t, añoPorOmision) {
       año: mes && mes[2] ? Number(mes[2]) : añoPorOmision,
     });
   }
+  const invertida = new RegExp(`\\bel (\\d{1,2}) de (${MESES.join('|')}) es (${DIAS.join('|')})\\b`, 'giu');
+  for (const m of t.matchAll(invertida)) {
+    halladas.push({
+      escrito: `${m[3]} ${m[1]} de ${m[2]}`,
+      dia: m[3].toLowerCase(),
+      numero: Number(m[1]),
+      mes: MESES.indexOf(m[2].toLowerCase()),
+      año: añoPorOmision,
+    });
+  }
   return halladas;
 }
 
@@ -51,6 +62,9 @@ test('ejemplo: así se revisa una fecha con su día', () => {
   assert.deepEqual(malas('El lunes 9 de mayo.'), ['lunes 9 de mayo: cae domingo']);
   assert.deepEqual(malas('El martes 15 de diciembre de 2026.'), []);
   assert.deepEqual(malas('Pague el lunes 15.'), ['lunes 15 (sin mes): no se sabe de qué mes es']);
+  // La forma invertida, como la escriben las preguntas frecuentes.
+  assert.deepEqual(malas('El 15 de julio es jueves.'), []);
+  assert.deepEqual(malas('El 15 de julio es lunes.'), ['lunes 15 de julio: cae jueves']);
 });
 
 test('el artículo escribe fechas con su día de la semana', () => {
