@@ -1,7 +1,7 @@
 // Cuándo termina un tema con fecha de fin (src/datos/vence.ts): una sola regla para el aviso del
 // artículo, la tarjeta del blog y el mapa del sitio.
 
-import { test } from 'node:test';
+import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { yaVencio, hoyISO, ultimoCambio } from '../src/datos/vence.ts';
 
@@ -9,6 +9,24 @@ test('un tema termina el día siguiente a su fecha de fin', () => {
   assert.equal(yaVencio('2026-12-31', '2026-12-30'), false);
   assert.equal(yaVencio('2026-12-31', '2026-12-31'), false, 'el último día todavía vale');
   assert.equal(yaVencio('2026-12-31', '2027-01-01'), true);
+});
+
+test('hoy es el día de Lima, no el de la hora universal: la noche del último día todavía vale', () => {
+  // 00:30 del 16-dic-2026 en hora universal son las 19:30 del 15-dic en Lima. Un sitio armado a esa hora
+  // no puede decir que el plazo del 15 ya venció: vence.js, en el navegador, usa el día de quien visita.
+  mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-16T00:30:00Z') });
+  try {
+    assert.equal(hoyISO(), '2026-12-15');
+    assert.equal(yaVencio('2026-12-15'), false);
+  } finally {
+    mock.timers.reset();
+  }
+  mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-16T05:30:00Z') });
+  try {
+    assert.equal(yaVencio('2026-12-15'), true, 'a las 00:30 del 16 en Lima, ya venció');
+  } finally {
+    mock.timers.reset();
+  }
 });
 
 test('sin fecha de fin, nunca termina', () => {
