@@ -16,10 +16,15 @@ interface Props {
   descripcion: string;
   /** true: los buscadores no la guardan (por ejemplo, /pregunta/, que es de cada persona). */
   sinIndice?: boolean;
-  /** true solo en la página de error: el contador no la suma como visita, anota la dirección que no existe. */
+  /** true solo en la página de error: el contador no la suma como visita, anota la dirección que no existe.
+   *  Además los buscadores no la guardan y no lleva dirección oficial (canonical): Cloudflare la muestra
+   *  en cualquier dirección que no existe, y ninguna de esas direcciones es «la» de esta página. */
   noEncontrada?: boolean;
 }
 const { titulo, descripcion, sinIndice = false, noEncontrada = false } = Astro.props;
+// Una página que no se guarda en los buscadores tampoco va en el mapa del sitio: src/pages/sitemap.xml.ts
+// lee estas mismas dos propiedades en cada página.
+const fueraDeBuscadores = sinIndice || noEncontrada;
 // Dirección completa de esta página: Google y las redes no entienden direcciones relativas.
 const url = new URL(Astro.url.pathname, Astro.site).href;
 // El contador solo suma en la dirección oficial (no en la computadora de quien programa ni en las
@@ -36,9 +41,9 @@ const hostOficial = new URL(Astro.site!).host;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title>
-{sinIndice && <meta name="robots" content="noindex, nofollow">}
+{fueraDeBuscadores && <meta name="robots" content="noindex, nofollow">}
 <meta name="description" content={descripcion}>
-<link rel="canonical" href={url}>
+{!noEncontrada && <link rel="canonical" href={url}>}
 <!-- El color de la barra del navegador en el celular: el blanco de la cabecera (--tarjeta en colores.css). -->
 <meta name="theme-color" content="#FFFFFF">
 <!-- Íconos: el gato va en cobalto si el sistema está en modo claro y en ámbar si está en
@@ -54,7 +59,7 @@ const hostOficial = new URL(Astro.site!).host;
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <meta property="og:site_name" content="Coddvisor">
-<meta property="og:url" content={url}>
+{!noEncontrada && <meta property="og:url" content={url}>}
 <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, Facebook, X). Es la imagen de la marca
      marca/logo/redes/coddvisor-vista-previa-enlace.png de Coddvisor/coddvisor: logotipo completo sobre cobalto, 1200 × 630.
      La dirección va completa porque las redes no entienden direcciones relativas. Las redes guardan

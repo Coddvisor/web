@@ -60,8 +60,6 @@ fuentes:
   - norma: "Microsoft, ayuda de Excel: agrupar datos en una tabla dinámica; en un campo de números, «Por» fija el tamaño de cada grupo"
     enlace: "https://support.microsoft.com/es-es/excel/get-started/group-or-ungroup-data-in-a-pivottable"
 ---
-# Lo que sus ventas le dicen de su cliente
-
 Sus ventas le dicen qué talla y color busca su cliente, cuánto gasta cuando entra y qué días y a qué horas llega; una hoja junto a la caja le dice qué vino a buscar y no encontró. Son cuatro cosas que puede sacar de su cuaderno o de un Excel, sin ningún sistema. Con ellas compra lo que su cliente sí usa y lo atiende mejor cuando más lo necesita.
 
 ## Antes de empezar: anote cada venta con su número de compra

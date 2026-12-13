@@ -4,3 +4,6 @@ Allow: /
 Disallow: /equipo/
 # La página de cada pregunta es de quien la hizo: no va en los buscadores.
 Disallow: /pregunta/
+
+# El mapa del sitio: la lista de páginas para los buscadores (src/pages/sitemap.xml.ts).
+Sitemap: https://www.coddvisor.com/sitemap.xml

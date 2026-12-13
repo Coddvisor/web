@@ -22,8 +22,6 @@ fuentes:
   - norma: "MEF, nota del 6 de febrero de 2026: antes del reglamento solo quien cobraba en una cuenta de ahorro podía usar su sueldo con billeteras como Yape o Plin; ahora también se puede pagar en cuentas de dinero electrónico"
     enlace: "https://www.gob.pe/institucion/mef/noticias/1348553-mef-ejecutivo-aprueba-reglamento-que-permitira-a-mas-de-4-5-millones-de-trabajadores-recibir-sus-haberes-a-traves-de-billeteras-digitales"
 ---
-# ¿Puede pagar sueldos por Yape o Plin? Lo que exige la ley
-
 Sí, si la persona de su equipo está de acuerdo. Desde 2025 la ley permite pagar los sueldos a una billetera digital, y desde febrero de 2026 su reglamento fija cómo hacerlo. Lo más importante: **usted puede ofrecerle cobrar por Yape o Plin, pero no imponérselo; dónde cobra lo elige ella.**
 
 Detrás de Yape o Plin hay una cuenta en una entidad financiera. Por eso, pagar por billetera es pagar a través de una entidad, y ahí rige la regla de que la entidad la elige la persona, no el negocio.

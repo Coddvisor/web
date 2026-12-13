@@ -12,7 +12,8 @@
 //
 // PENDIENTE: todavía no está en src/datos/herramientas.ts ni en el menú. Entra cuando un administrador
 // del repositorio la revise y su guía esté escrita («Inventario de una tienda de ropa, por talla y color»). Mientras
-// tanto la página pide a los buscadores que no la muestren (noindex).
+// tanto la página pide a los buscadores que no la muestren (sinIndice, del molde Base) y no va en el
+// mapa del sitio.
 import Base from '../../layouts/Base.astro';
 import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
 import CierreFuerte from '../../components/CierreFuerte.astro';
@@ -26,10 +27,10 @@ const listas = [
 ];
 ---
 <Base
+  sinIndice
   titulo="Inventario de ropa por talla y color: plantilla gratis | Coddvisor"
   descripcion="Cuente el inventario de su tienda por talla y color y vea al instante qué falta y qué sobra, en unidades y en soles. Gratis, sin registrarse y con descarga para Excel.">
 <link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
-<meta slot="cabeza" name="robots" content="noindex">
 
 <EncabezadoInterior rotulo="Herramienta gratis" titulo="Cuente su inventario por talla y color." id="inv-t">
   <p class="bajada">Arme cada modelo con sus colores y tallas, cuente prenda por prenda y vea qué falta y qué sobra en cada talla. Una hoja por sede, para imprimir o abrir en Excel.</p>

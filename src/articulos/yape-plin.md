@@ -84,8 +84,6 @@ fuentes:
   - norma: "Indecopi, nota en El Peruano del 14 de octubre de 2026: los comercios deben aceptar billetes y monedas de curso legal, salvo causa justificada (Ley Orgánica del BCRP, art. 43)"
     enlace: "https://elperuano.pe/noticia/306831-indecopi-advierte-comercios-deben-aceptar-billetes-y-monedas-de-curso-legal-salvo-causa-justificada"
 ---
-# ¿SUNAT ve sus cobros por Yape y Plin? Lo que debe saber
-
 SUNAT no recibe la lista de sus yapeos ni de sus plineos: en el reporte mensual que le envían los bancos y las demás entidades financieras, la ley prohíbe detallar los movimientos de una cuenta. Pero eso no cambia lo principal: **toda venta lleva su comprobante, boleta o factura, se cobre en efectivo, con tarjeta o por celular.**
 
 Esta guía explica qué información llega de verdad a SUNAT y por qué conviene separar el dinero del negocio del suyo. También muestra cómo cuadrar cada día lo que cobró por celular y cómo evitar los pagos falsos.

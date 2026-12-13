@@ -406,6 +406,8 @@ import Base from '../layouts/Base.astro';
 ```
 
 3. Si debe ir en el menú o en el pie, agrégala en `src/datos/navegacion.ts`.
+4. Entra sola al mapa del sitio. Si todavía no debe aparecer en Google, ponle `sinIndice` en el molde
+   (`<Base sinIndice …>`): así queda fuera de los buscadores y del mapa a la vez.
 
 ## La versión de Astro va fija
 
@@ -456,8 +458,8 @@ Para revisar exactamente lo que se va a publicar:
 npm run build && npm run preview
 ```
 
-Antes de dar un cambio por terminado (corre las pruebas del contador, del panel y del formulario,
-y arma el sitio):
+Antes de dar un cambio por terminado (arma el sitio y después corre las pruebas: algunas, como la
+del mapa del sitio, leen las páginas armadas):
 
 ```bash
 npm run verificar
@@ -1214,6 +1216,25 @@ es un dibujo, no una sección: la página no lleva bloque fuerte.
 Debajo, sobre el gris azulado, los caminos en tres grupos (Producto, Herramientas gratis y
 Coddvisor), que salen de `navegacion.ts` y `herramientas.ts`. Al final, «Quiero probarlo»: el único
 botón lleno.
+
+Los buscadores no la guardan y no lleva dirección oficial (canonical): Cloudflare la muestra en
+cualquier dirección que no existe, y ninguna es «la» suya. Lo hace el molde con `noEncontrada`.
+
+## El mapa del sitio
+
+`/sitemap.xml` es la lista de páginas que leen Google y los demás buscadores. Se arma al publicar
+(`src/pages/sitemap.xml.ts`) con las mismas fuentes que arman las páginas, así que nadie la escribe
+a mano: cada página de `src/pages` que usa el molde Base, cada artículo de `src/articulos` y cada
+rubro de `src/datos/rubros.ts`. `robots.txt` les dice a los buscadores dónde está.
+
+Deja fuera lo que no se guarda en los buscadores: toda página con `sinIndice` o `noEncontrada` en el
+molde (hoy `/pregunta/`, la página de error y el inventario por talla y color, que todavía no se
+muestra) y el panel `/equipo/`, que usa su propio molde. Cada dirección va completa y con barra
+final, igual que su canonical. La fecha de cada página es la más nueva entre la publicada y la
+verificada; una página sin fecha va sin ella.
+
+`pruebas/mapa-del-sitio.test.mjs` compara el mapa con las páginas armadas: que no falte ninguna que
+se deja guardar, que no entre ninguna con «noindex» y que cada dirección sea su canonical.
 
 ## El logotipo
 
