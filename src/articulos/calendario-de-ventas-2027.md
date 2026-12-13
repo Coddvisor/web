@@ -53,7 +53,7 @@ Rosa tiene una tienda de ropa y regalos en Huancayo. El año pasado se dio cuent
 | Mayo | Primeros 15 días | Pago de la CTS de su equipo: sale plata de su caja | Separe la plata desde enero, un poco cada mes |
 | Junio | domingo 20 de junio | Día del Padre: ropa, calzado, herramientas, regalos | Desde inicios de mayo |
 | Julio | Hasta el jueves 15 de julio | Gratificación de julio: usted la paga, y sus clientes reciben la suya | Separe la plata desde enero. Tenga stock antes del 15 |
-| Julio | viernes 23 de julio, miércoles 28 de julio y jueves 29 de julio | Fiestas Patrias: tres feriados en la misma semana. Más compras de ropa, comida y viajes | Desde inicios de junio |
+| Julio | viernes 23 de julio, miércoles 28 de julio y jueves 29 de julio | Fiestas Patrias (miércoles 28 y jueves 29 de julio) y, la semana anterior, el feriado del viernes 23 de julio (día del Capitán FAP Quiñones): tres feriados en dos semanas. Más compras de ropa, comida y viajes | Desde inicios de junio |
 | Octubre | domingo 31 de octubre | Halloween y Día de la Canción Criolla: disfraces, golosinas, reuniones | Desde fines de septiembre |
 | Noviembre | Primeros 15 días | Pago de la CTS de su equipo | Separe la plata desde mayo |
 | Varias veces al año | Las fechas cambian | Campañas de ventas por internet: muchas tiendas bajan precios a la vez | Decida antes si participa y con qué productos |
