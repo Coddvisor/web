@@ -8,6 +8,8 @@ verificada: "2026-11-28"
 publicada: "2026-11-28"
 cierre: "En Coddvisor, las ventas y los gastos de cada sede quedan registrados el mismo día. El resultado del mes se arma con lo que ya pasó, sin pasar cifras a mano."
 enlaces:
+  - texto: "Cuánto ganó este mes, gratis"
+    href: "/herramientas/cuanto-gano-este-mes/"
   - texto: "Cierre de caja gratis"
     href: "/herramientas/cierre-de-caja/"
 fuentes:
@@ -160,6 +162,8 @@ Sume cada columna de su cuaderno. Hágalo por semana y después junte las semana
 **3. Los gastos** son la suma de la columna «Pagué gastos», más la parte de este mes de sus pagos de varios meses. Revise la lista de abajo, por si se le olvidó algo.
 
 **4. La ganancia** es lo que vendió, menos lo que le costó lo vendido, menos los gastos. Si el negocio tiene otros ingresos, como lo que le paga el banco por ser agente o un fiado perdido que le pagaron, súmelos.
+
+Con los totales de su cuaderno, la herramienta gratis [¿Cuánto ganó de verdad este mes?](/herramientas/cuanto-gano-este-mes/) hace estos cuatro pasos por usted. Además le dice en qué se fue la plata y si se llevaron a la casa más de lo que ganó.
 
 ## Los gastos que se olvidan
 

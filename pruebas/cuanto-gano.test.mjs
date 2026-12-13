@@ -248,11 +248,13 @@ test('todo lo que el programa busca existe en la página', () => {
 
 /* ---------- En el sitio ---------- */
 
-test('está en la lista de herramientas, en su tema, y lleva a la guía «¿Cuánto gana?»', () => {
+test('está en la lista de herramientas, en su tema, y enlazada con la guía «¿Cuánto gana?» en los dos sentidos', () => {
   const h = herramientas.find((x) => x.href === '/herramientas/cuanto-gano-este-mes/');
   assert.ok(h, 'falta en src/datos/herramientas.ts');
   assert.equal(h.categoria, 'Finanzas del negocio');
   assert.ok(temas.find((t) => t.nombre === h.categoria).subtemas.includes(h.subtema));
   assert.equal(h.verificada, undefined, 'no es una fórmula de ley');
+  assert.match(ARTICULO, /\]\(\/herramientas\/cuanto-gano-este-mes\/\)/, 'la guía lleva a la herramienta en su texto');
+  assert.match(ARTICULO, /href: "\/herramientas\/cuanto-gano-este-mes\/"/, 'y en sus enlaces');
   assert.match(PAGINA_(), /href="\/blog\/cuanto-gana\/"/, 'la herramienta lleva a la guía');
 });
