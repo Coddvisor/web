@@ -50,7 +50,7 @@ Rosa tiene una tienda de ropa y regalos en Huancayo. El año pasado se dio cuent
 | Marzo | jueves 25 de marzo y viernes 26 de marzo | Semana Santa: dos feriados seguidos. Más venta de comida y viajes; menos movimiento en algunas tiendas de barrio | Decida en febrero si abre esos días y quién trabaja |
 | Abril | domingo 11 de abril | Día del Niño Peruano: juguetes, ropa de niños, golosinas | Desde inicios de marzo |
 | Mayo | domingo 9 de mayo | Día de la Madre: la fecha más fuerte del primer semestre para ropa, calzado y regalos | Pida mercadería en marzo. Si necesita ayuda en la tienda, búsquela en abril |
-| Mayo | Primeros 15 días | Pago de la CTS de su equipo: sale plata de su caja | Separe la plata desde enero, un poco cada mes |
+| Mayo | Primeros 15 días | Pago de la CTS de su equipo: sale plata de su caja | Separe la plata desde noviembre, un poco cada mes |
 | Junio | domingo 20 de junio | Día del Padre: ropa, calzado, herramientas, regalos | Desde inicios de mayo |
 | Julio | Hasta el jueves 15 de julio | Gratificación de julio: usted la paga, y sus clientes reciben la suya | Separe la plata desde enero. Tenga stock antes del 15 |
 | Julio | viernes 23 de julio, miércoles 28 de julio y jueves 29 de julio | Fiestas Patrias (miércoles 28 y jueves 29 de julio) y, la semana anterior, el feriado del viernes 23 de julio (día del Capitán FAP Quiñones): tres feriados en dos semanas. Más compras de ropa, comida y viajes | Desde inicios de junio |
