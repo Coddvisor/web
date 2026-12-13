@@ -448,16 +448,21 @@ test('los artículos del blog que escriben el reparto del 18 % dicen el de la cu
   let leidos = 0;
   for (const archivo of readdirSync(carpeta).filter((a) => a.endsWith('.md'))) {
     const texto = readFileSync(new URL(archivo, carpeta), 'utf8');
-    for (const m of texto.matchAll(/(\d{4})[^.\n]{0,60}?(\d+(?:\.\d+)?) % (?:de IGV )?(?:más|y|\+) (\d+(?:\.\d+)?) %/g)) {
-      const [igv, ipm] = [tasa(m[2]), tasa(m[3])];
+    // Primero cada reparto que sume 18 %, esté donde esté; después, su año: el último que se escribe
+    // antes de la cifra en la misma línea, sin otra cifra pegada (para no leer «2387» en «32387»).
+    for (const m of texto.matchAll(/(?<![\d.])(\d+(?:\.\d+)?) % (?:de IGV )?(?:más|y|\+) (\d+(?:\.\d+)?) %/g)) {
+      const [igv, ipm] = [tasa(m[1]), tasa(m[2])];
       if (igv + ipm !== 1800) continue;
       leidos++;
-      const t = I.tasas(Number(m[1]));
-      assert.ok(t.conocido, `${archivo}: «${m[0]}» nombra un año que no está en la tabla`);
-      assert.deepEqual({ igv, ipm }, plano(t.general), `${archivo}: «${m[0]}» no es el reparto de ${m[1]}`);
+      const antes = texto.slice(texto.lastIndexOf('\n', m.index) + 1, m.index);
+      const anio = [...antes.matchAll(/(?<!\d)\d{4}(?!\d)/g)].at(-1)?.[0];
+      assert.ok(anio, `${archivo}: «${m[0]}» no dice de qué año es el reparto`);
+      const t = I.tasas(Number(anio));
+      assert.ok(t.conocido, `${archivo}: «${m[0]}» nombra un año que no está en la tabla (${anio})`);
+      assert.deepEqual({ igv, ipm }, plano(t.general), `${archivo}: «${m[0]}» no es el reparto de ${anio}`);
     }
   }
-  assert.ok(leidos >= 3, `leyó ${leidos} repartos: ventas-cliente.md (2026 y 2027) y declarar-en-cero.md`);
+  assert.ok(leidos >= 5, `leyó ${leidos} repartos: ventas-cliente.md (2026 dos veces y 2027) y declarar-en-cero.md (dos)`);
   const ventas = readFileSync(new URL('ventas-cliente.md', carpeta), 'utf8');
   assert.ok(/1 de enero de 2027, 15 % más 3 %/.test(ventas), 'ventas-cliente.md dice el reparto de 2027');
 });
