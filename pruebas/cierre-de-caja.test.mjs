@@ -13,6 +13,8 @@ const VALORES = [...PAGINA.match(/const billetes = \[([\s\S]*?)\];/)[1].matchAll
   .concat(PAGINA.match(/const monedas = \[([^\]]*)\]/)[1].split(',').map((x) => x.trim()));
 // Los casilleros de soles que la página arma de sus listas (cajon, llego, celular, despues).
 const NOMBRES = [...PAGINA.matchAll(/\{ id: 'cc-[\w-]+', nombre: '(\w+)'/g)].map((m) => m[1]);
+// Los datos del turno (sede, fecha, quién cierra), que la página también arma de su lista.
+const TURNO = [...PAGINA.matchAll(/\{ id: 'cc-[\w-]+', campo: '(\w+)'/g)].map((m) => m[1]);
 
 // Los campos de la hoja: los de arriba, los casilleros de soles y, en la lista, cada billete y moneda.
 const CAMPOS = Object.fromEntries(['sede', 'fecha', 'quien', ...NOMBRES].map((n) => [n, '']));
@@ -128,5 +130,6 @@ test('lo que el programa busca existe en la página: campos, clases y [data-…]
   assert.deepEqual(NOMBRES, ['fondo', 'ventas', 'entro', 'salio', 'yape', 'plin', 'transf', 'entro_cel', 'devolvio', 'ventas_cel', 'tarjeta', 'fio']);
   const p = pagina();
   ejemplo(p);
-  assert.deepEqual(faltanEnLaPagina(p.pedidos, 'cierre-de-caja.astro', { name: NOMBRES, 'data-sub': VALORES }), []);
+  assert.deepEqual(TURNO, ['sede', 'fecha', 'quien']);
+  assert.deepEqual(faltanEnLaPagina(p.pedidos, 'cierre-de-caja.astro', { name: [...TURNO, ...NOMBRES], 'data-sub': VALORES }), []);
 });

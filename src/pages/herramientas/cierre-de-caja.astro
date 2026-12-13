@@ -32,6 +32,24 @@ const billetes = [
 const monedas = [500, 200, 100, 50, 20, 10];
 const nombre = (c: number) => (c >= 100 ? 'S/ ' + c / 100 : c + ' céntimos');
 
+// El título de cada uno de los cinco pasos de la hoja. La hoja en blanco para imprimir usa los mismos.
+type Paso = { titulo: string; aparte?: string };
+const pasos: Paso[] = [
+  { titulo: 'El turno' },
+  { titulo: 'Lo que debería haber en el cajón' },
+  { titulo: 'Lo que hay: cuente billetes y monedas' },
+  { titulo: 'Lo que llegó al celular', aparte: '(no está en el cajón)' },
+  { titulo: 'Tarjeta y fiado', aparte: '(la plata llega después)' },
+];
+
+// Los datos del turno (paso 1). No son soles: van aparte de los casilleros de abajo.
+type DatoDelTurno = { id: string; campo: string; etiqueta: string; tipo: 'text' | 'date'; ejemplo?: string };
+const turno: DatoDelTurno[] = [
+  { id: 'cc-sede', campo: 'sede', etiqueta: 'Sede o caja', tipo: 'text', ejemplo: 'Ej. Sede Centro' },
+  { id: 'cc-fecha', campo: 'fecha', etiqueta: 'Fecha', tipo: 'date' },
+  { id: 'cc-quien', campo: 'quien', etiqueta: 'Quién cierra', tipo: 'text', ejemplo: 'Nombre' },
+];
+
 // Un casillero de soles con su nota debajo. La nota dice qué va y qué no va, con las palabras de la
 // libreta de la guía; el lector de pantalla la lee junto con el casillero.
 // «vacio»: el casillero no muestra «0.00» en gris cuando está vacío, porque ahí vacío no es 0. Lo que
@@ -89,16 +107,16 @@ const despues: Casillero[] = [
 
         <div class="hoja">
           <fieldset class="paso">
-            <legend><i>1</i>El turno</legend>
+            <legend><i>1</i>{pasos[0].titulo}{pasos[0].aparte && <> <small>{pasos[0].aparte}</small></>}</legend>
             <div class="paso-campos">
-              <div class="campo"><label for="cc-sede">Sede o caja</label><input id="cc-sede" name="sede" type="text" placeholder="Ej. Sede Centro"></div>
-              <div class="campo"><label for="cc-fecha">Fecha</label><input id="cc-fecha" name="fecha" type="date"></div>
-              <div class="campo"><label for="cc-quien">Quién cierra</label><input id="cc-quien" name="quien" type="text" placeholder="Nombre"></div>
+              {turno.map((f) => (
+                <div class="campo"><label for={f.id}>{f.etiqueta}</label><input id={f.id} name={f.campo} type={f.tipo} placeholder={f.ejemplo}></div>
+              ))}
             </div>
           </fieldset>
 
           <fieldset class="paso">
-            <legend><i>2</i>Lo que debería haber en el cajón</legend>
+            <legend><i>2</i>{pasos[1].titulo}{pasos[1].aparte && <> <small>{pasos[1].aparte}</small></>}</legend>
             <p class="paso-ayuda">Use los montos de su libreta, de su cuaderno o de su sistema de ventas. Lo que entró o salió va solo si pasó entre que contó al abrir y al cerrar.</p>
             <div class="paso-campos paso-campos--2">
               {cajon.map((f) => (
@@ -112,7 +130,7 @@ const despues: Casillero[] = [
           </fieldset>
 
           <fieldset class="paso">
-            <legend><i>3</i>Lo que hay: cuente billetes y monedas</legend>
+            <legend><i>3</i>{pasos[2].titulo}{pasos[2].aparte && <> <small>{pasos[2].aparte}</small></>}</legend>
             <p class="paso-ayuda">Cuente antes de sacar plata del cajón. Escriba cuántos hay de cada uno o use + y −. El total se suma solo.</p>
             <div class="billetes">
               <div class="conteo-g">
@@ -148,7 +166,7 @@ const despues: Casillero[] = [
           </fieldset>
 
           <fieldset class="paso">
-            <legend><i>4</i>Lo que llegó al celular <small>(no está en el cajón)</small></legend>
+            <legend><i>4</i>{pasos[3].titulo}{pasos[3].aparte && <> <small>{pasos[3].aparte}</small></>}</legend>
             <p class="paso-ayuda">Sume lo que le llegó desde que contó al abrir, cobro por cobro en la app, no con el saldo. No sume lo que depositó usted ni lo que pasó de otra cuenta suya, ni lo reste abajo. Tampoco el depósito de la empresa de la tarjeta: esas ventas ya las sumó el día que las cobró.</p>
             <div class="paso-campos">
               {llego.map((f) => (
@@ -170,7 +188,7 @@ const despues: Casillero[] = [
           </fieldset>
 
           <fieldset class="paso">
-            <legend><i>5</i>Tarjeta y fiado <small>(la plata llega después)</small></legend>
+            <legend><i>5</i>{pasos[4].titulo}{pasos[4].aparte && <> <small>{pasos[4].aparte}</small></>}</legend>
             <p class="paso-ayuda">Desde que contó al abrir. También son ventas, aunque la plata le llegue otro día.</p>
             <div class="paso-campos">
               {despues.map((f) => (
