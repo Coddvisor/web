@@ -79,6 +79,23 @@ const gratiDiciembre2026: PeriodoGratificacion = {
   nombre: 'diciembre de 2026',
 };
 
+/** El último día para pagar una gratificación: la primera quincena de julio o de diciembre (Ley 27735,
+    art. 5, y D.S. 005-2002-TR, art. 4), el mes que sigue a su fecha de corte (el 30 de junio o el 30 de
+    noviembre, art. 3.2). Ese plazo no se puede cambiar, ni de común acuerdo, y no pasa al día hábil
+    siguiente: la quincena va del 1 al 15. */
+export function plazoGratificacion(p: Semestre): string {
+  const [anio, mes] = p.corte.split('-').map(Number);
+  return `${anio}-${String(mes + 1).padStart(2, '0')}-15`;
+}
+
+/** El plazo de la gratificación que sigue: tras la de diciembre, el 15 de julio del año siguiente; tras la
+    de julio, el 15 de diciembre. Solo la fecha: su semestre y sus cifras se cargan aquí cuando toca (vea el
+    calendario de LEEME.md). */
+export function plazoSiguienteGratificacion(p: Semestre): string {
+  const [anio, mes] = plazoGratificacion(p).split('-').map(Number);
+  return mes === 12 ? `${anio + 1}-07-15` : `${anio}-12-15`;
+}
+
 export const periodos: { gratificacion: PeriodoGratificacion; cts: PeriodoCts } = {
   gratificacion: gratiDiciembre2026,
   /** CTS de mayo de 2027: el semestre de noviembre a abril, con la remuneración de abril (TUO de la Ley de

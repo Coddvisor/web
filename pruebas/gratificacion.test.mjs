@@ -14,8 +14,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { minimas, periodos, minimaVigente, asignacionFamiliar, solesCortos } from '../src/datos/laboral.ts';
-import { diaYMes } from '../src/datos/herramientas.ts';
+import { minimas, periodos, minimaVigente, asignacionFamiliar, solesCortos, plazoGratificacion, plazoSiguienteGratificacion } from '../src/datos/laboral.ts';
+import { diaYMes, fechaConDia, herramientas } from '../src/datos/herramientas.ts';
+import { yaVencio } from '../src/datos/vence.ts';
 import { cargar, paginaFalsa, faltanEnLaPagina } from './pagina-falsa.mjs';
 
 const L = cargar(['montos.js', 'laboral.js'], { CODDVISOR_MINIMAS: minimas }).CoddvisorLaboral;
@@ -80,6 +81,66 @@ test('la página cuenta la gratificación de diciembre de 2026, con la remunerac
   assert.equal(diaYMes(P.corte), '30 de noviembre');
   assert.ok(!/30 de (junio|noviembre)/.test(PAGINA), 'una fecha de corte de gratificación escrita a mano');
   assert.ok(!/20\d\d-\d\d-\d\d/.test(readFileSync(new URL('../public/herramientas/gratificacion.js', import.meta.url), 'utf8')), 'el programa no escribe fechas');
+});
+
+test('el plazo: hasta el 15 del mes en que termina el semestre, y el de la que sigue', () => {
+  // Ley 27735, art. 5, y D.S. 005-2002-TR, art. 4: «en la primera quincena de julio y diciembre»; el plazo
+  // no se puede cambiar. No pasa al día hábil siguiente (eso es del depósito de la CTS): la quincena es
+  // del 1 al 15. Comprobado el 13-dic-2026 en El Peruano y en la guía del MTPE.
+  assert.equal(plazoGratificacion(periodos.gratificacion), '2026-12-15');
+  assert.equal(plazoSiguienteGratificacion(periodos.gratificacion), '2027-07-15');
+  assert.equal(plazoGratificacion({ desde: '2027-01-01', hasta: '2027-06-30', corte: '2027-06-30' }), '2027-07-15');
+  assert.equal(plazoSiguienteGratificacion({ desde: '2027-01-01', hasta: '2027-06-30', corte: '2027-06-30' }), '2027-12-15');
+  assert.equal(fechaConDia('2026-12-15'), 'martes 15 de diciembre de 2026');
+  assert.equal(fechaConDia('2027-07-15'), 'jueves 15 de julio de 2027');
+  // El último día todavía se paga; desde el 16, venció.
+  assert.equal(yaVencio('2026-12-15', '2026-12-15'), false);
+  assert.equal(yaVencio('2026-12-15', '2026-12-16'), true);
+});
+
+test('el título y la descripción sirven todo el año: sin año y con julio y diciembre', () => {
+  const titulo = PAGINA.match(/titulo="([^"]*)"/)[1];
+  const descripcion = PAGINA.match(/descripcion="([^"]*)"/)[1];
+  const sinMarca = titulo.replace(/ \| Coddvisor$/, '');
+  assert.ok(sinMarca.length < 60, `${sinMarca.length} caracteres`);
+  for (const t of [titulo, descripcion]) {
+    assert.ok(!/20\d\d/.test(t), `con año: ${t}`);
+    assert.match(t, /julio y diciembre/);
+  }
+  assert.match(sinMarca, /^Calculadora de gratificación de julio y diciembre/);
+  const h = herramientas.find((x) => x.href === '/herramientas/gratificacion/');
+  assert.match(h.frase, /julio y diciembre/, 'la ficha de la lista');
+});
+
+test('el plazo sale del período y cambia solo al pasar la fecha, sin volver a publicar', () => {
+  // src/datos/laboral.ts (periodos.gratificacion): el plazo y el de la que sigue. public/vence.js oculta lo
+  // que tiene data-hasta y muestra lo que tiene data-vence desde el día siguiente al plazo; al armarse,
+  // la página ya los trae así si el plazo pasó (yaVencio).
+  assert.ok(PAGINA.includes('const plazo = plazoGratificacion(periodo);'));
+  assert.ok(PAGINA.includes('const siguiente = plazoSiguienteGratificacion(periodo);'));
+  assert.ok(PAGINA.includes('const vencio = yaVencio(plazo);'));
+  assert.ok(PAGINA.includes("conVersion('/vence.js')"), 'carga vence.js');
+  const antes = PAGINA.match(/data-hasta=\{plazo\} hidden=\{vencio\}/g) ?? [];
+  const despues = PAGINA.match(/data-vence=\{plazo\} hidden=\{!vencio\}/g) ?? [];
+  assert.equal(antes.length, 2, 'el plazo de la portada y el del resultado');
+  assert.equal(despues.length, 3, 'la portada, el resultado y la nota del resultado');
+  assert.ok(PAGINA.includes('Se paga hasta el {fechaConDia(plazo)}'));
+  assert.ok(PAGINA.includes('Pague hasta el {fechaConDia(plazo)}'));
+  assert.ok(PAGINA.includes('La de {periodo.nombre} venció el {diaYMes(plazo)}. La de {mesDe(siguiente)} se paga hasta el {fechaConDia(siguiente)}.'));
+  assert.ok(PAGINA.includes('Esta cuenta es la de {periodo.nombre}. Si todavía no la pagó, hágalo cuanto antes.'));
+  // Ningún plazo, día de la semana ni año escrito a mano; los meses del semestre, del período.
+  assert.ok(!/15 de (julio|diciembre)/.test(PAGINA), 'un plazo escrito a mano');
+  assert.ok(!/(lunes|martes|miércoles|jueves|viernes|sábado|domingo) \d/.test(PAGINA), 'un día de la semana escrito a mano');
+  assert.ok(!/de 20\d\d/.test(PAGINA), 'un año escrito a mano');
+  assert.ok(PAGINA.includes('Meses completos trabajados de {mesDe(periodo.desde)} a {mesDe(periodo.hasta)}'));
+  // El período de la cuenta sigue en la gratificación de diciembre de 2026, también para la CTS de mayo.
+  assert.equal(periodos.cts.grati, periodos.gratificacion);
+});
+
+test('la guía lleva a la liquidación, las vacaciones y la CTS donde vienen al caso', () => {
+  for (const href of ['/blog/liquidacion/', '/herramientas/vacaciones/', '/herramientas/cts/']) {
+    assert.ok(PAGINA.includes(`<a href="${href}">`), href);
+  }
 });
 
 test('con EPS, la bonificación es 6.75 %', () => {
