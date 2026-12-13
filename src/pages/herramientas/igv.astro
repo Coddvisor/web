@@ -1,7 +1,8 @@
 ---
 // Herramienta gratis: IGV de una venta. La calculadora arriba y la guía debajo.
-// La cuenta y las tasas por año en public/herramientas/igv-cuenta.js (tabla TASAS), comparadas contra
-// SUNAT; la pantalla en public/herramientas/igv.js. Pruebas: pruebas/igv.test.mjs.
+// Las tasas por año, en src/datos/igv.ts: de ahí salen las frases de la guía y la tabla de la cuenta
+// (public/herramientas/igv-cuenta.js, que la recibe en window.CODDVISOR_TASAS_IGV). La pantalla está en
+// public/herramientas/igv.js. Pruebas: pruebas/igv.test.mjs.
 // La guía viene del borrador revisado por la sesión del blog (borradores/igv.md, ya retirado; está en la historia).
 //
 // Diseño (propuesta aprobada, docs/propuestas-herramientas/ de Coddvisor/coddvisor): un monto grande, botones de un toque
@@ -14,6 +15,7 @@ import CierreFuerte from '../../components/CierreFuerte.astro';
 import PreguntasGuia from '../../components/PreguntasGuia.astro';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { conVersion } from '../../layouts/version';
+import { tasasIgv } from '../../datos/igv';
 
 const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
 ---
@@ -285,6 +287,8 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
   secundario={{ texto: 'Ver más herramientas gratis', href: '/herramientas/' }}
 />
 
+<!-- Las tasas por año salen de src/datos/igv.ts: un solo lugar para el texto de la guía y la cuenta. -->
+<script is:inline define:vars={{ tasasIgv }}>window.CODDVISOR_TASAS_IGV = tasasIgv;</script>
 <script is:inline src={conVersion('/herramientas/montos.js')} defer></script>
 <script is:inline src={conVersion('/herramientas/igv-cuenta.js')} defer></script>
 <script is:inline src={conVersion('/herramientas/igv.js')} defer></script>

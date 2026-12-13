@@ -15,9 +15,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cargar, paginaFalsa, faltanEnLaPagina } from './pagina-falsa.mjs';
+import { tasasIgv } from '../src/datos/igv.ts';
 
-// La cuenta, tal cual la recibe el navegador: después de montos.js, como en la página.
-const I = cargar(['montos.js', 'igv-cuenta.js']).CoddvisorIgv;
+// La cuenta, tal cual la recibe el navegador: después de montos.js y con la tabla de tasas que la página
+// le deja en window (src/datos/igv.ts), como en la página.
+const VENTANA = { CODDVISOR_TASAS_IGV: tasasIgv };
+const I = cargar(['montos.js', 'igv-cuenta.js'], { ...VENTANA }).CoddvisorIgv;
 const PAGINA = readFileSync(new URL('../src/pages/herramientas/igv.astro', import.meta.url), 'utf8');
 // Lo que lee la persona en la guía, sin las etiquetas: «S/ 118 ÷ 1.18 = <b>S/ 100</b>» se lee sin <b>.
 const GUIA = PAGINA.replace(/<[^>]+>/g, '');
@@ -161,7 +164,7 @@ test('lo escrito se lee como lo escribe una persona', () => {
 const pagina = (opciones = {}) => paginaFalsa({
   archivos: ['montos.js', 'igv-cuenta.js', 'igv.js'], formulario: 'igv', hoy: '2026-11-28T12:00:00',
   campos: { monto: '118.00' }, elegidos: { incluye: 'si', tasa: 'general' },
-  ocultos: ['[data-r="aviso-anio"]', '[data-c="sin-factura"]'], ...opciones,
+  ocultos: ['[data-r="aviso-anio"]', '[data-c="sin-factura"]'], ventana: { ...VENTANA }, ...opciones,
 });
 
 test('al abrir, la página pinta lo mismo que trae escrito para quien todavía no carga el programa', () => {
@@ -320,4 +323,27 @@ test('la página dice los cuatro requisitos de la tasa de restaurantes, con el d
     assert.ok(hasta.includes(requisito), requisito);
   }
   assert.ok(pagina.includes('art. 2.4'), 'cita el artículo del requisito');
+});
+
+test('las tasas llegan de src/datos/igv.ts: la página se las pasa a la cuenta, y sin ellas no hay cuenta', () => {
+  // Un solo lugar para las tasas: el texto de la guía y la cuenta del navegador las leen de la misma tabla.
+  assert.ok(PAGINA.includes('define:vars={{ tasasIgv }}>window.CODDVISOR_TASAS_IGV = tasasIgv;'),
+    'igv.astro le pasa la tabla de src/datos/igv.ts a la cuenta');
+  assert.ok(PAGINA.indexOf('CODDVISOR_TASAS_IGV') < PAGINA.indexOf("'/herramientas/igv-cuenta.js'"), 'antes de la cuenta');
+  assert.ok(!/(igv|ipm):\s*[1-9]/.test(readFileSync(new URL('../public/herramientas/igv-cuenta.js', import.meta.url), 'utf8')),
+    'igv-cuenta.js no trae una copia de la tabla');
+  // Sin la tabla, la cuenta no se registra y la pantalla dice que no cargó, en vez de inventar una tasa.
+  assert.equal(cargar(['montos.js', 'igv-cuenta.js']).CoddvisorIgv, undefined);
+  const p = pagina({ ventana: {} });
+  assert.equal(p.r('frase'), 'No cargó la cuenta. Revise su conexión a internet y vuelva a cargar la página.');
+});
+
+test('el fin de la tasa especial sale de la tabla, no del programa', () => {
+  // Ley 31556, según la Ley 32219: termina el 31 de diciembre de 2027.
+  assert.equal(I.FIN_ESPECIAL, 2027);
+  // Si una ley la alargara un año, basta con la fila nueva en src/datos/igv.ts.
+  const alargada = { ...tasasIgv, 2028: { ...tasasIgv[2028], especial: { igv: 1200, ipm: 350 } } };
+  const p = pagina({ hoy: '2029-03-01T12:00:00', ventana: { CODDVISOR_TASAS_IGV: alargada } });
+  assert.match(p.r('ayuda-tasa'), /terminó el 31 de diciembre de 2028\.$/);
+  assert.equal(pagina({ hoy: '2028-03-01T12:00:00', ventana: { CODDVISOR_TASAS_IGV: alargada } }).r('tasa-especial'), '15.5 %');
 });

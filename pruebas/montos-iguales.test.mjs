@@ -8,8 +8,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cargar } from './pagina-falsa.mjs';
+import { tasasIgv } from '../src/datos/igv.ts';
 
-const w = {};
+// igv-cuenta.js recibe sus tasas de la página (src/datos/igv.ts): sin ellas no se registra.
+const w = { CODDVISOR_TASAS_IGV: tasasIgv };
 for (const archivo of ['montos.js', 'laboral.js', 'igv-cuenta.js', 'cuenta-del-dia.js']) cargar(archivo, w);
 const L = w.CoddvisorLaboral, I = w.CoddvisorIgv, C = w.CoddvisorCuentaDelDia;
 

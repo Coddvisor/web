@@ -9,32 +9,29 @@
    - La tasa sale del año de la venta, que llega como dato. Aquí nadie lee el reloj.
    - No toca la página.
 
-   Las tasas salen de una tabla por año (orientacion.sunat.gob.pe, revisada el 19-nov-2026):
-   - General: 18 % en total. Desde 2026 se reparte entre IGV e IPM (Ley 32387).
-   - Tasa especial de restaurantes, hoteles y alojamientos turísticos mype: 2026 y 2027. Termina el
-     31-dic-2027 (Ley 31556, art. 4, según la Ley 32219): desde 2028 rige la general y la página lo dice.
-   - Nuevo RUS: no cobra IGV, su cuota del mes lo reemplaza (D. Leg. 937, arts. 4 y 8).
-   Un año que no está en la tabla toma la fila de su último año y lo dice (conocido: false), para
-   que la página avise en vez de adivinar. */
+   Las tasas por año no viven aquí: están en src/datos/igv.ts, de donde la página escribe también sus
+   frases, y la página las deja en window.CODDVISOR_TASAS_IGV antes de este archivo. Un año que no está
+   en la tabla toma la fila de su último año y lo dice (conocido: false), para que la página avise en
+   vez de adivinar. */
 (function (raiz) {
   'use strict';
-  // Sin montos.js no hay cuenta: no se registra, y la pantalla dice «No cargó la cuenta».
+  // Sin montos.js o sin la tabla de tasas no hay cuenta: no se registra, y la pantalla dice «No cargó
+  // la cuenta», en vez de calcular con tasas inventadas.
   var M = raiz.CoddvisorMontos;
-  if (!M) return;
+  if (!M || !raiz.CODDVISOR_TASAS_IGV) return;
   var I = {};
 
-  // Año → tasas en centésimas de punto. Al cambiar la norma, se cambia SOLO esta tabla.
-  I.TASAS = {
-    2026: { general: { igv: 1550, ipm: 250 }, especial: { igv: 800, ipm: 250 } },
-    2027: { general: { igv: 1500, ipm: 300 }, especial: { igv: 1200, ipm: 300 } },
-    2028: { general: { igv: 1450, ipm: 350 } },
-    2029: { general: { igv: 1400, ipm: 400 } }
-  };
+  // Año → tasas en centésimas de punto, de src/datos/igv.ts. Al cambiar la norma, se cambia SOLO esa tabla.
+  I.TASAS = raiz.CODDVISOR_TASAS_IGV;
   // S/ 700.00: si la boleta pasa de esto, lleva el nombre y el documento de identidad del cliente, casi
   // siempre su DNI (Reglamento de Comprobantes de Pago, art. 8, inciso 3.10). También si el cliente los pide.
   I.LIMITE_DNI = 70000;
 
   var ULTIMO = Math.max.apply(null, Object.keys(I.TASAS).map(Number));
+  /** El último año con tasa especial: termina el 31 de diciembre de ese año. null si ningún año la tiene. */
+  I.FIN_ESPECIAL = Object.keys(I.TASAS).map(Number).reduce(function (fin, a) {
+    return I.TASAS[a].especial && (fin === null || a > fin) ? a : fin;
+  }, null);
 
   /** Las tasas del año de la venta: { conocido, general, especial }. especial es null si ese año no
       la tiene. Un año fuera de la tabla toma la general de su último año, con conocido: false. */
