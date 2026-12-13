@@ -3,7 +3,7 @@
 // ejemplo de la guía, la venta según la plata y la hoja para firmar.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { paginaFalsa, faltanEnLaPagina, guardadoFalso } from './pagina-falsa.mjs';
 
 const PAGINA = readFileSync(new URL('../src/pages/herramientas/cierre-de-caja.astro', import.meta.url), 'utf8');
@@ -132,4 +132,48 @@ test('lo que el programa busca existe en la página: campos, clases y [data-…]
   ejemplo(p);
   assert.deepEqual(TURNO, ['sede', 'fecha', 'quien']);
   assert.deepEqual(faltanEnLaPagina(p.pedidos, 'cierre-de-caja.astro', { name: [...TURNO, ...NOMBRES], 'data-sub': VALORES }), []);
+});
+
+// La hoja en blanco, para llenarla a mano cada noche. Sale de las mismas listas que la herramienta:
+// lo que se prueba es la página armada (dist/), para ver lo que de verdad se imprime.
+const ARMADA = new URL('../dist/herramientas/cierre-de-caja/index.html', import.meta.url);
+const sinArmar = !existsSync(ARMADA) && 'sin dist/: corra npm run build';
+const html = () => readFileSync(ARMADA, 'utf8');
+const texto = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+test('«Imprimir en blanco» imprime la hoja vacía, y el otro botón, la llena', () => {
+  const impresas = [];
+  const p = pagina({ ventana: { print: () => impresas.push(p.form.classList.contains('cc--blanco')) } });
+  ejemplo(p);
+  p.de('[data-accion="blanco"]').oyentes.click[0]();
+  p.de('[data-accion="imprimir"]').oyentes.click[0]();
+  assert.deepEqual(impresas, [true, false], 'la vacía primero, la llena después');
+  assert.equal(p.de('campo quien').value, 'Ana', 'imprimir en blanco no borra lo escrito');
+  assert.ok(/data-accion="blanco"[^>]*>Imprimir en blanco</.test(PAGINA), 'el botón dice «Imprimir en blanco»');
+});
+
+test('la hoja en blanco trae los mismos campos que la herramienta, ni uno más ni uno menos', { skip: sinArmar }, () => {
+  const h = html();
+  const form = h.slice(h.indexOf('<form'), h.indexOf('</form>'));
+  const enLaHerramienta = [...form.matchAll(/<input[^>]*\bname="(\w+)"/g)].map((m) => m[1]);
+  const filas = Object.fromEntries([...h.matchAll(/<(p|tr)\b[^>]*\bdata-campo="(\w+)"[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => [m[2], texto(m[3])]));
+  assert.deepEqual(Object.keys(filas).sort(), [...enLaHerramienta].sort());
+  assert.equal(enLaHerramienta.length, 3 + NOMBRES.length + VALORES.length, 'el turno, los casilleros de soles y cada billete y moneda');
+  // Cada fila se llama como el casillero de la herramienta.
+  for (const [, id, etiqueta] of form.matchAll(/<label for="cc-([\w-]+)">([\s\S]*?)<\/label>/g)) {
+    const nombre = form.match(new RegExp(`id="cc-${id}"[^>]*name="(\\w+)"`))[1];
+    assert.ok(filas[nombre].startsWith(texto(etiqueta)), `«${texto(etiqueta)}» en la hoja en blanco: «${filas[nombre]}»`);
+  }
+  for (const v of VALORES) {
+    const c = Number(v);
+    assert.ok(filas['d' + v].startsWith(c >= 100 ? 'S/ ' + c / 100 : c + ' céntimos'), `el billete o la moneda de ${v}: «${filas['d' + v]}»`);
+  }
+  const blanco = texto(h.slice(h.indexOf('data-blanco'), h.indexOf('</form>')));
+  for (const t of ['El turno', 'Lo que debería haber en el cajón', 'Lo que llegó al celular', 'Tarjeta y fiado', 'Debería haber', 'Diferencia', 'Venta del día', 'Firma']) {
+    assert.ok(blanco.includes(t), `la hoja en blanco no trae «${t}»`);
+  }
+});
+
+test('la guía no dice si un faltante se le puede descontar a quien cerró (no está verificado)', () => {
+  assert.doesNotMatch(GUIA, /descont/i);
 });

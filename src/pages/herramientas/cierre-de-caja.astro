@@ -75,6 +75,16 @@ const despues: Casillero[] = [
   { id: 'cc-tarjeta', nombre: 'tarjeta', etiqueta: 'Tarjeta', nota: 'Lo que marca el aparato.' },
   { id: 'cc-fio', nombre: 'fio', etiqueta: 'Lo que fió', nota: 'Lo que se llevaron sin pagar en el momento. También cada plato de quien pagó por adelantado.' },
 ];
+
+// La hoja en blanco, para llenarla a mano cada noche, se arma de estas mismas listas: un casillero nuevo
+// aparece ahí solo. Sus cuentas se escriben con los nombres de los casilleros, como la guía de abajo.
+const casillero = (n: string) => [...cajon, ...llego, ...celular, ...despues].find((f) => f.nombre === n)!.etiqueta.toLowerCase();
+const cuentaEnBlanco = [
+  { etiqueta: 'Debería haber', como: `${casillero('fondo')} + ${casillero('ventas')} + ${casillero('entro')} − ${casillero('salio')}` },
+  { etiqueta: 'Hay contado', como: 'el total del paso 3' },
+  { etiqueta: 'Diferencia', como: 'hay contado − debería haber' },
+  { etiqueta: 'Venta del día', como: `${casillero('ventas')} + ${casillero('ventas_cel')} + ${casillero('tarjeta')} + ${casillero('fio')}` },
+];
 ---
 <Base
   titulo="Cierre de caja gratis: cuadre la caja de su tienda en minutos | Coddvisor"
@@ -236,6 +246,43 @@ const despues: Casillero[] = [
               </div>
             </div>
           </div>
+
+          <!-- La hoja en blanco: no se ve en la pantalla y sale solo con «Imprimir en blanco». -->
+          <div class="formato-blanco" data-blanco>
+            <h4>CIERRE DE CAJA</h4>
+            <div class="fb-paso">
+              <p class="fb-t"><i>1</i>{pasos[0].titulo}</p>
+              {turno.map((f) => <p class="fb-fila" data-campo={f.campo}><span>{f.etiqueta}</span><span class="fb-linea"></span></p>)}
+            </div>
+            <div class="fb-paso">
+              <p class="fb-t"><i>2</i>{pasos[1].titulo}</p>
+              {cajon.map((f) => <p class="fb-fila" data-campo={f.nombre}><span>{f.etiqueta}{f.aparte && <> <small>{f.aparte}</small></>}</span><span class="fb-linea">S/</span></p>)}
+            </div>
+            <div class="fb-paso">
+              <p class="fb-t"><i>3</i>{pasos[2].titulo}</p>
+              <table class="fb-conteo">
+                <thead><tr><th scope="col">Billete o moneda</th><th scope="col">Cuántos</th><th scope="col">Subtotal</th></tr></thead>
+                <tbody>
+                  {[...billetes.map((b) => b.c), ...monedas].map((c) => <tr data-campo={`d${c}`}><td>{nombre(c)}</td><td></td><td>S/</td></tr>)}
+                </tbody>
+                <tfoot><tr><th scope="row" colspan="2">Total contado</th><td>S/</td></tr></tfoot>
+              </table>
+            </div>
+            <div class="fb-paso">
+              <p class="fb-t"><i>4</i>{pasos[3].titulo}{pasos[3].aparte && <> <small>{pasos[3].aparte}</small></>}</p>
+              {[...llego, ...celular].map((f) => <p class="fb-fila" data-campo={f.nombre}><span>{f.etiqueta}{f.aparte && <> <small>{f.aparte}</small></>}</span><span class="fb-linea">S/</span></p>)}
+            </div>
+            <div class="fb-paso">
+              <p class="fb-t"><i>5</i>{pasos[4].titulo}{pasos[4].aparte && <> <small>{pasos[4].aparte}</small></>}</p>
+              {despues.map((f) => <p class="fb-fila" data-campo={f.nombre}><span>{f.etiqueta}</span><span class="fb-linea">S/</span></p>)}
+            </div>
+            <div class="fb-paso fb-cuenta">
+              <p class="fb-t"><i>✓</i>La cuenta</p>
+              {cuentaEnBlanco.map((x) => <p class="fb-fila"><span>{x.etiqueta} <small>({x.como})</small></span><span class="fb-linea">S/</span></p>)}
+              <p class="fb-firma">Firma de quien cierra</p>
+            </div>
+            <p class="pie-t">Hoja en blanco de la herramienta gratis de coddvisor.com</p>
+          </div>
         </div>
 
         <aside class="veredicto" aria-labelledby="res-t">
@@ -267,6 +314,7 @@ const despues: Casillero[] = [
           <div class="ver-acc">
             <button type="button" class="boton-claro" data-accion="ejemplo">Probar con un ejemplo</button>
             <button type="button" class="boton-claro" data-accion="imprimir">Imprimir o guardar en PDF</button>
+            <button type="button" class="boton-claro" data-accion="blanco">Imprimir en blanco</button>
             <button type="button" class="enlace-boton" data-accion="borrar">Empezar de nuevo</button>
           </div>
           <p class="ver-nota">Lo que escribe se guarda solo en este navegador, para que no lo pierda si cierra la página. No llega a nosotros.</p>
