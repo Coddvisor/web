@@ -1,35 +1,57 @@
 ---
 titulo: "¿Cuánto se paga por trabajar un feriado? El pago triple, explicado"
-resumen: "Cuánto se le paga a quien trabaja un feriado, cuándo se puede dar otro día de descanso en su lugar y qué feriados vienen en diciembre y enero."
+resumen: "Cuánto se le paga a quien trabaja un feriado, cuándo se puede dar otro día de descanso en su lugar y la lista de feriados de 2027 con su día de la semana."
 categoria: "Planilla y beneficios"
 subtema: "Sueldo, horas extra y feriados"
 lectura: 4
 publicada: "2026-11-24"
-verificada: "2026-11-21"
-vence: "2027-01-01"
-vencido: "La lista de feriados de esta guía es la de diciembre de 2026 y enero de 2027. La forma de pagar el feriado sigue igual; para las fechas que vienen, consulte el calendario oficial en gob.pe/feriados."
+verificada: "2026-12-13"
+vence: "2028-01-01"
+vencido: "La lista de feriados de esta guía es la de 2027. La forma de pagar el feriado sigue igual; para las fechas que vienen, consulte el calendario oficial en gob.pe/feriados."
 cierre: "Coddvisor registra la asistencia de cada integrante con un código y calcula la planilla, sede por sede. Quien trabajó el feriado queda anotado ese mismo día."
 enlaces:
   - { texto: "Calcule las vacaciones de su equipo", href: "/herramientas/vacaciones/" }
-  - { texto: "Calcule la gratificación de diciembre", href: "/herramientas/gratificacion/" }
+  - { texto: "Calcule la gratificación", href: "/herramientas/gratificacion/" }
 fuentes:
-  - norma: "D. Leg. 713, art. 6 (lista de feriados, modificada por la Ley 31822, del 8 de julio de 2023, que incluye el 9 de diciembre), art. 8 (el feriado se paga como un día de trabajo) y art. 9 (el trabajo en feriado sin descanso sustitutorio se paga con una sobretasa de 100 %)"
+  - norma: "D. Leg. 713, art. 6 (lista de feriados, en el texto que le dio la Ley 31822, del 8 de julio de 2023), art. 8 (el feriado se paga como un día de trabajo) y art. 9 (el trabajo en feriado sin descanso sustitutorio se paga con una sobretasa de 100 %)"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=110007"
-  - norma: "Reglamento del D. Leg. 713, D.S. 012-92-TR, art. 8: no se considera trabajo en feriado si el turno empieza en un día laborable y termina en el feriado"
+  - norma: "Reglamento del D. Leg. 713, D.S. 012-92-TR, art. 8: no se considera trabajo en feriado si el turno empieza en un día laborable y termina en el feriado; y art. 9: si el 1 de mayo coincide con el descanso semanal, se paga un día por el feriado aparte del descanso"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=110007"
   - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, art. 54 (el descanso semanal y el descanso en días feriados se rigen por las normas del régimen laboral común) y art. 62 (el art. 54 se aplica también a la pequeña empresa)"
     enlace: "https://elperuano.pe/NormasElperuano/2013/12/28/1033071-5.html"
+  - norma: "Anuncio del ministro de Economía sobre pasar feriados al lunes desde 2027 (agencia Andina, 6 de noviembre de 2026). Todavía no es ley"
+    enlace: "https://andina.pe/agencia/noticia-mef-confirma-feriados-se-trasladaran-a-los-lunes-desde-2027-1098883.aspx"
   - norma: "Calendario oficial de feriados"
     enlace: "https://www.gob.pe/feriados"
 ---
 Si una persona de su equipo trabaja un feriado y no le da otro día de descanso a cambio, le paga dos días de sueldo más, además de su sueldo del mes. Por eso se le llama «pago triple»: el feriado ya está pagado en el sueldo, y se suman el día trabajado y un recargo del 100 %. Si en lugar de pagar le da otro día libre, no hay pago extra.
 
-## Los feriados que vienen
+## Calendario de feriados
 
-- **Martes 8 de diciembre de 2026:** Inmaculada Concepción.
-- **Miércoles 9 de diciembre de 2026:** Batalla de Ayacucho.
-- **Viernes 25 de diciembre de 2026:** Navidad.
-- **Viernes 1 de enero de 2027:** Año Nuevo.
+El último feriado de 2026 es el **viernes 25 de diciembre**, Navidad. Estas son las fechas de 2027 según la ley vigente al 13 de diciembre de 2026.
+
+> **Algunas pueden cambiar.** El Gobierno anunció que, desde 2027, quiere pasar al lunes varios de los feriados que caen de martes a viernes. Todavía no es ley. Antes de fijar turnos o vacaciones, confirme la fecha en gob.pe/feriados.
+
+| Fecha de 2027 | Feriado |
+|---|---|
+| Viernes 1 de enero | Año Nuevo |
+| Jueves 25 de marzo | Jueves Santo |
+| Viernes 26 de marzo | Viernes Santo |
+| Sábado 1 de mayo | Día del Trabajo |
+| Lunes 7 de junio | Batalla de Arica y Día de la Bandera |
+| Martes 29 de junio | San Pedro y San Pablo |
+| Viernes 23 de julio | Día de la Fuerza Aérea del Perú |
+| Miércoles 28 de julio | Fiestas Patrias |
+| Jueves 29 de julio | Fiestas Patrias |
+| Viernes 6 de agosto | Batalla de Junín |
+| Lunes 30 de agosto | Santa Rosa de Lima |
+| Viernes 8 de octubre | Combate de Angamos |
+| Lunes 1 de noviembre | Todos los Santos |
+| Miércoles 8 de diciembre | Inmaculada Concepción |
+| Jueves 9 de diciembre | Batalla de Ayacucho |
+| Sábado 25 de diciembre | Navidad |
+
+**El 1 de mayo tiene una regla aparte.** Si cae en el día de descanso semanal de una persona, páguele un día de sueldo más por el feriado, aunque no trabaje. En 2027 cae sábado: a quien descansa los sábados y gana S/ 1,500 al mes, le tocan S/ 50 más.
 
 El 24 y el 31 de diciembre no son feriados. No están en la lista de la ley, así que se trabajan y se pagan como cualquier otro día.
 
@@ -52,7 +74,7 @@ Todo integrante tiene derecho a descansar en los feriados con su sueldo completo
 - Recargo del 100 %: S/ 50.
 - **Pago extra en la planilla de diciembre: S/ 100.**
 
-Si trabaja el 8 y el 9 de diciembre, el pago extra es de S/ 200. Si trabaja media jornada, el pago extra se calcula sobre las horas trabajadas: por 4 horas de una jornada de 8 son S/ 50.
+Si trabaja dos feriados, por ejemplo el 28 y el 29 de julio, el pago extra es de S/ 200. Si trabaja media jornada, el pago extra se calcula sobre las horas trabajadas: por 4 horas de una jornada de 8 son S/ 50.
 
 ## Paso a paso
 
