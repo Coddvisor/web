@@ -3,9 +3,15 @@
    Este archivo solo agrega los tonos de apoyo del sitio (abajo, en :root) y decide qué color usa
    cada pieza. Space Grotesk para todo y Space Mono para rótulos.
 
-   Ritmo de la página: oscuro → claro → blanco → claro → oscuro → claro → oscuro → claro.
-   La página tiene data-tema="claro" en <html>: no sigue el modo oscuro del teléfono, porque ya
-   alterna franjas claras y oscuras. Las franjas oscuras llevan la clase .osc. */
+   Orden de los fondos (guía de marca, versión 6, «Los fondos de la calma»): la cabecera blanca y,
+   debajo, secciones que alternan blanco (.seccion, --seccion) y gris azulado (.seccion--alterna,
+   --seccion-alterna), separadas solo por aire (--espacio-seccion). Una sola vez por página, un bloque
+   de color fuerte (.bloque-fuerte, --bloque-fuerte): su contenido va en un hijo con data-tema="oscuro"
+   y toma los colores del tema oscuro de colores.css. Nunca la página entera oscura.
+   La página tiene data-tema="claro" en <html>: no sigue el modo oscuro del teléfono.
+
+   La calma (guía de marca, versión 6): fondos planos, títulos de un solo color a peso 500, ninguna
+   sombra en reposo (una tarjeta se separa con su borde) y nada que se mueva solo. */
 
 /* ---------- Fuentes (servidas desde el sitio, ver public/fuentes/LICENCIA.txt) ----------
    Solo el juego latino: cubre todo el español. Space Grotesk es una sola fuente variable (pesos 300 a
@@ -18,7 +24,8 @@
   /* La franja de siete tonos de la marca, del cobalto al ámbar tostado. */
   --franja:linear-gradient(90deg,var(--cobalto) 0 14.28%,var(--azul-real) 14.28% 28.57%,var(--celeste) 28.57% 42.85%,var(--celeste-claro) 42.85% 57.14%,var(--ambar-claro) 57.14% 71.42%,var(--ambar) 71.42% 85.71%,var(--ambar-tostado) 85.71%);
 
-  /* Tonos de apoyo para las franjas oscuras (brief del rediseño, sección 3). */
+  /* Tonos de apoyo para lo que va sobre cobalto: el bloque fuerte, el marco del teléfono y los paneles
+     de resultado de las herramientas. */
   --cobalto-profundo:#081233;    /* barra superior */
   --cobalto-2:#14245E;           /* sección Etapa, botón WhatsApp, placeholders en oscuro */
   --linea-oscura:#1E2F72;        /* líneas sobre fondo oscuro */
@@ -29,6 +36,16 @@
   /* Logo sobre fondo claro: gato y palabra en cobalto. El punto de la i siempre es ámbar. */
   --logo-gato:var(--cobalto); --logo-palabra:var(--cobalto);
 
+  /* Los fondos de la calma: alias de los papeles de colores.css, no colores nuevos (los mismos nombres y
+     valores que la guía de marca). */
+  --seccion:var(--tarjeta); --seccion-alterna:var(--superficie); --bloque-fuerte:var(--cobalto);
+  /* Las letras crecen por escalones (abajo, por @media), nunca con el ancho de la ventana: así el
+     texto crece con el zoom de quien lee. Celular, tableta (48rem) y computadora (75rem). */
+  --letra-portada:40px; --letra-titulo-1:34px; --letra-titulo-2:28px; --letra-titulo-3:20px; --letra-titulo-tarjeta:18px;
+  --letra-bajada:18px; --letra-cuerpo:16px;
+  /* El aire entre secciones: 64 en el celular y 96 en la computadora (64rem). */
+  --espacio-seccion:64px; --espacio-encabezado:32px;
+
   --sans:"Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"Space Mono", ui-monospace, Menlo, monospace;
   --gutter:clamp(20px, 4vw, 40px);
@@ -36,92 +53,157 @@
   /* Un solo marco para todo el sitio: 1240 px de ancho y el mismo margen (--gutter) a los lados.
      Así cada sección arranca en la misma línea izquierda que el logotipo. */
   --w-marco:1240px; --cab-h:72px;
-  --curva:cubic-bezier(.32,.72,.24,1);
-  --sombra-tarjeta:0 24px 50px -24px color-mix(in srgb, var(--cobalto) 35%, transparent);
-  --sombra-honda:0 40px 80px -30px color-mix(in srgb, var(--cobalto-profundo) 85%, transparent);
+  /* Los tiempos y la curva del sistema (sistema/diseno/medidas.css), para que el sitio se mueva igual.
+     Solo se usan sin «reducir movimiento» y solo para posición u opacidad. */
+  --duracion-presion:90ms; --duracion-puntero:150ms; --duracion-puntero-sale:120ms;
+  --duracion-panel:200ms; --duracion-cierre:120ms;
+  --curva-salida:cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* La única sombra: la de un menú que flota sobre la página. */
+  --sombra-menu:0 16px 32px -16px color-mix(in srgb, var(--cobalto) 50%, transparent);
   color-scheme:light;
 }
+@media (min-width:48rem) { :root { --letra-portada:52px; --letra-titulo-1:40px; --letra-titulo-2:32px; --letra-titulo-tarjeta:20px; --letra-bajada:20px; --letra-cuerpo:17px; } }
+@media (min-width:64rem) { :root { --espacio-seccion:96px; --espacio-encabezado:48px; } }
+@media (min-width:75rem) { :root { --letra-portada:62px; --letra-titulo-1:48px; --letra-titulo-2:40px; } }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing:border-box; }
 html { scroll-behavior:smooth; scroll-padding-top:calc(var(--cab-h) + 8px); -webkit-text-size-adjust:100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 body {
-  margin:0; background:var(--fondo); color:var(--cobalto);
-  font:400 17px/1.6 var(--sans);
+  margin:0; background:var(--seccion); color:var(--tinta);
+  font:400 var(--letra-cuerpo)/1.6 var(--sans);
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   overflow-x:clip;
 }
 h1, h2, h3, p, ol, ul, figure, blockquote { margin:0; }
+/* Los títulos grandes van a peso 500: el tamaño da la jerarquía. */
+h1, h2 { font-weight:500; }
 img, svg { display:block; }
-a { color:var(--azul-real); }
+a { color:var(--enlace); }
 [hidden] { display:none !important; }
-:focus-visible { outline:3px solid var(--azul-real); outline-offset:3px; border-radius:4px; }
-.osc :focus-visible { outline-color:var(--celeste); }
+:focus-visible { outline:3px solid var(--enlace); outline-offset:3px; border-radius:4px; }
 .oculto { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-.saltar { position:absolute; left:var(--gutter); top:-60px; z-index:40; background:var(--ambar); color:var(--cobalto); padding:10px 14px; border-radius:8px; font-weight:600; }
+.saltar { position:absolute; left:var(--gutter); top:-60px; z-index:40; background:var(--boton); color:var(--boton-texto); padding:10px 14px; border-radius:8px; font-weight:600; }
 .saltar:focus { top:10px; }
 
 .col { width:100%; max-width:var(--w-marco); margin:0 auto; padding-inline:var(--gutter); }
-/* Contenedor ancho de las franjas oscuras y de «Qué hace». Sin líneas de marco ni tramas de puntos:
-   no deben parecerse a otros sitios de software. */
-.enmarcado { position:relative; max-width:var(--w-marco); margin:0 auto; }
-.sec-in { padding:var(--pad-sec) var(--gutter); }
 
 /* ---------- Piezas comunes ---------- */
-.rotulo { font:700 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--texto-2); }
-.osc .rotulo { color:var(--celeste-claro); }
-/* Títulos grandes y livianos (6-dic-2026): el tamaño da la jerarquía, el peso queda en 400. */
-.titular { margin-top:14px; font-size:clamp(36px, 3.4vw + 14px, 60px); line-height:1.02; letter-spacing:-.035em; font-weight:400; text-wrap:balance; }
-.titular--xl { font-size:clamp(42px, 4.6vw + 12px, 80px); line-height:.98; letter-spacing:-.045em; font-weight:400; }
-.titular--l { max-width:900px; font-size:clamp(38px, 3.8vw + 14px, 68px); line-height:.98; letter-spacing:-.04em; font-weight:400; }
+/* El rótulo sobre un título: Space Mono de 14 px, sin mayúsculas, en el texto secundario. */
+.rotulo { font:400 14px/1.4 var(--mono); color:var(--texto-2); }
+/* Títulos grandes (guía de marca, versión 6): el tamaño da la jerarquía, el peso queda en 500 y van en
+   un solo color, el de la tinta de donde están (dentro de .bloque-fuerte, la clara). Crecen por los
+   escalones de :root: .titular es el título de una sección y .titular--xl el de la portada. */
+.titular { margin-top:14px; max-width:22ch; font-size:var(--letra-titulo-2); line-height:1.15; letter-spacing:-.02em; font-weight:500; color:inherit; text-wrap:balance; }
+.titular--xl { max-width:18ch; font-size:var(--letra-portada); line-height:1.05; letter-spacing:-.03em; font-weight:500; }
+.titular--l { max-width:900px; font-size:var(--letra-portada); line-height:1.05; letter-spacing:-.03em; font-weight:500; }
 .titular--ancho { max-width:820px; }
-.az { color:var(--azul-real); }
-.cel { color:var(--celeste); }
+/* La bajada bajo un título y el texto de lectura. */
+.bajada { margin-top:16px; max-width:62ch; font-size:var(--letra-bajada); line-height:1.5; color:var(--texto-2); text-wrap:pretty; }
 
-/* Botón primario: ámbar con borde inferior grueso tostado. Sube 1 px al pasar; baja 2 px al presionar. */
+/* ---------- Los fondos de la calma (guía de marca, sección 4) ----------
+   .seccion: blanca, con el aire de arriba y abajo. .seccion--alterna: gris azulado. Se alternan, sin
+   líneas entre ellas. Lo que va encima de una sección (una maqueta, el dibujo de una tarjeta) toma el
+   fondo de la otra (--contrario), para distinguirse sin borde ni sombra. */
+.seccion { padding-block:var(--espacio-seccion); background:var(--seccion); --contrario:var(--seccion-alterna); }
+.seccion--alterna { background:var(--seccion-alterna); --contrario:var(--seccion); }
+/* El encabezado de una sección: rótulo, título y bajada, con su aire antes del contenido. */
+.seccion-cab { margin-bottom:var(--espacio-encabezado); }
+
+/* El único bloque de color fuerte de la página (cobalto). Puede ser una caja redonda dentro de una
+   sección (por ejemplo, el contacto al final de la portada) o, con .bloque-fuerte--pleno, una franja de
+   lado a lado. Su contenido va en un hijo con data-tema="oscuro": así la tinta, los textos, el enlace
+   (celeste), los bordes y el foco toman los valores oscuros de colores.css. Adentro no van píldoras, ni
+   el botón hielo, ni el azul real; el botón ámbar sí puede ir, y es el mismo .btn. */
+.bloque-fuerte { background:var(--bloque-fuerte); border-radius:20px; padding:48px 24px; }
+.bloque-fuerte--pleno { border-radius:0; padding-inline:0; }
+/* Los papeles (--tinta, --texto-2, --enlace…) ya cambian solos dentro del hijo oscuro; estas reglas
+   cubren lo que pide un color por su nombre, como un título que pinta --cobalto. Solo piden colores que
+   mide pruebas/contraste.test.mjs sobre el cobalto. */
+.bloque-fuerte > [data-tema="oscuro"] { color:var(--tinta); --logo-gato:var(--ambar); --logo-palabra:var(--tinta); }
+.bloque-fuerte :is(h1, h2, h3, b, strong) { color:var(--tinta); }
+.bloque-fuerte a:not(.btn, .btn-2) { color:var(--enlace); }
+.bloque-fuerte :focus-visible { outline-color:var(--enlace); }
+/* Sobre el cobalto, el primer tono de la franja se pierde: un contorno fino la muestra entera. */
+.bloque-fuerte .franja-sello { outline:1.5px solid var(--borde-control); }
+@media (min-width:48rem) { .bloque-fuerte { padding:64px 48px; } .bloque-fuerte--pleno { padding-inline:0; } }
+
+/* La etiqueta: una píldora neutra que dice el tema. No es un enlace ni lleva un color de estado. */
+.etiqueta { display:inline-flex; align-items:center; min-height:28px; padding:0 12px; border-radius:999px; background:var(--contrario, var(--superficie)); color:var(--texto-2); font:500 13px/1.2 var(--sans); }
+
+/* La tarjeta de lectura del blog (guía de marca, sección 11): sin caja ni sombra. El dibujo, la etiqueta,
+   el título y la fecha. Un solo enlace, el del título, cubre la tarjeta entera con su ::after; el título
+   se subraya al pasar el puntero o al llegar con el tabulador (EX-18). */
+.lecturas { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:48px 32px; }
+@media (max-width:980px) { .lecturas { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:620px) { .lecturas { grid-template-columns:minmax(0, 1fr); gap:40px; } }
+.tarjeta-lectura { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:12px; min-width:0; }
+.tarjeta-lectura-dibujo { width:100%; aspect-ratio:16 / 10; margin:0 0 4px; border-radius:12px; background:var(--contrario, var(--superficie)); display:grid; place-items:center; color:var(--tinta); }
+.tarjeta-lectura-dibujo svg { width:46%; height:auto; }
+.tarjeta-lectura h3 { font-size:var(--letra-titulo-tarjeta); font-weight:600; line-height:1.35; letter-spacing:-.01em; text-wrap:balance; }
+.tarjeta-lectura h3 a { color:var(--tinta); text-decoration:none; }
+.tarjeta-lectura h3 a::after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; border-radius:12px; }
+.tarjeta-lectura h3 a:focus-visible, .tarjeta-lectura:hover h3 a { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
+/* Con :has, el foco rodea la tarjeta entera; sin :has, queda el del enlace. */
+@supports selector(:has(*)) {
+  .tarjeta-lectura h3 a:focus-visible { outline:0; }
+  .tarjeta-lectura:has(a:focus-visible) { outline:3px solid var(--enlace); outline-offset:4px; border-radius:12px; }
+}
+/* El resumen, cuando la tarjeta lo lleva (la portada y los rubros): dos líneas como mucho. */
+.tarjeta-lectura-resumen { font-size:16px; line-height:1.5; color:var(--texto-2); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; }
+.tarjeta-lectura-fecha { font-size:14px; color:var(--texto-3); }
+
+/* Botón primario: ámbar con borde inferior grueso tostado. Al presionar baja 2 px; con «reducir
+   movimiento», en vez de bajar se oscurece. */
 .btn {
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   min-height:52px; padding:0 26px; border:0; border-radius:16px;
-  background:var(--ambar); color:var(--cobalto); font:700 16px/1 var(--sans);
+  background:var(--boton); color:var(--boton-texto); font:700 16px/1 var(--sans);
   text-decoration:none; cursor:pointer; box-shadow:inset 0 -4px 0 var(--ambar-tostado);
 }
-.btn:hover { transform:translateY(-1px); }
-.btn:active { transform:translateY(2px); box-shadow:inset 0 -2px 0 var(--ambar-tostado); }
+.btn:active { box-shadow:inset 0 -2px 0 var(--ambar-tostado); }
 @media (prefers-reduced-motion: no-preference) {
-  .btn { transition:transform .15s var(--curva), box-shadow .15s var(--curva); }
+  .btn { transition:transform var(--duracion-presion) var(--curva-salida); }
+  .btn:active { transform:translateY(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { background:var(--boton-presionado); }
 }
 
 .pill { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; border-radius:999px; font:600 15px/1 var(--sans); text-decoration:none; white-space:nowrap; }
-.pill--wa { background:var(--cobalto-2); color:var(--celeste); }
-.pill--hielo { background:var(--hielo); color:var(--azul-real); padding:0 20px; }
+.pill--wa { background:transparent; color:var(--tinta); box-shadow:inset 0 0 0 1px var(--borde-control); }
+.pill--hielo { background:var(--boton-2); color:var(--boton-2-texto); padding:0 20px; }
 .pill:hover { box-shadow:inset 0 0 0 1px currentColor; }
 
-/* Punto «en vivo» */
-.vivo { width:8px; height:8px; border-radius:50%; background:var(--ambar); flex:none; }
-.vivo--chico { width:7px; height:7px; }
-
-.maqueta-rot { font:400 12px/1.5 var(--mono); color:var(--celeste-claro); text-align:center; }
+.maqueta-rot { font:400 12px/1.5 var(--mono); color:var(--texto-2); text-align:center; }
 .maqueta-rot--claro { color:var(--texto-2); margin:14px 0 0; }
 
 sup.ref { font-size:max(.5em, 12px); line-height:1; margin-left:2px; }
 sup.ref a { color:var(--azul-real); text-underline-offset:2px; display:inline-block; padding:6px 4px; margin:-6px -2px; }
-/* Sobre fondo oscuro el azul real no se lee (2.8 a 1): la nota va en celeste (7.5 a 1). */
-.osc sup.ref a { color:var(--celeste); }
 
-
-/* ---------- 4.0 Barra superior ---------- */
-.aviso { background:var(--cobalto-profundo); color:var(--celeste-claro); font-size:14px; line-height:1.45; border-bottom:1px solid var(--linea-oscura); }
+/* ---------- 4.0 Barra superior ----------
+   Plana y clara, del color del botón secundario: avisa sin competir con la portada. */
+.aviso { background:var(--boton-2); color:var(--tinta); font-size:14px; line-height:1.45; border-bottom:1px solid var(--borde); }
 .aviso-in { padding-block:9px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 24px; }
-.aviso b { color:var(--fondo); font-weight:600; }
-.aviso a { color:var(--fondo); font-weight:500; white-space:nowrap; flex-shrink:0; text-underline-offset:3px; }
-.aviso :focus-visible { outline-color:var(--celeste); }
-/* Partes nuevas de la barra (la capa fluida les da forma; sin ella, la barra queda como antes). */
-.aviso-punto, .aviso-corto { display:none; }
+.aviso b { color:var(--tinta); font-weight:600; }
+.aviso a { display:inline-flex; align-items:center; min-height:24px; color:var(--tinta); font-weight:600; white-space:nowrap; flex-shrink:0; text-decoration:underline; text-underline-offset:3px; }
+.aviso :focus-visible { outline-color:var(--azul-real); }
+/* La flecha del enlace no se muestra: la barra es una sola línea quieta. */
 .aviso a svg { display:none; }
+/* En el celular queda en una línea: el título y el enlace; la frase larga se calla. */
+@media (max-width:640px) { .aviso-largo { display:none; } }
 
-/* ---------- 4.1 Cabecera ---------- */
-.cab { position:sticky; top:0; z-index:30; background:var(--cobalto); border-bottom:1px solid var(--linea-oscura); --logo-gato:var(--ambar); --logo-palabra:var(--fondo); }
+/* ---------- 4.1 Cabecera ----------
+   Blanca y plana, con una línea de 1 px abajo. El logotipo en cobalto, con el gato cobalto (sobre claro
+   el gato nunca va en ámbar). Su «Quiero probarlo» es el botón secundario (hielo): el ámbar queda para
+   el único botón lleno de la página. */
+.cab { position:sticky; top:0; z-index:30; background:var(--tarjeta); color:var(--tinta); border-bottom:1px solid var(--borde); --logo-gato:var(--cobalto); --logo-palabra:var(--cobalto); }
+/* En las lecturas largas (data-lectura) la cabecera se aparta al bajar y vuelve al subir (EX-17): public/sitio.js
+   le pone .cab--apartada. Se desliza solo si la persona no pidió menos movimiento. */
+.cab--apartada { transform:translateY(-100%); }
+@media (prefers-reduced-motion: no-preference) { .cab { transition:transform var(--duracion-panel) var(--curva-salida); } }
+@media (prefers-reduced-motion: reduce) { .cab { transition:none; } }
 .cab-in { min-height:var(--cab-h); display:flex; align-items:center; justify-content:space-between; gap:24px; }
 /* Logotipo: 444,95 × 67 de proporción; alto mínimo 24 px (regla de marca). */
 .marca { display:inline-flex; align-items:center; min-height:44px; flex-shrink:0; }
@@ -133,19 +215,17 @@ sup.ref a { color:var(--azul-real); text-underline-offset:2px; display:inline-bl
    con cada producto y su frase; los demás son enlaces directos. */
 .menu { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:30px; }
 .menu-g { position:relative; }
-.menu-a, .menu-b { color:var(--texto-claro-2); text-decoration:none; min-height:44px; display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
-.menu-a:hover, .menu-b:hover, .menu-d[open] .menu-b { color:var(--fondo); }
+.menu-a, .menu-b { color:var(--texto-2); text-decoration:none; min-height:44px; display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
+.menu-a:hover, .menu-b:hover, .menu-d[open] .menu-b { color:var(--tinta); }
 .menu-a:hover { text-decoration:underline; text-underline-offset:4px; }
 .menu-b { list-style:none; }
 /* Entrada que se está construyendo: texto con su marca, sin enlace. No cambia al pasar encima. */
-.menu-des, .menu-des:hover { color:var(--texto-claro-2); text-decoration:none; cursor:default; gap:8px; }
-.menu-etq { font:700 10px/1 var(--mono); letter-spacing:.04em; text-transform:uppercase; padding:5px 8px; border-radius:999px; border:1px solid var(--borde-oscuro); background:var(--cobalto-2); color:var(--celeste); white-space:nowrap; }
+.menu-etq { font:700 10px/1 var(--mono); letter-spacing:.04em; text-transform:uppercase; padding:5px 8px; border-radius:999px; border:1px solid transparent; background:var(--superficie); color:var(--texto-2); white-space:nowrap; }
 /* Computadora angosta (821 a 1100 px): el menú se aprieta para caber en una línea, y la marca
    «En desarrollo» pasa debajo de su nombre. */
 @media (min-width:821px) and (max-width:1100px) {
   .menu { gap:18px; }
   .menu-a, .menu-b { white-space:nowrap; }
-  .menu-des { flex-direction:column; align-items:flex-start; justify-content:center; gap:3px; line-height:1.1; }
   .menu-etq { font-size:9px; padding:3px 6px; }
 }
 /* Hasta 980 px, la letra del menú baja un punto. El botón de arriba dice siempre «Quiero probarlo»:
@@ -161,7 +241,7 @@ sup.ref a { color:var(--azul-real); text-underline-offset:2px; display:inline-bl
 .menu-panel {
   position:absolute; left:-24px; top:calc(100% + 12px); z-index:31; width:min(440px, 90vw);
   padding:10px; border-radius:20px; background:var(--fondo); color:var(--cobalto);
-  border:1px solid var(--borde); box-shadow:var(--sombra-honda);
+  border:1px solid var(--borde); box-shadow:var(--sombra-menu);
 }
 .menu-panel :focus-visible { outline-color:var(--azul-real); }
 .menu-lista { list-style:none; margin:0; padding:0; display:grid; }
@@ -169,38 +249,27 @@ sup.ref a { color:var(--azul-real); text-underline-offset:2px; display:inline-bl
 .menu-item:hover { background:var(--superficie); }
 .menu-item-t { font-weight:600; font-size:16px; }
 .menu-item-f { font-size:14px; line-height:1.45; color:var(--texto-2); }
-.menu-recorrido { margin-top:6px; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:0 14px; border-radius:12px; background:var(--hielo); color:var(--azul-real); font-weight:600; font-size:15px; text-decoration:none; }
+.menu-recorrido { margin-top:6px; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:0 14px; border-radius:12px; background:var(--boton-2); color:var(--boton-2-texto); font-weight:600; font-size:15px; text-decoration:none; }
 .menu-recorrido:hover { box-shadow:inset 0 0 0 1px currentColor; }
 .menu-llamado { display:none; }
 /* Botón «Menú»: solo en celular, y solo si sitio.js cargó (sin JS el menú no podría abrirse). */
-.cab-boton { display:none; align-items:center; gap:8px; min-height:44px; padding:0 12px; border:1px solid var(--borde-oscuro); border-radius:12px; background:var(--cobalto-2); color:var(--fondo); font:600 15px/1 var(--sans); cursor:pointer; }
+.cab-boton { display:none; align-items:center; gap:8px; min-height:44px; padding:0 12px; border:1px solid var(--borde-control); border-radius:12px; background:var(--tarjeta); color:var(--tinta); font:600 15px/1 var(--sans); cursor:pointer; }
 .cab-boton-cerrar { display:none; }
 .cab.abierta .cab-boton-abrir { display:none; }
 .cab.abierta .cab-boton-cerrar { display:block; }
 
-/* ---------- 4.2 Portada ----------
-   Dos columnas: a la izquierda el mensaje, a la derecha el panel «¿Cómo le va hoy?» como protagonista.
-   Bajo 1024 px se apilan: primero el mensaje, después el panel. */
-/* overflow:clip (no hidden) para que el texto fijo (sticky) siga funcionando. */
-.portada { position:relative; overflow:clip; background:var(--cobalto); color:var(--fondo); }
-.brillo { position:absolute; border-radius:50%; pointer-events:none; }
-.brillo--ambar { right:-260px; top:-200px; width:1100px; height:900px; background:radial-gradient(closest-side, rgba(255,143,31,.40), rgba(176,80,8,.14) 55%, transparent); }
-.brillo--azul { left:-320px; bottom:-320px; width:760px; height:760px; background:radial-gradient(closest-side, rgba(21,84,224,.30), transparent); }
-.portada-in { padding:clamp(48px, 6vw, 88px) var(--gutter) clamp(56px, 7vw, 104px); display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:56px; align-items:start; }
-/* El mensaje acompaña mientras se recorre el panel. */
-.portada-texto { position:sticky; top:calc(var(--cab-h) + 40px); padding-top:24px; }
-.portada-rot { margin-top:22px; }
-.portada-t { margin-top:16px; font-size:clamp(44px, 4vw + 16px, 80px); line-height:.96; letter-spacing:-.045em; font-weight:400; text-wrap:balance; }
-.portada-baj { margin-top:22px; max-width:34em; font-size:clamp(17px, .6vw + 13px, 20px); line-height:1.55; color:var(--texto-claro-2); text-wrap:pretty; }
-.portada-baj b { color:var(--fondo); font-weight:600; }
+/* ---------- 4.2 Botones de la portada y de los cierres ----------
+   La portada partida (texto a un lado, maqueta al otro) vive en src/pages/index.astro. */
 .portada-acc { margin-top:32px; display:flex; flex-wrap:wrap; gap:12px; }
-/* Botón secundario sobre oscuro: sin relleno ámbar (un solo botón lleno por pantalla). */
-.btn-2 { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border-radius:16px; border:1px solid var(--borde-oscuro); background:var(--cobalto-2); color:var(--fondo); font:600 16px/1 var(--sans); text-decoration:none; }
-.btn-2:hover { border-color:var(--celeste); }
-.confianza { margin-top:28px; padding:0; list-style:none; display:grid; gap:8px; font-size:15px; color:var(--texto-claro-2); }
+/* El segundo botón: hielo lleno (guía v6, sección 4). Nunca de solo borde, degradado ni sombra. Dentro
+   del bloque cobalto no va: ahí el segundo camino es un enlace de texto (.cierre-otro). */
+.btn-2 { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border-radius:16px; border:1px solid transparent; background:var(--boton-2); color:var(--boton-2-texto); font:600 16px/1 var(--sans); text-decoration:none; }
+.btn-2:hover { border-color:var(--boton-2-texto); }
+.cierre-otro { display:inline-flex; align-items:center; min-height:52px; font-weight:600; color:var(--enlace); text-decoration:underline; text-underline-offset:4px; }
+/* Lo que asegura (sin tarjeta, cancela cuando quiera): texto secundario y el ✓ en la tinta. */
+.confianza { margin-top:28px; padding:0; list-style:none; display:grid; gap:8px; font-size:15px; color:var(--texto-2); }
 .confianza li { display:flex; align-items:center; gap:10px; }
-.confianza svg { color:var(--celeste); flex:none; }
-.portada-panel .maqueta-rot { margin:14px 0 0; }
+.confianza svg { color:var(--tinta); flex:none; }
 
 /* Sin JS no hay cómo enviar: se ocultan los formularios y queda el enlace de correo. */
 html:not(.js) form[data-form] { display:none; }
@@ -208,7 +277,7 @@ html:not(.js) form[data-form] { display:none; }
 .form-estado:empty { display:none; }
 
 /* ---------- 5. Panel «¿Cómo le va hoy?» ---------- */
-.panel { background:var(--tarjeta); color:var(--cobalto); border-radius:18px; box-shadow:0 -10px 80px -20px rgba(255,143,31,.30), var(--sombra-honda); overflow:hidden; text-align:left; }
+.panel { background:var(--tarjeta); color:var(--cobalto); border-radius:18px; border:1px solid var(--borde); overflow:hidden; text-align:left; }
 .panel::before { content:""; display:block; height:4px; background:var(--franja); }
 .panel-barra { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; padding:11px 18px; background:var(--superficie); border-bottom:1px solid var(--borde); font:400 12px/1.4 var(--mono); color:var(--texto-2); }
 .panel-ventana { display:flex; align-items:center; gap:8px; min-width:0; }
@@ -220,13 +289,14 @@ html:not(.js) form[data-form] { display:none; }
 .panel-fila { display:flex; flex-wrap:wrap; gap:28px 44px; }
 .panel-veredicto { flex:1 1 340px; min-width:0; display:flex; flex-direction:column; gap:14px; }
 .panel-et { font:700 12px/1.4 var(--mono); letter-spacing:.1em; color:var(--azul-real); }
-.panel-v { font-size:clamp(42px, 3.4vw + 12px, 64px); line-height:.98; letter-spacing:-.045em; font-weight:700; }
+.panel-v { font-size:44px; line-height:.98; letter-spacing:-.045em; font-weight:700; }
+@media (min-width:75rem) { .panel-v { font-size:56px; } }
 .panel-linea { font-size:16px; line-height:1.5; color:var(--texto-2); }
 .medidor { margin-top:6px; }
 .medidor-cab { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-variant-numeric:tabular-nums; }
 .medidor-venta { font-size:28px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; }
 .medidor-pct { font:700 12px/1 var(--mono); color:var(--texto-2); white-space:nowrap; }
-.medidor-barra { position:relative; margin-top:10px; height:16px; border-radius:999px; overflow:hidden; background:var(--franja); }
+.medidor-barra { position:relative; margin-top:10px; height:16px; border-radius:999px; overflow:hidden; background:var(--grafico); }
 .medidor-resto { position:absolute; top:0; right:0; bottom:0; background:var(--linea-clara); }
 .medidor-ext { margin-top:8px; display:flex; justify-content:space-between; gap:12px; font:400 11px/1.4 var(--mono); color:var(--texto-3); }
 
@@ -238,8 +308,9 @@ html:not(.js) form[data-form] { display:none; }
 .sede { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; }
 .hilo { flex:none; width:4px; height:22px; border-radius:999px; }
 .hilo--centro { background:var(--azul-real); }
-.hilo--norte { background:var(--ambar); }
-.hilo--sur { background:var(--celeste); }
+/* Sobre claro, el ámbar del gráfico es el tostado (--grafico-hoy): el ámbar puro no llega a 3 a 1. */
+.hilo--norte { background:var(--grafico-hoy); }
+.hilo--sur { background:var(--grafico); }
 /* Chips de veredicto: siempre con texto, nunca solo color. */
 .ver { display:inline-flex; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; line-height:1.4; white-space:nowrap; }
 .ver--ok { background:var(--correcto-fondo); color:var(--correcto); }
@@ -263,50 +334,30 @@ html:not(.js) form[data-form] { display:none; }
 /* Botones dentro de las maquetas: en hielo con texto azul (el botón secundario de la marca), nunca en
    ámbar. El ámbar lleno queda solo para «Quiero probarlo»: un solo botón lleno por pantalla. */
 .tarea-acc { min-width:108px; display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 14px; border-radius:12px; background:var(--hielo); color:var(--azul-real); font-size:13px; font-weight:700; }
-.es-hecha .tarea-n { color:var(--correcto); }
-.es-hecha .tarea-tx { color:var(--texto-3); text-decoration:line-through; }
-.es-hecha .tarea-acc { background:var(--correcto-fondo); color:var(--correcto); box-shadow:none; }
-
-/* ---------- 4.4 Dato que abre ---------- */
-.dato { padding-top:var(--pad-sec); }
-.dato-in { display:flex; flex-wrap:wrap; align-items:flex-end; gap:24px 64px; }
-.dato-num { flex:0 1 auto; font-size:clamp(88px, 10vw, 160px); line-height:.85; font-weight:700; letter-spacing:-.05em; color:var(--cobalto-2); }
-.dato-num span { font-size:.5em; color:var(--azul-real); }
-.dato-tx { flex:1 1 420px; min-width:0; font-size:clamp(22px, 1.4vw + 12px, 32px); line-height:1.25; letter-spacing:-.01em; font-weight:500; text-wrap:pretty; }
 
 /* ---------- 4.6 Qué hace ---------- */
-.producto { background:var(--tarjeta); border-block:1px solid var(--borde); }
-.producto-in { padding:var(--pad-sec) var(--gutter); }
-.producto-cab { text-align:center; }
-.producto-cab .titular { margin-inline:auto; max-width:16ch; }
 .producto-cuerpo { margin-top:56px; display:flex; flex-wrap:wrap; gap:40px 56px; align-items:center; }
 .pestanas { flex:1 1 380px; min-width:0; }
 .pestana { border-bottom:1px solid var(--borde); }
 .pestana h3 { font:inherit; }
-.pestana-b { width:100%; min-height:64px; display:flex; align-items:center; gap:16px; padding:14px 0; border:0; background:transparent; text-align:left; font:600 clamp(20px, 1vw + 12px, 26px)/1.2 var(--sans); letter-spacing:-.015em; color:var(--texto-3); cursor:pointer; }
-.pestana-b:hover, .es-activa .pestana-b { color:var(--cobalto); }
+.pestana-b { width:100%; min-height:64px; display:flex; align-items:center; gap:16px; padding:14px 0; border:0; background:transparent; text-align:left; font:500 var(--letra-titulo-3)/1.3 var(--sans); letter-spacing:-.01em; color:var(--texto-2); cursor:pointer; }
+.pestana-b:hover, .es-activa .pestana-b { color:var(--tinta); }
 .pestana-n { font:700 13px/1 var(--mono); letter-spacing:0; color:var(--texto-3); }
 .es-activa .pestana-n { color:var(--azul-real); }
 .pestana-det { padding:0 0 20px 38px; }
 .pestana-det > p { font-size:17px; line-height:1.55; color:var(--texto-2); }
 .checks { margin-top:14px; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; font-size:16px; }
 .checks li { display:flex; align-items:center; gap:10px; }
-.checks svg { color:var(--correcto); flex:none; }
-.pestana-prog { display:none; height:2px; margin-bottom:-1px; background:var(--superficie); }
-.es-activa .pestana-prog { display:block; }
-.pestana-prog span { display:block; height:2px; width:100%; background:var(--ambar); }
-.pestanas-btn { margin-top:28px; }
+/* El ✓ de una lista no es un estado: va en el texto secundario, no en verde. */
+.checks svg { color:var(--texto-2); flex:none; }
 
 .pantallas-caja { flex:1.2 1 480px; min-width:0; }
-.pantallas { border-radius:26px; border:1px solid var(--borde); padding:clamp(20px, 3vw, 40px); min-height:470px; display:flex; align-items:center; justify-content:center; background-color:var(--fondo); background-image:radial-gradient(70% 60% at 100% 0%, rgba(255,143,31,.20), transparent), radial-gradient(60% 60% at 0% 100%, rgba(21,84,224,.18), transparent); }
+.pantallas { border-radius:26px; border:1px solid var(--borde); padding:clamp(20px, 3vw, 40px); min-height:470px; display:flex; align-items:center; justify-content:center; background:var(--fondo); }
 .pantalla { width:100%; }
-.pt { width:100%; max-width:440px; margin:0 auto; background:var(--tarjeta); border:1px solid var(--borde); border-radius:20px; box-shadow:var(--sombra-tarjeta); padding:22px; display:flex; flex-direction:column; gap:12px; font-size:15px; }
+.pt { width:100%; max-width:440px; margin:0 auto; background:var(--tarjeta); border:1px solid var(--borde); border-radius:20px; padding:22px; display:flex; flex-direction:column; gap:12px; font-size:15px; }
 .pt--ancha { max-width:460px; gap:0; }
 .pt-cab { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-.pt-cab--base { align-items:baseline; }
 .pt-tit { font-size:20px; font-weight:700; }
-.pt-nombre, .pt-precio { font-size:18px; }
-.pt-nombre { font-weight:700; }
 .chip { padding:4px 10px; border-radius:999px; background:var(--superficie); font-size:12px; font-weight:600; white-space:nowrap; }
 .chip--ok { background:var(--correcto-fondo); color:var(--correcto); }
 .pt-linea { display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid var(--superficie); }
@@ -314,8 +365,7 @@ html:not(.js) form[data-form] { display:none; }
 .pt-metodos { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; font-size:13px; text-align:center; }
 .pt-metodos span { padding:9px 0; border-radius:10px; border:1px solid var(--borde-fuerte); }
 .pt-metodos .sel { background:var(--cobalto-2); border-color:var(--cobalto-2); color:var(--fondo); font-weight:600; }
-.pt-boton { text-align:center; padding:13px; border-radius:14px; background:var(--hielo); color:var(--azul-real); font-weight:700; }
-.pt-boton--osc { background:var(--cobalto-2); color:var(--fondo); box-shadow:inset 0 -4px 0 var(--cobalto-profundo); }
+.pt-boton { text-align:center; padding:13px; border-radius:14px; background:var(--boton-2); color:var(--boton-2-texto); font-weight:700; }
 .pt-ok { display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; color:var(--correcto); font-weight:600; }
 .pt-tallas { margin-top:14px; display:grid; grid-template-columns:1.6fr repeat(4, minmax(0, 1fr)); text-align:center; font-variant-numeric:tabular-nums; }
 .pt-tallas span { padding:10px 0; border-top:1px solid var(--borde); }
@@ -326,11 +376,11 @@ html:not(.js) form[data-form] { display:none; }
 .pt-aviso { margin-top:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; background:var(--cobalto-2); color:var(--fondo); font-size:14px; }
 .pt-aviso-b { padding:6px 12px; border-radius:10px; background:var(--hielo); color:var(--azul-real); font-weight:700; }
 .pt-doble { width:100%; max-width:460px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; font-size:15px; }
-.pt-codigo { background:var(--cobalto-2); color:var(--fondo); border-radius:20px; padding:22px; display:flex; flex-direction:column; gap:12px; box-shadow:var(--sombra-tarjeta); }
+.pt-codigo { background:var(--cobalto-2); color:var(--fondo); border:1px solid var(--borde); border-radius:20px; padding:22px; display:flex; flex-direction:column; gap:12px; }
 .pt-codigo-et { font:700 11px/1.4 var(--mono); letter-spacing:.1em; color:var(--celeste-claro); }
 .pt-codigo-n { font:700 44px/1 var(--mono); letter-spacing:.12em; color:var(--ambar); white-space:nowrap; }
 .pt-codigo-tx { font-size:13px; line-height:1.45; color:var(--celeste-claro); }
-.pt-lista { background:var(--tarjeta); border:1px solid var(--borde); border-radius:20px; padding:8px 18px; box-shadow:var(--sombra-tarjeta); }
+.pt-lista { background:var(--tarjeta); border:1px solid var(--borde); border-radius:20px; padding:8px 18px; }
 .pt-lista div { display:flex; justify-content:space-between; gap:10px; padding:11px 0; border-bottom:1px solid var(--superficie); }
 .pt-lista .fin { border-bottom:0; font-weight:600; }
 .pt-lista .ok { color:var(--correcto); font-weight:600; }
@@ -345,38 +395,7 @@ html:not(.js) form[data-form] { display:none; }
 .en-des .ico40 { background:transparent; border:1px dashed var(--borde-fuerte); color:var(--texto-2); }
 .etq-des { font:700 11px/1 var(--mono); letter-spacing:.04em; }
 
-/* ---------- 4.8 Para quién es ---------- */
-.para { padding:var(--pad-sec) 0; }
-.para-lista { margin-top:44px; list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; }
-/* Ilustraciones (no son fotos ni datos): íconos sobre los mismos brillos de las pantallas de «Qué hace». */
-.para-vis { aspect-ratio:4 / 3; border-radius:18px; border:1px solid var(--borde); display:flex; align-items:center; justify-content:center; background-color:var(--tarjeta); background-image:radial-gradient(70% 60% at 100% 0%, rgba(255,143,31,.16), transparent), radial-gradient(60% 60% at 0% 100%, rgba(21,84,224,.14), transparent); }
-.vis-tile { position:relative; width:104px; height:104px; border-radius:26px; background:var(--tarjeta); border:1px solid var(--borde); box-shadow:var(--sombra-tarjeta); display:grid; place-items:center; color:var(--cobalto); }
-.vis-tile--chica { width:68px; height:68px; border-radius:18px; }
-.vis-tile--osc { background:var(--cobalto-2); border-color:var(--cobalto-2); color:var(--celeste); }
-.vis-badge { position:absolute; right:-16px; bottom:-16px; width:50px; height:50px; border-radius:15px; display:grid; place-items:center; background:var(--ambar); color:var(--cobalto); box-shadow:inset 0 -4px 0 var(--ambar-tostado); }
-.vis-badge--celeste { background:var(--celeste); box-shadow:inset 0 -4px 0 var(--celeste-oscuro); }
-.vis-fila { display:flex; align-items:center; }
-.vis-linea { width:clamp(14px, 3vw, 30px); border-top:2px dashed var(--borde-fuerte); }
-.para-tx { margin-top:16px; padding-top:14px; border-top:2px solid var(--cobalto-2); }
-.para-tx h3 { font-size:24px; font-weight:600; line-height:1.2; }
-.para-tx p { margin-top:8px; font-size:16px; line-height:1.55; color:var(--texto-2); }
-
-/* ---------- 4.9 Etapa ---------- */
-.etapa { background:var(--cobalto-2); color:var(--fondo); }
-.pasos { margin-top:48px; list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:28px; }
-.paso-ico { width:48px; height:48px; border-radius:14px; border:1px solid var(--borde-oscuro); display:inline-flex; align-items:center; justify-content:center; color:var(--texto-claro-2); }
-.paso-ico--hoy { color:var(--ambar); }
-.paso-ico--ahora { color:var(--celeste); }
-.paso-et { margin-top:18px; font:700 12px/1.4 var(--mono); letter-spacing:.1em; color:var(--texto-claro-2); }
-.paso-et--hoy { color:var(--ambar); }
-.paso-et--ahora { color:var(--celeste); }
-.pasos h3 { margin-top:8px; font-size:22px; font-weight:600; line-height:1.25; }
-.pasos h3 + p { margin-top:8px; font-size:16px; line-height:1.55; color:var(--celeste-claro); }
-.etapa-barra { margin-top:48px; height:8px; border-radius:999px; background:var(--cobalto); overflow:hidden; }
-.etapa-barra span { display:block; width:34%; height:100%; border-radius:999px; background:var(--franja); }
-
 /* ---------- 4.10 Preguntas ---------- */
-.preguntas { background:var(--superficie); padding:var(--pad-sec) 0; }
 .preguntas-in { display:flex; flex-wrap:wrap; gap:32px 64px; }
 .preguntas-cab { flex:1 1 320px; min-width:0; }
 .faq { flex:2 1 560px; min-width:0; border-top:1px solid var(--borde-fuerte); }
@@ -386,25 +405,18 @@ html:not(.js) form[data-form] { display:none; }
 .mas { flex:none; font-size:28px; font-weight:400; line-height:1; }
 .faq details[open] .mas { transform:rotate(45deg); }
 .faq details p { margin:0 0 22px; font-size:17px; line-height:1.6; color:var(--texto-2); max-width:62ch; }
-@media (prefers-reduced-motion: no-preference) { .mas { transition:transform .2s var(--curva); } }
+@media (prefers-reduced-motion: no-preference) { .mas { transition:transform var(--duracion-panel) var(--curva-salida); } }
 
 /* ---------- 4.11 Contacto ---------- */
-.contacto { position:relative; overflow:hidden; background:var(--cobalto); color:var(--fondo); }
-.brillo--contacto { right:-300px; bottom:-400px; width:1000px; height:900px; background:radial-gradient(closest-side, rgba(255,143,31,.32), transparent); }
-.contacto-in { padding:var(--pad-sec) var(--gutter); display:flex; flex-wrap:wrap; gap:48px 64px; }
 .contacto-tx { flex:1 1 400px; min-width:0; }
-.franja-sello { display:block; width:168px; height:6px; border-radius:999px; background:var(--franja); }
-/* Sobre fondo oscuro el primer tono (cobalto) se pierde y la franja parece corrida a la derecha.
-   Un borde fino la muestra entera. La franja de marca no cambia. */
-.osc .franja-sello { box-shadow:0 0 0 1.5px var(--borde-oscuro); }
-.titular--contacto { margin-top:24px; font-size:clamp(40px, 4vw + 14px, 72px); line-height:.98; letter-spacing:-.04em; font-weight:700; }
-.contacto-baj { margin-top:20px; max-width:460px; font-size:19px; line-height:1.55; color:var(--texto-claro-2); text-wrap:pretty; }
+.franja-sello { display:block; width:168px; height:4px; border-radius:999px; background:var(--franja); }
+.titular--contacto { margin-top:24px; font-size:var(--letra-titulo-2); line-height:1.15; letter-spacing:-.02em; font-weight:500; }
 .contacto-vias { margin-top:28px; display:flex; flex-direction:column; align-items:flex-start; gap:4px; font-size:17px; }
 .contacto-vias a { display:inline-flex; align-items:center; gap:10px; min-height:44px; color:var(--fondo); text-decoration:none; }
 .contacto-vias a:hover span { text-decoration:underline; text-underline-offset:3px; }
 .contacto-vias svg { color:var(--celeste); flex:none; }
 
-.form { flex:1 1 440px; min-width:0; align-self:flex-start; background:var(--fondo); color:var(--cobalto); border-radius:26px; padding:clamp(24px, 3vw, 36px); display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; box-shadow:var(--sombra-honda); }
+.form { flex:1 1 440px; min-width:0; align-self:flex-start; background:var(--fondo); color:var(--cobalto); border-radius:26px; padding:clamp(24px, 3vw, 36px); display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; border:1px solid var(--borde); }
 .form :focus-visible { outline-color:var(--azul-real); }
 .campo { display:flex; flex-direction:column; gap:6px; min-width:0; }
 .campo--ancho { grid-column:1 / -1; }
@@ -414,14 +426,17 @@ html:not(.js) form[data-form] { display:none; }
 /* Opciones de un toque (personas y sedes): cápsulas del mismo alto que los campos. */
 .campo--fichas { margin:0; padding:0; border:0; min-width:0; }
 .campo--fichas legend { padding:0; margin-bottom:6px; font-size:14px; font-weight:600; }
-.fichas { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px; padding:4px; border-radius:14px; background:var(--superficie); border:2px solid var(--borde); }
+.fichas { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px; padding:4px; border-radius:14px; background:var(--superficie); border:2px solid var(--borde-control); }
 .ficha { position:relative; }
 .ficha input { position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
-.ficha span { display:grid; place-items:center; min-height:42px; padding:0 6px; border-radius:10px; font-size:15px; font-weight:600; color:var(--texto-2); text-align:center; white-space:nowrap; transition:background-color .25s, color .25s, box-shadow .25s; }
+.ficha span { display:grid; place-items:center; min-height:42px; padding:0 6px; border-radius:10px; font-size:15px; font-weight:600; color:var(--texto-2); text-align:center; white-space:nowrap; }
 .ficha input:hover + span { color:var(--cobalto); }
-.ficha input:checked + span { background:var(--tarjeta); color:var(--cobalto); box-shadow:0 1px 2px rgba(11,24,65,.08), 0 6px 14px -6px rgba(11,24,65,.3), inset 0 0 0 1.5px var(--azul-real); }
+.ficha input:checked + span { background:var(--tarjeta); color:var(--cobalto); box-shadow:inset 0 0 0 1.5px var(--azul-real); }
 .ficha input:focus-visible + span { outline:3px solid var(--azul-real); outline-offset:2px; }
-.form-btn { grid-column:1 / -1; margin-top:6px; min-height:56px; font-size:17px; letter-spacing:.01em; }
+/* El botón que envía un formulario es el secundario (hielo con su texto), no un tercer estilo: el ámbar
+   queda para el único «Quiero probarlo» de la página (guía de marca, versión 6, sección 4). */
+.form-btn { grid-column:1 / -1; margin-top:6px; min-height:56px; display:inline-flex; align-items:center; justify-content:center; border:1px solid transparent; border-radius:16px; background:var(--boton-2); color:var(--boton-2-texto); font:700 17px/1 var(--sans); letter-spacing:.01em; cursor:pointer; }
+.form-btn:hover { border-color:var(--boton-2-texto); }
 .form-nota { grid-column:1 / -1; font-size:13px; line-height:1.5; color:var(--texto-2); text-align:center; }
 .form .form-estado { grid-column:1 / -1; text-align:center; }
 .form-nota a { color:var(--azul-real); text-underline-offset:3px; }
@@ -475,7 +490,6 @@ html:not(.js) form[data-form] { display:none; }
 .rpaso-t { margin-top:10px; font-size:24px; line-height:1.15; letter-spacing:-.015em; font-weight:700; }
 .rpaso-dato { margin-top:16px; display:flex; flex-direction:column; gap:6px; padding:12px 14px; border-radius:12px; background:var(--superficie); font-size:14px; color:var(--texto-2); }
 .rpaso-dato b { font:700 18px/1.1 var(--mono); color:var(--cobalto); }
-.rpaso:first-child .rpaso-dato { background:var(--ambar-claro); }
 .rpaso p { margin-top:14px; font-size:16px; line-height:1.55; color:var(--texto-2); }
 /* Las tarjetas de una misma fila comparten sus filas: si un título ocupa dos líneas, los recuadros y
    los textos de las demás bajan con él y quedan a la misma altura. Sin subgrid, cada una va sola. */
@@ -483,30 +497,18 @@ html:not(.js) form[data-form] { display:none; }
   .rpaso { display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0; }
 }
 .recorrido .maqueta-rot { text-align:left; }
-/* Enlace a /como-funciona/: botón secundario (hielo y azul), no compite con «Quiero probarlo». */
-.recorrido-mas { margin-top:28px; display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 20px; border-radius:14px; background:var(--hielo); color:var(--azul-real); font-weight:600; text-decoration:none; }
-.recorrido-mas:hover { box-shadow:inset 0 0 0 1px currentColor; }
 
-/* ---------- Páginas interiores (Nosotros, error) ----------
-   La misma franja oscura de la portada, en una sola columna y más baja. */
-.interior-in { padding:clamp(48px, 6vw, 88px) var(--gutter) clamp(56px, 7vw, 96px); }
-.interior-t { max-width:16ch; }
-.portada--interior .portada-baj { max-width:40em; }
-.error-lista { margin-top:16px; padding:0; list-style:none; display:grid; gap:4px; font-size:18px; }
-.error-lista a { display:inline-flex; min-height:44px; align-items:center; color:var(--fondo); text-underline-offset:4px; }
-
-.nos-nombre { padding:var(--pad-sec) 0 0; }
-.nos-tx { margin-top:20px; max-width:62ch; font-size:clamp(18px, .5vw + 15px, 21px); line-height:1.6; color:var(--texto-2); }
-.nos-promesas { padding:var(--pad-sec) 0; }
+/* ---------- Nosotros ----------
+   Secciones claras que alternan; las promesas y las personas son tarjetas con borde fino sobre el
+   fondo de la otra sección (--contrario). */
+.nos-tx { margin-top:20px; max-width:62ch; font-size:var(--letra-bajada); line-height:1.6; color:var(--texto-2); }
 .promesas { margin-top:44px; list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px; }
-.promesas li { border-radius:22px; background:var(--tarjeta); border:2px solid var(--borde); border-bottom-width:5px; padding:26px; }
-.promesas h3 { font-size:22px; line-height:1.2; letter-spacing:-.01em; font-weight:700; }
+.promesas li { border-radius:20px; background:var(--contrario, var(--tarjeta)); border:1px solid var(--borde); padding:26px; }
+.promesas h3 { font-size:var(--letra-titulo-tarjeta); line-height:1.3; letter-spacing:-.01em; font-weight:600; }
 .promesas p { margin-top:10px; font-size:16px; line-height:1.55; color:var(--texto-2); }
-.contacto-in--simple .contacto-baj { max-width:560px; }
 .nos-tx + .nos-tx { margin-top:14px; }
-.nos-tx b { color:var(--cobalto); font-weight:600; }
+.nos-tx b { color:var(--tinta); font-weight:600; }
 /* El gato: siempre ámbar sobre cobalto, nunca ámbar sobre claro (guía de marca, «El logo»). */
-.nos-gato { padding:var(--pad-sec) 0 0; }
 .nos-gato-in { display:grid; grid-template-columns:minmax(0, 220px) minmax(0, 1fr); gap:40px; align-items:center; }
 .nos-gato-vis { aspect-ratio:1; max-width:220px; border-radius:28px; background:var(--cobalto); display:grid; place-items:center; }
 .nos-gato-vis svg { width:56%; height:auto; }
@@ -514,11 +516,10 @@ html:not(.js) form[data-form] { display:none; }
 
 /* El equipo (Nosotros): tarjeta de .promesas con la foto en círculo (aro ámbar) sobre nombre y cargo.
    Para un organigrama: la misma foto en fila pequeña (72 px, círculo a la izquierda, sin descripción). */
-.nos-equipo { padding:var(--pad-sec) 0 0; }
 .personas { margin-top:44px; list-style:none; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:20px; }
-.persona { min-width:0; text-align:center; padding:28px 20px 26px; border-radius:22px; background:var(--tarjeta); border:2px solid var(--borde); border-bottom-width:5px; }
-.persona img { display:block; width:132px; height:132px; margin:0 auto 18px; border-radius:50%; object-fit:cover; object-position:50% 12%; border:3px solid var(--tarjeta); box-shadow:0 0 0 3px var(--ambar); background:var(--superficie); }
-.persona h3 { font-size:20px; line-height:1.2; letter-spacing:-.01em; font-weight:700; }
+.persona { min-width:0; text-align:center; padding:28px 20px 26px; border-radius:20px; background:var(--contrario, var(--tarjeta)); border:1px solid var(--borde); }
+.persona img { display:block; width:132px; height:132px; margin:0 auto 18px; border-radius:50%; object-fit:cover; object-position:50% 12%; border:3px solid var(--tarjeta); outline:3px solid var(--ambar-tostado); background:var(--superficie); }
+.persona h3 { font-size:var(--letra-titulo-tarjeta); line-height:1.3; letter-spacing:-.01em; font-weight:600; }
 .persona-cargo { margin-top:4px; font-size:15px; font-weight:600; color:var(--ambar-tostado); }
 .persona-tx p:last-child { margin-top:10px; font-size:15px; line-height:1.5; color:var(--texto-2); }
 @media (max-width:980px) { .personas { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
@@ -527,93 +528,22 @@ html:not(.js) form[data-form] { display:none; }
 /* ---------- Herramientas gratis ----------
    Hoja de trabajo a la izquierda y resultado a la derecha (lo acompaña al bajar). En celular, el
    resultado va al final. Los campos reutilizan .campo del formulario de contacto. */
-.caja-sec { padding:clamp(40px, 5vw, 72px) 0; background:var(--superficie); }
-.caja { display:grid; grid-template-columns:minmax(0, 1fr) minmax(300px, 380px); gap:28px; align-items:start; }
-.caja-hoja { display:grid; gap:20px; min-width:0; }
-.caja-bloque { margin:0; min-width:0; border:2px solid var(--borde); border-radius:22px; background:var(--tarjeta); padding:clamp(20px, 2.4vw, 28px); }
-.caja-bloque legend { float:left; width:100%; display:flex; align-items:center; gap:12px; padding:0; font-size:20px; font-weight:700; letter-spacing:-.01em; line-height:1.25; }
-.caja-bloque legend small, .campo label small { font-weight:400; color:var(--texto-2); font-size:.8em; }
-.caja-bloque legend + * { clear:both; }
-.caja-n { flex:none; width:32px; height:32px; border-radius:10px; display:inline-grid; place-items:center; background:var(--hielo); color:var(--azul-real); font:700 15px/1 var(--mono); }
-.caja-ayuda { clear:both; padding-top:6px; font-size:15px; line-height:1.5; color:var(--texto-2); }
+.campo label small { font-weight:400; color:var(--texto-2); font-size:.8em; }
 .caja-campos { clear:both; margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px 16px; align-items:end; }
-.caja-campos--3 { grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); }
 .monto { position:relative; }
 .monto span { position:absolute; left:14px; top:50%; transform:translateY(-50%); font:700 15px/1 var(--mono); color:var(--texto-2); pointer-events:none; }
 .monto input { padding-left:44px !important; font-variant-numeric:tabular-nums; }
-.caja input[type=number] { -moz-appearance:textfield; appearance:textfield; }
-.caja input[type=number]::-webkit-inner-spin-button, .caja input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
-.conteo { clear:both; margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px 32px; }
-.conteo-t { font:700 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--texto-2); margin-bottom:6px; }
-.conteo-fila { display:grid; grid-template-columns:72px 14px minmax(64px, 96px) 1fr; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--borde); }
-.conteo-fila label { font:700 15px/1 var(--mono); }
-.conteo-x { color:var(--texto-3); text-align:center; }
-.conteo-fila input { width:100%; min-height:44px; border:2px solid var(--borde-fuerte); border-radius:12px; padding:0 10px; font:inherit; font-size:16px; text-align:center; background:var(--fondo); color:var(--cobalto); font-variant-numeric:tabular-nums; }
-.conteo-sub { text-align:right; font:400 14px/1 var(--mono); color:var(--texto-2); font-variant-numeric:tabular-nums; }
-.caja-impresa { display:none; }
-
-.caja-res { position:sticky; top:calc(var(--cab-h) + 20px); min-width:0; }
-.res-tarjeta { border-radius:24px; background:var(--tarjeta); border:2px solid var(--borde); border-bottom-width:5px; padding:24px; }
-.res-estado { margin-top:12px; padding:16px; border-radius:16px; background:var(--superficie); }
-.res-v { font-size:26px; line-height:1.15; letter-spacing:-.02em; font-weight:700; }
-.res-linea { margin-top:6px; font-size:15px; line-height:1.5; color:var(--texto-2); }
-.res-estado[data-estado="cuadra"] { background:var(--correcto-fondo); }
-.res-estado[data-estado="cuadra"] .res-v { color:var(--correcto); }
-.res-estado[data-estado="falta"] { background:var(--error-fondo); }
-.res-estado[data-estado="falta"] .res-v { color:var(--error); }
-/* Guía de marca, regla 2: el ámbar no avisa problemas. Un aviso lleva fondo claro, ícono y texto;
-   el estado nunca depende solo del color (quien no distingue colores también debe entenderlo). */
-.res-estado[data-estado="sobra"], .res-estado[data-estado="aviso"] { background:var(--aviso-fondo); }
-.res-estado[data-estado="sobra"] .res-v, .res-estado[data-estado="aviso"] .res-v { color:var(--aviso); }
-.res-estado[data-estado="cuadra"] .res-v::before { content:"✓ "; }
-.res-estado[data-estado="falta"] .res-v::before { content:"✕ "; }
-.res-estado[data-estado="sobra"] .res-v::before, .res-estado[data-estado="aviso"] .res-v::before { content:"▲ "; font-size:.8em; }
-.res-lista { margin:16px 0 0; display:grid; }
-.res-lista div { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--borde); font-size:15px; }
-.res-lista dt { color:var(--texto-2); }
-.res-lista dd { margin:0; font:700 15px/1.4 var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
-.res-dif dt, .res-total dt { color:var(--cobalto); font-weight:600; }
-.res-lista--dia { margin-top:20px; }
-.res-lista--partir dd { white-space:normal; text-align:right; }
-.res-acc { margin-top:20px; display:grid; gap:8px; }
+/* El botón secundario a lo ancho, en hielo (fuera del bloque fuerte). */
 .btn-2--claro { width:100%; background:var(--hielo); border-color:transparent; color:var(--azul-real); }
 .btn-2--claro:hover { border-color:var(--azul-real); }
-.res-borrar { min-height:44px; border:0; background:none; color:var(--texto-2); font:500 15px/1 var(--sans); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
-.res-nota { margin-top:12px; font-size:13px; line-height:1.5; color:var(--texto-2); }
-.res-barra { display:none; }
-.res-estado[data-estado="info"] { background:var(--hielo); }
-.res-estado[data-estado="info"] .res-v { color:var(--azul-real); }
 
-/* Opciones grandes (radio): toda la tarjeta se toca, no solo el circulito. */
-.opciones { clear:both; margin-top:16px; display:grid; gap:10px; }
-.opciones--2 { grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); }
-.opcion { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border:2px solid var(--borde-fuerte); border-radius:14px; background:var(--fondo); cursor:pointer; }
-.opcion input { margin-top:4px; width:18px; height:18px; flex:none; accent-color:var(--azul-real); }
-.opcion b { display:block; font-weight:600; line-height:1.35; }
-.opcion small { display:block; margin-top:2px; font-size:14px; line-height:1.45; color:var(--texto-2); }
-.opcion:has(input:checked) { border-color:var(--azul-real); background:var(--hielo); }
-.opcion:has(input:disabled) { opacity:.55; cursor:not-allowed; }
-.opcion:has(input:focus-visible) { outline:3px solid var(--azul-real); outline-offset:2px; }
-.caja-bloque--ancho { grid-column:1 / -1; }
-/* Hoja corta con un bloque a lo ancho debajo: el resultado no acompaña al bajar, para no taparlo. */
-.caja:has(.caja-bloque--ancho) .caja-res { position:static; }
+/* Guía de marca, regla 2: el ámbar no avisa problemas. Un aviso lleva fondo claro, ícono y texto;
+   el estado nunca depende solo del color (quien no distingue colores también debe entenderlo). */
 .caja-aviso { margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--error-fondo); color:var(--error); font-size:15px; }
 
-/* Maquetas de comprobante (boleta y factura). */
-.comprobantes { clear:both; margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }
-.comp { border:1px dashed var(--borde-fuerte); border-radius:14px; padding:16px; background:var(--fondo); font-size:15px; }
-.comp-t { font:700 12px/1.4 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--texto-2); margin-bottom:10px; }
-.comp-fila { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--borde); font-variant-numeric:tabular-nums; }
-.comp-fila span:last-child { font-family:var(--mono); }
-.comp-total { font-weight:700; border-bottom:0; }
-.comp-nota { margin-top:10px; font-size:13px; line-height:1.5; color:var(--texto-2); }
-.comp-dni { margin-top:10px; padding:8px 10px; border-radius:10px; background:var(--aviso-fondo); color:var(--aviso); font-size:13px; font-weight:600; }
-.comp-dni::before { content:"▲ "; }
-.comp--no { display:flex; flex-direction:column; justify-content:center; }
-
-/* Plazo legal visible arriba (gratificación, CTS). Con borde y sin relleno ámbar: no debe parecer botón. */
-.plazo { margin-top:20px; display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border-radius:12px; border:1px solid var(--ambar); background:var(--cobalto-2); color:var(--fondo); font-weight:600; font-size:16px; }
-.plazo svg { color:var(--ambar); flex:none; }
+/* La fecha límite (CTS, gratificación): una ficha neutra, del fondo de la otra sección. */
+.plazo { margin-top:20px; display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border-radius:12px; border:1px solid var(--borde); background:var(--contrario, var(--superficie)); color:var(--tinta); font-weight:600; font-size:16px; }
+.plazo svg { color:var(--tinta); flex:none; }
 /* Casillas de sí/no con texto largo. */
 .casilla { clear:both; margin-top:12px; display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.5; cursor:pointer; }
 .casilla input { margin-top:3px; width:18px; height:18px; flex:none; accent-color:var(--azul-real); }
@@ -633,7 +563,7 @@ html:not(.js) form[data-form] { display:none; }
 /* Guía bajo cada herramienta (es el artículo del blog). Columna de lectura angosta. */
 .guia { padding:var(--pad-sec) 0; }
 .guia-in { max-width:780px; }
-.guia-t { font-size:clamp(30px, 2.4vw + 14px, 46px); }
+.guia-t { font-size:var(--letra-titulo-2); }
 .guia-meta { margin-top:14px; font:400 13px/1.5 var(--mono); color:var(--texto-2); }
 .guia-cuerpo { margin-top:36px; font-size:18px; line-height:1.7; }
 .guia-cuerpo h3 { margin-top:40px; font-size:24px; line-height:1.2; letter-spacing:-.01em; font-weight:700; }
@@ -648,13 +578,9 @@ html:not(.js) form[data-form] { display:none; }
 
 /* Artículos sueltos del blog (src/articulos/*.md, en /blog/<nombre>/). El texto viene de Markdown:
    sus ## son h2 y su primer «>» es el aviso destacado de arriba. */
-.art-volver { color:var(--celeste-claro); text-underline-offset:3px; }
-.art-t { max-width:22ch; font-size:clamp(34px, 3vw + 16px, 56px); }
-.art-meta { color:var(--celeste-claro); }
-.art { padding-top:clamp(40px, 5vw, 64px); }
 .art-cuerpo { margin-top:0; }
-.art-cuerpo > p:first-of-type { font-size:20px; color:var(--cobalto); }
-.art-cuerpo h2 { margin-top:40px; font-size:24px; line-height:1.2; letter-spacing:-.01em; font-weight:700; }
+.art-cuerpo > p:first-of-type { font-size:20px; color:var(--tinta); }
+.art-cuerpo h2 { margin-top:40px; font-size:24px; line-height:1.2; letter-spacing:-.01em; font-weight:500; }
 /* minmax(0, 1fr): la columna de la lista nunca es más ancha que la del artículo. Sin esto, una tabla
    o una fórmula larga dentro de un punto ensancha toda la lista y la saca de la pantalla del celular. */
 .art-cuerpo ul, .art-cuerpo ol { margin:14px 0 0; padding-left:1.3em; display:grid; grid-template-columns:minmax(0, 1fr); gap:10px; color:var(--texto-2); }
@@ -662,124 +588,47 @@ html:not(.js) form[data-form] { display:none; }
 /* Una fórmula o una dirección larga (=SI(...), https://wa.me/...) no tiene espacios donde partirse.
    Sin esto se sale de la pantalla del celular. Se parte donde haga falta y al copiarla sale entera.
    break-word y no anywhere: dentro de una tabla, la fórmula queda entera y la tabla se desliza. Además,
-   anywhere no existe en Safari anterior a 15.4 ni en Chrome anterior a 80. */
+   anywhere no existe en los navegadores de hace unos años. */
 .art-cuerpo code { overflow-wrap:break-word; }
-.art-cuerpo blockquote { margin:0 0 24px; padding:16px 18px; border-radius:14px; background:var(--aviso-fondo); --velo:var(--aviso-fondo); color:var(--aviso); font-size:17px; line-height:1.55; }
+/* Una cita es neutra: no es un aviso, así que no toma su color ni su triángulo. */
+.art-cuerpo blockquote { margin:0 0 24px; padding:16px 18px; border-radius:0 14px 14px 0; background:var(--superficie); --velo:var(--superficie); border-left:4px solid var(--borde-control); color:var(--tinta); font-size:17px; line-height:1.55; }
 .art-cuerpo blockquote p { margin:0; color:inherit; }
-.art-cuerpo blockquote p::before { content:"▲ "; font-size:.8em; }
 .art-cuerpo table { margin-top:16px; width:100%; border-collapse:collapse; font-size:15px; font-variant-numeric:tabular-nums; }
 .art-cuerpo th, .art-cuerpo td { padding:10px 12px; border-bottom:1px solid var(--borde); text-align:left; }
 .art-cuerpo th { font:700 12px/1.4 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--texto-2); }
 .art-cuerpo td:not(:first-child), .art-cuerpo th:not(:first-child) { text-align:right; font-family:var(--mono); }
 /* Cada tabla va dentro de una caja (.tabla-caja) que pone astro.config.mjs al armar el artículo.
-   Una tabla ancha se desliza de lado dentro de su caja, y la página no se mueve. Una sombra en el
-   borde avisa que hay más tabla de ese lado. Al llegar al final, la tapa un velo que se mueve con la
-   tabla. El velo es del color de lo que está detrás (--velo): el fondo, una cita o una casilla. Así,
-   una tabla que cabe tiene los dos velos encima de sus sombras y se ve igual que antes.
-   El border-radius de 1 px no se ve. Sin él, Samsung Internet no mueve el velo con la tabla y la
-   sombra no aparece nunca (caniuse, background-attachment, nota 4). */
+   Una tabla ancha se desliza de lado dentro de su caja, y la página no se mueve. La caja es plana, del
+   color de lo que está detrás (--velo): el fondo, una cita o una casilla. Sin sombras en los bordes
+   (la calma): la barra de deslizar del navegador y la última columna cortada avisan que hay más.
+   El border-radius de 1 px no se ve; se queda porque algún navegador de celular sin él no recorta bien la caja. */
 .tabla-caja {
   margin-top:16px; overflow-x:auto; overscroll-behavior-x:contain; border-radius:1px;
-  background:
-    linear-gradient(to right, var(--velo, var(--fondo)) 30%, transparent) left / 40px 100% no-repeat local,
-    linear-gradient(to left, var(--velo, var(--fondo)) 30%, transparent) right / 40px 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--cobalto) 22%, transparent), transparent) left / 14px 100% no-repeat,
-    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--cobalto) 22%, transparent), transparent) right / 14px 100% no-repeat;
+  background:var(--velo, var(--fondo));
 }
 .art-cuerpo .tabla-caja > table { margin-top:0; }
 /* La caja que se desliza recibe el foco del teclado (public/tablas.js). Su anillo va por dentro: en el
    celular la caja llega al borde de la pantalla, y por fuera no se vería. Con :focus y no solo con
    :focus-visible, para que también quede por dentro el anillo de los navegadores viejos. */
 .tabla-caja:focus { outline-offset:-3px; }
-.art-cierre { margin-top:48px; padding:24px; border-radius:20px; background:var(--superficie); border:1px solid var(--borde); }
-.art-cierre p { color:var(--cobalto); font-size:18px; line-height:1.55; }
-.art-cierre .portada-acc { margin-top:18px; display:grid; gap:10px; }
-/* En el cierre, todos los botones tienen el mismo ancho: se leen como una lista de opciones, con el ámbar primero. */
-.art-cierre .portada-acc .btn { width:100%; }
 .art-vencido { margin:0 0 24px; padding:14px 16px; border-radius:14px; background:var(--error-fondo); color:var(--error); font-weight:600; }
 .art-vencido::before { content:"✕ "; }
-.tarjeta-fin { color:var(--error); }
+/* El estado «se acabó»: el color de error a peso 500, y el texto lleva su ícono (no solo el color). */
+.tarjeta-fin { color:var(--error); font-weight:500; }
 /* Listas para marcar (- [ ] en Markdown): una casilla grande por línea, sin el punto de la lista. */
 .art-cuerpo .contains-task-list { list-style:none; padding-left:0; }
 .art-cuerpo .task-list-item { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border:1px solid var(--borde); border-radius:12px; background:var(--tarjeta); --velo:var(--tarjeta); }
 .art-cuerpo .task-list-item input { flex:none; width:20px; height:20px; margin:3px 0 0; accent-color:var(--azul-real); }
-.art-cierre .btn-2 { text-align:center; }
 
-/* Índices de herramientas y del blog */
-.lista-sec { padding:clamp(40px, 5vw, 72px) 0 var(--pad-sec); }
-.tarjetas { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px; }
-.tarjetas--blog { grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); }
-.tarjeta { position:relative; display:flex; flex-direction:column; border-radius:22px; background:var(--tarjeta); border:2px solid var(--borde); border-bottom-width:5px; padding:24px; }
-.tarjeta:hover { border-color:var(--borde-fuerte); }
-.tarjeta-cat { font:700 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--azul-real); }
-.tarjeta-t { margin-top:10px; font-size:24px; line-height:1.2; letter-spacing:-.015em; font-weight:700; }
-.tarjeta-t a { color:var(--cobalto); text-decoration:none; }
-/* Toda la tarjeta es clicable, pero el enlace es solo el título (así el lector de pantalla no lee todo dos veces). */
-.tarjeta-t a::after { content:""; position:absolute; inset:0; border-radius:22px; }
-.tarjeta-tx { margin-top:8px; font-size:16px; line-height:1.55; color:var(--texto-2); flex:1; }
-.tarjeta-ir { margin-top:16px; font-weight:600; color:var(--azul-real); }
-.tarjeta-meta { margin-top:16px; font:400 13px/1.5 var(--mono); color:var(--texto-2); }
-.lista-pie { margin-top:28px; font-size:15px; color:var(--texto-2); }
 
-/* Blog por temas: la barra de temas arriba; cada tema con su duda y sus subtemas (src/datos/temas.ts). */
-.temas-nav { margin-bottom:clamp(40px, 5vw, 64px); }
-.temas-nav ul { list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
-.temas-nav a { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:8px 18px; border:2px solid var(--borde); border-radius:999px; background:var(--tarjeta); color:var(--cobalto); font-weight:600; text-decoration:none; }
-.temas-nav a:hover { border-color:var(--borde-fuerte); }
-.temas-n { font:700 12px/1 var(--mono); color:var(--azul-real); }
-.tema-sec + .tema-sec { margin-top:clamp(64px, 8vw, 104px); }
-.tema-t { font-size:clamp(30px, 2vw + 20px, 44px); line-height:1.05; letter-spacing:-.03em; font-weight:700; }
-.tema-duda { margin-top:10px; max-width:60ch; font-size:18px; color:var(--texto-2); }
-.tema-duda + .tarjetas { margin-top:28px; }
-.subtema { margin-top:36px; }
-.subtema-t { margin-bottom:16px; padding-top:16px; border-top:1px solid var(--borde); font:700 13px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--cobalto); }
-.subtema .tarjeta-t { margin:0; }
-.subtema .tarjeta-cat + .tarjeta-t { margin-top:10px; }
-
-/* ---------- Movimiento (solo si la persona no pidió menos) ---------- */
+/* ---------- Movimiento (solo si la persona no pidió menos) ----------
+   Solo lo que responde a la mano: la flecha del menú al abrirlo. Lo demás cambia de golpe: nada brilla,
+   late, aparece al bajar ni pasa solo de una pestaña a otra. */
 @media (prefers-reduced-motion: no-preference) {
-  .brillo--ambar { animation:brillo 9s ease-in-out infinite alternate; }
-  .vivo { animation:latido 1.8s ease-in-out infinite; }
-  .medidor-resto { transition:width .6s var(--curva); }
-  .es-hecha .tarea-acc { animation:pop .5s var(--curva) both; }
-  .ver.cambio { animation:pop .5s var(--curva) both; }
-  .menu-flecha { transition:transform .2s var(--curva); }
-  .pantalla:not([hidden]) { animation:subir .45s var(--curva) both; }
-  .es-activa .pestana-det { animation:subir .45s var(--curva) both; }
-  /* Barra de las pestañas: 6.6 s lineal. Al terminar, sitio.js pasa a la siguiente. */
-  .producto-cuerpo:not(.quieto) .es-activa .pestana-prog span { animation:avance 6.6s linear both; }
-  .producto-cuerpo.en-pausa .pestana-prog span,
-  .producto-cuerpo.fuera .pestana-prog span { animation-play-state:paused; }
-  /* Aparición al bajar: solo con JS (sitio.js pone .js en <html> y .visto al entrar en pantalla). */
-  .js [data-aparece] { opacity:0; transform:translateY(14px); transition:opacity .5s var(--curva) var(--d, 0s), transform .5s var(--curva) var(--d, 0s); }
-  .js [data-aparece].visto { opacity:1; transform:none; }
+  .menu-flecha { transition:transform var(--duracion-panel) var(--curva-salida); }
 }
-@keyframes brillo { from { opacity:.7; transform:scale(1); } to { opacity:1; transform:scale(1.08); } }
-@keyframes latido { 0%, 100% { box-shadow:0 0 0 0 color-mix(in srgb, var(--ambar) 55%, transparent); } 50% { box-shadow:0 0 0 6px color-mix(in srgb, var(--ambar) 0%, transparent); } }
-@keyframes pop { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:none; } }
-@keyframes subir { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
-@keyframes avance { from { width:0; } to { width:100%; } }
 
 /* Bajo 820 px el menú pasa al botón «Menú» y se abre a pantalla completa. */
-@media (max-width:1024px) {
-  .portada-in { grid-template-columns:minmax(0, 1fr); gap:48px; }
-  .caja { grid-template-columns:minmax(0, 1fr); }
-  .caja-res { position:static; }
-  .caja-sec { padding-bottom:96px; }
-  .res-barra.es-visible {
-    display:flex; justify-content:space-between; align-items:center; gap:12px;
-    position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:20;
-    min-height:56px; padding:0 18px; border-radius:16px; text-decoration:none;
-    background:var(--cobalto); color:var(--fondo); font-weight:700; box-shadow:var(--sombra-honda);
-  }
-  .res-barra-ir { font-weight:500; font-size:14px; color:var(--celeste-claro); white-space:nowrap; }
-  .res-barra[data-estado="cuadra"] { background:var(--correcto); }
-  .res-barra[data-estado="falta"] { background:var(--error); }
-  .res-barra[data-estado="sobra"] { background:var(--aviso-fondo); color:var(--aviso); }
-  .res-barra[data-estado="sobra"] .res-barra-ir { color:var(--aviso); }
-  .res-barra:not([data-estado="vacio"]) .res-barra-ir { color:var(--fondo); }
-  .portada-texto { position:static; max-width:720px; padding-top:0; }
-}
 @media (max-width:820px) {
   .cab-nav { display:none; }
   .js .cab-boton { display:inline-flex; }
@@ -788,13 +637,12 @@ html:not(.js) form[data-form] { display:none; }
     display:flex; flex-direction:column; align-items:stretch; gap:24px;
     position:fixed; left:0; right:0; bottom:0; top:var(--menu-top, var(--cab-h));
     padding:16px var(--gutter) calc(24px + env(safe-area-inset-bottom));
-    background:var(--cobalto); overflow-y:auto; overscroll-behavior:contain; font-size:20px;
+    background:var(--tarjeta); overflow-y:auto; overscroll-behavior:contain; font-size:20px;
   }
   .menu { flex-direction:column; align-items:stretch; gap:0; }
-  .menu > li { border-bottom:1px solid var(--linea-oscura); }
-  .menu-a, .menu-b { width:100%; min-height:60px; justify-content:space-between; color:var(--fondo); font-weight:500; }
-  .menu-des, .menu-des:hover { color:var(--texto-claro-2); }
-  .menu-panel { position:static; width:auto; margin:0 0 16px; box-shadow:none; }
+  .menu > li { border-bottom:1px solid var(--borde); }
+  .menu-a, .menu-b { width:100%; min-height:60px; justify-content:space-between; color:var(--tinta); font-weight:500; }
+  .menu-panel { position:static; width:auto; margin:0 0 16px; box-shadow:none; background:var(--seccion-alterna); border-color:transparent; }
   .menu-llamado { display:inline-flex; width:100%; margin-top:auto; }
   .menu-abierto, .menu-abierto body { overflow:hidden; }
 }
@@ -812,10 +660,6 @@ html:not(.js) form[data-form] { display:none; }
   .sedes-fila .sede { grid-column:1 / -1; }
   .sedes-fila > span:not(.sede) { display:flex; justify-content:space-between; align-items:center; gap:8px; min-width:0; font:700 11px/1.3 var(--mono); letter-spacing:.06em; color:var(--texto-2); }
   .sedes-fila .ver { font-family:var(--sans); letter-spacing:0; }
-  /* «Para quién es» en celular: el dibujo pasa a una franja baja (antes, 4:3 ocupaba media pantalla
-     para mostrar un solo ícono). El dibujo se achica un poco para caber. */
-  .para-vis { aspect-ratio:auto; height:136px; }
-  .para-vis > * { transform:scale(.8); }
   .sedes-fila > span:nth-child(2)::before { content:"VENTAS"; }
   .sedes-fila > span:nth-child(3)::before { content:"CAJA"; }
   .sedes-fila > span:nth-child(4)::before { content:"STOCK"; }
@@ -840,28 +684,15 @@ html:not(.js) form[data-form] { display:none; }
   .franja-sello { width:120px; }
 }
 @media (max-width:440px) {
-  /* Celulares: «Quiero probarlo» no cabe junto al logotipo y «Menú». Queda en la barra de arriba, en la
-     barra flotante de la portada y lleno al final del menú. Antes se acortaba a «Probar»: un quinto
-     nombre para el mismo camino. */
+  /* Celulares: «Quiero probarlo» no cabe junto al logotipo y «Menú». Queda en la portada y al final
+     del menú. Antes se acortaba a «Probar»: un quinto nombre para el mismo camino. */
   .cab .pill--hielo { display:none; }
 }
 
 @media print {
-  .cab, .aviso, .saltar, .brillo { display:none; }
-  /* Herramientas: al imprimir sale solo la hoja con su resultado, en blanco y negro legible. */
-  body:has(.caja) main > :not(.caja-sec), body:has(.caja) .pie { display:none; }
-  .caja-sec { padding:0; background:none; }
-  .caja { display:block; }
-  .caja-impresa { display:block; margin-bottom:12px; }
-  .caja-impresa-t { font-size:22px; font-weight:700; }
-  .caja-impresa-tx { font-size:11px; color:#555; }
-  .caja-bloque, .res-tarjeta { border:1px solid #999; border-radius:8px; padding:10px 14px; margin-bottom:10px; break-inside:avoid; }
-  .caja-hoja { gap:0; }
-  .caja-ayuda, .res-acc, .res-nota, .res-barra { display:none !important; }
-  .caja-res { position:static; }
-  .conteo-fila { padding:2px 0; }
-  .conteo-fila input, .campo input { min-height:0; border:0; padding:0; background:none; }
-  .osc { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .cab, .aviso, .saltar { display:none; }
+  .campo input { min-height:0; border:0; padding:0; background:none; }
+  .bloque-fuerte { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   /* En papel no hay cómo deslizar: la caja no corta la tabla. Una tabla más ancha que la hoja se corta
      en el borde de la hoja, como cualquier cosa ancha al imprimir. */
   .tabla-caja { overflow:visible; }
@@ -871,7 +702,7 @@ html:not(.js) form[data-form] { display:none; }
    Se apoyan en .guia. Aquí solo lo que .guia no trae: subtítulos, citas grandes con barra ámbar y
    el enlace al otro texto. */
 .guia-cuerpo--texto h4 { margin-top:28px; font:700 13px/1.3 var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--texto-2); }
-.guia-cuerpo--texto blockquote { margin:26px 0 0; padding:4px 0 4px 22px; border-left:4px solid var(--ambar); font-size:clamp(20px, 1.2vw + 14px, 26px); line-height:1.35; font-weight:500; letter-spacing:-.01em; color:var(--cobalto); }
+.guia-cuerpo--texto blockquote { margin:26px 0 0; padding:4px 0 4px 22px; border-left:4px solid var(--ambar-tostado); font-size:var(--letra-titulo-3); line-height:1.4; font-weight:500; letter-spacing:-.01em; color:var(--tinta); }
 .guia-cuerpo--texto blockquote p { margin:0; color:inherit; }
 .guia-cuerpo--texto blockquote p + p { margin-top:1em; }
 .guia-cuerpo--texto li + li { margin-top:10px; }
@@ -881,7 +712,8 @@ html:not(.js) form[data-form] { display:none; }
 
 /* Preguntas de las guías (public/preguntas.js): el aviso «Su pregunta ya tiene respuesta», que puede
    salir en cualquier página, y la página /pregunta/. Lo demás vive en src/components/PreguntasGuia.astro. */
-.pq-franja { position:fixed; left:16px; right:16px; bottom:16px; z-index:60; max-width:520px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:14px 16px 14px 20px; border-radius:16px; background:var(--cobalto); color:var(--fondo); box-shadow:var(--sombra-honda); font-weight:600; }
+/* El aviso flota sobre la página: blanco, con borde y la única sombra (--sombra-menu). */
+.pq-franja { position:fixed; left:16px; right:16px; bottom:16px; z-index:60; max-width:520px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:14px 16px 14px 20px; border-radius:16px; background:var(--tarjeta); color:var(--tinta); border:1px solid var(--borde); box-shadow:var(--sombra-menu); font-weight:600; }
 .pq-franja a { flex:1; color:inherit; text-underline-offset:3px; }
 .pq-franja-x { flex:none; width:36px; height:36px; border:0; border-radius:10px; background:transparent; color:inherit; font-size:22px; line-height:1; cursor:pointer; }
 .mi-pregunta { display:grid; gap:18px; }

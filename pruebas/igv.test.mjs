@@ -200,13 +200,12 @@ test('en el Nuevo RUS la pantalla no muestra ningún IGV', () => {
   assert.equal(p.de('[data-r="por-que"]').hidden, true, 'no se divide entre 1.18');
 });
 
-test('al tocar un botón, el número grande cuenta hasta su valor, y no salta', () => {
-  // El navegador avisa dos veces al tocar un botón, «input» y «change»: la segunda no debe cortar la
-  // cuenta que empezó la primera.
+test('al tocar un botón, el número grande escribe su valor de una vez, sin contar', () => {
+  // El navegador avisa dos veces al tocar un botón, «input» y «change»: las dos escriben lo mismo. Sin
+  // cuenta animada (la calma, guía de marca versión 6), la cifra a la vista es la final desde el inicio.
   const p = pagina({ animar: true });
   p.elegir({ incluye: 'no' });
-  p.avanzar(100);
-  assert.ok(!['S/ 18.00', 'S/ 21.24'].includes(p.r('igv')), `a medio camino, no ${p.r('igv')}`);
+  assert.equal(p.r('igv'), 'S/ 21.24');
   p.avanzar(1000);
   assert.equal(p.r('igv'), 'S/ 21.24');
 });
@@ -217,7 +216,7 @@ test('elegir el Nuevo RUS mientras el número grande cuenta deja «No cobra IGV�
   const p = pagina({ animar: true });
   p.escribir({ monto: '90' });
   p.avanzar(100);
-  assert.notEqual(p.r('igv'), 'S/ 18.00', 'el número está contando');
+  assert.equal(p.r('igv'), 'S/ 13.73', 'el IGV de los S/ 90, ya escrito');
   p.elegir({ tasa: 'rus' });
   p.avanzar(1000);
   assert.equal(p.r('et'), 'Nuevo RUS');

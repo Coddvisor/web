@@ -6,11 +6,13 @@
 import { caminos, caminosEnOrden } from '../datos/caminos';
 
 interface Props {
-  /** El título de la sección. La segunda parte va resaltada. */
+  /** El título de la sección, en dos frases que se leen seguidas y en un solo color. */
   titulo?: [string, string];
   omitir?: keyof typeof caminos;
+  /** Gris azulado (.seccion--alterna), cuando la sección de antes es blanca: nunca dos iguales seguidas. */
+  alterna?: boolean;
 }
-const { titulo = ['¿Por dónde quiere seguir?', 'Elija su camino.'], omitir } = Astro.props;
+const { titulo = ['¿Por dónde quiere seguir?', 'Elija su camino.'], omitir, alterna = false } = Astro.props;
 const lista = caminosEnOrden.filter((c) => !omitir || c !== caminos[omitir]);
 const iconos = [
   // Herramienta: una calculadora.
@@ -21,18 +23,18 @@ const iconos = [
   '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
 ];
 ---
-<section class="tres-caminos" aria-labelledby="tc-t" data-tono="hielo">
+<section class:list={['seccion', 'tres-caminos', { 'seccion--alterna': alterna }]} aria-labelledby="tc-t">
   <div class="col">
-    <div data-aparece>
+    <div>
       <p class="rotulo">{lista.length === 3 ? 'Tres caminos' : 'Cómo seguir'}</p>
-      <h2 class="titular titular--ancho" id="tc-t">{titulo[0]} <span class="az">{titulo[1]}</span></h2>
+      <h2 class="titular titular--ancho" id="tc-t">{titulo[0]} {titulo[1]}</h2>
     </div>
     <ol class="tc-lista" style={`--n:${lista.length}`}>
       {lista.map((c) => {
         const k = caminosEnOrden.indexOf(c);
         const lleno = c === caminos.probar;
         return (
-          <li data-aparece style={`--d:${(k * 0.08).toFixed(2)}s`}>
+          <li>
             <a class:list={['tc-camino', { 'tc-camino--lleno': lleno }]} href={c.href}>
               <span class="tc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconos[k]} /></span>
               <span class="tc-n" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
@@ -45,3 +47,9 @@ const iconos = [
     </ol>
   </div>
 </section>
+
+<style>
+  /* El aire de toda sección (--espacio-seccion) arriba y abajo, y el del encabezado antes de la lista. */
+  .tres-caminos { padding-block:var(--espacio-seccion); }
+  .tc-lista { margin-top:var(--espacio-encabezado); }
+</style>

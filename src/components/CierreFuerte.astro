@@ -1,0 +1,40 @@
+---
+// El cierre de una página interior: el único bloque de color fuerte de la página (guía de marca,
+// versión 6, «Los fondos de la calma»). Una caja cobalto dentro de una .seccion, con su contenido en un
+// hijo data-tema="oscuro": así el título, la bajada, y el enlace toman
+// los colores medidos del tema oscuro (pruebas/contraste.test.mjs). Adentro no van píldoras, ni el
+// botón hielo, ni el azul real. El botón ámbar es el llamado de siempre (src/datos/navegacion.ts).
+import { llamado } from '../datos/navegacion';
+
+interface Props {
+  id: string;
+  titulo: string;
+  texto: string;
+  /** Un segundo camino: un enlace de texto (en el cobalto no va el botón hielo). */
+  secundario?: { texto: string; href: string };
+  /** Gris azulado, si la sección de antes es blanca y se quiere separar más. */
+  alterna?: boolean;
+}
+const { id, titulo, texto, secundario, alterna = false } = Astro.props;
+---
+<section class:list={['seccion', 'cierre-fuerte', { 'seccion--alterna': alterna }]} aria-labelledby={id}>
+  <div class="col">
+    <div class="bloque-fuerte">
+      <div class="cierre-in" data-tema="oscuro">
+        <span class="franja-sello" aria-hidden="true"></span>
+        <h2 class="titular" id={id}>{titulo}</h2>
+        <p class="bajada">{texto}</p>
+        <div class="portada-acc">
+          <a class="btn" href={llamado.href}>{llamado.texto}</a>
+          {secundario && <a class="cierre-otro" href={secundario.href}>{secundario.texto}</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* Blanco tras una sección blanca: el aire de abajo de la anterior ya separa, no se suma otro. */
+  .cierre-fuerte:not(.seccion--alterna) { padding-top:0; }
+  .cierre-in .titular { margin-top:20px; }
+</style>

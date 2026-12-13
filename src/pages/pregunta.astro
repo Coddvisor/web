@@ -4,17 +4,12 @@
 // pasa a la base (sitio_mis_preguntas), que lo compara con la huella guardada.
 // No va en los buscadores: es de cada persona.
 import Base from '../layouts/Base.astro';
+import EncabezadoInterior from '../components/EncabezadoInterior.astro';
 ---
 <Base titulo="Su pregunta | Coddvisor" descripcion="La pregunta que hizo en una guía de Coddvisor y su respuesta." sinIndice>
 
-<section class="portada portada--interior osc" aria-labelledby="mp-t">
-  <div class="brillo brillo--ambar" aria-hidden="true"></div>
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Su pregunta</p>
-    <h1 class="portada-t interior-t" id="mp-t">Lo que nos preguntó, <span class="cel">y nuestra respuesta.</span></h1>
-  </div>
-</section>
+<EncabezadoInterior rotulo="Su pregunta" titulo="Lo que nos preguntó, y nuestra respuesta." id="mp-t" alterna>
+</EncabezadoInterior>
 
 <article class="guia" aria-labelledby="mp-t">
   <div class="col guia-in mi-pregunta" data-mi-pregunta>

@@ -5,6 +5,7 @@
 // servidor/privacidad.js: de ahí sale la fecha de abajo, y cada pedido y cada pregunta guardan qué
 // versión de este texto vio la persona.
 import Base from '../layouts/Base.astro';
+import EncabezadoInterior from '../components/EncabezadoInterior.astro';
 import { fechaLarga } from '../datos/herramientas';
 import { AVISO_VIGENTE_DESDE } from '../../servidor/privacidad.js';
 // PENDIENTE antes de encender la copia de las guías a la comunidad (LEEME, paso 5): quién es
@@ -20,15 +21,9 @@ const vigente = AVISO_VIGENTE_DESDE;
   titulo="Privacidad: qué datos guardamos y para qué | Coddvisor"
   descripcion="Qué datos guarda Coddvisor desde el sitio y la comunidad, para qué, por cuánto tiempo y cómo pedir que los borremos.">
 
-<section class="portada portada--interior osc" aria-labelledby="pr-t">
-  <div class="brillo brillo--ambar" aria-hidden="true"></div>
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Privacidad</p>
-    <h1 class="portada-t interior-t" id="pr-t">Sus datos, <span class="cel">solo para responderle.</span></h1>
-    <p class="portada-baj">Esto es lo que guardamos cuando nos escribe, pregunta o reclama desde este sitio, y lo que se publica en la comunidad. Para qué, por cuánto tiempo y cómo pedir que lo borremos.</p>
-  </div>
-</section>
+<EncabezadoInterior rotulo="Privacidad" titulo="Sus datos, solo para responderle." id="pr-t" alterna>
+  <p class="bajada">Esto es lo que guardamos cuando nos escribe, pregunta o reclama desde este sitio, y lo que se publica en la comunidad. Para qué, por cuánto tiempo y cómo pedir que lo borremos.</p>
+</EncabezadoInterior>
 
 <article class="guia" aria-labelledby="pr-cuerpo-t">
   <div class="col guia-in">

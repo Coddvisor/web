@@ -2,11 +2,10 @@
 // Página de error. Cloudflare la muestra sola cuando alguien entra a una dirección que no existe.
 // No culpa a la persona: le ofrece los caminos más probables, ordenados en tres grupos
 // (Producto, Herramientas gratis y Coddvisor), los mismos del pie de página.
-// Arriba, el gato del logo persigue un ovillo, se duerme y se va detrás de una luciérnaga
-// (GatoError.astro). Es solo decoración: los lectores de pantalla no lo anuncian.
-// El gato del logo, en la cabecera, también está dormido al llegar (data-gato-inicio): nadie esperaba
-// visita aquí. Despierta de un salto cuando la persona se mueve (gato-vivo.js).
+// Arriba, el gato del logo, quieto junto a su ovillo (GatoError.astro). Es solo decoración: los
+// lectores de pantalla no lo anuncian.
 import Base from '../layouts/Base.astro';
+import EncabezadoInterior from '../components/EncabezadoInterior.astro';
 import GatoError from '../components/GatoError.astro';
 import { productos, porRubro, llamado } from '../datos/navegacion';
 import { herramientas } from '../datos/herramientas';
@@ -36,22 +35,16 @@ const grupos = [
   noEncontrada
 >
 
-<section class="portada portada--interior portada--error osc" aria-labelledby="error-t" data-gato-inicio="duerme">
-  <div class="brillo brillo--ambar" aria-hidden="true"></div>
-  <div class="enmarcado interior-in error-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Error 404</p>
-    <h1 class="portada-t interior-t" id="error-t">Esta página no existe. <span class="cel">Puede que la hayamos movido.</span></h1>
-    <p class="portada-baj">Aquí abajo están los caminos más buscados del sitio.</p>
-    <div class="portada-acc">
-      <a class="btn-2" href="#caminos">Ver los caminos</a>
-      <a class="btn-2" href="/">Ir a la portada</a>
-    </div>
+<EncabezadoInterior rotulo="Error 404" titulo="Esta página no existe. Puede que la hayamos movido." id="error-t">
+  <p class="bajada">Aquí abajo están los caminos más buscados del sitio.</p>
+  <div class="portada-acc">
+    <a class="btn-2" href="#caminos">Ver los caminos</a>
+    <a class="btn-2" href="/">Ir a la portada</a>
   </div>
-  <GatoError />
-</section>
+<GatoError />
+</EncabezadoInterior>
 
-<section class="caminos" id="caminos" aria-labelledby="caminos-t">
+<section class="seccion seccion--alterna caminos" id="caminos" aria-labelledby="caminos-t">
   <div class="col">
     <p class="rotulo">Quizás buscaba</p>
     <h2 class="titular titular--ancho" id="caminos-t">Alguna de estas páginas.</h2>

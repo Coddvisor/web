@@ -1,13 +1,9 @@
 ---
-// Ilustración bajo el dato del 76.5 % (capa fluida): los registros sueltos de un negocio (cuaderno,
-// Excel, WhatsApp, hojas de inventario...) son hilos que salen de los dos lados, cada uno a su
-// tiempo, se tejen en el camino y terminan en Coddvisor, «Un solo lugar», al centro: un chip con el
-// gato, y los hilos entran por sus patas en manojos, como cables a un puerto.
-// Aquí se arma el dibujo quieto (lo que ve quien pidió menos movimiento). fluido.js lo anima:
-// cada hilo parte con su propio retraso, ondula al avanzar y se aparta un poco del mouse. El chip
-// está desde el principio, apagado, para que los hilos vayan a algún lado: cada pata se enciende
-// cuando le llega su hilo y, ya juntos, se prende el gato. Después siguen llegando pulsos (los
-// registros de cada día): la pista del chip que recibe uno se enciende y el chip se abre en una onda.
+// Ilustración bajo el dato del 76.5 %: los registros sueltos de un negocio (cuaderno, Excel,
+// WhatsApp, hojas de inventario...) son hilos que salen de los dos lados y terminan en Coddvisor,
+// «Un solo lugar», al centro: un chip con el gato, y los hilos entran por sus patas en manojos.
+// Es un dibujo quieto (la calma, guía de marca versión 6): se ve ya terminado, con el chip
+// encendido. Los colores son planos, sin degradados ni resplandor. Las curvas se calculan aquí.
 const N = 22;                    // hilos por lado
 const W = 1000, H = 380;         // tamaño del dibujo
 const cx = W / 2, cy = H / 2;    // centro: ahí se juntan
@@ -17,7 +13,6 @@ const PATAS = 7;                 // patas por lado: cada una recibe un manojo de
 const ENTRE_PATAS = 12;          // separación entre patas
 const PATA = 9;                  // largo de una pata, fuera del chip
 const PUERTO = CHIP + PATA;      // donde termina cada hilo, medido desde el centro
-const PULSOS = 16;               // pulsos que pueden ir por los hilos al mismo tiempo
 const yDe = (i: number) => 22 + (i * (H - 44)) / (N - 1);
 // Cada hilo va a la pata que le toca según su altura, y las patas quedan parejas alrededor del centro.
 const pataDe = (i: number) => Math.round((i * (PATAS - 1)) / (N - 1));
@@ -50,64 +45,51 @@ const sueltosDer = [
   { t: 'Boletas en papel', y: 0 }, { t: 'Caja chica', y: 7 }, { t: 'Planilla a mano', y: 14 }, { t: 'Hojas de inventario', y: 21 },
 ];
 ---
-<div class="hilos solo-fluido" aria-hidden="true" data-bucle data-hilos
-  data-w={W} data-h={H} data-x0={X0} data-pastilla={PUERTO}>
+<div class="hilos" aria-hidden="true">
   <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet">
-    <defs>
-      <linearGradient id="hilo-izq" gradientUnits="userSpaceOnUse" x1={X0} y1="0" x2={cx} y2="0">
-        <stop offset="0" style="stop-color:var(--azul-real);stop-opacity:.55" />
-        <stop offset=".7" style="stop-color:var(--celeste);stop-opacity:.75" />
-        <stop offset="1" style="stop-color:var(--ambar)" />
-      </linearGradient>
-      <linearGradient id="hilo-der" gradientUnits="userSpaceOnUse" x1={W - X0} y1="0" x2={cx} y2="0">
-        <stop offset="0" style="stop-color:var(--azul-real);stop-opacity:.55" />
-        <stop offset=".7" style="stop-color:var(--celeste);stop-opacity:.75" />
-        <stop offset="1" style="stop-color:var(--ambar)" />
-      </linearGradient>
-      <!-- El haz que corre por el borde del chip lleva la franja (sin el cobalto, que es el del chip). -->
-      <linearGradient id="hilo-franja" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" style="stop-color:var(--azul-real)" />
-        <stop offset=".22" style="stop-color:var(--celeste)" />
-        <stop offset=".42" style="stop-color:var(--celeste-claro)" />
-        <stop offset=".6" style="stop-color:var(--ambar-claro)" />
-        <stop offset=".8" style="stop-color:var(--ambar)" />
-        <stop offset="1" style="stop-color:var(--ambar-tostado)" />
-      </linearGradient>
-      <radialGradient id="hilo-brillo">
-        <stop offset="0" style="stop-color:var(--ambar);stop-opacity:.35" />
-        <stop offset="1" style="stop-color:var(--ambar);stop-opacity:0" />
-      </radialGradient>
-    </defs>
-    <ellipse class="hilos-brillo" cx={cx} cy={cy} rx="230" ry="110" fill="url(#hilo-brillo)" />
     <g class="hilos-g" fill="none" stroke-width="1.2">
-      {hilos.map((h) => <path d={h.d} stroke={h.lado === 1 ? 'url(#hilo-izq)' : 'url(#hilo-der)'} data-lado={h.lado} data-y={h.y.toFixed(1)} data-ey={h.ey} data-pata={h.pata} />)}
+      {hilos.map((h) => <path d={h.d} />)}
     </g>
     <g class="hilos-puntos">
       {hilos.map((h) => <circle cx={h.lado === 1 ? X0 : W - X0} cy={h.y.toFixed(1)} r="2.4" />)}
-    </g>
-    <g class="hilos-pulsos" fill="none">
-      {Array.from({ length: PULSOS }, () => <path d="" />)}
     </g>
     <g class="hilos-et">
       {sueltos.map((s) => <text x={X0 - 14} y={yDe(s.y) + 5} text-anchor="end">{s.t}</text>)}
       {sueltosDer.map((s) => <text x={W - X0 + 14} y={yDe(s.y) + 5}>{s.t}</text>)}
     </g>
-    <rect class="hilos-onda" x={cx - CHIP} y={cy - CHIP} width={CHIP * 2} height={CHIP * 2} rx="24" fill="none" />
     <g class="hilos-fin">
       <g class="hilos-patas">
-        {patas.map((p) => <rect x={p.x} y={p.y - 2} width={PATA} height="4" rx="2" data-lado={p.lado} data-pata={p.k} />)}
+        {patas.map((p) => <rect x={p.x} y={p.y - 2} width={PATA} height="4" rx="2" />)}
       </g>
       <rect class="hilos-chip" x={cx - CHIP} y={cy - CHIP} width={CHIP * 2} height={CHIP * 2} rx="24" />
       <g class="hilos-pistas" fill="none">
-        {patas.map((p) => <path d={p.pista} data-lado={p.lado} data-pata={p.k} />)}
+        {patas.map((p) => <path d={p.pista} />)}
       </g>
       <circle class="hilos-nucleo" cx={cx} cy={cy} r="26" />
       <!-- El gato del logotipo (#logotipo, Logotipo.astro), recortado a la cabeza: no se copia el dibujo. -->
       <svg class="hilos-gato" x={cx - 19} y={cy - 19} width="38" height="38" viewBox="0 6 58 58">
         <use href="#logotipo" width="444.95" height="67" />
       </svg>
-      <rect class="hilos-haz" x={cx - CHIP} y={cy - CHIP} width={CHIP * 2} height={CHIP * 2} rx="24" fill="none" stroke="url(#hilo-franja)" pathLength="100" />
       <text x={cx} y={cy + CHIP + 32} text-anchor="middle">Un solo lugar</text>
     </g>
   </svg>
 </div>
+
+<style>
+  .hilos { margin-top:clamp(28px, 4vw, 56px); }
+  /* Solo el dibujo de afuera: el svg del gato, adentro, es un recorte y no lleva esta regla. */
+  .hilos > svg { width:100%; height:auto; overflow:visible; }
+  .hilos-g path { stroke:var(--azul-real); stroke-opacity:.45; stroke-linecap:round; }
+  .hilos-puntos circle { fill:var(--azul-real); opacity:.55; }
+  .hilos-et text { font:500 15px var(--sans); fill:var(--texto-2); }
+  .hilos-chip { fill:var(--cobalto); stroke:var(--borde-oscuro); stroke-width:1.5; }
+  .hilos-patas rect { fill:var(--celeste); }
+  .hilos-pistas path { stroke:var(--celeste); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; opacity:.6; }
+  .hilos-nucleo { fill:var(--cobalto-profundo); stroke:var(--celeste); stroke-opacity:.45; stroke-width:1.5; }
+  /* Solo la cabeza del gato, en ámbar como sobre fondo oscuro: el resto del logotipo queda fuera del recorte. */
+  .hilos .hilos-gato { --logo-gato:var(--ambar); overflow:hidden; }
+  .hilos-fin text { font:600 16px var(--sans); fill:var(--cobalto); }
+  @media (max-width:620px) {
+    .hilos { display:none; }
+  }
+</style>

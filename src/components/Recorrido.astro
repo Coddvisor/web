@@ -1,13 +1,10 @@
 ---
-// «Se registra una vez»: cómo una venta mueve todo el negocio. Una venta tras otra sale del paso 1 y
-// vuela a los otros tres (efectos.js), y cada paso queda escrito en la bitácora. Datos inventados, de
-// src/datos/dia-de-ejemplo.ts. Vivía en la portada; desde el 6-dic-2026 abre «Cómo funciona», para que
-// la portada sea corta y la idea de «todo conectado» se cuente una sola vez.
-// La página que lo usa carga efectos.css y efectos.js.
-import { ventasDelRecorrido, horaDelRecorrido, pasosDeLaVenta } from '../datos/dia-de-ejemplo';
-// La primera venta va escrita en la página; efectos.js pasa a las siguientes.
-const pasosDelRecorrido = ventasDelRecorrido.map(pasosDeLaVenta);
-const [primeraVenta] = pasosDelRecorrido;
+// «Se registra una vez»: cómo una venta mueve todo el negocio. Cada paso muestra lo que deja una
+// misma venta de ejemplo (src/datos/dia-de-ejemplo.ts), quieta: nada vuela ni cambia solo.
+// Vivía en la portada; desde el 6-dic-2026 abre «Cómo funciona», para que la portada sea corta y la
+// idea de «todo conectado» se cuente una sola vez.
+import { ventasDelRecorrido, pasosDeLaVenta } from '../datos/dia-de-ejemplo';
+const primeraVenta = pasosDeLaVenta(ventasDelRecorrido[0]);
 const pasos = [
   { t: 'Se vende', p: 'La caja cobra con cualquier medio de pago y emite la boleta electrónica en el mismo momento.' },
   { t: 'Baja el stock', p: 'Se descuenta de esa talla, ese color y esa sede. Nadie lo anota en un cuaderno.' },
@@ -15,17 +12,15 @@ const pasos = [
   { t: 'Queda en las cuentas', p: 'Los estados financieros de cada sede se arman con lo que ya pasó, sin pasar cifras a mano.' },
 ];
 ---
-<section class="recorrido" id="recorrido" aria-labelledby="recorrido-t">
+<section class="seccion recorrido" id="recorrido" aria-labelledby="recorrido-t">
   <div class="col">
-    <div data-aparece>
+    <div>
       <p class="rotulo">Cómo una venta mueve todo el negocio</p>
-      <h2 class="titular titular--ancho" id="recorrido-t">Se registra una vez. <span class="az">Llega sola a donde tiene que llegar.</span></h2>
+      <h2 class="titular titular--ancho" id="recorrido-t">Se registra una vez. Llega sola a donde tiene que llegar.</h2>
     </div>
-    <div class="llega" data-ventas={JSON.stringify(pasosDelRecorrido)}>
-    <canvas class="llega-lienzo" aria-hidden="true"></canvas>
     <ol class="recorrido-pasos">
       {pasos.map((paso, k) => (
-        <li class="rpaso" data-aparece style={k ? `--d:${(k * 0.08).toFixed(2)}s` : undefined}>
+        <li class="rpaso">
           <span class="rpaso-n">{String(k + 1).padStart(2, '0')}</span>
           <h3 class="rpaso-t">{paso.t}</h3>
           <div class="rpaso-dato" aria-hidden="true"><span>{primeraVenta[k][0]}</span><b>{primeraVenta[k][1]}</b></div>
@@ -33,8 +28,12 @@ const pasos = [
         </li>
       ))}
     </ol>
-    </div>
-    <ol class="bitacora" aria-hidden="true" data-hora={horaDelRecorrido}></ol>
     <p class="maqueta-rot maqueta-rot--claro">Ejemplo con datos inventados.</p>
   </div>
 </section>
+
+<style>
+  /* Una sección blanca, con el aire de toda sección (--espacio-seccion) arriba y abajo. */
+  .recorrido { padding-block:var(--espacio-seccion); }
+  .recorrido-pasos { margin-top:var(--espacio-encabezado); }
+</style>

@@ -245,7 +245,7 @@ for (const [ruta, md] of Object.entries(archivos)) {
 <div data-panel="preguntas" class="eq-panel" hidden>
   <p class="estado" data-preg-estado role="status" aria-live="polite"></p>
   <section class="tarjeta" aria-labelledby="pr-n-t">
-    <h2 id="pr-n-t">Por responder <span class="pr-cuenta" data-preg-cuenta></span></h2>
+    <h2 id="pr-n-t">Por responder <bdi data-preg-cuenta></bdi></h2>
     <p class="nota">Nada se publica hasta que alguien la responda. Las más antiguas van primero: la meta es responder en menos de 24 horas. Si la pregunta trae un DNI, un celular u otro dato personal, corríjala antes de responder.</p>
     <p class="nota" data-preg-sin-correo hidden>El aviso por correo a quien preguntó está apagado: falta la clave de Resend en la bóveda de Supabase (resend_api_key). Esas personas ven la respuesta con su enlace.</p>
     <ol class="pedidos" data-preg-nuevas></ol>
@@ -278,7 +278,7 @@ for (const [ruta, md] of Object.entries(archivos)) {
   <p class="aviso-panel" data-recl-tope hidden></p>
   <p class="aviso-panel" data-recl-feriados hidden></p>
   <section class="tarjeta" aria-labelledby="rc-n-t">
-    <h2 id="rc-n-t">Por responder <span class="pr-cuenta" data-recl-total></span></h2>
+    <h2 id="rc-n-t">Por responder <bdi data-recl-total></bdi></h2>
     <p class="nota">La ley da {PLAZO_DIAS_HABILES} días hábiles, sin prórroga, contados desde el día siguiente a la hoja. Las que vencen primero van arriba. La respuesta le llega a la persona a su correo, con el número de su hoja.</p>
     <ol class="pedidos" data-recl-pendientes></ol>
   </section>

@@ -1,0 +1,41 @@
+---
+// El encabezado de una página interior (Nosotros, las herramientas, el libro de reclamaciones…):
+// claro y corto, como pide la guía de marca, versión 6, sección 11, y la especificación B2 («portada
+// interior clara y corta, con h1 en --letra-titulo-1»). Reemplaza la franja cobalto de antes
+// (.portada--interior): el único bloque fuerte de una página interior es su cierre (CierreFuerte).
+//
+// Es una .seccion: blanca por defecto; con «alterna», gris azulada, para cuando lo que sigue es
+// blanco (un texto largo). El rótulo, el título y, en la ranura, la bajada (<p class="bajada">), la
+// lista .confianza o los botones. La ranura «aparte» va debajo, a todo el ancho (el gato del error).
+interface Props {
+  rotulo: string;
+  titulo: string;
+  id: string;
+  alterna?: boolean;
+  clase?: string;
+}
+const { rotulo, titulo, id, alterna = false, clase } = Astro.props;
+---
+<section class:list={['seccion', 'encabezado', { 'seccion--alterna': alterna }, clase]} aria-labelledby={id}>
+  <div class="col encabezado-in">
+    <span class="franja-sello" aria-hidden="true"></span>
+    <p class="rotulo encabezado-rot">{rotulo}</p>
+    <h1 class="encabezado-t" id={id}>{titulo}</h1>
+    <slot />
+  </div>
+  <slot name="aparte" />
+</section>
+
+<style is:global>
+  /* Corto: menos aire que una sección de contenido (48 y 64, de la escala). */
+  .encabezado { padding-block:48px; }
+  .encabezado-rot { margin-top:20px; }
+  /* Un solo color, peso 500, por los escalones de --letra-titulo-1 (34, 40 y 48, en estilos.css): nunca
+     con el ancho de la ventana. */
+  .encabezado-t { margin-top:12px; max-width:22ch; font-size:var(--letra-titulo-1); line-height:1.1; letter-spacing:-.025em; font-weight:500; color:var(--tinta); text-wrap:balance; }
+  .encabezado .bajada { max-width:44em; }
+  .encabezado .bajada b { color:var(--tinta); font-weight:600; }
+  .encabezado .portada-acc { margin-top:28px; }
+  .encabezado .confianza { margin-top:24px; }
+  @media (min-width:64rem) { .encabezado { padding-block:64px; } }
+</style>

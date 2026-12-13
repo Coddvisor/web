@@ -1,32 +1,17 @@
 // El día de ejemplo de la portada, en un solo lugar: maquetas con datos inventados.
-// Lo leen las pantallas «Vender» (con su boleta) y «Planilla», el dibujo de las capas, la sede que se
-// abre en el panel, «Se registra una vez» y «A dónde va cada sol».
+// Lo leen las pantallas de «Qué hace», el teléfono, el panel de la portada y «Se registra una vez».
 // Montos en céntimos, para que las sumas cuadren exactas.
 
-/** Las tres sedes: lo que llevan vendido a la hora de «ahora» y cómo se repartió por hora. */
-export const horaApertura = 9;
+/** Las tres sedes: lo que llevan vendido a la hora de «ahora». */
 export const horaAhora = 17;
 
-type SedeDelDia = { id: 'centro' | 'norte' | 'sur'; nombre: string; centimos: number; pesos: number[] };
+type SedeDelDia = { id: 'centro' | 'norte' | 'sur'; nombre: string; centimos: number };
 // Suman S/ 4,320.50, la venta del día que muestra el panel de la portada.
-// «pesos»: cuánto se vendió en cada hora, de las 9:00 a las 17:00, en proporción (no en soles).
 export const sedesDelDia: SedeDelDia[] = [
-  { id: 'centro', nombre: 'Sede Centro', centimos: 210590, pesos: [6, 9, 12, 15, 11, 10, 13, 14] },
-  { id: 'norte', nombre: 'Sede Norte', centimos: 128460, pesos: [4, 7, 10, 13, 12, 9, 11, 12] },
-  { id: 'sur', nombre: 'Sede Sur', centimos: 93000, pesos: [5, 6, 8, 9, 10, 7, 9, 8] },
+  { id: 'centro', nombre: 'Sede Centro', centimos: 210590 },
+  { id: 'norte', nombre: 'Sede Norte', centimos: 128460 },
+  { id: 'sur', nombre: 'Sede Sur', centimos: 93000 },
 ];
-
-/** Lo vendido hasta cada hora en punto, de la apertura a «ahora». El último es el total exacto. */
-export function acumuladoPorHora(s: SedeDelDia): number[] {
-  const suma = s.pesos.reduce((a, b) => a + b, 0);
-  const acum = [0];
-  let corrido = 0;
-  s.pesos.forEach((p, i) => {
-    corrido += p;
-    acum.push(i === s.pesos.length - 1 ? s.centimos : Math.round((s.centimos * corrido) / suma));
-  });
-  return acum;
-}
 
 /** La venta de todas las sedes a la hora de «ahora» y la meta del día, como en el panel de la portada. */
 export const ventaDelDia = sedesDelDia.reduce((a, s) => a + s.centimos, 0);
@@ -49,11 +34,8 @@ export const ventaEjemplo = {
 };
 
 export const totalVenta = ventaEjemplo.lineas.reduce((a, l) => a + l.centimos, 0);
-// El IGV va incluido en el precio y se separa como en la herramienta: venta ÷ 1.18.
-export const baseVenta = Math.round(totalVenta / 1.18);
-export const igvVenta = totalVenta - baseVenta;
 
-/** Las ventas de «Se registra una vez», una tras otra. La primera es la que se ve sin programa. */
+/** Las ventas de «Se registra una vez». Se muestra la primera, quieta. */
 type VentaDelRecorrido = { producto: string; talla: string; sede: string; medio: string; centimos: number; stockAntes: number };
 export const ventasDelRecorrido: VentaDelRecorrido[] = [
   { producto: 'Blusa Emma', talla: 'M', sede: 'Sede Centro', medio: 'Yape', centimos: 8990, stockAntes: 5 },
@@ -61,8 +43,6 @@ export const ventasDelRecorrido: VentaDelRecorrido[] = [
   { producto: 'Pantalón recto', talla: 'S', sede: 'Sede Sur', medio: 'Plin', centimos: 11990, stockAntes: 7 },
   { producto: 'Polo básico', talla: 'M', sede: 'Sede Centro', medio: 'Tarjeta', centimos: 4990, stockAntes: 12 },
 ];
-/** La hora de la primera venta en la bitácora; las siguientes llegan unos minutos después. */
-export const horaDelRecorrido = '11:18:04';
 /** Lo que muestra cada uno de los cuatro pasos con una venta: [qué, cuánto]. */
 export const pasosDeLaVenta = (v: VentaDelRecorrido): [string, string][] => [
   [`${v.producto}, talla ${v.talla}`, soles(v.centimos)],
@@ -91,18 +71,6 @@ export const marcacionesDeEjemplo = [
   { hora: '9:01', aTiempo: true },
   { hora: '9:17', aTiempo: false },
 ];
-export const tardanzasDeEjemplo = marcacionesDeEjemplo.filter((m) => !m.aTiempo).length;
 
 export const soles = (c: number) =>
   'S/ ' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-export const cifra = (c: number) =>
-  (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-/** El dibujo de las capas (sobre las pestañas): lo que se lee en cada una, [qué, cuánto], sacado de
- *  los mismos ejemplos de las pantallas. La base suma las sedes del día. */
-export const capasDelSistema = {
-  venta: [`Boleta ${ventaEjemplo.serie}`, soles(totalVenta)],
-  inventario: [`${ventaEjemplo.lineas[1].producto}, talla ${ventaEjemplo.lineas[1].talla}`, '− 1'],
-  planilla: [`Ingreso ${marcacionesDeEjemplo[0].hora}`, marcacionesDeEjemplo[0].aTiempo ? 'A tiempo' : 'Tardanza'],
-  base: [`Hoy, ${sedesDelDia.length} sedes`, soles(ventaDelDia)],
-} satisfies Record<string, [string, string]>;

@@ -148,7 +148,7 @@
 
   // Tarjetas honestas: el conteo primero, y «más» o «menos» solo si el cambio supera el azar
   // (ajuste margen_azar). Nunca un porcentaje de cambio sobre números chicos.
-  // La meta de pedidos del mes en curso (ajuste meta_pedidos_mes), con la franja de marca.
+  // La meta de pedidos del mes en curso (ajuste meta_pedidos_mes), en una barra del color de los gráficos.
   function tileMes(d) {
     var mes = d.mes, val = $('[data-tile="mes"]'), delta = $('[data-delta="mes"]');
     if (!mes) { val.textContent = ''; delta.textContent = ''; return; }
@@ -242,8 +242,6 @@
       var barra = el('span', 'barra');
       var alto = p.entradas / tope * 100;
       barra.style.height = alto + '%';
-      // El degradado mide todo el alto del gráfico: el color acompaña a la altura.
-      if (alto > 0) barra.style.backgroundSize = '100% ' + (10000 / alto) + '%';
       if (p.periodo === d.periodo) {
         var valor = el('span', 'barra-val', numero.format(p.entradas));
         barra.appendChild(valor);
@@ -387,7 +385,6 @@
       var barra = el('div', 'pista-barra');
       var largo = Math.max(p.valor ? 1.5 : 0, p.valor / base * 100);
       barra.style.width = largo + '%';
-      if (largo > 0) barra.style.backgroundSize = (10000 / largo) + '% 100%';
       pista.appendChild(barra);
       fila.appendChild(pista);
       caja.appendChild(fila);
@@ -526,7 +523,6 @@
       var b = el('div', 'pista-barra');
       var largo = Math.max(1.5, f.valor / max * 100);
       b.style.width = largo + '%';
-      b.style.backgroundSize = (10000 / largo) + '% 100%';
       pista.appendChild(b);
       fila.appendChild(pista);
       if (f.detalle) fila.appendChild(el('p', 'barra-det', f.detalle));
@@ -548,8 +544,6 @@
     var barra = el('span', clase);
     var alto = valor / max * 100;
     barra.style.height = alto + '%';
-    // El degradado mide todo el alto: el color acompaña a la altura, como en el gráfico de arriba.
-    if (alto > 0) barra.style.backgroundSize = '100% ' + (10000 / alto) + '%';
     return barra;
   }
   // El texto del tramo que empieza en `desde`: su nombre del catálogo, o el rango.

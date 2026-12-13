@@ -1,0 +1,54 @@
+---
+// «Lo que le pasa hoy»: los problemas del día a día, con las palabras del dueño, y lo que cambia. Lo
+// usan la portada (seis, cada uno con su enlace a la parte que lo resuelve) y cada página por rubro
+// (los de su rubro, de src/datos/rubros.ts).
+// Sin caja (guía de marca, versión 6, sección 11): cada problema es texto sobre el fondo de la
+// sección, con una línea fina arriba; lo que pide atención es lo que dice, no el adorno.
+interface Problema {
+  dice: string;
+  cambia: string;
+  /** La parte del sitio que lo resuelve. */
+  ir?: { texto: string; href: string };
+}
+interface Props {
+  id: string;
+  rotulo: string;
+  titulo: string;
+  problemas: Problema[];
+  /** Gris azulado (.seccion--alterna), cuando la sección de antes es blanca. */
+  alterna?: boolean;
+  /** Tres columnas en computadora (la portada, con seis) o dos (un rubro, con cuatro). */
+  columnas?: 2 | 3;
+}
+const { id, rotulo, titulo, problemas, alterna = false, columnas = 3 } = Astro.props;
+---
+<section class:list={['seccion', { 'seccion--alterna': alterna }]} aria-labelledby={id}>
+  <div class="col">
+    <div class="seccion-cab">
+      <p class="rotulo">{rotulo}</p>
+      <h2 class="titular titular--ancho" id={id}>{titulo}</h2>
+    </div>
+    <ul class:list={['pd-lista', { 'pd-lista--tres': columnas === 3 }]}>
+      {problemas.map((pr) => (
+        <li class="pd">
+          <p class="pd-dice">«{pr.dice}»</p>
+          <p class="pd-cambia">{pr.cambia}</p>
+          {pr.ir && <a class="pd-ir" href={pr.ir.href}>{pr.ir.texto} <span aria-hidden="true">→</span></a>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Una columna en el celular, dos desde 48rem y, en la portada, tres desde 64rem. */
+  .pd-lista { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0, 1fr); gap:32px; }
+  @media (min-width:48rem) { .pd-lista { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:40px 32px; } }
+  @media (min-width:64rem) { .pd-lista--tres { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  .pd { display:flex; flex-direction:column; gap:8px; padding-top:20px; border-top:1px solid var(--borde); }
+  .pd-dice { font-size:var(--letra-titulo-3); line-height:1.3; letter-spacing:-.01em; font-weight:500; color:var(--tinta); text-wrap:balance; }
+  .pd-cambia { font-size:16px; line-height:1.55; color:var(--texto-2); text-wrap:pretty; }
+  /* El enlace se ve como enlace: en su color y subrayado. */
+  .pd-ir { margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:6px; min-height:44px; font-weight:600; color:var(--enlace); text-decoration:underline; text-underline-offset:4px; }
+  .pd-ir:hover { text-decoration-thickness:2px; }
+</style>

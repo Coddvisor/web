@@ -1,28 +1,30 @@
 ---
 // Portada. El molde (Base) pone el <head>, el menú y el pie; aquí va solo el contenido.
+// La calma (guía de marca, versión 6, secciones 4 y 11; especificación B2): una portada clara partida
+// en dos y, debajo, secciones que alternan blanco (.seccion) y gris azulado (.seccion--alterna), sin
+// dos iguales seguidas. Un solo bloque fuerte, el contacto del final, y un solo botón ámbar a la vista,
+// «Quiero probarlo» de la portada. El orden: portada, problemas, qué hace, la cifra, por rubro,
+// herramientas, etapa, preguntas y contacto.
 import Base from '../layouts/Base.astro';
-// Piezas de la capa fluida: solo se ven con la clase fluido en <html> (ver LEEME, «La capa fluida»).
+// El dibujo quieto bajo la cifra del 76.5 %: los registros sueltos que terminan en un solo lugar.
 import Hilos from '../components/Hilos.astro';
-// El teléfono que muestra el producto en movimiento (Telefono.astro).
+// El teléfono con las pantallas del producto; se cambian con sus botones (Telefono.astro).
 import Telefono from '../components/Telefono.astro';
+// «Lo que le pasa hoy», sin caja: la misma pieza que usa cada página por rubro.
+import Problemas from '../components/Problemas.astro';
+// El dibujo de cada tema (src/datos/ilustraciones.ts), en las tarjetas de lectura.
+import TarjetaLectura from '../components/TarjetaLectura.astro';
 import { caminos } from '../datos/caminos';
 import { productos, llamado } from '../datos/navegacion';
 import { rubros, hrefDeRubro } from '../datos/rubros';
 import { herramientas } from '../datos/herramientas';
-// Efectos de la portada: sus datos viven en un solo lugar (src/datos/dia-de-ejemplo.ts), y efectos.css
-// y efectos.js los mueven.
-import { conVersion } from '../layouts/version';
+// Las maquetas de la portada toman sus datos de un solo lugar (src/datos/dia-de-ejemplo.ts) y se
+// muestran quietas, en el estado que dicen esos datos.
 import {
-  sedesDelDia, acumuladoPorHora, horaApertura, horaAhora,
-  ventaEjemplo, totalVenta, baseVenta, igvVenta, soles, cifra,
+  ventaEjemplo, totalVenta, soles,
   ventaDelDia, metaDelDia, avanceDeLaMeta, stockDeEjemplo, codigoDeEjemplo,
-  marcacionesDeEjemplo, tardanzasDeEjemplo, capasDelSistema,
+  marcacionesDeEjemplo,
 } from '../datos/dia-de-ejemplo';
-const diaDeLasSedes = JSON.stringify({
-  desde: horaApertura,
-  hasta: horaAhora,
-  sedes: sedesDelDia.map((s) => ({ id: s.id, nombre: s.nombre, puntos: acumuladoPorHora(s) })),
-});
 const mediosDePago = ['Yape', 'Plin', 'Efectivo', 'Tarjeta'];
 const [vender, inventario, planilla] = productos;
 // «Lo que le pasa hoy»: seis problemas del día a día, con las palabras del dueño, y lo que cambia.
@@ -35,30 +37,22 @@ const problemas = [
   { dice: 'Cada sede lleva sus cuentas y nunca las veo juntas.', cambia: 'Cada sede con su caja y su stock, y un resumen de todas en una sola pantalla.', ir: caminos.funciona },
   { dice: 'Calculo la planilla a mano y las tardanzas de memoria.', cambia: 'Asistencia con un código en la pantalla de la sede y la planilla de la pequeña empresa.', ir: planilla },
 ];
-// Tres herramientas gratis en la portada; las demás, en /herramientas/.
+// Tres herramientas gratis en la portada, como tarjetas de lectura; las demás, en /herramientas/.
 const herramientasDePortada = herramientas.slice(0, 3);
 ---
 <Base
   titulo="Coddvisor: software de gestión para micro y pequeñas empresas del Perú"
   descripcion="Coddvisor reúne la venta, la caja, el inventario y la planilla en un solo lugar. Estamos empezando y buscamos los primeros negocios que quieran probarlo.">
-<link slot="cabeza" rel="stylesheet" href={conVersion('/efectos.css')}>
-<script slot="cabeza" is:inline src={conVersion('/efectos.js')} defer></script>
-
-<!-- Efectos de la portada: el fondo vivo de las secciones claras (efectos.css, «El fondo»). -->
-<div class="fondo-vivo" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
-
-<!-- 4.2 Portada -->
-<section class="portada osc" id="inicio" aria-labelledby="portada-t">
-  <div class="brillo brillo--ambar" aria-hidden="true"></div>
-  <div class="brillo brillo--azul" aria-hidden="true"></div>
-  <div class="enmarcado portada-in">
-    <div class="portada-texto">
-      <span class="franja-sello" aria-hidden="true"></span>
-      <p class="rotulo portada-rot">Software de gestión para mypes del Perú</p>
-      <h1 class="portada-t" id="portada-t">Vea <span class="cel">cada día</span> cómo le va a su negocio.</h1>
-      <p class="portada-baj">Venta, caja, inventario y planilla en un solo lugar. <b>Lo que se vende descuenta el stock, entra a la caja y queda en las cuentas</b>, sede por sede.</p>
-      <!-- Los tres caminos (src/datos/caminos.ts): el lleno es el de más compromiso; el más liviano,
-           una herramienta gratis, va como enlace. -->
+<!-- 1. Portada partida en dos: a un lado el mensaje y los tres caminos; al otro, la maqueta del
+     producto en su marco. Clara, sin franja sobre el título y sin nada que entre animado. -->
+<section class="seccion portada-partida" id="inicio" aria-labelledby="portada-t">
+  <div class="col partida">
+    <div class="partida-texto">
+      <p class="rotulo">Software de gestión para mypes del Perú</p>
+      <h1 class="titular titular--xl" id="portada-t">Vea cada día cómo le va a su negocio.</h1>
+      <p class="bajada">Venta, caja, inventario y planilla en un solo lugar. <b>Lo que se vende descuenta el stock, entra a la caja y queda en las cuentas</b>, sede por sede.</p>
+      <!-- Los tres caminos (src/datos/caminos.ts): el ámbar es el de más compromiso y el único de la
+           página; el de en medio, hielo; el más liviano, una herramienta gratis, como enlace. -->
       <div class="portada-acc">
         <a class="btn" href={llamado.href}>{llamado.texto}</a>
         <a class="btn-2" href={caminos.funciona.href}>{caminos.funciona.texto}</a>
@@ -71,169 +65,92 @@ const herramientasDePortada = herramientas.slice(0, 3);
       </ul>
     </div>
 
-    <!-- 5. Panel «¿Cómo le va hoy?»: maqueta animada con datos inventados (sitio.js la mueve). -->
-    <div class="portada-panel">
-      <div class="panel" id="panel" aria-hidden="true">
-        <div class="panel-barra">
-          <span class="panel-ventana"><i></i><i></i><i></i><span>Resumen del día de todas las sedes</span></span>
-          <span class="panel-ultima"><span class="vivo vivo--chico"></span><span class="panel-ultima-tx">Última venta: <span data-p="ultima">Blusa Emma talla M en Sede Centro, S/ 89.90</span></span></span>
-        </div>
-        <div class="panel-cuerpo">
-          <div class="panel-fila">
-            <div class="panel-veredicto">
-              <span class="panel-et">¿CÓMO LE VA HOY?</span>
-              <p class="panel-v" data-p="veredicto">Hoy va bien.</p>
-              <p class="panel-linea" data-p="linea">Le faltan {soles(metaDelDia - ventaDelDia)} para la meta. Quedan tres cosas por resolver antes del cierre.</p>
-              <div class="medidor">
-                <div class="medidor-cab">
-                  <span class="medidor-venta" data-p="venta">{soles(ventaDelDia)}</span>
-                  <span class="medidor-pct"><span data-p="pct">{avanceDeLaMeta} %</span> DE LA META</span>
+    <!-- La maqueta, en un marco del gris de la otra sección. En computadora, el panel «¿Cómo le va
+         hoy?», quieto en su estado final (sin id="panel", para que ningún programa lo haga avanzar);
+         en celular y tableta, el teléfono, porque el panel medía dos pantallas y media. -->
+    <div class="partida-maqueta">
+      <div class="partida-marco">
+        <div class="panel" aria-hidden="true">
+          <div class="panel-barra">
+            <span class="panel-ventana"><i></i><i></i><i></i><span>Resumen del día de todas las sedes</span></span>
+            <span class="panel-ultima"><span class="panel-ultima-tx">Última venta: <span data-p="ultima">Blusa Emma talla M en Sede Centro, S/ 89.90</span></span></span>
+          </div>
+          <div class="panel-cuerpo">
+            <div class="panel-fila">
+              <div class="panel-veredicto">
+                <span class="panel-et">¿CÓMO LE VA HOY?</span>
+                <p class="panel-v" data-p="veredicto">Hoy va bien.</p>
+                <p class="panel-linea" data-p="linea">Le faltan {soles(metaDelDia - ventaDelDia)} para la meta. Quedan tres cosas por resolver antes del cierre.</p>
+                <div class="medidor">
+                  <div class="medidor-cab">
+                    <span class="medidor-venta" data-p="venta">{soles(ventaDelDia)}</span>
+                    <span class="medidor-pct"><span data-p="pct">{avanceDeLaMeta} %</span> DE LA META</span>
+                  </div>
+                  <div class="medidor-barra"><div class="medidor-resto" data-p="resto" style={`width:${100 - avanceDeLaMeta}%`}></div></div>
+                  <div class="medidor-ext"><span>S/ 0</span><span>Meta del día: {soles(metaDelDia)}</span></div>
                 </div>
-                <div class="medidor-barra"><div class="medidor-resto" data-p="resto" style={`width:${100 - avanceDeLaMeta}%`}></div></div>
-                <div class="medidor-ext"><span>S/ 0</span><span>Meta del día: {soles(metaDelDia)}</span></div>
+              </div>
+
+              <div class="sedes-caja">
+                <div class="sedes">
+                  <div class="sedes-cab"><span>SEDE POR SEDE</span><span>VENTAS</span><span>CAJA</span><span>STOCK</span><span>EQUIPO</span></div>
+                  <div class="sedes-fila">
+                    <span class="sede"><i class="hilo hilo--centro"></i>Sede Centro</span>
+                    <span><span class="ver ver--ok">Va bien</span></span>
+                    <span><span class="ver ver--ok">Cuadra</span></span>
+                    <span><span class="ver ver--ok">Va bien</span></span>
+                    <span><span class="ver ver--filo" data-celda="3" data-ok="Va bien">2 tarde</span></span>
+                  </div>
+                  <div class="sedes-fila">
+                    <span class="sede"><i class="hilo hilo--norte"></i>Sede Norte</span>
+                    <span><span class="ver ver--ok">Va bien</span></span>
+                    <span><span class="ver ver--filo" data-celda="2" data-ok="Cuadra">Sin cerrar</span></span>
+                    <span><span class="ver ver--actuar" data-celda="1" data-ok="Va bien">Falta XL</span></span>
+                    <span><span class="ver ver--ok">Va bien</span></span>
+                  </div>
+                  <div class="sedes-fila">
+                    <span class="sede"><i class="hilo hilo--sur"></i>Sede Sur</span>
+                    <span><span class="ver ver--filo">Lenta</span></span>
+                    <span><span class="ver ver--ok">Cuadra</span></span>
+                    <span><span class="ver ver--ok">Va bien</span></span>
+                    <span><span class="ver ver--ok">Va bien</span></span>
+                  </div>
+                  <div class="leyenda">
+                    <span><i class="ley ley--ok"></i>Va bien</span>
+                    <span><i class="ley ley--filo"></i>Al filo</span>
+                    <span><i class="ley ley--actuar"></i>Hay que actuar</span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="sedes-caja">
-              <div class="sedes">
-                <div class="sedes-cab"><span>SEDE POR SEDE</span><span>VENTAS</span><span>CAJA</span><span>STOCK</span><span>EQUIPO</span></div>
-                <div class="sedes-fila">
-                  <span class="sede"><i class="hilo hilo--centro"></i>Sede Centro</span>
-                  <span><span class="ver ver--ok">Va bien</span></span>
-                  <span><span class="ver ver--ok">Cuadra</span></span>
-                  <span><span class="ver ver--ok">Va bien</span></span>
-                  <span><span class="ver ver--filo" data-celda="3" data-ok="Va bien">2 tarde</span></span>
-                </div>
-                <div class="sedes-fila">
-                  <span class="sede"><i class="hilo hilo--norte"></i>Sede Norte</span>
-                  <span><span class="ver ver--ok">Va bien</span></span>
-                  <span><span class="ver ver--filo" data-celda="2" data-ok="Cuadra">Sin cerrar</span></span>
-                  <span><span class="ver ver--actuar" data-celda="1" data-ok="Va bien">Falta XL</span></span>
-                  <span><span class="ver ver--ok">Va bien</span></span>
-                </div>
-                <div class="sedes-fila">
-                  <span class="sede"><i class="hilo hilo--sur"></i>Sede Sur</span>
-                  <span><span class="ver ver--filo">Lenta</span></span>
-                  <span><span class="ver ver--ok">Cuadra</span></span>
-                  <span><span class="ver ver--ok">Va bien</span></span>
-                  <span><span class="ver ver--ok">Va bien</span></span>
-                </div>
-                <div class="leyenda">
-                  <span><i class="ley ley--ok"></i>Va bien</span>
-                  <span><i class="ley ley--filo"></i>Al filo</span>
-                  <span><i class="ley ley--actuar"></i>Hay que actuar</span>
-                </div>
-              </div>
+            <div class="tareas">
+              <div class="tareas-cab"><span class="tareas-t">Lo que toca hoy</span><span class="tareas-n" data-p="hechas">0 de 3 hecho</span></div>
+              <ol class="tareas-lista">
+                <li class="tarea" data-tarea="1"><span class="tarea-n">01</span><span class="tarea-tx">Bajar 1 casaca denim XL del almacén al piso</span><span class="tarea-sede">Sede Norte</span><span class="tarea-acc">Hacerlo</span></li>
+                <li class="tarea" data-tarea="2"><span class="tarea-n">02</span><span class="tarea-tx">Cerrar la caja de la Sede Norte</span><span class="tarea-sede">Sede Norte</span><span class="tarea-acc">Ir a la caja</span></li>
+                <li class="tarea" data-tarea="3"><span class="tarea-n">03</span><span class="tarea-tx">Revisar 2 marcaciones fuera de hora</span><span class="tarea-sede">Sede Centro</span><span class="tarea-acc">Revisar</span></li>
+              </ol>
             </div>
           </div>
-
-          <div class="tareas">
-            <div class="tareas-cab"><span class="tareas-t">Lo que toca hoy</span><span class="tareas-n" data-p="hechas">0 de 3 hecho</span></div>
-            <ol class="tareas-lista">
-              <li class="tarea" data-tarea="1"><span class="tarea-n">01</span><span class="tarea-tx">Bajar 1 casaca denim XL del almacén al piso</span><span class="tarea-sede">Sede Norte</span><span class="tarea-acc">Hacerlo</span></li>
-              <li class="tarea" data-tarea="2"><span class="tarea-n">02</span><span class="tarea-tx">Cerrar la caja de la Sede Norte</span><span class="tarea-sede">Sede Norte</span><span class="tarea-acc">Ir a la caja</span></li>
-              <li class="tarea" data-tarea="3"><span class="tarea-n">03</span><span class="tarea-tx">Revisar 2 marcaciones fuera de hora</span><span class="tarea-sede">Sede Centro</span><span class="tarea-acc">Revisar</span></li>
-            </ol>
-          </div>
         </div>
+        <Telefono />
       </div>
-      <!-- Efectos de la portada: la sede que se abre en su día. Vive fuera del panel porque sitio.js lo
-           rehace en cada vuelta; efectos.js la abre al pasar por una fila y dibuja la curva. -->
-      <div class="sede-dia" aria-hidden="true" data-dia={diaDeLasSedes}>
-        <div class="sede-dia-cab"><span class="sede-dia-n"><i class="hilo"></i><span data-sd="nombre"></span></span><span class="sede-dia-hoy">HOY</span></div>
-        <p class="sede-dia-l">A las <b data-sd="hora"></b> llevaba <b data-sd="monto"></b></p>
-        <svg class="sede-dia-g" data-sd="curva"></svg>
-        <p class="sede-dia-nota"><span class="mouse">Mueva el mouse por la fila para recorrer el día.</span><span class="toque">Deslice el dedo por la curva para recorrer el día.</span></p>
-      </div>
-      <p class="maqueta-rot panel-rot">Maqueta con datos inventados; no es una captura.</p>
-      <!-- El teléfono: en computadora va encima del panel, abajo a la izquierda; en celular y tableta
-           reemplaza al panel, que medía dos pantallas y media. -->
-      <Telefono />
+      <p class="maqueta-rot maqueta-rot--claro partida-rot">Maqueta con datos inventados; no es una captura.</p>
     </div>
   </div>
 </section>
 
-<!-- 4.4 Dato que abre -->
-<section class="dato" aria-label="El problema" data-tono="fondo">
-  <div class="col dato-in" data-aparece>
-    <p class="dato-num">76.5<span>%</span></p>
-    <p class="dato-tx">de las micro y pequeñas empresas del Perú no lleva ningún registro de sus cuentas. Tres de cada cuatro no saben cómo les va.<sup class="ref"><a href="#fuente-1" aria-label="Fuente 1">1</a></sup></p>
-  </div>
-  <div class="col"><Hilos /></div>
-</section>
+<!-- 2. Lo que le pasa hoy: seis problemas del día a día y lo que cambia, sin caja. -->
+<Problemas id="problemas-t" rotulo="Lo que le pasa hoy" titulo="Seis cosas que se repiten en una tienda. Y lo que cambia." problemas={problemas} alterna />
 
-<!-- 4.5 Lo que le pasa hoy: seis problemas del día a día y lo que cambia (antes, tres beneficios
-     genéricos: «Fácil de usar», «Todo conectado», «Hecho en el Perú»). -->
-<section class="problemas" aria-labelledby="problemas-t" data-tono="fondo">
+<!-- 3. Qué hace: las pestañas y sus pantallas de ejemplo. Cambian solo cuando la persona abre otra
+     pestaña (sitio.js). Sin botón ámbar aquí: el único de la página es el de la portada. -->
+<section class="seccion" id="producto" aria-labelledby="producto-t">
   <div class="col">
-    <div data-aparece>
-      <p class="rotulo">Lo que le pasa hoy</p>
-      <h2 class="titular titular--ancho" id="problemas-t">Seis cosas que se repiten en una tienda. <span class="az">Y lo que cambia.</span></h2>
-    </div>
-    <ul class="problemas-lista">
-      {problemas.map((pr, k) => (
-        <li class="problema" data-aparece style={`--d:${((k % 3) * 0.06).toFixed(2)}s`}>
-          <p class="problema-dice">«{pr.dice}»</p>
-          <p class="problema-cambia">{pr.cambia}</p>
-          <a class="problema-ir" href={pr.ir.href}>{pr.ir.texto} <span aria-hidden="true">→</span></a>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<!-- 4.5b Por rubro: la primera puerta. El color de marca a pantalla completa. Sale de src/datos/rubros.ts:
-     sumar un rubro es una entrada en esa lista. El ancla #para queda para los enlaces viejos. -->
-<section class="rubros osc" id="rubros" aria-labelledby="rubros-t">
-  <span id="para" class="ancla-vieja" aria-hidden="true"></span>
-  <div class="brillo brillo--rubro" aria-hidden="true"></div>
-  <div class="col rubros-in">
-    <div data-aparece>
-      <p class="rotulo">Por rubro</p>
-      <h2 class="titular titular--gigante" id="rubros-t">¿Vende ropa o calzado? <span class="cel">Empezamos por su rubro.</span></h2>
-      <p class="rubros-baj">Tallas y colores, piso y almacén, cambios y devoluciones: lo que pide una tienda de ropa ya está en el sistema.</p>
-    </div>
-    <ul class="rubros-lista">
-      {rubros.map((r) => (
-        <li data-aparece>
-          <a class="rubro-fila" href={hrefDeRubro(r)}>
-            <span class="rubro-nombre">{r.nombre}</span>
-            <span class="rubro-frase">{r.frase}</span>
-            <span class="rubro-ir" aria-hidden="true">→</span>
-          </a>
-        </li>
-      ))}
-      <li data-aparece style="--d:.08s">
-        <a class="rubro-fila rubro-fila--otro" href={caminos.probar.href}>
-          <span class="rubro-nombre">Otro rubro</span>
-          <span class="rubro-frase">Cuéntenos qué vende: así sabemos cuál sigue.</span>
-          <span class="rubro-ir" aria-hidden="true">→</span>
-        </a>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- 4.6 Qué hace -->
-<section class="producto" id="producto" aria-labelledby="producto-t">
-  <div class="enmarcado producto-in">
-    <div class="producto-cab" data-aparece>
+    <div class="seccion-cab">
       <p class="rotulo">Qué hace</p>
-      <h2 class="titular titular--xl" id="producto-t">Tres partes del negocio, <span class="az">una sola fuente de verdad.</span></h2>
-    </div>
-
-    <!-- Efectos de la portada: el sistema en capas. Se separa al aparecer, una luz las cruza de la base
-         hacia arriba (lo que se registra en una llega a las otras) y sale la capa de la pestaña abierta.
-         Al elegir una capa se abre su pestaña y la página baja hasta su pantalla (efectos.js). -->
-    <div class="capas" aria-hidden="true">
-      <div class="pila">
-        <div class="capa capa--base" style="--i:0"><p><em>{capasDelSistema.base[0]}</em><b>{capasDelSistema.base[1]}</b></p><span>Una sola fuente de verdad</span></div>
-        <div class="capa" data-capa="2" style="--i:1"><p><em>{capasDelSistema.planilla[0]}</em><b>{capasDelSistema.planilla[1]}</b></p><span>Planilla</span></div>
-        <div class="capa" data-capa="1" style="--i:2"><p><em>{capasDelSistema.inventario[0]}</em><b>{capasDelSistema.inventario[1]}</b></p><span>Inventario</span></div>
-        <div class="capa" data-capa="0" style="--i:3"><p><em>{capasDelSistema.venta[0]}</em><b>{capasDelSistema.venta[1]}</b></p><span>Venta y caja</span></div>
-        <i class="haz"></i><i class="chispa"></i>
-      </div>
-      <p class="capas-nota"><span class="mouse">Haga clic en una capa y vea abajo su pantalla.</span><span class="toque">Toque una capa y vea abajo su pantalla.</span></p>
+      <h2 class="titular titular--ancho" id="producto-t">Tres partes del negocio, una sola fuente de verdad.</h2>
     </div>
 
     <div class="producto-cuerpo" id="producto-cuerpo">
@@ -248,7 +165,6 @@ const herramientasDePortada = herramientas.slice(0, 3);
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cambios y devoluciones</li>
             </ul>
           </div>
-          <div class="pestana-prog" aria-hidden="true"><span></span></div>
         </div>
         <div class="pestana" id="inventario">
           <h3><button class="pestana-b" type="button" aria-expanded="false" aria-controls="pestana-2"><span class="pestana-n">02</span>Controle el inventario de cada sede</button></h3>
@@ -260,7 +176,6 @@ const herramientasDePortada = herramientas.slice(0, 3);
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Traslados y conteos</li>
             </ul>
           </div>
-          <div class="pestana-prog" aria-hidden="true"><span></span></div>
         </div>
         <div class="pestana" id="planilla">
           <h3><button class="pestana-b" type="button" aria-expanded="false" aria-controls="pestana-3"><span class="pestana-n">03</span>Marque asistencia y pague la planilla</button></h3>
@@ -272,15 +187,14 @@ const herramientasDePortada = herramientas.slice(0, 3);
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin lectores de huella</li>
             </ul>
           </div>
-          <div class="pestana-prog" aria-hidden="true"><span></span></div>
         </div>
-        <a class="btn pestanas-btn" href={llamado.href}>{llamado.texto}</a>
       </div>
 
       <div class="pantallas-caja">
-        <!-- Pantallas de ejemplo: maquetas con datos inventados. -->
+        <!-- Pantallas de ejemplo: maquetas quietas con datos inventados. Cambian solo cuando la persona
+             abre otra pestaña (sitio.js): ya no hay barra que las haga avanzar solas. -->
         <div class="pantallas" aria-hidden="true">
-          <div class="pantalla pantalla--boleta" data-pantalla="0">
+          <div class="pantalla" data-pantalla="0">
             <div class="pt">
               <div class="pt-cab"><span class="pt-tit">Vender</span><span class="chip">{ventaEjemplo.sede}</span></div>
               {ventaEjemplo.lineas.map((l) => <div class="pt-linea"><span>{l.producto}, talla {l.talla}</span><span>{soles(l.centimos)}</span></div>)}
@@ -289,32 +203,6 @@ const herramientasDePortada = herramientas.slice(0, 3);
               <div class="pt-boton">Cobrar y emitir boleta</div>
               <div class="pt-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Comprobante electrónico listo para enviar</div>
             </div>
-            <!-- Efectos de la portada: la boleta sale de la impresora cada vez que se muestra esta pantalla.
-                 Mismos datos de la venta; el IGV se separa como en la herramienta (venta ÷ 1.18). -->
-            <div class="impresora">
-              <div class="ranura"></div>
-              <div class="salida">
-                <div class="papel">
-                  <p class="c"><b>Tienda de ejemplo</b></p>
-                  <p class="c">{ventaEjemplo.sede}</p>
-                  <hr>
-                  <p class="c"><b>Boleta de venta electrónica</b></p>
-                  <p class="c">{ventaEjemplo.serie}</p>
-                  <p><span>Hoy</span><span>{ventaEjemplo.hora}</span></p>
-                  <hr>
-                  {ventaEjemplo.lineas.map((l) => <p><span>{l.producto}, {l.talla}</span><span>{cifra(l.centimos)}</span></p>)}
-                  <hr>
-                  <p><span>Op. gravada</span><span>{cifra(baseVenta)}</span></p>
-                  <p><span>IGV</span><span>{cifra(igvVenta)}</span></p>
-                  <p class="tot"><span>Total S/</span><span>{cifra(totalVenta)}</span></p>
-                  <hr>
-                  <p><span>Pagó con</span><span>{ventaEjemplo.medio}</span></p>
-                  <p class="c">Gracias por su compra</p>
-                </div>
-              </div>
-            </div>
-            <!-- Aviso flotante (capa fluida): solo se ve con la clase fluido. Mismos datos de la maqueta. -->
-            <span class="pt-flota pt-flota--abajo"><i class="pt-flota-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Boleta emitida por {soles(totalVenta)}</span>
           </div>
           <div class="pantalla" data-pantalla="1" hidden>
             <div class="pt pt--ancha">
@@ -328,7 +216,6 @@ const herramientasDePortada = herramientas.slice(0, 3);
               </div>
               <div class="pt-aviso"><span><b>XL:</b> no hay en piso.</span><span class="pt-aviso-b">Bajar 1 del almacén</span></div>
             </div>
-            <span class="pt-flota pt-flota--arriba"><i class="pt-flota-info"></i>En otra sede quedan 5 XL</span>
           </div>
           <div class="pantalla" data-pantalla="2" hidden>
             <div class="pt-doble">
@@ -344,7 +231,6 @@ const herramientasDePortada = herramientas.slice(0, 3);
                 <div class="fin"><span>Planilla de noviembre</span><span>Lista</span></div>
               </div>
             </div>
-            <span class="pt-flota pt-flota--abajo"><i class="pt-flota-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>{marcacionesDeEjemplo.length} marcaciones hoy, {tardanzasDeEjemplo} {tardanzasDeEjemplo === 1 ? 'tardanza' : 'tardanzas'}</span>
           </div>
         </div>
         <p class="maqueta-rot maqueta-rot--claro">Maqueta con datos inventados; no es una captura.</p>
@@ -364,65 +250,96 @@ const herramientasDePortada = herramientas.slice(0, 3);
   </div>
 </section>
 
-<!-- 4.7 Herramientas gratis: el camino más liviano. El recorrido «Se registra una vez» y «Para quién
-     es» salieron de la portada el 6-dic-2026: el primero abre /como-funciona/ (Recorrido.astro) y el
-     segundo lo cuentan los problemas del día y la puerta por rubro. -->
-<section class="herr-portada" id="herramientas" aria-labelledby="herr-t" data-tono="hielo">
+<!-- 4. La cifra que abre la conversación, quieta y en un solo color. -->
+<section class="seccion seccion--alterna" aria-label="El problema">
+  <div class="col cifra">
+    <p class="cifra-num">76.5<span>%</span></p>
+    <p class="cifra-tx">de las micro y pequeñas empresas del Perú no lleva ningún registro de sus cuentas.<sup class="ref"><a href="#fuente-1" aria-label="Fuente 1">1</a></sup> Sin registro, es difícil saber cómo les va.</p>
+  </div>
+  <div class="col"><Hilos /></div>
+</section>
+
+<!-- 5. Por rubro: la primera puerta. Sale de src/datos/rubros.ts: sumar un rubro es una entrada en esa
+     lista. El ancla #para queda para los enlaces viejos. -->
+<section class="seccion" id="rubros" aria-labelledby="rubros-t">
+  <span id="para" class="ancla-vieja" aria-hidden="true"></span>
   <div class="col">
-    <div class="herr-cab" data-aparece>
-      <div>
-        <p class="rotulo">Herramientas gratis</p>
-        <h2 class="titular titular--ancho" id="herr-t">Empiece hoy, <span class="az">sin registrarse.</span></h2>
-      </div>
-      <p class="herr-baj">Se usan aquí mismo, en el navegador. Lo que escribe no sale de su computadora.</p>
+    <div class="seccion-cab">
+      <p class="rotulo">Por rubro</p>
+      <h2 class="titular titular--ancho" id="rubros-t">¿Vende ropa o calzado? Empezamos por su rubro.</h2>
+      <p class="bajada">Tallas y colores, piso y almacén, cambios y devoluciones: lo que pide una tienda de ropa ya está en el sistema.</p>
     </div>
-    <ul class="tarjetas">
-      {herramientasDePortada.map((h) => (
-        <li class="tarjeta">
-          <p class="tarjeta-cat">{h.categoria}</p>
-          <h3 class="tarjeta-t"><a href={h.href}>{h.nombre}</a></h3>
-          <p class="tarjeta-tx">{h.frase}.</p>
-          <span class="tarjeta-ir" aria-hidden="true">Usar gratis →</span>
+    <ul class="puertas">
+      {rubros.map((r) => (
+        <li>
+          <a class="puerta" href={hrefDeRubro(r)}>
+            <span class="puerta-nombre">{r.nombre}</span>
+            <span class="puerta-frase">{r.frase}</span>
+            <span class="puerta-ir" aria-hidden="true">→</span>
+          </a>
         </li>
       ))}
+      <li>
+        <a class="puerta" href={caminos.probar.href}>
+          <span class="puerta-nombre">Otro rubro</span>
+          <span class="puerta-frase">Cuéntenos qué vende: así sabemos cuál sigue.</span>
+          <span class="puerta-ir" aria-hidden="true">→</span>
+        </a>
+      </li>
     </ul>
-    <a class="recorrido-mas" href={caminos.herramienta.href}>Las {herramientas.length} herramientas gratis <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
-<!-- 4.9 Etapa -->
-<section class="etapa osc" id="etapa" aria-labelledby="etapa-t">
-  <div class="enmarcado sec-in">
-    <div data-aparece>
-      <p class="rotulo">En qué etapa estamos</p>
-      <h2 class="titular titular--l" id="etapa-t">Estamos empezando. <span class="cel">Buscamos los primeros negocios que quieran probarlo.</span></h2>
+<!-- 6. Herramientas gratis: el camino más liviano, en tarjetas de lectura (dibujo, etiqueta, título y
+     fecha; toda la tarjeta es un solo enlace). -->
+<section class="seccion seccion--alterna" id="herramientas" aria-labelledby="herr-t">
+  <div class="col">
+    <div class="seccion-cab">
+      <p class="rotulo">Herramientas gratis</p>
+      <h2 class="titular titular--ancho" id="herr-t">Empiece hoy, sin registrarse.</h2>
+      <p class="bajada">Se usan aquí mismo, en el navegador. Lo que escribe no sale de su computadora.</p>
     </div>
-    <ol class="pasos">
-      <li data-aparece>
-        <span class="paso-ico paso-ico--hoy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13v8h14v-8"/></svg></span>
-        <p class="paso-et paso-et--hoy">HOY</p>
+    <ul class="lecturas">
+      {herramientasDePortada.map((h) => (
+        <TarjetaLectura href={h.href} titulo={h.nombre} tema={h.categoria} resumen={`${h.frase}.`} publicada={h.publicada} lectura={h.lectura} />
+      ))}
+    </ul>
+    <a class="ver-todas" href={caminos.herramienta.href}>Las {herramientas.length} herramientas gratis <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- 7. Etapa: dónde estamos, sin un avance en porcentaje que no sale de ningún dato. -->
+<section class="seccion" id="etapa" aria-labelledby="etapa-t">
+  <div class="col">
+    <div class="seccion-cab">
+      <p class="rotulo">En qué etapa estamos</p>
+      <h2 class="titular titular--ancho" id="etapa-t">Estamos empezando. Buscamos los primeros negocios que quieran probarlo.</h2>
+    </div>
+    <ol class="etapa-pasos">
+      <li>
+        <span class="etapa-ico etapa-ico--hoy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13v8h14v-8"/></svg></span>
+        <p class="etapa-et etapa-et--hoy">HOY</p>
         <h3>El sistema ya funciona</h3>
         <p>Venta, caja, inventario, asistencia y planilla, con varias sedes, en uso todos los días.</p>
       </li>
-      <li data-aparece style="--d:.08s">
-        <span class="paso-ico paso-ico--ahora"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-        <p class="paso-et paso-et--ahora">AHORA</p>
+      <li>
+        <span class="etapa-ico etapa-ico--ahora"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <p class="etapa-et etapa-et--ahora">AHORA</p>
         <h3>Lo preparamos para otros negocios</h3>
         <p>Para que cada negocio tenga su propio espacio, con sus datos separados y protegidos.</p>
       </li>
-      <li data-aparece style="--d:.16s">
-        <span class="paso-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-        <p class="paso-et">DESPUÉS</p>
+      <li>
+        <span class="etapa-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <p class="etapa-et">DESPUÉS</p>
         <h3>Lo probamos con un grupo pequeño</h3>
         <p>Pocos negocios, acompañados de cerca. Ajustaremos el producto con lo que aprendamos de ellos.</p>
       </li>
     </ol>
-    <div class="etapa-barra" aria-hidden="true"><span></span></div>
   </div>
 </section>
 
-<!-- 4.10 Preguntas frecuentes -->
-<section class="preguntas" id="preguntas" aria-labelledby="preguntas-t" data-tono="durazno">
+<!-- 8. Preguntas frecuentes: <details> que se abren de golpe. -->
+<section class="seccion seccion--alterna" id="preguntas" aria-labelledby="preguntas-t">
   <div class="col preguntas-in">
     <div class="preguntas-cab">
       <p class="rotulo">Preguntas frecuentes</p>
@@ -450,20 +367,29 @@ const herramientasDePortada = herramientas.slice(0, 3);
   </div>
 </section>
 
-<!-- 4.11 Contacto -->
-<section class="contacto osc" id="contacto" aria-labelledby="contacto-t">
-  <div class="brillo brillo--contacto" aria-hidden="true"></div>
-  <div class="enmarcado contacto-in">
-    <div class="contacto-tx">
-      <span class="franja-sello" aria-hidden="true"></span>
-      <h2 class="titular titular--contacto" id="contacto-t">¿Quiere que su negocio <span class="cel">sea de los primeros?</span></h2>
-      <p class="contacto-baj">Cuéntenos qué vende, cuántas personas trabajan con usted y cuántas sedes tiene. Le respondemos nosotros.</p>
-      <div class="contacto-vias">
-        <a data-wa data-wa-texto hidden href="/#contacto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp</span></a>
-        <a href="mailto:equipo@coddvisor.com" data-correo-enlace><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>equipo@coddvisor.com</span></a>
+<!-- 9. Contacto: el único bloque fuerte de la página. Lleva solo el texto y las vías de contacto, en el
+     tema oscuro (data-tema), así toma los colores medidos sobre el cobalto. El formulario va debajo, en
+     su propia sección clara (guía de marca, versión 6, sección 4). -->
+<section class="seccion" id="contacto" aria-labelledby="contacto-t">
+  <div class="col">
+    <div class="bloque-fuerte">
+      <div class="contacto-tx" data-tema="oscuro">
+        <span class="franja-sello" aria-hidden="true"></span>
+        <h2 class="titular titular--contacto" id="contacto-t">¿Quiere que su negocio sea de los primeros?</h2>
+        <p class="bajada">Cuéntenos qué vende, cuántas personas trabajan con usted y cuántas sedes tiene. Le respondemos nosotros.</p>
+        <div class="contacto-vias">
+          <a data-wa data-wa-texto hidden href="/#contacto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp</span></a>
+          <a href="mailto:equipo@coddvisor.com" data-correo-enlace><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>equipo@coddvisor.com</span></a>
+        </div>
       </div>
     </div>
+  </div>
+</section>
 
+<!-- 10. El formulario de contacto, en una sección clara después del bloque fuerte. -->
+<section class="seccion seccion--alterna" id="formulario" aria-labelledby="formulario-t">
+  <div class="col contacto-form">
+    <h2 class="titular" id="formulario-t">Déjenos sus datos</h2>
     <form class="form" data-form="contacto">
       <div class="campo">
         <label for="c-nombre">Su nombre</label>
@@ -500,7 +426,9 @@ const herramientasDePortada = herramientas.slice(0, 3);
         <label for="c-sitio">No llene este campo</label>
         <input id="c-sitio" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
       </div>
-      <button class="btn form-btn" type="submit">{llamado.texto}</button>
+      <!-- No es ámbar: el único botón ámbar de la portada es el de arriba (guía de marca, versión 6). Es
+           el secundario, el hielo con su texto (--boton-2 y --boton-2-texto). -->
+      <button class="form-btn" type="submit">{llamado.texto}</button>
       <p class="form-nota">Le escribiremos por WhatsApp para responderle. No usamos sus datos para nada más. <a href="/privacidad/">Cómo los cuidamos</a>.</p>
       <p class="form-estado" data-estado="contacto" role="status"></p>
       <div class="form-respaldo" data-respaldo="contacto" hidden>
@@ -513,3 +441,86 @@ const herramientasDePortada = herramientas.slice(0, 3);
 </section>
 
 </Base>
+
+<style>
+  /* La portada en calma. Lo común (.seccion, .titular, .bajada, .lecturas, .bloque-fuerte, .btn y
+     .btn-2) está en public/estilos.css; aquí va lo propio de esta página. Los tamaños crecen por
+     escalones (48rem, 64rem y 75rem), nunca con el ancho de la ventana. */
+
+  /* ---------- 1. Portada partida ----------
+     Una columna en celular y tableta, con el texto primero; desde 64rem, el texto (5) y la maqueta (7),
+     centrados en vertical. La maqueta pide más ancho que el texto: el panel tiene cinco columnas. */
+  .portada-partida { padding-block:40px var(--espacio-seccion); }
+  .partida { display:grid; grid-template-columns:minmax(0, 1fr); gap:40px; }
+  @media (min-width:64rem) {
+    .portada-partida { padding-block:64px var(--espacio-seccion); }
+    .partida { grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:48px; align-items:center; }
+  }
+  .partida-texto .titular { margin-top:16px; }
+  .partida-texto .bajada b { color:var(--tinta); font-weight:600; }
+  /* El marco de la maqueta: el gris de la otra sección, radio 20, sin borde ni sombra. Lo que va
+     encima (los botones del teléfono) toma el blanco. */
+  .partida-marco { display:flex; justify-content:center; padding:24px 16px; border-radius:20px; background:var(--seccion-alterna); --contrario:var(--seccion); }
+  @media (min-width:48rem) { .partida-marco { padding:32px; } }
+  /* En computadora, el panel; en celular y tableta, el teléfono. Un solo rótulo, abajo del marco. */
+  .partida-marco .panel { display:none; width:100%; }
+  @media (min-width:64rem) {
+    .partida-marco .panel { display:block; }
+    .partida-marco :global(.tel-caja) { display:none; }
+  }
+  .partida-marco :global(.tel-caja .maqueta-rot) { display:none; }
+  .partida-rot { text-align:left; }
+
+  /* ---------- 3. Qué hace ---------- */
+  .producto-cuerpo { margin-top:0; }
+  .pantallas { background:var(--contrario); border:0; }
+
+  /* ---------- 4. La cifra ---------- */
+  .cifra { display:flex; flex-wrap:wrap; align-items:flex-end; gap:16px 64px; }
+  /* La cifra llega como máximo a la letra de la portada; el texto, a un título 2. Crecen por los
+     escalones de la escala (public/estilos.css), no por tamaños propios. */
+  .cifra-num { font-size:var(--letra-portada); line-height:1; letter-spacing:-.03em; font-weight:500; color:var(--tinta); }
+  .cifra-num span { font-size:.6em; }
+  .cifra-tx { flex:1 1 420px; min-width:0; max-width:36ch; font-size:var(--letra-titulo-2); line-height:1.25; letter-spacing:-.01em; font-weight:500; color:var(--tinta); text-wrap:pretty; }
+
+  /* ---------- 5. Por rubro ----------
+     Una lista de puertas: el nombre grande, la frase y la flecha. Al pasar el puntero o con el foco, el
+     nombre se subraya; nada cambia de color ni se mueve. */
+  #rubros { position:relative; }
+  .puertas { list-style:none; margin:0; padding:0; border-top:1px solid var(--borde); }
+  .puerta { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:4px 24px; padding:20px 0; border-bottom:1px solid var(--borde); color:var(--tinta); text-decoration:none; }
+  .puerta-nombre { font-size:var(--letra-titulo-3); line-height:1.15; letter-spacing:-.02em; font-weight:500; }
+  .puerta-frase { grid-column:1; font-size:16px; line-height:1.45; color:var(--texto-2); }
+  .puerta-ir { grid-row:1 / span 2; grid-column:2; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; border:1px solid var(--borde-control); font-size:20px; }
+  .puerta:hover .puerta-nombre, .puerta:focus-visible .puerta-nombre { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
+  @media (min-width:48rem) {
+    .puerta { grid-template-columns:minmax(0, 5fr) minmax(0, 6fr) auto; padding:28px 0; }
+    .puerta-nombre { font-size:var(--letra-titulo-2); }
+    .puerta-frase { grid-column:auto; font-size:17px; }
+    .puerta-ir { grid-row:auto; grid-column:auto; width:48px; height:48px; }
+  }
+
+  /* ---------- 6. Herramientas gratis ---------- */
+  .ver-todas { margin-top:var(--espacio-encabezado); display:inline-flex; align-items:center; gap:8px; min-height:44px; font-weight:600; color:var(--enlace); text-decoration:underline; text-underline-offset:4px; }
+  .ver-todas:hover { text-decoration-thickness:2px; }
+
+  /* ---------- 7. Etapa ----------
+     Tres pasos. «Hoy» en ámbar tostado (el ámbar que se lee sobre claro) y «Ahora» en el color del
+     enlace; los dos llevan además su palabra, así que no dependen del color. */
+  .etapa-pasos { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0, 1fr); gap:32px; }
+  @media (min-width:48rem) { .etapa-pasos { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  .etapa-ico { width:48px; height:48px; border-radius:14px; border:1px solid var(--borde); display:inline-flex; align-items:center; justify-content:center; color:var(--texto-2); }
+  .etapa-et { margin-top:16px; font:700 12px/1.4 var(--mono); letter-spacing:.1em; color:var(--texto-3); }
+  .etapa-ico--hoy, .etapa-et--hoy { color:var(--ambar-tostado); }
+  .etapa-ico--ahora, .etapa-et--ahora { color:var(--enlace); }
+  .etapa-pasos h3 { margin-top:8px; font-size:var(--letra-titulo-3); line-height:1.25; font-weight:500; }
+  .etapa-pasos h3 + p { margin-top:8px; font-size:16px; line-height:1.55; color:var(--texto-2); }
+
+  /* ---------- 9. Contacto y 10. Formulario ----------
+     El texto, en el tema oscuro sobre el cobalto; el formulario, una tarjeta clara en la sección que
+     sigue. */
+  .contacto-tx { color:var(--tinta); }
+  .contacto-form .form { margin-top:var(--espacio-encabezado); max-width:760px; }
+  .contacto-tx .titular { margin-top:20px; }
+  .contacto-vias a span { text-decoration:underline; text-underline-offset:3px; }
+</style>
