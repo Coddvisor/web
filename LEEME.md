@@ -455,8 +455,8 @@ Para revisar exactamente lo que se va a publicar:
 npm run build && npm run preview
 ```
 
-Antes de dar un cambio por terminado (corre las pruebas del contador, del panel y del formulario,
-y arma el sitio):
+Antes de dar un cambio por terminado (arma el sitio y después corre las pruebas: algunas, como la
+del mapa del sitio, leen las páginas armadas):
 
 ```bash
 npm run verificar

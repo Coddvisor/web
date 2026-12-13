@@ -7,7 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "probar": "node --test --disable-warning=ExperimentalWarning",
-    "verificar": "npm run probar && npm run build"
+    "verificar": "npm run build && npm run probar"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.6",
