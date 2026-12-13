@@ -87,7 +87,7 @@ test('ningún otro archivo de herramientas trae las huellas de las copias de ant
 
 test('cada página carga montos.js antes que todo programa que lo usa, y los dos con «defer»', () => {
   const usan = new Set(programas.filter((a) => a !== 'montos.js' && /CoddvisorMontos/.test(programa(a))));
-  for (const cuenta of ['igv-cuenta.js', 'laboral.js', 'cuenta-del-dia.js', 'inventario-cuenta.js']) assert.ok(usan.has(cuenta), cuenta);
+  for (const cuenta of ['igv-cuenta.js', 'laboral.js', 'cuenta-del-dia.js', 'inventario-cuenta.js', 'cuanto-gano-cuenta.js']) assert.ok(usan.has(cuenta), cuenta);
   const revisadas = [];
   // Todas las páginas, también las de una subcarpeta.
   for (const pagina of readdirSync(PAGINAS, { recursive: true }).filter((a) => String(a).endsWith('.astro'))) {
@@ -123,6 +123,8 @@ const HERRAMIENTAS = [
   { nombre: 'costo real', archivos: ['montos.js', 'laboral.js', 'costo-real.js'], formulario: 'costo', cuenta: 'CoddvisorLaboral', dice: ['frase', NO_CARGO] },
   { nombre: 'cierre de caja', archivos: ['montos.js', 'cuenta-del-dia.js', 'cierre-de-caja.js'], formulario: 'cierre', cuenta: 'CoddvisorCuentaDelDia', dice: ['veredicto', 'No cargó la cuenta'] },
   { nombre: 'inventario', archivos: ['montos.js', 'inventario-cuenta.js', 'inventario.js'], formulario: 'inventario', cuenta: 'CoddvisorInventario', dice: ['veredicto', 'No cargó la cuenta'] },
+  // La ganancia del mes toma el lector y los soles de la cuenta del día: sin montos.js, ninguna de las dos se registra.
+  { nombre: 'ganancia del mes', archivos: ['montos.js', 'cuenta-del-dia.js', 'cuanto-gano-cuenta.js', 'cuanto-gano.js'], formulario: 'gano', cuenta: 'CoddvisorGanancia', dice: ['veredicto', 'No cargó la cuenta'] },
 ];
 const abrir = (h, archivos) => paginaFalsa({ archivos, formulario: h.formulario, hoy: '2026-11-28T10:00:00',
   ventana: { CODDVISOR_MINIMAS: minimas, CODDVISOR_TASAS_IGV: tasasIgv, CODDVISOR_COSTO: { pensiones, costo }, ...(h.periodo ? { CODDVISOR_PERIODO: h.periodo } : {}) } });

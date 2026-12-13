@@ -105,6 +105,17 @@ export const herramientas: Herramienta[] = [
     lectura: 6,
     verificada: '2026-11-21',
   },
+  {
+    nombre: 'Cuánto ganó este mes',
+    frase: 'Su ganancia del mes, en qué se fue la plata y si se llevó más de lo que ganó',
+    href: '/herramientas/cuanto-gano-este-mes/',
+    guia: 'Calculadora de ganancia de su negocio: cuánto ganó este mes',
+    resumen: 'Escriba lo que vendió, lo que le costó y sus gastos, y sepa cuánto ganó de verdad este mes, su margen y en qué se fue la plata.',
+    categoria: 'Finanzas del negocio',
+    subtema: '¿Su negocio gana?',
+    publicada: '2026-12-13',
+    lectura: 4,
+  },
 ];
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];

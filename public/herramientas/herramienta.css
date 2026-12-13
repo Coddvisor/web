@@ -28,6 +28,9 @@
 .seg input:disabled + label { opacity:.55; cursor:not-allowed; }
 .seg:not(:has(input:enabled)) .seg-ficha { opacity:.55; }
 .seg-ficha { position:absolute; z-index:0; top:4px; bottom:4px; left:4px; border-radius:10px; background:var(--tarjeta); box-shadow:inset 0 0 0 1px var(--borde); }
+/* Dos opciones de igual ancho (.seg--2): la ficha se pone sola en la elegida, sin programa. */
+.seg--2 .seg-ficha { width:calc(50% - 4px); }
+.seg--2:has(input:nth-of-type(2):checked) .seg-ficha { transform:translateX(100%); }
 /* La ficha se desliza a la opción elegida; su ancho cambia de golpe. */
 @media (prefers-reduced-motion: no-preference) {
   .seg-ficha { transition:transform var(--duracion-panel) var(--curva-salida); }
