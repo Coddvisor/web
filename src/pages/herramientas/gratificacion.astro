@@ -24,12 +24,11 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
   descripcion="Calcule la gratificación de diciembre de cada integrante según su régimen: general, pequeña o microempresa, con la bonificación del 9 %. Gratis y sin registrarse.">
 <link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
 
-<section class="portada portada--interior osc" aria-labelledby="hg-t">
-  <div class="brillo brillo--ambar" aria-hidden="true"></div>
+<section class="portada portada--interior" aria-labelledby="hg-t">
   <div class="enmarcado interior-in">
     <span class="franja-sello" aria-hidden="true"></span>
     <p class="rotulo portada-rot">Herramienta gratis</p>
-    <h1 class="portada-t interior-t" id="hg-t">Gratificación de diciembre: <span class="cel">cuánto pagar a cada persona.</span></h1>
+    <h1 class="portada-t interior-t" id="hg-t">Gratificación de diciembre: cuánto pagar a cada persona.</h1>
     <p class="plazo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Se paga hasta el martes 15 de diciembre de 2026</p>
     <p class="portada-baj">Según su régimen, sus meses y su sueldo, con la bonificación del 9 % incluida. Si no sabe su régimen, le mostramos los tres.</p>
     <ul class="confianza">
@@ -142,7 +141,6 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
       <a href="#g-dudas" data-ind="g-dudas">Dudas</a>
       <a href="#g-revisar" data-ind="g-revisar">Si no cuadra</a>
       <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
-      <span class="leido" data-leido></span>
     </nav>
 
     <div class="resumen30 guia-sec" id="g-resumen">
@@ -262,12 +260,11 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
 <!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
 <PreguntasGuia variante="herramienta" />
 
-<section class="contacto osc" aria-labelledby="hg-cta-t">
-  <div class="brillo brillo--contacto" aria-hidden="true"></div>
+<section class="contacto" aria-labelledby="hg-cta-t">
   <div class="enmarcado contacto-in contacto-in--simple">
     <div class="contacto-tx">
       <span class="franja-sello" aria-hidden="true"></span>
-      <h2 class="titular titular--contacto" id="hg-cta-t">Llegue a diciembre <span class="cel">con todo ya contado.</span></h2>
+      <h2 class="titular titular--contacto" id="hg-cta-t">Llegue a diciembre con todo ya contado.</h2>
       <p class="contacto-baj">Coddvisor arma la planilla con la asistencia de cada integrante: los meses y las faltas quedan registrados día a día, sede por sede.</p>
       <div class="portada-acc">
         <a class="btn" href={llamado.href}>{llamado.texto}</a>

@@ -19,12 +19,11 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
   descripcion="Calcule cuántos días de vacaciones da y cuánto pagar según su régimen, las vacaciones truncas y las no tomadas a tiempo. Gratis y sin registrarse.">
 <link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
 
-<section class="portada portada--interior osc" aria-labelledby="hv-t">
-  <div class="brillo brillo--ambar" aria-hidden="true"></div>
+<section class="portada portada--interior" aria-labelledby="hv-t">
   <div class="enmarcado interior-in">
     <span class="franja-sello" aria-hidden="true"></span>
     <p class="rotulo portada-rot">Herramienta gratis</p>
-    <h1 class="portada-t interior-t" id="hv-t">Vacaciones de su equipo: <span class="cel">cuántos días y cuánto pagar.</span></h1>
+    <h1 class="portada-t interior-t" id="hv-t">Vacaciones de su equipo: cuántos días y cuánto pagar.</h1>
     <p class="portada-baj">Con el sueldo de cada persona y su régimen. También si se va antes del año o si no las tomó a tiempo.</p>
     <ul class="confianza">
       <li set:html={ico + 'Gratis y sin registrarse'} />
@@ -132,7 +131,6 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
       <a href="#g-dudas" data-ind="g-dudas">Dudas</a>
       <a href="#g-revisar" data-ind="g-revisar">Si no cuadra</a>
       <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
-      <span class="leido" data-leido></span>
     </nav>
 
     <div class="resumen30 guia-sec" id="g-resumen">
@@ -251,12 +249,11 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
 <!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
 <PreguntasGuia variante="herramienta" />
 
-<section class="contacto osc" aria-labelledby="hv-cta-t">
-  <div class="brillo brillo--contacto" aria-hidden="true"></div>
+<section class="contacto" aria-labelledby="hv-cta-t">
   <div class="enmarcado contacto-in contacto-in--simple">
     <div class="contacto-tx">
       <span class="franja-sello" aria-hidden="true"></span>
-      <h2 class="titular titular--contacto" id="hv-cta-t">Cada integrante, <span class="cel">con su historia en un solo lugar.</span></h2>
+      <h2 class="titular titular--contacto" id="hv-cta-t">Cada integrante, con su historia en un solo lugar.</h2>
       <p class="contacto-baj">Coddvisor arma la planilla con la asistencia de cada integrante, sede por sede. Lo que pasa cada día queda registrado.</p>
       <div class="portada-acc">
         <a class="btn" href={llamado.href}>{llamado.texto}</a>

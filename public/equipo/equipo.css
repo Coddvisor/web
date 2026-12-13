@@ -1,5 +1,6 @@
 /* Panel del equipo (/equipo/). Solo usa los papeles de colores.css: ningún color escrito a mano.
-   Sigue el modo claro u oscuro del equipo de la persona. */
+   Sigue el modo claro u oscuro del equipo de la persona. La calma, como en el sitio: colores planos,
+   títulos a peso 500, ninguna sombra en reposo y nada que se mueva solo. */
 
 /* Las mismas letras del sitio (estilos.css), servidas desde el propio sitio. */
 @font-face { font-family:"Space Grotesk"; font-style:normal; font-weight:300 700; font-display:swap; src:url("/fuentes/space-grotesk-latin.woff2") format("woff2"); }
@@ -21,8 +22,8 @@ button { font:inherit; }
 
 .eq { max-width:1120px; margin:0 auto; padding:24px 16px 64px; display:grid; gap:20px; }
 .rotulo { font:700 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--texto-2); }
-h1 { font-size:clamp(26px, 4vw, 34px); line-height:1.15; font-weight:700; }
-h2 { font-size:19px; font-weight:700; }
+h1 { font-size:clamp(26px, 4vw, 34px); line-height:1.15; font-weight:500; }
+h2 { font-size:19px; font-weight:500; }
 h3 { font-size:15px; font-weight:600; margin-top:16px; }
 .nota { color:var(--texto-2); font-size:14px; margin-top:4px; }
 .estado { color:var(--texto-2); }
@@ -65,7 +66,7 @@ html[data-saliendo] main { visibility: hidden; }
 .eq-periodo { font-weight:600; }
 .seg { display:inline-flex; padding:4px; gap:4px; border-radius:14px; background:var(--superficie); border:1px solid var(--borde); }
 .seg button { min-height:40px; padding:0 14px; border:0; border-radius:10px; background:transparent; color:var(--texto-2); font-weight:600; cursor:pointer; }
-.seg button[aria-checked="true"] { background:var(--tarjeta); color:var(--tinta); box-shadow:0 1px 3px color-mix(in srgb, var(--tinta) 18%, transparent); }
+.seg button[aria-checked="true"] { background:var(--tarjeta); color:var(--tinta); box-shadow:inset 0 0 0 1px var(--borde); }
 .seg--chico { margin:12px 0; }
 .seg--chico button { min-height:36px; font-size:14px; }
 
@@ -90,16 +91,15 @@ html[data-saliendo] main { visibility: hidden; }
 .columnas { position:absolute; inset:0; display:flex; align-items:stretch; }
 .col-b { position:relative; flex:1 1 0; min-width:0; display:flex; align-items:flex-end; justify-content:center; padding:0 1px; border:0; background:transparent; cursor:pointer; }
 .col-b:hover .barra, .col-b:focus-visible .barra { filter:brightness(1.12); }
-/* Las barras llevan la franja de marca en degradado (azul real, celeste, ámbar). panel.js estira el
-   degradado a todo el alto del gráfico: solo las barras más altas llegan al ámbar. */
-.barra { position:relative; width:100%; max-width:24px; min-height:2px; border-radius:4px 4px 0 0; background:linear-gradient(to top, var(--azul-real) 0%, var(--celeste) 50%, var(--ambar-claro) 78%, var(--ambar) 100%) bottom / 100% 100% no-repeat; }
-.col-b[aria-pressed="true"] .barra { box-shadow:0 0 0 2px var(--tarjeta), 0 0 0 4px var(--tinta); }
+/* Las barras van en el color plano de los gráficos (colores.css): la altura ya dice cuánto. */
+.barra { position:relative; width:100%; max-width:24px; min-height:2px; border-radius:4px 4px 0 0; background:var(--grafico); }
+.col-b[aria-pressed="true"] .barra { outline:2px solid var(--tinta); outline-offset:2px; }
 .barra-val { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); padding-bottom:4px; font:600 12px/1 var(--sans); color:var(--tinta); white-space:nowrap; }
 .col-et { position:absolute; top:100%; left:50%; transform:translateX(-50%); padding-top:8px; font:400 11px/1 var(--mono); color:var(--texto-3); white-space:nowrap; }
 /* La última fecha se alinea a la derecha para no salirse de la tarjeta. */
 .col-b:last-child .col-et { left:auto; right:0; transform:none; }
 
-.globo { position:absolute; z-index:10; pointer-events:none; background:var(--tarjeta); color:var(--tinta); border:1px solid var(--borde-fuerte); border-radius:10px; padding:8px 10px; font-size:13px; box-shadow:0 8px 24px color-mix(in srgb, var(--tinta) 20%, transparent); }
+.globo { position:absolute; z-index:10; pointer-events:none; background:var(--tarjeta); color:var(--tinta); border:1px solid var(--borde-fuerte); border-radius:10px; padding:8px 10px; font-size:13px; }
 .globo-t { color:var(--texto-2); margin-bottom:2px; }
 .globo-f b { font-variant-numeric:tabular-nums; }
 
@@ -170,17 +170,17 @@ thead th { color:var(--texto-2); font-weight:600; font-size:13px; }
 }
 
 /* Fase 2: entradas por hora (24 columnas con la raya del día típico) y por día de la semana (7).
-   Las barras llevan el mismo degradado de la marca que el gráfico de entradas. */
+   Las barras llevan el mismo color plano que el gráfico de entradas. */
 .horas { list-style:none; margin:14px 0 0; padding:0 0 24px; display:grid; grid-template-columns:repeat(24, minmax(0, 1fr)); gap:3px; height:180px; border-bottom:1px solid var(--borde); }
 .hora { position:relative; display:flex; align-items:flex-end; justify-content:center; height:100%; }
-.hora-barra { display:block; width:100%; max-width:22px; min-height:0; border-radius:3px 3px 0 0; background:linear-gradient(to top, var(--azul-real) 0%, var(--celeste) 50%, var(--ambar-claro) 78%, var(--ambar) 100%) bottom / 100% 100% no-repeat; }
+.hora-barra { display:block; width:100%; max-width:22px; min-height:0; border-radius:3px 3px 0 0; background:var(--grafico); }
 .hora--falta .hora-barra { opacity:.3; }
 .hora--ahora { background:var(--superficie); border-radius:4px 4px 0 0; }
 .hora-tipico { position:absolute; left:0; right:0; height:0; border-top:2px solid var(--tinta); }
 .hora-et { position:absolute; top:100%; margin-top:6px; font-size:12px; color:var(--texto-2); font-variant-numeric:tabular-nums; }
 .leyenda { margin:10px 0 0; font-size:13px; color:var(--texto-2); }
 .ley { display:inline-block; vertical-align:middle; margin-right:6px; }
-.ley--barra { width:12px; height:12px; border-radius:3px; background:linear-gradient(to top, var(--azul-real), var(--celeste)); }
+.ley--barra { width:12px; height:12px; border-radius:3px; background:var(--grafico); }
 .ley--tipico { width:16px; height:0; border-top:2px solid var(--tinta); margin-left:14px; }
 .dias-semana { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:8px; }
 .dia-sem { display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; }
@@ -193,10 +193,6 @@ thead th { color:var(--texto-2); font-weight:600; font-size:13px; }
 .apilada-seg--0 { background:var(--celeste); }
 .apilada-seg--1 { background:var(--ambar-claro); }
 .apilada-seg--2 { background:var(--ambar); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .barra, .pista-barra { transition:height .3s ease, width .3s ease; }
-}
 
 /* ---------- Código por correo ---------- */
 .entrar .codigo { font:600 24px/1 var(--mono); letter-spacing:.4em; text-align:center; }
@@ -268,7 +264,7 @@ thead th { color:var(--texto-2); font-weight:600; font-size:13px; }
 .eq-aviso-tx b { color:var(--fondo); font-weight:600; }
 .eq-aviso-punto { flex:none; width:9px; height:9px; border-radius:50%; background:var(--ambar); transform:translateY(-1px); }
 .eq-aviso[data-nivel="ok"] .eq-aviso-punto { background:var(--celeste); }
-.eq-aviso[data-nivel="actuar"] .eq-aviso-punto { background:var(--error-fondo); box-shadow:0 0 0 3px color-mix(in srgb, var(--error) 60%, transparent); }
+.eq-aviso[data-nivel="actuar"] .eq-aviso-punto { background:var(--error-fondo); outline:3px solid color-mix(in srgb, var(--error) 60%, transparent); }
 .eq-aviso-acc { display:flex; flex-wrap:wrap; gap:8px; }
 .eq-aviso-acc button { min-height:36px; padding:0 14px; border:1px solid var(--linea-oscura); border-radius:999px; background:transparent; color:var(--fondo); font:600 14px/1 var(--sans); cursor:pointer; }
 .eq-aviso-acc button:hover { border-color:var(--celeste); }

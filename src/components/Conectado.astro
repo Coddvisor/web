@@ -1,9 +1,9 @@
 ---
-// Sección «Todo conectado» (capa fluida): dos ilustraciones animadas, en bucle.
-// 1. El núcleo: Coddvisor al centro y cada parte del sistema alrededor, con pulsos que viajan.
+// Sección «Todo conectado»: dos ilustraciones quietas (la calma, guía de marca versión 6).
+// 1. El núcleo: Coddvisor al centro y cada parte del sistema alrededor, unidas por una línea.
 //    Solo entran las partes que ya funcionan (las mismas que dice la portada).
-// 2. El mapa: un Perú hecho de puntos con tres sedes ilustrativas que mandan su venta del día al
-//    resumen. Los montos suman S/ 4,320.50, igual que el panel de la portada. Datos inventados.
+// 2. El mapa: un Perú hecho de puntos con tres sedes ilustrativas y la venta del día de cada una.
+//    Los montos suman S/ 4,320.50, igual que el panel de la portada. Datos inventados.
 import { ancho, alto, puntos, sedes } from '../datos/mapa-peru';
 
 // ---- Núcleo ----
@@ -28,36 +28,33 @@ const arcos = [
 ];
 const pN = pct(sedes.norte), pC = pct(sedes.centro), pS = pct(sedes.sur);
 ---
-<section class="conectado solo-fluido" aria-labelledby="conectado-t">
+<section class="conectado" aria-labelledby="conectado-t">
   <div class="col">
-    <div data-aparece>
+    <div>
       <p class="rotulo">Todo conectado</p>
-      <h2 class="titular titular--ancho" id="conectado-t">Todo pasa por el mismo lugar. <span class="az">Esté donde esté cada sede.</span></h2>
+      <h2 class="titular titular--ancho" id="conectado-t">Todo pasa por el mismo lugar. Esté donde esté cada sede.</h2>
     </div>
 
-    <div class="bento bento--2">
-      <article class="bloque" data-aparece>
+    <div class="bento">
+      <article class="bloque">
         <div class="bloque-tx">
           <h3>Un solo sistema</h3>
           <p>Venta, caja, inventario, asistencia y planilla usan los mismos datos. Lo que pasa en una parte ya está en las demás.</p>
         </div>
-        <div class="nucleo" data-bucle>
+        <div class="nucleo">
           <svg viewBox={`-50 0 ${NW + 100} ${NH}`} role="img" aria-label={`Coddvisor al centro, conectado con: ${partes.join(', ')}.`}>
             <circle class="nucleo-orbita" cx={ncx} cy={ncy} r="120" />
             <circle class="nucleo-orbita nucleo-orbita--2" cx={ncx} cy={ncy} r="190" />
             <g class="nucleo-lineas">
-              {nodos.map((n, i) => <>
-                <path class="nucleo-l" d={n.d} pathLength="1" />
-                <path class="nucleo-pulso" d={n.d} pathLength="1" style={`--i:${i}`} />
-              </>)}
+              {nodos.map((n) => <path class="nucleo-l" d={n.d} />)}
             </g>
             <g class="nucleo-centro">
               <circle class="nucleo-halo" cx={ncx} cy={ncy} r="78" />
               <circle class="nucleo-disco" cx={ncx} cy={ncy} r="60" />
               <svg x={ncx - 46} y={ncy - 7} width="92" height="14" viewBox="0 0 444.95 67" class="nucleo-logo"><use href="#logotipo" /></svg>
             </g>
-            {nodos.map((n, i) => (
-              <g class="nucleo-nodo" style={`--i:${i}`}>
+            {nodos.map((n) => (
+              <g class="nucleo-nodo">
                 <rect x={(n.x - n.w / 2).toFixed(1)} y={(n.y - 17).toFixed(1)} width={n.w.toFixed(1)} height="34" rx="17" />
                 <circle cx={(n.x - n.w / 2 + 16).toFixed(1)} cy={n.y.toFixed(1)} r="4.5" />
                 <text x={(n.x + 8).toFixed(1)} y={(n.y + 4.5).toFixed(1)} text-anchor="middle">{n.t}</text>
@@ -67,31 +64,20 @@ const pN = pct(sedes.norte), pC = pct(sedes.centro), pS = pct(sedes.sur);
         </div>
       </article>
 
-      <article class="bloque" data-aparece style="--d:.1s">
+      <article class="bloque">
         <div class="bloque-tx">
           <h3>Varias sedes, un solo resumen</h3>
           <p>Cada sede con su caja y su stock. Usted ve todas juntas en una pantalla, desde donde esté.</p>
         </div>
-        <div class="mapa" data-bucle>
+        <div class="mapa">
           <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} aria-hidden="true">
-            <defs>
-              <linearGradient id="mapa-tono" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={alto}>
-                <stop offset="0" style="stop-color:var(--azul-real)" />
-                <stop offset="1" style="stop-color:var(--celeste)" />
-              </linearGradient>
-            </defs>
-            <g class="mapa-puntos" fill="url(#mapa-tono)">
+            <g class="mapa-puntos">
               {puntos.map(([x, y]) => <circle cx={x} cy={y} r="2.5" />)}
             </g>
             <g class="mapa-arcos" fill="none">
-              {arcos.map((d, i) => <><path class="mapa-arco" d={d} pathLength="1" /><path class="mapa-viaje" d={d} pathLength="1" style={`--i:${i}`} /></>)}
+              {arcos.map((d) => <path class="mapa-arco" d={d} />)}
             </g>
-            {[sedes.norte, sedes.centro, sedes.sur].map(([x, y], i) => (
-              <g class="mapa-sede" style={`--i:${i}`}>
-                <circle class="mapa-onda" cx={x} cy={y} r="7" />
-                <circle class="mapa-punto" cx={x} cy={y} r="6" />
-              </g>
-            ))}
+            {[sedes.norte, sedes.centro, sedes.sur].map(([x, y]) => <circle class="mapa-punto" cx={x} cy={y} r="6" />)}
           </svg>
           <span class="mapa-chip mapa-chip--norte" style={`left:${pN.l}%;top:${pN.t}%`} aria-hidden="true"><i>S/</i><span><b>+ S/ 1,284.60</b><small>Sede Norte</small></span></span>
           <span class="mapa-chip mapa-chip--sur" style={`left:${pS.l}%;top:${pS.t}%`} aria-hidden="true"><i>S/</i><span><b>+ S/ 930.00</b><small>Sede Sur</small></span></span>
@@ -103,3 +89,59 @@ const pN = pct(sedes.norte), pC = pct(sedes.centro), pS = pct(sedes.sur);
     <p class="maqueta-rot maqueta-rot--claro">Ilustraciones con datos inventados; las sedes no son reales.</p>
   </div>
 </section>
+
+<style>
+  /* Tarjetas planas sobre el fondo: borde fino, sin sombra ni resplandor detrás de los dibujos. */
+  .conectado { padding:var(--pad-sec) 0 0; }
+  .bento { margin:44px 0 0; display:grid; gap:20px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .bloque {
+    position:relative; min-width:0; display:flex; flex-direction:column; gap:20px; overflow:hidden;
+    padding:28px; border-radius:28px; background:var(--tarjeta); border:1px solid var(--borde);
+  }
+  .bloque-tx h3 { font-size:22px; line-height:1.2; letter-spacing:-.015em; font-weight:600; }
+  .bloque-tx p { margin-top:8px; font-size:16px; line-height:1.5; color:var(--texto-2); }
+
+  .nucleo, .mapa { position:relative; border-radius:20px; background:var(--fondo); }
+  .nucleo { margin-block:auto; }
+  .nucleo svg { display:block; width:100%; height:auto; }
+  .nucleo-orbita { fill:none; stroke:var(--borde-fuerte); stroke-width:1; stroke-dasharray:3 6; opacity:.7; }
+  .nucleo-l { fill:none; stroke:var(--borde-fuerte); stroke-width:1.4; }
+  .nucleo-halo { fill:var(--cobalto); fill-opacity:.08; }
+  .nucleo-disco { fill:var(--cobalto); }
+  .nucleo-logo { --logo-gato:var(--fondo); --logo-palabra:var(--fondo); }
+  .nucleo-nodo rect { fill:var(--tarjeta); stroke:var(--borde); }
+  .nucleo-nodo circle { fill:var(--azul-real); }
+  .nucleo-nodo text { font:600 14px var(--sans); fill:var(--cobalto); }
+
+  .mapa { margin-block:auto 0; aspect-ratio:368 / 395; max-width:100%; }
+  .mapa svg { position:absolute; inset:0; width:100%; height:100%; }
+  .mapa-puntos { fill:var(--azul-real); opacity:.45; }
+  .mapa-arco { stroke:var(--borde-fuerte); stroke-width:1.4; stroke-dasharray:4 4; }
+  .mapa-punto { fill:var(--ambar); stroke:var(--tarjeta); stroke-width:2.5; }
+  .mapa-chip {
+    position:absolute; translate:-50% calc(-100% - 14px); display:flex; align-items:center; gap:8px;
+    padding:7px 12px 7px 7px; border-radius:14px; background:var(--tarjeta); border:1px solid var(--borde);
+    white-space:nowrap; font-size:13px; line-height:1.2;
+  }
+  .mapa-chip i { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--hielo); color:var(--azul-real); font:700 10px var(--mono); font-style:normal; }
+  .mapa-chip b { display:block; font-family:var(--mono); font-size:13px; }
+  .mapa-chip small { display:block; color:var(--texto-2); font-size:12px; }
+  .mapa-chip--norte { translate:-12% calc(-100% - 14px); }
+  .mapa-chip--centro { translate:-100% -50%; margin-left:-16px; }
+  .mapa-chip--centro i { background:var(--ambar-claro); color:var(--ambar-tostado); }
+  .mapa-chip--sur { translate:-78% calc(-100% - 14px); }
+  .mapa-total {
+    position:absolute; left:14px; right:14px; bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding:12px 16px; border-radius:14px; background:var(--cobalto); color:var(--fondo); font-size:14px;
+  }
+  .mapa-total span { color:var(--celeste-claro); }
+  .mapa-total b { font:700 18px var(--mono); color:var(--ambar); }
+
+  @media (max-width:620px) {
+    .bloque { padding:20px 16px; border-radius:24px; }
+    .mapa-total { left:8px; right:8px; bottom:8px; padding:10px 12px; font-size:13px; }
+    .mapa-total b { font-size:15px; white-space:nowrap; }
+    .mapa-chip { font-size:12px; padding:5px 9px 5px 5px; }
+    .mapa-chip i { width:22px; height:22px; }
+  }
+</style>

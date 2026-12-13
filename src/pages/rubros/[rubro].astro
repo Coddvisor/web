@@ -28,28 +28,27 @@ const lecturas = r.lecturas.map((href) => {
 ---
 <Base titulo={r.titulo} descripcion={r.descripcion}>
 
-<section class="portada portada--interior portada--rubro osc" aria-labelledby="rubro-t">
-  <div class="brillo brillo--ambar" aria-hidden="true"></div>
+<section class="portada portada--interior portada--rubro" aria-labelledby="rubro-t">
   <div class="enmarcado rubro-portada">
     <div>
       <span class="franja-sello" aria-hidden="true"></span>
       <p class="rotulo portada-rot">Por rubro: {r.nombre.toLowerCase()}</p>
-      <h1 class="portada-t interior-t" id="rubro-t">{r.encabezado[0]} <span class="cel">{r.encabezado[1]}</span></h1>
+      <h1 class="portada-t interior-t" id="rubro-t">{r.encabezado[0]} {r.encabezado[1]}</h1>
       <p class="portada-baj">{r.bajada}</p>
     </div>
     <Telefono pantallas={['stock', 'vender', 'resumen', 'asistencia']} />
   </div>
 </section>
 
-<section class="problemas" aria-labelledby="rubro-problemas-t" data-tono="fondo">
+<section class="problemas" aria-labelledby="rubro-problemas-t">
   <div class="col">
-    <div data-aparece>
+    <div>
       <p class="rotulo">Lo que le pasa hoy</p>
-      <h2 class="titular titular--ancho" id="rubro-problemas-t">Lo que se repite en una tienda de {r.nombre.toLowerCase()}. <span class="az">Y lo que cambia.</span></h2>
+      <h2 class="titular titular--ancho" id="rubro-problemas-t">Lo que se repite en una tienda de {r.nombre.toLowerCase()}. Y lo que cambia.</h2>
     </div>
     <ul class="problemas-lista problemas-lista--dos">
-      {r.problemas.map((pr, k) => (
-        <li class="problema" data-aparece style={`--d:${((k % 2) * 0.06).toFixed(2)}s`}>
+      {r.problemas.map((pr) => (
+        <li class="problema">
           <p class="problema-dice">«{pr.dice}»</p>
           <p class="problema-cambia">{pr.cambia}</p>
         </li>
@@ -58,15 +57,15 @@ const lecturas = r.lecturas.map((href) => {
   </div>
 </section>
 
-<section class="rubro-partes" aria-labelledby="rubro-partes-t" data-tono="durazno">
+<section class="rubro-partes" aria-labelledby="rubro-partes-t">
   <div class="col">
-    <div data-aparece>
+    <div>
       <p class="rotulo">Lo que ya funciona</p>
-      <h2 class="titular titular--ancho" id="rubro-partes-t">Tres partes, <span class="az">una sola tienda.</span></h2>
+      <h2 class="titular titular--ancho" id="rubro-partes-t">Tres partes, una sola tienda.</h2>
     </div>
     <ol class="rubro-partes-lista">
       {productos.map((p, k) => (
-        <li data-aparece style={`--d:${(k * 0.08).toFixed(2)}s`}>
+        <li>
           <span class="rubro-partes-n">{String(k + 1).padStart(2, '0')}</span>
           <h3>{p.texto}</h3>
           <p>{p.frase}.</p>
@@ -77,11 +76,11 @@ const lecturas = r.lecturas.map((href) => {
   </div>
 </section>
 
-<section class="rubro-lecturas" aria-labelledby="rubro-lecturas-t" data-tono="fondo">
+<section class="rubro-lecturas" aria-labelledby="rubro-lecturas-t">
   <div class="col">
-    <div data-aparece>
+    <div>
       <p class="rotulo">Para leer y usar hoy</p>
-      <h2 class="titular titular--ancho" id="rubro-lecturas-t">Guías y herramientas gratis <span class="az">para su tienda.</span></h2>
+      <h2 class="titular titular--ancho" id="rubro-lecturas-t">Guías y herramientas gratis para su tienda.</h2>
     </div>
     <ul class="tarjetas">
       {lecturas.map((l) => (

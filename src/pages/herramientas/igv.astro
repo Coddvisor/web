@@ -21,12 +21,11 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
   descripcion="Calcule el IGV de una venta con boleta o factura: 18 %, tasa especial de restaurantes y hoteles, y Nuevo RUS. Gratis y sin registrarse.">
 <link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
 
-<section class="portada portada--interior osc" aria-labelledby="hi-t">
-  <div class="brillo brillo--ambar" aria-hidden="true"></div>
+<section class="portada portada--interior" aria-labelledby="hi-t">
   <div class="enmarcado interior-in">
     <span class="franja-sello" aria-hidden="true"></span>
     <p class="rotulo portada-rot">Herramienta gratis</p>
-    <h1 class="portada-t interior-t" id="hi-t">Saque el IGV <span class="cel">de cualquier precio.</span></h1>
+    <h1 class="portada-t interior-t" id="hi-t">Saque el IGV de cualquier precio.</h1>
     <p class="portada-baj">Escriba el precio y vea cuánto es de la SUNAT y cuánto es suyo, y cómo se ve en una boleta y en una factura.</p>
     <ul class="confianza">
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registrarse</li>
@@ -141,7 +140,6 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
       <a href="#g-tasas" data-ind="g-tasas">Otras tasas</a>
       <a href="#g-revisar" data-ind="g-revisar">Si no cuadra</a>
       <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
-      <span class="leido" data-leido></span>
     </nav>
 
     <div class="resumen30 guia-sec" id="g-resumen">
@@ -284,12 +282,11 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
 <!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
 <PreguntasGuia variante="herramienta" />
 
-<section class="contacto osc" aria-labelledby="hi-cta-t">
-  <div class="brillo brillo--contacto" aria-hidden="true"></div>
+<section class="contacto" aria-labelledby="hi-cta-t">
   <div class="enmarcado contacto-in contacto-in--simple">
     <div class="contacto-tx">
       <span class="franja-sello" aria-hidden="true"></span>
-      <h2 class="titular titular--contacto" id="hi-cta-t">Coddvisor hace esta cuenta solo, <span class="cel">en cada venta.</span></h2>
+      <h2 class="titular titular--contacto" id="hi-cta-t">Coddvisor hace esta cuenta solo, en cada venta.</h2>
       <p class="contacto-baj">La boleta sale con el IGV separado y, al cerrar el mes, ya sabe cuánto es de la SUNAT y cuánto es suyo.</p>
       <div class="portada-acc">
         <a class="btn" href={llamado.href}>{llamado.texto}</a>

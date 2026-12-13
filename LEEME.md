@@ -37,16 +37,15 @@ estas piezas, primero se une el lado que acepta la forma vieja y la nueva, y des
 | `src/datos/caminos.ts`   | **Los tres caminos** («Use una herramienta gratis», «Vea cómo funciona», «Quiero probarlo»): su nombre, su frase y su dirección, en un solo lugar. Ver «La portada y los tres caminos» |
 | `src/datos/rubros.ts`    | **Los rubros**: cada uno arma su página `/rubros/<clave>/` (con `src/pages/rubros/[rubro].astro`), su entrada del menú y del pie, y su fila en la portada |
 | `src/layouts/Base.astro` | El molde de todas las páginas: `<head>`, íconos, correo y WhatsApp, cabecera y pie |
-| `src/components/`        | Piezas del molde: `Cabecera` (con el menú), `Pie` y `Logotipo`; y piezas de página: `Telefono` (el teléfono que pasa pantallas), `Caminos` (los tres caminos al final de una página) y `Recorrido` («Se registra una vez») |
+| `src/components/`        | Piezas del molde: `Cabecera` (con el menú), `Pie` y `Logotipo`; y piezas de página: `Telefono` (el teléfono con cuatro pantallas que se cambian con sus botones), `Caminos` (los tres caminos al final de una página) y `Recorrido` («Se registra una vez») |
 | `public/`                | Lo que se publica tal cual, sin pasar por Astro:             |
 | `public/colores.css`     | Los colores de marca. Copia del archivo `marca/colores.css` de Coddvisor/coddvisor: no se edita aquí |
 | `public/estilos.css`     | Tonos de apoyo, qué color usa cada pieza, letras, espacios, celular |
-| `public/piezas.css`      | Las piezas del 6-dic-2026: el teléfono, los problemas del día, la franja de rubros, las herramientas de la portada, los tres caminos, la página de un rubro y los tonos del fondo que cambia. Va después de `estilos.css` |
-| `public/sitio.js`        | El movimiento: panel de la portada, pestañas, formularios y aparición al bajar |
+| `public/piezas.css`      | Las piezas del 6-dic-2026: el teléfono, los problemas del día, la franja de rubros, las herramientas de la portada, los tres caminos, la página de un rubro. Va después de `estilos.css` |
+| `public/sitio.js`        | Lo que responde a la persona: contacto, formularios, pestañas de «Qué hace», menú y los botones del teléfono. Nada avanza solo (ver «La calma») |
 | `public/tablas.js`       | La tabla de un artículo que no cabe recibe el foco del teclado, también en Safari. Lo cargan los artículos (ver «Las tablas y el teclado») |
-| `public/fluido.css`, `public/fluido.js` | La capa «fluida»: acabado (vidrio, sombras suaves, degradados) y movimiento al estilo de las páginas de Apple. Solo agrega; ver «La capa fluida» |
-| `public/efectos.css`, `public/efectos.js` | Los efectos de la portada y de `/como-funciona/` (la boleta que se imprime, la sede en su día, la venta que recorre «Se registra una vez», el sistema en capas y el fondo vivo). Cuelgan de la capa fluida; ver «Los efectos de la portada» |
-| `src/datos/dia-de-ejemplo.ts` | El día inventado de la portada (sedes, la venta, la meta, el stock por talla, las marcaciones, el recorrido, las capas), en un solo lugar: lo leen todas sus maquetas, también el teléfono |
+| `public/gato-vivo.js`    | El parpadeo del gato del logotipo cuando el mouse pasa por la marca (ver «El logotipo») |
+| `src/datos/dia-de-ejemplo.ts` | El día inventado de la portada (sedes, la venta, la meta, el stock por talla, las marcaciones y el recorrido), en un solo lugar: lo leen todas sus maquetas, también el teléfono |
 | `functions/api/contacto.js` | Corre en el servidor: recibe el formulario de contacto, lo guarda en Supabase y avisa por correo |
 | `functions/api/pregunta.js` | Corre en el servidor: recibe «Haga su pregunta» de las guías y la guarda (ver «Preguntas en las guías») |
 | `functions/api/libro.js`, `servidor/libro.js`, `public/libro.js` | El libro de reclamaciones: recibir la hoja, qué pide y cómo se revisa, y la página que la llena (ver «Libro de reclamaciones») |
@@ -121,7 +120,7 @@ tiene tres caminos, de menor a mayor compromiso, y los tres se llaman igual en t
 
 El orden de la portada:
 
-1. **Portada:** el título, los tres caminos (dos botones y un enlace) y el teléfono que pasa
+1. **Portada:** el título, los tres caminos (dos botones y un enlace) y el teléfono con sus
    pantallas.
 2. **El 76.5 %:** en celular, sin las líneas que se juntan.
 3. **Seis cosas que se repiten en una tienda:** lo que dice el dueño, con sus palabras, y lo que
@@ -132,8 +131,7 @@ El orden de la portada:
 6. **Herramientas gratis:** las tres primeras de `src/datos/herramientas.ts` y el enlace a todas.
 7. **Etapa, preguntas y contacto**, como antes.
 
-«Se registra una vez» se mudó a `/como-funciona/` (`src/components/Recorrido.astro`), que ahora
-carga los efectos y cierra con los caminos que le faltan (`Caminos.astro` con `omitir`).
+«Se registra una vez» se mudó a `/como-funciona/` (`src/components/Recorrido.astro`), que cierra con los caminos que le faltan (`Caminos.astro` con `omitir`).
 
 **La página de un rubro** (`/rubros/<clave>/`) se arma sola con su entrada en `rubros.ts`: título,
 teléfono (empieza por el stock por talla), sus problemas, las tres partes, sus lecturas y los tres
@@ -141,21 +139,17 @@ caminos. Las lecturas se dan solo por dirección; el nombre y la frase salen de 
 del encabezado del artículo, y el armado se detiene si una dirección no existe. Hoy hay un rubro,
 ropa y calzado: un rubro entra cuando el sistema ya sirve para él.
 
-**El teléfono** (`Telefono.astro`) es una maqueta animada con CSS, no un video: pesa poco en un
-celular barato, el texto se ve nítido y cambia solo cuando cambian los datos de ejemplo. Pasa por
-cuatro pantallas (resumen, una venta, el stock de una talla y la asistencia), cada 4.5 s. Debajo,
-un botón por pantalla y uno de pausa. Se detiene mientras no se ve. Con «menos movimiento» se queda
-en la primera pantalla y los botones la cambian. El dibujo es `aria-hidden` y lleva el rótulo
-«Maqueta con datos inventados; no es una captura.».
+**El teléfono** (`Telefono.astro`) es una maqueta hecha con HTML y CSS, no una imagen: pesa poco en
+un celular barato, el texto se ve nítido y cambia solo cuando cambian los datos de ejemplo. Tiene
+cuatro pantallas (resumen, una venta, el stock de una talla y la asistencia). Muestra la primera y
+no avanza solo: debajo, un botón por pantalla la cambia. El dibujo es `aria-hidden` y lleva el
+rótulo «Maqueta con datos inventados; no es una captura.».
 
-**Los títulos** son grandes y livianos (peso 400; los de las franjas oscuras, 350), con poco
-espacio entre letras.
+**Los títulos** `h1` y `h2` son grandes, de un solo color y a peso 500, con poco espacio entre
+letras.
 
-**El fondo cambia de tono por sección** (`fluido.js`, punto 14): cada sección clara dice su tono
-con `data-tono` (`fondo`, `hielo` o `durazno`), y al pasar por la mitad de la pantalla el fondo de
-toda la página se desliza a ese tono. Una franja oscura toma el tono de la sección clara que le
-sigue. Sin programa, cada sección pinta su propio tono; con «menos movimiento», cambia sin
-deslizarse.
+Cada sección tiene su fondo plano: las claras en el fondo de la marca y las franjas de la portada,
+los rubros, la etapa y el contacto en cobalto.
 
 Se pensaron y se dejaron: **fotos de fondo** (no hay fotos propias de negocios y no se compran) y
 **el modo oscuro del sitio**, que sigue siempre claro, como se decidió antes.
@@ -1077,107 +1071,65 @@ Para el plan gratis: Supabase pausa un proyecto tras unos 7 días sin actividad.
 tenga visitas, el contador lo mantiene activo; si se pausa, no se pierde nada, pero no cuenta hasta
 reactivarlo desde el panel de Supabase.
 
-## El movimiento
+## La calma (guía de marca, versión 6)
 
-Todo vive en `public/sitio.js` y nada se anima si la persona pidió menos movimiento en
-su teléfono o computadora:
+El sitio sigue la calma de la guía de marca: fondos planos, títulos de un solo color, nada que
+brille y nada que se mueva solo. `pruebas/calma.test.mjs` lo revisa en las hojas y las páginas:
 
-- **Panel «¿Cómo le va hoy?»:** cuando entra en pantalla, cuenta el día (seis
-  ventas y tres pendientes que se resuelven), se queda unos segundos en el estado final y
-  vuelve a empezar. Solo avanza mientras se ve. Desde el 6-dic-2026 solo se ve en computadora:
-  en celular y tableta lo reemplaza el teléfono.
-- **El teléfono:** su pausa, sus botones y que se detenga mientras no se ve (ver «La portada y los
-  tres caminos»).
-- **Pestañas de «Qué hace»:** avanzan solas cada 6.6 s mientras se ven; se
-  pausan con el mouse o el teclado encima y se detienen al primer clic.
-- **Aparición al bajar:** las secciones entran con un fundido suave.
+- **Sin brillo:** ni vidrio, ni desenfoque, ni resplandor, ni degradados. El único degradado es la
+  franja de siete tonos (`--franja`), como línea.
+- **Sin sombras en reposo:** una tarjeta se separa con un borde de 1 px (`--borde`) y su fondo.
+  Quedan solo una línea hacia adentro, el menú que flota (`--sombra-menu`) y el anillo del foco.
+- **Nada se mueve solo:** ningún bucle, nada aparece ni cuenta al bajar, las pestañas y el teléfono
+  cambian solo con un clic o con el teclado, y las cifras se muestran quietas en su valor final.
+  Queda una excepción pendiente: el número grande de las herramientas cuenta hasta su valor cuando
+  la persona cambia un dato (`M.contar` en `public/herramientas/montos.js`, sin contar con «menos
+  movimiento»), porque sus pruebas lo piden.
+- **Lo poco que se mueve** responde a la persona (presionar un botón, abrir un panel), va dentro de
+  `@media (prefers-reduced-motion: no-preference)`, mueve solo posición u opacidad y usa los
+  tiempos con nombre de `estilos.css` (`--duracion-presion`, `--duracion-puntero`,
+  `--duracion-puntero-sale`, `--duracion-panel`, `--duracion-cierre` y `--curva-salida`, los mismos
+  de `sistema/diseno/medidas.css`). Un cambio de color al pasar el puntero va sin transición.
+
+`public/sitio.js` tiene lo que responde a la persona:
+
+- **Pestañas de «Qué hace»:** el clic, Enter y Espacio abren una. Al llegar con `/#vender`,
+  `/#inventario` o `/#planilla` se abre esa pestaña y se muestra la sección entera.
+- **El teléfono:** cada botón muestra su pantalla.
 - **Menú:** un grupo abierto a la vez; Escape lo cierra; en celular se cierra
   solo al tocar un enlace. Si `sitio.js` no carga, los grupos igual se abren
   (son `<details>`), y en celular el menú no aparece, como antes.
 
-## La capa fluida
+Las ilustraciones de la portada y de `/como-funciona/` son dibujos quietos, ya en su estado final.
+Sus textos y montos salen de `src/datos/dia-de-ejemplo.ts`, los mismos del panel y de las pantallas
+de «Qué hace»: si cambia una venta, cambia en todas partes.
 
-`fluido.css` y `fluido.js` se cargan después de `estilos.css` (y `fluido.js` antes de `sitio.js`).
-No borran ni reemplazan nada: todo cuelga de la clase `fluido` en `<html>` (en `Base.astro`).
-**Para volver al diseño anterior basta con quitar esa clase.** Qué agrega:
-
-- **Cabecera de vidrio:** sólida arriba; al bajar se vuelve algo transparente y desenfoca lo de atrás.
-- **Barra de lectura:** la franja de marca crece arriba de todo mientras se baja.
-- **Portada:** el texto entra línea por línea; el panel llega inclinado y se endereza al bajar; con
-  mouse, el panel y los brillos siguen un poco al puntero.
-- **Dato que abre:** el 76.5 % cuenta desde cero y las palabras del párrafo se encienden al bajar.
-- **Tarjetas:** borde fino, sombra en capas, y se elevan al pasar el mouse.
-- **Etapa:** la barra se llena hasta «hoy» cuando aparece.
-- **Preguntas:** se abren deslizando (en navegadores que ya lo permiten; en los demás, como antes).
-- **Aparición al bajar:** más recorrido, con desenfoque; también para pestañas, preguntas y contacto.
-- **Cabecera clara:** sobre las franjas claras se vuelve blanca translúcida, con logotipo y menú en
-  cobalto; sobre las oscuras sigue en cobalto.
-- **Barra flotante (solo portada):** «Vea cómo funciona» y «Quiero probarlo» a mano después de la portada
-  (toma los textos de los botones de la portada y de la cabecera);
-  se esconde al llegar a Contacto y con el menú del celular abierto.
-- **Avisos sobre las maquetas de «Qué hace»:** una cápsula flotante por pantalla («Boleta emitida
-  por S/ 249.80»…). Usan los mismos datos inventados de la maqueta y solo se ven con la capa.
-
-- **Líneas bajo el 76.5 %:** los registros sueltos (cuaderno, Excel, WhatsApp...) se juntan en
-  Coddvisor, «Un solo lugar»: un chip con el gato del logotipo, que está desde el principio,
-  apagado. Cada pata se enciende cuando le llega su hilo y, ya juntos, se prende el gato; después
-  siguen llegando pulsos, y la pista del chip que recibe uno se enciende. Las curvas se calculan en
-  `Hilos.astro` al armar el sitio.
+- **Líneas bajo el 76.5 %** (`Hilos.astro`): los registros sueltos (cuaderno, Excel, WhatsApp...)
+  que terminan en Coddvisor, «Un solo lugar»: un chip con el gato del logotipo, ya encendido. Las
+  curvas se calculan al armar el sitio.
 - **«A dónde va cada sol»** (`Flujo.astro`): un diagrama de Sankey con un día de ventas de ejemplo
   (sedes → medio de pago → IGV, costo, gastos y planilla, y lo que queda). Cuadra al céntimo: las
   sedes suman los S/ 4,320.50 del panel de la portada y el IGV es venta ÷ 1.18, como en la
-  herramienta. Se dibuja al aparecer; al tocar una parte se encienden sus cintas y se explica con
-  montos. Las etiquetas de la columna del medio, que quedan encima de las cintas, van en una
-  cápsula blanca para distinguirlas. Se arma en dos formas: alargado (de izquierda a derecha) desde
-  960 px y vertical (de arriba abajo) por debajo; en el vertical los destinos llevan el nombre en
-  dos líneas y las etiquetas se corren lo justo para no montarse. Hay una tabla oculta con los
-  mismos datos para lectores de pantalla.
+  herramienta, y `Flujo.astro` no deja armar el sitio si los medios de pago de una sede no suman lo
+  que vende. Al tocar una parte, o al pasar el mouse o el teclado, se marcan sus cintas, de golpe,
+  y se explica con montos. Se arma alargado desde 960 px y vertical por debajo. Hay una tabla
+  oculta con los mismos datos para lectores de pantalla.
 - **«Lo que ya funciona»** (`Modulos.astro`): cada parte que la portada dice que existe, con una
-  mini pantalla en bucle. Compras y Producción en taller van «EN DESARROLLO».
+  mini pantalla quieta. Compras y Producción en taller van «EN DESARROLLO».
 - **«Todo conectado»** (`Conectado.astro`): el núcleo con cada parte alrededor y un mapa del Perú
   hecho de puntos con tres sedes ilustrativas. Los puntos salen de `src/datos/mapa-peru.ts`
-  (Natural Earth, dominio público). Los montos suman S/ 4,320.50, como el panel de la portada.
-- Las ilustraciones en bucle solo se mueven mientras están en pantalla.
+  (Natural Earth, dominio público).
+- **«Se registra una vez»** (`Recorrido.astro`, en `/como-funciona/`): la primera venta de ejemplo
+  y lo que cambia en los otros tres pasos.
 
 No entran logos de clientes, cifras de usuarios, reseñas, avisos de «alguien acaba de unirse» ni
 ofertas con cuenta regresiva: van contra las reglas de contenido de abajo.
 
-Con «menos movimiento» activado en el teléfono o la computadora, queda el acabado y nada se mueve.
-
-### Los efectos de la portada
-
-`efectos.css` y `efectos.js` se cargan solo en la portada y en `/como-funciona/` (donde vive «Se
-registra una vez» desde el 6-dic-2026), y siguen las reglas de la capa: cuelgan
-de `fluido` (lo que necesita el programa, además, de la clase `efectos`, que pone `efectos.js`) y
-con «menos movimiento» cada pieza queda quieta en su estado final. Los textos y montos salen de
-`src/datos/dia-de-ejemplo.ts`, los mismos de las pantallas de «Qué hace», el panel y «A dónde va
-cada sol»: si cambia una venta, cambia en todas partes, y `Flujo.astro` no deja armar el sitio si
-los medios de pago de una sede no suman lo que vende.
-
-- **La sede en su día:** al pasar el mouse por una sede del panel de la portada (o el dedo por la
-  curva) se abre su día: lo vendido hora por hora hasta «ahora».
-- **La boleta:** cuando se muestra la pantalla «Vender», la boleta sale de la impresora, con el IGV
-  separado como en la herramienta (venta ÷ 1.18).
-- **«Se registra una vez»:** una venta tras otra sale del paso 1 y vuela a los otros tres, que
-  cambian su dato; cada paso queda escrito con su hora en la bitácora de abajo. Sin programa se ve
-  la primera venta. Las cuatro tarjetas alinean sus filas aunque un título ocupe dos líneas.
-- **El sistema en capas** (sobre las pestañas de «Qué hace»): Venta y caja, Inventario y Planilla
-  sobre una sola base. Se separan al aparecer y una chispa sube por el haz de la derecha. Al tocar
-  una capa se abre su pestaña, la página baja hasta su pantalla y la marca con un anillo del color
-  de la capa. La capa de la pestaña abierta sube y las otras atenúan su dato, para que no se lea
-  como de la abierta. Una nota bajo la pila dice que se pueden tocar. Con mouse, la pila se inclina
-  un poco.
-- **El fondo vivo:** detrás de las franjas claras, manchas suaves con los tonos de la franja que se
-  mueven solas, se corren al bajar por la página, y una luz que sigue al mouse. Las tarjetas del
-  recorrido llevan un foco que sigue al puntero.
-
 ## La página de error (404)
 
-Arriba, el mensaje y una escena en bucle de unos 36 segundos (`src/components/GatoError.astro`
-y `public/gato-error.js`): el gato del logo persigue un ovillo que deja el hilo en el piso, da
-vueltas, se echa a dormir, lo despierta una luciérnaga y se va detrás de ella; reaparece por la
-izquierda. La cabeza es el isotipo de la marca, en ámbar como sobre fondo oscuro. El reloj solo
-avanza mientras la escena se ve; con «menos movimiento» el gato se queda dormido y quieto.
+Arriba, el mensaje y una escena quieta (`src/components/GatoError.astro`): el gato del logo, de
+pie junto a su ovillo. La cabeza es el isotipo de la marca. Parpadea solo cuando el mouse pasa por
+encima, como el de la cabecera, y no con «menos movimiento».
 
 Debajo, los caminos en tres grupos de tarjetas (Producto, Herramientas gratis y Coddvisor), que
 salen de `navegacion.ts` y `herramientas.ts`. Al final, «Quiero probarlo»: el único botón lleno.
@@ -1190,6 +1142,10 @@ colores salen de `--logo-gato` y `--logo-palabra` en `estilos.css`: en la
 cabecera oscura, el gato en ámbar y la palabra clara (como manda la guía de marca: sobre oscuro, el gato siempre es ámbar); en el pie, todo en cobalto. El punto de
 la i siempre es ámbar. La palabra es un dibujo, no una tipografía: no la
 reescribas con Space Grotesk. Alto mínimo: 24 px.
+
+El gato de la cabecera parpadea una vez cuando el mouse pasa por la marca (`public/gato-vivo.js`
+pone la clase `parpadea`; el parpadeo está en `Logotipo.astro`). Con el dedo, o con «menos
+movimiento», se queda quieto.
 
 ## Reglas de contenido
 

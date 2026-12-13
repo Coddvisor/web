@@ -5,9 +5,11 @@
 // grupo se despliega como acordeón. «Quiero probarlo» queda siempre a la vista, arriba.
 // Los grupos usan <details>: se abren y cierran aunque falle sitio.js, y el teclado los maneja solo.
 // Una entrada con `enDesarrollo` es texto, no enlace: no se puede tocar ni llega con el teclado.
+// La cabecera es plana y no cambia al bajar. «Quiero probarlo» va como botón secundario (hielo):
+// el ámbar de la portada es el único botón ámbar a la vista.
 import { menu, llamado } from '../datos/navegacion';
 ---
-<header class="cab osc" data-cab>
+<header class="cab" data-cab>
   <div class="col cab-in">
     <a class="marca" href="/" aria-label="Coddvisor, ir al inicio"><svg aria-hidden="true" viewBox="0 0 444.95 67"><use href="#logotipo"/></svg></a>
 

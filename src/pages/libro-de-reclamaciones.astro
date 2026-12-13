@@ -18,12 +18,11 @@ import { conVersion } from '../layouts/version';
   titulo="Libro de Reclamaciones | Coddvisor"
   descripcion="Deje su reclamo o queja en el libro de reclamaciones virtual de Coddvisor, sin crear una cuenta. Le enviamos una copia a su correo y le respondemos en 15 días hábiles.">
 
-<section class="portada portada--interior osc" aria-labelledby="lr-t">
-  <div class="brillo brillo--ambar" aria-hidden="true"></div>
+<section class="portada portada--interior" aria-labelledby="lr-t">
   <div class="enmarcado interior-in">
     <span class="franja-sello" aria-hidden="true"></span>
     <p class="rotulo portada-rot">Libro de Reclamaciones</p>
-    <h1 class="portada-t interior-t" id="lr-t">Cuéntenos qué pasó. <span class="cel">Le respondemos por escrito.</span></h1>
+    <h1 class="portada-t interior-t" id="lr-t">Cuéntenos qué pasó. Le respondemos por escrito.</h1>
     <p class="portada-baj">Si no está conforme con lo que contrató o con cómo le atendimos, déjelo aquí. No necesita una cuenta. Le enviamos una copia a su correo al momento y le respondemos en {PLAZO_DIAS_HABILES} días hábiles como máximo.</p>
   </div>
 </section>
@@ -135,7 +134,7 @@ import { conVersion } from '../layouts/version';
     <!-- La hoja ya guardada: su constancia. Es lo único que sale al imprimir. -->
     <section class="lr-hoja" data-libro-hoja hidden aria-labelledby="lr-lista-t" tabindex="-1">
       <p class="lr-rot">Su hoja quedó guardada</p>
-      <h2 class="titular guia-t" id="lr-lista-t">Hoja de reclamación N.° <span data-h="numero"></span></h2>
+      <h2 class="titular guia-t" id="lr-lista-t">Hoja de reclamación N.° <bdi data-h="numero"></bdi></h2>
       <p class="lr-plazo">Le responderemos a <b data-h="correo"></b> a más tardar el <b data-h="responder_hasta_texto"></b>.</p>
       <p class="lr-copia" data-libro-copia role="status" aria-live="polite"></p>
       <dl class="lr-dl lr-dl--hoja" data-libro-detalle></dl>

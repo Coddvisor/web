@@ -1,11 +1,8 @@
 ---
-// El teléfono que muestra el producto en movimiento, como un video mudo (decisión del 6-dic-2026:
-// una animación en la página y no un video, porque pesa poco en un celular barato, el texto se ve
-// nítido y cambia solo cuando cambian los datos de ejemplo).
-// Pasa por cuatro pantallas con el día de ejemplo de src/datos/dia-de-ejemplo.ts: el resumen, una venta,
-// el stock de una talla y la asistencia. El movimiento es CSS (piezas.css); sitio.js agrega la pausa,
-// los botones de cada pantalla y lo detiene mientras no se ve. Con «menos movimiento» se queda quieto
-// en la primera pantalla y los botones cambian de pantalla.
+// El teléfono que muestra el producto: cuatro pantallas con el día de ejemplo de
+// src/datos/dia-de-ejemplo.ts (el resumen, una venta, el stock de una talla y la asistencia).
+// Nada avanza solo (la calma, guía de marca versión 6): arranca fijo en la primera pantalla (clases
+// fija y es-fija, que piezas.css ya usa para dejarla quieta) y cada botón de abajo muestra la suya.
 // Es una maqueta: el dibujo es aria-hidden y lleva su rótulo. Los botones van fuera del dibujo.
 import {
   sedesDelDia, ventaDelDia, metaDelDia, avanceDeLaMeta, horaAhora,
@@ -26,12 +23,12 @@ const tallaSinPiso = stockDeEjemplo.tallas[stockDeEjemplo.filas[0].cantidades.in
 const enAlmacen = stockDeEjemplo.filas[1].cantidades[stockDeEjemplo.tallas.indexOf(tallaSinPiso)];
 const tardanzas = marcacionesDeEjemplo.filter((m) => !m.aTiempo).length;
 ---
-<div class="tel-caja" data-tel style={`--total:${pantallas.length}`}>
+<div class="tel-caja fija" data-tel style={`--total:${pantallas.length}`}>
   <div class="tel" aria-hidden="true">
     <div class="tel-pantalla">
       <div class="tel-estado"><span>{horaAhora}:00</span><i></i><span class="tel-senal"><b></b><b></b><b></b></span></div>
       {pantallas.map((p, n) => (
-        <div class={`tel-p tel-p--${p}`} style={`--n:${n}`} data-tel-p={n}>
+        <div class:list={['tel-p', `tel-p--${p}`, { 'es-fija': n === 0 }]} style={`--n:${n}`} data-tel-p={n}>
           {p === 'resumen' && (<>
             <div class="tel-cab"><b>Hoy</b><span class="chip">{sedesDelDia.length} sedes</span></div>
             <p class="tel-et">¿Cómo le va hoy?</p>
@@ -79,15 +76,12 @@ const tardanzas = marcacionesDeEjemplo.filter((m) => !m.aTiempo).length;
       ))}
     </div>
   </div>
+  <!-- Un botón por pantalla, sin pausa, porque nada corre solo. sitio.js marca el elegido con
+       aria-pressed y es-fija; aquí ya va marcado el primero, para que se vea igual sin programa. -->
   <div class="tel-mando" aria-label="Pantallas de la maqueta del teléfono" role="group">
     {pantallas.map((p, n) => (
-      <button class="tel-marca" type="button" data-tel-ir={n} style={`--n:${n}`}><span>{nombres[p]}</span><i aria-hidden="true"></i></button>
+      <button class:list={['tel-marca', { 'es-fija': n === 0 }]} type="button" aria-pressed={n === 0 ? 'true' : 'false'} data-tel-ir={n} style={`--n:${n}`}><span>{nombres[p]}</span><i aria-hidden="true"></i></button>
     ))}
-    <button class="tel-pausa" type="button" data-tel-pausa aria-pressed="false">
-      <svg class="tel-pausa-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-      <svg class="tel-seguir-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
-      <span class="oculto" data-tel-pausa-tx>Pausar</span>
-    </button>
   </div>
   <p class:list={['maqueta-rot', { 'maqueta-rot--claro': !sobreOscuro }]}>Maqueta con datos inventados; no es una captura.</p>
 </div>

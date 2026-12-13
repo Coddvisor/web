@@ -20,12 +20,11 @@ const datosCosto = { pensiones, costo };
   descripcion="Calcule cuánto le cuesta al mes una persona en planilla según su régimen: sueldo, gratificaciones, CTS, EsSalud o SIS y Vida Ley. Y cuánto le llega a ella. Gratis.">
 <link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
 
-<section class="portada portada--interior osc" aria-labelledby="hcr-t">
-  <div class="brillo brillo--ambar" aria-hidden="true"></div>
+<section class="portada portada--interior" aria-labelledby="hcr-t">
   <div class="enmarcado interior-in">
     <span class="franja-sello" aria-hidden="true"></span>
     <p class="rotulo portada-rot">Herramienta gratis</p>
-    <h1 class="portada-t interior-t" id="hcr-t">¿Cuánto le cuesta <span class="cel">una persona en planilla?</span></h1>
+    <h1 class="portada-t interior-t" id="hcr-t">¿Cuánto le cuesta una persona en planilla?</h1>
     <p class="portada-baj">El costo real por mes, lo que conviene apartar cada mes para julio, diciembre, mayo y noviembre, y cuánto le llega a la persona. Cambie el sueldo y simule antes de contratar.</p>
     <ul class="confianza">
       <li set:html={ico + 'Gratis y sin registrarse'} />
@@ -190,7 +189,6 @@ const datosCosto = { pensiones, costo };
       <a href="#g-quien" data-ind="g-quien">Quién paga qué</a>
       <a href="#g-revisar" data-ind="g-revisar">Si no cuadra</a>
       <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
-      <span class="leido" data-leido></span>
     </nav>
 
     <div class="resumen30 guia-sec" id="g-resumen">
@@ -319,12 +317,11 @@ const datosCosto = { pensiones, costo };
 <!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
 <PreguntasGuia variante="herramienta" />
 
-<section class="contacto osc" aria-labelledby="hcr-cta-t">
-  <div class="brillo brillo--contacto" aria-hidden="true"></div>
+<section class="contacto" aria-labelledby="hcr-cta-t">
   <div class="enmarcado contacto-in contacto-in--simple">
     <div class="contacto-tx">
       <span class="franja-sello" aria-hidden="true"></span>
-      <h2 class="titular titular--contacto" id="hcr-cta-t">Lo que vende cada sede, <span class="cel">junto a lo que cuesta su equipo.</span></h2>
+      <h2 class="titular titular--contacto" id="hcr-cta-t">Lo que vende cada sede, junto a lo que cuesta su equipo.</h2>
       <p class="contacto-baj">Coddvisor reúne en un solo lugar la venta, la caja y la planilla de cada sede. Así ve, mes a mes, lo que vende cada sede junto a lo que cuesta su equipo.</p>
       <div class="portada-acc">
         <a class="btn" href={llamado.href}>{llamado.texto}</a>

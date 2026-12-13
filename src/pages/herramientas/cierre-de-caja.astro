@@ -62,12 +62,11 @@ const despues: Casillero[] = [
   descripcion="Plantilla gratis para el cierre de caja de cada sede: cuente billetes y monedas y vea si la caja y el Yape cuadran. Con la venta del día, sin registrarse.">
 <link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
 
-<section class="portada portada--interior osc" aria-labelledby="hc-t">
-  <div class="brillo brillo--ambar" aria-hidden="true"></div>
+<section class="portada portada--interior" aria-labelledby="hc-t">
   <div class="enmarcado interior-in">
     <span class="franja-sello" aria-hidden="true"></span>
     <p class="rotulo portada-rot">Herramienta gratis</p>
-    <h1 class="portada-t interior-t" id="hc-t">Cuadre la caja <span class="cel">en pocos minutos.</span></h1>
+    <h1 class="portada-t interior-t" id="hc-t">Cuadre la caja en pocos minutos.</h1>
     <p class="portada-baj">Cuente los billetes y monedas, anote lo que entró y salió, y vea al instante si cuadra y cuánto vendió. Una hoja por sede, lista para imprimir.</p>
     <ul class="confianza">
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registrarse</li>
@@ -280,7 +279,6 @@ const despues: Casillero[] = [
       <a href="#g-calculo" data-ind="g-calculo">Cómo se calcula</a>
       <a href="#g-revisar" data-ind="g-revisar">Si no cuadra</a>
       <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
-      <span class="leido" data-leido></span>
     </nav>
 
     <div class="resumen30 guia-sec" id="g-resumen">
@@ -400,12 +398,11 @@ const despues: Casillero[] = [
 <!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
 <PreguntasGuia variante="herramienta" />
 
-<section class="contacto osc" aria-labelledby="hc-cta-t">
-  <div class="brillo brillo--contacto" aria-hidden="true"></div>
+<section class="contacto" aria-labelledby="hc-cta-t">
   <div class="enmarcado contacto-in contacto-in--simple">
     <div class="contacto-tx">
       <span class="franja-sello" aria-hidden="true"></span>
-      <h2 class="titular titular--contacto" id="hc-cta-t">Coddvisor hace esta hoja solo, <span class="cel">en cada sede, cada día.</span></h2>
+      <h2 class="titular titular--contacto" id="hc-cta-t">Coddvisor hace esta hoja solo, en cada sede, cada día.</h2>
       <p class="contacto-baj">Cada venta entra a la caja de su sede en el momento. Al cerrar, solo cuenta el efectivo: lo que debería haber ya está calculado.</p>
       <div class="portada-acc">
         <a class="btn" href={llamado.href}>{llamado.texto}</a>

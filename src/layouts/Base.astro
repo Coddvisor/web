@@ -29,9 +29,8 @@ const hostOficial = new URL(Astro.site!).host;
 <!doctype html>
 <!-- data-tema="claro": la página alterna sola franjas claras y oscuras, así que no sigue el modo
      oscuro del teléfono (colores.css solo cambia la paleta cuando NO dice "claro").
-     class="fluido": enciende la capa de acabado y movimiento (fluido.css y fluido.js). Sin esa
-     clase, el sitio se ve exactamente como antes. -->
-<html lang="es-PE" data-tema="claro" class="fluido">
+     No hay capa de movimiento: fondos planos y nada que se mueva solo (guía de marca, versión 6). -->
+<html lang="es-PE" data-tema="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -70,22 +69,16 @@ const hostOficial = new URL(Astro.site!).host;
 <link rel="preload" href="/fuentes/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href={conVersion('/colores.css')}>
 <link rel="stylesheet" href={conVersion('/estilos.css')}>
-<!-- Las piezas del orden nuevo: el teléfono, los tres caminos, los problemas, los rubros y el fondo
-     que cambia de color (6-dic-2026). -->
+<!-- Las piezas del orden nuevo: el teléfono, los tres caminos, los problemas y los rubros
+     (6-dic-2026). -->
 <link rel="stylesheet" href={conVersion('/piezas.css')}>
-<!-- Entrada del logotipo: solo la primera página de cada visita (la sesión del navegador). Si el
-     navegador no deja guardar, no hay entrada y el logo queda quieto: falla hacia lo callado. -->
-<script is:inline>try{if(!sessionStorage.getItem('logo-visto')){sessionStorage.setItem('logo-visto','1');document.documentElement.classList.add('logo-intro');}}catch(e){}</script>
-<link rel="stylesheet" href={conVersion('/fluido.css')}>
-<!-- fluido.js va antes que sitio.js: suma piezas a la aparición al bajar, que anima sitio.js. -->
-<script is:inline src={conVersion('/fluido.js')} defer></script>
 <script is:inline src={conVersion('/sitio.js')} defer></script>
 <!-- Contador de puerta: suma la visita en la base, sin cookies ni datos de la persona. Ver contador.js. -->
 <script is:inline src={conVersion('/contador.js')} defer></script>
 <!-- Preguntas de las guías y el aviso «Su pregunta ya tiene respuesta». Sin guía ni preguntas
      guardadas en este navegador, no hace nada. Ver preguntas.js. -->
 <script is:inline src={conVersion('/preguntas.js')} defer></script>
-<!-- El gato del logo siente: parpadea, sonríe, se concentra, se duerme. Ver gato-vivo.js. -->
+<!-- El gato del logo parpadea cuando el mouse pasa por encima; nada más. Ver gato-vivo.js. -->
 <script is:inline src={conVersion('/gato-vivo.js')} defer></script>
 <!-- Lo que una página agrega a su <head> (por ejemplo, los estilos de las herramientas). -->
 <slot name="cabeza" />
@@ -106,7 +99,7 @@ const hostOficial = new URL(Astro.site!).host;
 <!-- Barra superior -->
 <div class="aviso">
   <div class="col aviso-in">
-    <p><span class="aviso-punto" aria-hidden="true"></span><b>Primeros negocios.</b> <span class="aviso-largo">Estamos empezando y buscamos a los primeros que quieran probarlo.</span></p>
+    <p><b>Primeros negocios.</b> <span class="aviso-largo">Estamos empezando y buscamos a los primeros que quieran probarlo.</span></p>
     <a href={llamado.href}>{llamado.texto}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
   </div>
 </div>
