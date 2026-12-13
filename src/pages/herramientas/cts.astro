@@ -5,8 +5,9 @@
 // Diseño: el mismo de las herramientas nuevas (herramienta.css): tarjeta grande, botones de un toque,
 // el número que cuenta, la cuenta con los números de la persona y la barra fija del celular.
 import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import CierreFuerte from '../../components/CierreFuerte.astro';
 import PreguntasGuia from '../../components/PreguntasGuia.astro';
-import { llamado } from '../../datos/navegacion';
 import { herramientas, autor, fechaLarga, mesDe } from '../../datos/herramientas';
 import { minimas, periodos, minimaVigente, asignacionFamiliar, solesCortos } from '../../datos/laboral';
 import { conVersion } from '../../layouts/version';
@@ -24,20 +25,15 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
   descripcion="Calcule la CTS de cada integrante según su régimen: general, pequeña o microempresa, con el sexto de la gratificación. También si entró o se va en el semestre. Gratis.">
 <link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
 
-<section class="portada portada--interior" aria-labelledby="hc-t">
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Herramienta gratis</p>
-    <h1 class="portada-t interior-t" id="hc-t">CTS de mayo: cuánto depositar a cada persona.</h1>
-    <p class="plazo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Depósito de mayo: hasta el lunes 17 de mayo de 2027</p>
-    <p class="portada-baj">Con el sueldo, la gratificación y el régimen de cada persona. También si entró a mitad del semestre o si se va antes del depósito.</p>
-    <ul class="confianza">
-      <li set:html={ico + 'Gratis y sin registrarse'} />
-      <li set:html={ico + 'Verificada contra la norma el ' + fechaLarga(h.verificada!)} />
-      <li set:html={ico + 'Lo que escribe no sale de su computadora'} />
-    </ul>
-  </div>
-</section>
+<EncabezadoInterior rotulo="Herramienta gratis" titulo="CTS de mayo: cuánto depositar a cada persona." id="hc-t">
+  <p class="plazo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Depósito de mayo: hasta el lunes 17 de mayo de 2027</p>
+  <p class="bajada">Con el sueldo, la gratificación y el régimen de cada persona. También si entró a mitad del semestre o si se va antes del depósito.</p>
+  <ul class="confianza">
+    <li set:html={ico + 'Gratis y sin registrarse'} />
+    <li set:html={ico + 'Verificada contra la norma el ' + fechaLarga(h.verificada!)} />
+    <li set:html={ico + 'Lo que escribe no sale de su computadora'} />
+  </ul>
+</EncabezadoInterior>
 
 <section class="her-sec" aria-label="Calculadora de CTS">
   <div class="col">
@@ -253,19 +249,12 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
 <!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
 <PreguntasGuia variante="herramienta" />
 
-<section class="contacto" aria-labelledby="hc-cta-t">
-  <div class="enmarcado contacto-in contacto-in--simple">
-    <div class="contacto-tx">
-      <span class="franja-sello" aria-hidden="true"></span>
-      <h2 class="titular titular--contacto" id="hc-cta-t">Llegue a mayo con los días ya contados.</h2>
-      <p class="contacto-baj">Coddvisor arma la planilla con la asistencia de cada integrante, sede por sede. Los días trabajados y las faltas quedan registrados para cuando llegue mayo.</p>
-      <div class="portada-acc">
-        <a class="btn" href={llamado.href}>{llamado.texto}</a>
-        <a class="btn-2" href="/herramientas/">Ver más herramientas gratis</a>
-      </div>
-    </div>
-  </div>
-</section>
+<CierreFuerte
+  id="hc-cta-t"
+  titulo="Llegue a mayo con los días ya contados."
+  texto="Coddvisor arma la planilla con la asistencia de cada integrante, sede por sede. Los días trabajados y las faltas quedan registrados para cuando llegue mayo."
+  secundario={{ texto: 'Ver más herramientas gratis', href: '/herramientas/' }}
+/>
 
 <!-- La remuneración mínima y el período de la página salen de src/datos/laboral.ts: un solo lugar para su texto y su cuenta. -->
 <script is:inline define:vars={{ minimas, periodo }}>window.CODDVISOR_MINIMAS = minimas; window.CODDVISOR_PERIODO = periodo;</script>

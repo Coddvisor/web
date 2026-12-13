@@ -10,18 +10,18 @@ import Modulos from '../components/Modulos.astro';
 import Conectado from '../components/Conectado.astro';
 import Recorrido from '../components/Recorrido.astro';
 import Caminos from '../components/Caminos.astro';
+// El encabezado claro y corto de las páginas interiores (guía de marca, versión 6, sección 11).
+import EncabezadoInterior from '../components/EncabezadoInterior.astro';
+// Los fondos alternan sin dos iguales seguidos: el encabezado gris azulado, el recorrido blanco, el
+// flujo gris, lo que ya funciona blanco, lo conectado gris y los tres caminos blancos. Esta página no
+// lleva bloque fuerte: su cierre son los tres caminos.
 ---
 <Base
   titulo="Cómo funciona: venta, caja, inventario y planilla en un solo sistema | Coddvisor"
   descripcion="Qué hace Coddvisor parte por parte: a dónde va cada sol de una venta, todo lo que ya funciona y cómo se conectan las sedes. Con ejemplos de datos inventados.">
-<section class="portada portada--interior" aria-labelledby="cf-t">
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Cómo funciona</p>
-    <h1 class="portada-t interior-t" id="cf-t">Cada parte del negocio, en un solo sistema.</h1>
-    <p class="portada-baj">Una venta se registra una vez y llega sola a la caja, al inventario y a las cuentas de su sede. Aquí está el detalle, parte por parte.</p>
-  </div>
-</section>
+<EncabezadoInterior rotulo="Cómo funciona" titulo="Cada parte del negocio, en un solo sistema." id="cf-t" alterna>
+  <p class="bajada">Una venta se registra una vez y llega sola a la caja, al inventario y a las cuentas de su sede. Aquí está el detalle, parte por parte.</p>
+</EncabezadoInterior>
 
 <Recorrido />
 <Flujo />

@@ -8,7 +8,9 @@
    5. (Ya no está: nada aparece al bajar; la página se ve entera desde el inicio.)
    6. Menú: un grupo abierto a la vez, Escape lo cierra, y en celular se abre a pantalla completa.
    7. El teléfono de la portada y de cada rubro: muestra una pantalla y cambia con sus botones.
-   Nada avanza solo ni se anima al bajar: la calma de la guía de marca, versión 6. */
+   8. En las lecturas largas (data-lectura), la cabecera se aparta al bajar y vuelve al subir (EX-17).
+   Nada avanza solo ni se anima al bajar: la calma de la guía de marca, versión 6. La única excepción
+   es la 8, que responde al desplazamiento de quien lee; el movimiento lo pone el CSS. */
 (function () {
   'use strict';
   var raiz = document.documentElement;
@@ -190,6 +192,20 @@
     // Al cargar, el navegador salta a la pestaña; se corrige cuando ya terminó de cargar.
     if (window.location.hash) window.addEventListener('load', function () { desdeAncla(true); });
     window.addEventListener('hashchange', function () { desdeAncla(true); });
+    // Un enlace a #vender, #inventario o #planilla de esta misma página abre su pestaña y baja a la
+    // sección también cuando la dirección ya dice ese # (ahí el navegador no avisa «hashchange»).
+    document.addEventListener('click', function (e) {
+      // Abrir en otra pestaña o ventana (Cmd, Ctrl, Mayús, Alt, la rueda) o un clic que otro ya atendió:
+      // el navegador hace lo suyo.
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a || a.pathname !== window.location.pathname || a.host !== window.location.host) return;
+      var id = a.hash.slice(1);
+      if (!id || !pestanas.some(function (p) { return p.id === id; })) return;
+      e.preventDefault();
+      if (window.location.hash !== a.hash) history.pushState(null, '', a.hash);
+      desdeAncla(true);
+    });
 
     pestanas.forEach(function (p, k) {
       p.querySelector('.pestana-b').addEventListener('click', function () { activar(k); });
@@ -242,6 +258,40 @@
     });
     // Si la pantalla crece (celular girado, ventana más ancha), el menú de celular se cierra.
     window.addEventListener('resize', function () { if (abierto && !celular()) menuCelular(false); });
+  }
+
+  /* ---------- 8. La cabecera que se aparta en las lecturas largas (EX-17) ----------
+     Solo en las páginas marcadas con data-lectura (el artículo del blog). Al bajar más de UMBRAL píxeles,
+     ya pasada la altura de la cabecera, se le pone .cab--apartada y al <body> .cab-fuera (la barra del
+     índice sube con ella); al subir, se quitan. Nunca con el menú del celular abierto ni con el foco del
+     teclado dentro de la cabecera. Con «reducir movimiento» igual se aparta: el CSS la mueve sin
+     transición. El oyente es pasivo y junta los avisos del desplazamiento en uno por cuadro. */
+  var lectura = document.querySelector('[data-lectura]');
+  if (cab && lectura) {
+    var UMBRAL = 8;
+    var ultimo = window.scrollY || 0;
+    var pendiente = false;
+    var apartar = function (on) {
+      cab.classList.toggle('cab--apartada', on);
+      document.body.classList.toggle('cab-fuera', on);
+    };
+    var revisar = function () {
+      pendiente = false;
+      var y = Math.max(0, window.scrollY || 0);
+      var ocupada = cab.classList.contains('abierta') || raiz.classList.contains('menu-abierto') || cab.contains(document.activeElement);
+      if (ocupada || y <= (cab.offsetHeight || 0)) { apartar(false); ultimo = y; return; }
+      if (Math.abs(y - ultimo) < UMBRAL) return;
+      apartar(y > ultimo);
+      ultimo = y;
+    };
+    window.addEventListener('scroll', function () {
+      if (pendiente) return;
+      pendiente = true;
+      // No anima: junta los avisos del desplazamiento en uno por cuadro.
+      window.requestAnimationFrame(revisar);
+    }, { passive: true });
+    // Si el teclado entra a la cabecera apartada, vuelve a verse.
+    cab.addEventListener('focusin', function () { apartar(false); });
   }
 
   /* ---------- 7. El teléfono que muestra el producto (Telefono.astro, piezas.css) ----------

@@ -3,7 +3,8 @@
 ---
 <!-- Logotipo horizontal de Coddvisor (guía de marca v3): el gato y la palabra dibujada con trazos.
      Copia fiel de coddvisor-logotipo-horizontal.svg; solo los colores se cambiaron por los tokens
-     --logo-gato y --logo-palabra de estilos.css. El punto de la i es siempre ámbar.
+     --logo-gato y --logo-palabra de estilos.css (en la cabecera blanca, los dos cobalto). El punto de
+     la i es siempre ámbar.
      El gato está quieto. Solo parpadea cuando el mouse pasa por la marca de la cabecera
      (gato-vivo.js le pone .parpadea): dos círculos del color del gato tapan los ojos un instante.
      Sin estilos, sin JavaScript o en el pie, llevan opacity="0" y el logo es idéntico al original.
@@ -16,7 +17,8 @@
    usa los mismos fotogramas. */
 @media (prefers-reduced-motion: no-preference) {
   .cab .marca.parpadea { --logo-parpadeo: gato-parpadeo; }
-  .logo-parpado { animation: var(--logo-parpadeo, none) var(--duracion-puntero-sale) var(--curva-salida); }
+  /* Con valores de respaldo: la página de error y el panel del equipo no cargan estilos.css. */
+  .logo-parpado { animation: var(--logo-parpadeo, none) var(--duracion-puntero-sale, 120ms) var(--curva-salida, ease-out); }
 }
 @keyframes gato-parpadeo { 50% { opacity: 1; } }
 </style>

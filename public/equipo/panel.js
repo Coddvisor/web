@@ -148,7 +148,7 @@
 
   // Tarjetas honestas: el conteo primero, y «más» o «menos» solo si el cambio supera el azar
   // (ajuste margen_azar). Nunca un porcentaje de cambio sobre números chicos.
-  // La meta de pedidos del mes en curso (ajuste meta_pedidos_mes), con la franja de marca.
+  // La meta de pedidos del mes en curso (ajuste meta_pedidos_mes), en una barra del color de los gráficos.
   function tileMes(d) {
     var mes = d.mes, val = $('[data-tile="mes"]'), delta = $('[data-delta="mes"]');
     if (!mes) { val.textContent = ''; delta.textContent = ''; return; }

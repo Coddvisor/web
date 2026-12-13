@@ -66,13 +66,14 @@ test('ningún otro archivo de herramientas trae las huellas de las copias de ant
   // La huella de cada pieza en el texto del programa, escrita como estaban las copias o parecido:
   // - la coma: «{1,3}(,\d{3})», también con «(?:» o con «[0-9]»;
   // - los soles: las dos cifras decimales de toLocaleString (una fecha con toLocaleString no es copia);
-  // - el número que cuenta: su ficha (WeakMap), su reloj, su curva y sus 450 milésimas.
+  // - el número que contaba hasta su valor: su ficha (WeakMap), su reloj, su curva y sus 450 milésimas.
+  //   Ya no existe en ningún archivo, tampoco en montos.js: la cifra se escribe de una vez (la calma).
   const huellas = [
     ['la regla del «S/» de delante', /\^(?:\\s\*)?s(?:\\s\*)?\\\//],
     ['la regla de la coma decimal', /\{1,3\}\((?:\?:)?,(?:\\d|\[0-9\])\{3\}\)/],
     ['el formato de soles', /minimumFractionDigits/],
-    ['el número que cuenta', /performance\.now\(|new WeakMap|Math\.pow\(1 - |\/ 450\b/],
   ];
+  const cuentaAnimada = /performance\.now\(|new WeakMap|Math\.pow\(1 - |\/ 450\b/;
   for (const archivo of programas.filter((a) => a !== 'montos.js')) {
     for (const [pieza, huella] of huellas) {
       assert.doesNotMatch(programa(archivo), huella, `${archivo} parece traer su propia copia: ${pieza}. Use la de montos.js.`);
@@ -80,6 +81,7 @@ test('ningún otro archivo de herramientas trae las huellas de las copias de ant
   }
   // Y montos.js sí las tiene: si cambia su forma de escribirlas, esta prueba se ajusta, no se queda sin revisar nada.
   for (const [pieza, huella] of huellas) assert.match(programa('montos.js'), huella, `montos.js: ${pieza}`);
+  for (const archivo of programas) assert.doesNotMatch(programa(archivo), cuentaAnimada, `${archivo}: el número grande no cuenta hasta su valor`);
 });
 
 test('cada página carga montos.js antes que todo programa que lo usa, y los dos con «defer»', () => {
@@ -144,22 +146,20 @@ test('si montos.js no llega, cada herramienta dice «No cargó la cuenta», igua
   }
 });
 
-test('el número grande escribe con la forma que le dan, también mientras cuenta, y un texto lo detiene', () => {
+test('el número grande escribe con la forma que le dan, de una vez, y un texto lo reemplaza', () => {
+  // La calma (guía de marca, versión 6): el número no cuenta hasta su valor. Aunque la persona no haya
+  // pedido menos movimiento (animar: true), la cifra a la vista es la final desde el primer cuadro.
   const p = paginaFalsa({ archivos: ['montos.js', 'cuenta-del-dia.js'], formulario: 'prueba', animar: true });
   const { CoddvisorMontos: m, CoddvisorCuentaDelDia: cierre } = p.window;
   const grande = p.de('[data-r="grande"]');
   m.contar(grande, 0);
-  assert.equal(grande.textContent, 'S/ 0.00', 'la primera vez se escribe de una');
-  // El cierre de caja cuenta con su forma: lo negativo lleva «− S/» en cada cuadro, no solo al final.
+  assert.equal(grande.textContent, 'S/ 0.00');
+  // El cierre de caja escribe con su forma: lo negativo lleva «− S/».
   m.contar(grande, -1050, cierre.soles);
-  p.avanzar(100);
-  assert.match(grande.textContent, /^− S\/ \d+\.\d\d$/, `a medio camino: ${grande.textContent}`);
-  assert.notEqual(grande.textContent, '− S/ 10.50', 'todavía está contando');
-  p.avanzar(1000);
-  assert.equal(grande.textContent, '− S/ 10.50');
-  // Un texto toma el número mientras cuenta: la cuenta que iba no escribe encima.
+  assert.equal(grande.textContent, '− S/ 10.50', 'sin esperar ningún cuadro');
   m.contar(grande, 500000);
-  p.avanzar(100);
+  assert.equal(grande.textContent, 'S/ 5,000.00');
+  // Un texto toma el número, y nada que haya quedado pendiente escribe encima.
   m.escribir(grande, '—');
   p.avanzar(1000);
   assert.equal(grande.textContent, '—');

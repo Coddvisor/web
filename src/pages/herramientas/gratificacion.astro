@@ -5,8 +5,9 @@
 // src/datos/laboral.ts (periodos.gratificacion).
 // Diseño: el mismo de las herramientas nuevas (herramienta.css). La guía conserva TODO su texto.
 import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import CierreFuerte from '../../components/CierreFuerte.astro';
 import PreguntasGuia from '../../components/PreguntasGuia.astro';
-import { llamado } from '../../datos/navegacion';
 import { herramientas, autor, fechaLarga, diaYMes } from '../../datos/herramientas';
 import { minimas, periodos, minimaVigente, asignacionFamiliar, solesCortos } from '../../datos/laboral';
 import { conVersion } from '../../layouts/version';
@@ -24,20 +25,15 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
   descripcion="Calcule la gratificación de diciembre de cada integrante según su régimen: general, pequeña o microempresa, con la bonificación del 9 %. Gratis y sin registrarse.">
 <link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
 
-<section class="portada portada--interior" aria-labelledby="hg-t">
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Herramienta gratis</p>
-    <h1 class="portada-t interior-t" id="hg-t">Gratificación de diciembre: cuánto pagar a cada persona.</h1>
-    <p class="plazo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Se paga hasta el martes 15 de diciembre de 2026</p>
-    <p class="portada-baj">Según su régimen, sus meses y su sueldo, con la bonificación del 9 % incluida. Si no sabe su régimen, le mostramos los tres.</p>
-    <ul class="confianza">
-      <li set:html={ico + 'Gratis y sin registrarse'} />
-      <li set:html={ico + 'Verificada contra la norma el ' + fechaLarga(h.verificada!)} />
-      <li set:html={ico + 'Lo que escribe no sale de su computadora'} />
-    </ul>
-  </div>
-</section>
+<EncabezadoInterior rotulo="Herramienta gratis" titulo="Gratificación de diciembre: cuánto pagar a cada persona." id="hg-t">
+  <p class="plazo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Se paga hasta el martes 15 de diciembre de 2026</p>
+  <p class="bajada">Según su régimen, sus meses y su sueldo, con la bonificación del 9 % incluida. Si no sabe su régimen, le mostramos los tres.</p>
+  <ul class="confianza">
+    <li set:html={ico + 'Gratis y sin registrarse'} />
+    <li set:html={ico + 'Verificada contra la norma el ' + fechaLarga(h.verificada!)} />
+    <li set:html={ico + 'Lo que escribe no sale de su computadora'} />
+  </ul>
+</EncabezadoInterior>
 
 <section class="her-sec" aria-label="Calculadora de gratificación">
   <div class="col">
@@ -260,19 +256,12 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
 <!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
 <PreguntasGuia variante="herramienta" />
 
-<section class="contacto" aria-labelledby="hg-cta-t">
-  <div class="enmarcado contacto-in contacto-in--simple">
-    <div class="contacto-tx">
-      <span class="franja-sello" aria-hidden="true"></span>
-      <h2 class="titular titular--contacto" id="hg-cta-t">Llegue a diciembre con todo ya contado.</h2>
-      <p class="contacto-baj">Coddvisor arma la planilla con la asistencia de cada integrante: los meses y las faltas quedan registrados día a día, sede por sede.</p>
-      <div class="portada-acc">
-        <a class="btn" href={llamado.href}>{llamado.texto}</a>
-        <a class="btn-2" href="/herramientas/">Ver más herramientas gratis</a>
-      </div>
-    </div>
-  </div>
-</section>
+<CierreFuerte
+  id="hg-cta-t"
+  titulo="Llegue a diciembre con todo ya contado."
+  texto="Coddvisor arma la planilla con la asistencia de cada integrante: los meses y las faltas quedan registrados día a día, sede por sede."
+  secundario={{ texto: 'Ver más herramientas gratis', href: '/herramientas/' }}
+/>
 
 <!-- La remuneración mínima y el período de la página salen de src/datos/laboral.ts: un solo lugar para su texto y su cuenta. -->
 <script is:inline define:vars={{ minimas, periodo }}>window.CODDVISOR_MINIMAS = minimas; window.CODDVISOR_PERIODO = periodo;</script>

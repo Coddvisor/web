@@ -3,23 +3,19 @@
 // otro negocio ni se usan sus cifras. La confianza se gana con compromisos que cualquiera puede
 // comprobar en el propio sitio, no con tamaño ni con logos de clientes.
 import Base from '../layouts/Base.astro';
-import { llamado } from '../datos/navegacion';
+import EncabezadoInterior from '../components/EncabezadoInterior.astro';
+import CierreFuerte from '../components/CierreFuerte.astro';
 import { personas } from '../datos/personas';
 ---
 <Base
   titulo="Nosotros: quiénes somos y cómo trabajamos | Coddvisor"
   descripcion="Coddvisor es una empresa peruana que hace software de gestión para micro y pequeñas empresas. Esto es lo que prometemos y lo que todavía no.">
 
-<section class="portada portada--interior" aria-labelledby="nos-t">
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Nosotros</p>
-    <h1 class="portada-t interior-t" id="nos-t">Hacemos software para que un negocio pequeño sepa cada día cómo le va.</h1>
-    <p class="portada-baj">Somos una empresa peruana. Tres de cada cuatro micro y pequeñas empresas del país no llevan ningún registro de sus cuentas.<sup class="ref"><a href="#fuente-1" aria-label="Fuente 1">1</a></sup> No es descuido: el cuaderno es lo único que les ha resultado fácil. Queremos que exista algo igual de fácil que además haga las cuentas.</p>
-  </div>
-</section>
+<EncabezadoInterior rotulo="Nosotros" titulo="Hacemos software para que un negocio pequeño sepa cada día cómo le va." id="nos-t">
+  <p class="bajada">Somos una empresa peruana. Tres de cada cuatro micro y pequeñas empresas del país no llevan ningún registro de sus cuentas.<sup class="ref"><a href="#fuente-1" aria-label="Fuente 1">1</a></sup> No es descuido: el cuaderno es lo único que les ha resultado fácil. Queremos que exista algo igual de fácil que además haga las cuentas.</p>
+</EncabezadoInterior>
 
-<section class="nos-nombre" aria-labelledby="nombre-t">
+<section class="seccion seccion--alterna" aria-labelledby="nombre-t">
   <div class="col nos-nombre-in">
     <p class="rotulo">El nombre</p>
     <h2 class="titular titular--ancho" id="nombre-t">Codd + advisor.</h2>
@@ -29,7 +25,7 @@ import { personas } from '../datos/personas';
 </section>
 
 <!-- El gato: la historia viene de la guía de marca (sección «El logo»). -->
-<section class="nos-gato" aria-labelledby="gato-t">
+<section class="seccion" aria-labelledby="gato-t">
   <div class="col nos-gato-in">
     <div class="nos-gato-vis" aria-hidden="true">
       <svg viewBox="0 0 64 64"><path fill="var(--ambar)" fill-rule="evenodd" stroke="var(--ambar)" stroke-width="4.2" stroke-linejoin="round" d="M11.5 14.0L26.0 26.17H38.0L52.5 14.0V40.0A13.5 13.5 0 0 1 39.0 53.5H25.0A13.5 13.5 0 0 1 11.5 40.0ZM14.6 39.2a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM33.4 39.2a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"/></svg>
@@ -43,7 +39,7 @@ import { personas } from '../datos/personas';
   </div>
 </section>
 
-<section class="nos-equipo" aria-labelledby="equipo-t">
+<section class="seccion seccion--alterna" aria-labelledby="equipo-t">
   <div class="col">
     <div>
       <p class="rotulo">El equipo</p>
@@ -65,7 +61,7 @@ import { personas } from '../datos/personas';
   </div>
 </section>
 
-<section class="nos-promesas" aria-labelledby="promesas-t">
+<section class="seccion" aria-labelledby="promesas-t">
   <div class="col">
     <div>
       <p class="rotulo">Cómo trabajamos</p>
@@ -92,18 +88,10 @@ import { personas } from '../datos/personas';
   </div>
 </section>
 
-<section class="contacto" aria-labelledby="nos-contacto-t">
-  <div class="enmarcado contacto-in contacto-in--simple">
-    <div class="contacto-tx">
-      <span class="franja-sello" aria-hidden="true"></span>
-      <h2 class="titular titular--contacto" id="nos-contacto-t">Estamos empezando. Buscamos los primeros negocios.</h2>
-      <p class="contacto-baj">Si lleva una tienda, con una o varias sedes, y quiere probar Coddvisor antes que nadie, cuéntenos de su negocio.</p>
-      <div class="portada-acc">
-        <a class="btn" href={llamado.href}>{llamado.texto}</a>
-        <a class="btn-2" href="/#etapa">Ver en qué etapa estamos</a>
-      </div>
-    </div>
-  </div>
-</section>
-
+<CierreFuerte
+  id="nos-contacto-t"
+  titulo="Estamos empezando. Buscamos los primeros negocios."
+  texto="Si lleva una tienda, con una o varias sedes, y quiere probar Coddvisor antes que nadie, cuéntenos de su negocio."
+  secundario={{ texto: 'Ver en qué etapa estamos', href: '/#etapa' }}
+/>
 </Base>

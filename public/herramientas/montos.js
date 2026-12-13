@@ -1,5 +1,5 @@
 /* Coddvisor, herramientas gratis: los montos, en UN solo lugar.
-   Cómo se lee un monto escrito, cómo se escribe en soles y el número grande que cuenta hasta su valor.
+   Cómo se lee un monto escrito, cómo se escribe en soles y cómo se escribe el número grande.
    Toda página de herramientas carga este archivo antes de su cuenta, y cada cuenta toma de aquí sus
    piezas (igv-cuenta.js, laboral.js, cuenta-del-dia.js, inventario-cuenta.js). Antes cada una tenía su
    copia, y la misma falla apareció tres veces (#135): si una regla cambia, ahora cambia en todas.
@@ -8,8 +8,8 @@
    - Los montos entran y salen en céntimos (números enteros), como en todas las cuentas.
    - M.conPunto, M.centimos, M.numero, M.soles y M.solesCortos no tocan la página: reciben un dato y
      devuelven otro.
-   - M.contar y M.escribir sí la tocan: escriben en el número grande. M.contar además usa el reloj
-     (performance.now) y la animación (requestAnimationFrame).
+   - M.contar y M.escribir sí la tocan: escriben en el número grande, de una vez. Nada cuenta hasta su
+     valor ni se anima (la calma, guía de marca versión 6): la cifra que se lee es siempre la final.
    - Si este archivo no llegó, ninguna cuenta se registra y la pantalla dice «No cargó la cuenta».
      Nunca queda una cuenta a medias.
 
@@ -55,36 +55,14 @@
   M.solesCortos = function (c) { return 'S/ ' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }); };
 
   /* ---------- El número grande ---------- */
-  var menos = false;
-  try { menos = raiz.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  var animados = typeof WeakMap === 'function' ? new WeakMap() : null;
-  /** El número grande cuenta hasta su valor, sin animación si la persona pidió menos movimiento. Lo
-      escribe con forma: M.soles si no se da otra (el cierre de caja da la suya, que pone «− S/» a lo
-      negativo). Cada cuenta lleva su propia ficha: si otra cuenta o un texto (M.escribir) toma el número
-      mientras cuenta, la anterior se detiene sin escribir. Pero si la cuenta que va ya va hacia ese
-      mismo valor, sigue: al tocar un botón, el navegador avisa dos veces («input» y «change»), y la
-      segunda no debe cortarla. */
+  /** Escribe el monto en el número grande, de una vez: sin cuenta ni animación, para que la cifra a la
+      vista sea siempre la del resultado. Lo escribe con forma: M.soles si no se da otra (el cierre de
+      caja da la suya, que pone «− S/» a lo negativo). El nombre se queda porque cada cuenta lo llama así. */
   M.contar = function (el, c, forma) {
-    var escribe = forma || M.soles;
-    if (menos || !animados) { el.textContent = escribe(c); return; }
-    var antes = animados.get(el);
-    if (antes && antes.hasta === c) return;
-    var desde = antes ? antes.hasta : c;
-    var esta = { hasta: c };
-    animados.set(el, esta);
-    if (desde === c) { el.textContent = escribe(c); return; }
-    var t0 = performance.now();
-    (function paso(ahora) {
-      if (animados.get(el) !== esta) return;
-      var p = Math.min(1, (ahora - t0) / 450), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = escribe(Math.round(desde + (c - desde) * e));
-      if (p < 1) requestAnimationFrame(paso);
-    })(t0);
+    el.textContent = (forma || M.soles)(c);
   };
-  /** Escribe un texto en el número grande («No cobra IGV», «S/ 0.00», «—») y detiene la cuenta que
-      iba, para que no lo pise. */
+  /** Escribe un texto en el número grande («No cobra IGV», «S/ 0.00», «—»). */
   M.escribir = function (el, texto) {
-    if (animados) animados.delete(el);
     el.textContent = texto;
   };
 

@@ -39,7 +39,7 @@
 .igv-et { font:700 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--texto-2); }
 .igv-monto { margin-top:10px; display:flex; align-items:baseline; gap:10px; padding:8px 0 14px; border-bottom:2px solid var(--cobalto); }
 .igv-monto span { font:700 28px var(--mono); color:var(--texto-3); }
-.igv-monto input { flex:1; min-width:0; border:0; background:transparent; font:700 clamp(48px, 5vw + 16px, 76px)/1 var(--sans); letter-spacing:-.04em; color:var(--cobalto); font-variant-numeric:tabular-nums; }
+.igv-monto input { flex:1; min-width:0; border:0; background:transparent; font:700 var(--letra-portada)/1 var(--sans); letter-spacing:-.04em; color:var(--cobalto); font-variant-numeric:tabular-nums; }
 .igv-monto input:focus { outline:none; }
 .igv-monto:focus-within { border-bottom-color:var(--azul-real); }
 .igv-rapidos { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
@@ -49,31 +49,33 @@
 .igv-grupo .seg { width:100%; }
 .igv-ayuda { font-size:14px; color:var(--texto-2); }
 
-.igv-res { position:relative; border-radius:24px; padding:clamp(20px, 3vw, 32px); background:var(--cobalto); color:var(--fondo); overflow:hidden; }
+/* El resultado va en claro (guía de marca v6, sección 4): el único bloque fuerte de la página es el cierre.
+   Los tramos de la barra son gráficos con papel (--resalte, --grafico-hoy, --texto-3): 3 a 1 o más sobre
+   el fondo, y su rótulo en --tarjeta sobre el tramo, 4,5 a 1, en claro y en oscuro (pruebas/herramientas-calma). */
+.igv-res { position:relative; border-radius:24px; padding:clamp(20px, 3vw, 32px); background:var(--seccion-alterna); border:1px solid var(--borde); color:var(--tinta); overflow:hidden; }
 .igv-res > * { position:relative; }
-.igv-res .igv-et { color:var(--celeste-claro); }
-.igv-grande { margin-top:10px; font:700 clamp(44px, 4vw + 18px, 72px)/1 var(--sans); letter-spacing:-.04em; color:var(--ambar); font-variant-numeric:tabular-nums; }
-.igv-frase { margin-top:10px; color:var(--texto-claro-2); font-size:17px; line-height:1.5; }
-.barra-rep { margin-top:24px; display:flex; height:56px; border-radius:16px; overflow:hidden; background:rgba(255,255,255,.08); }
+.igv-grande { margin-top:10px; font:700 var(--letra-portada)/1 var(--sans); letter-spacing:-.04em; color:var(--tinta); font-variant-numeric:tabular-nums; }
+.igv-frase { margin-top:10px; color:var(--texto-2); font-size:var(--letra-bajada); line-height:1.5; }
+.barra-rep { margin-top:24px; display:flex; height:56px; border-radius:16px; overflow:hidden; background:var(--borde); }
 .barra-rep div { position:relative; display:flex; align-items:center; padding:0 12px; min-width:0; font:700 13px var(--mono); white-space:nowrap; overflow:hidden; }
-.rep-suyo { background:var(--azul-real); }
-.rep-igv { background:var(--ambar); color:var(--cobalto); }
-.rep-ipm { background:var(--ambar-claro); color:var(--cobalto); }
+.rep-suyo { background:var(--resalte); color:var(--tarjeta); }
+.rep-igv { background:var(--grafico-hoy); color:var(--tarjeta); }
+.rep-ipm { background:var(--texto-3); color:var(--tarjeta); }
 .leyenda-rep { margin-top:12px; display:grid; gap:8px; font-size:14px; }
-.leyenda-rep div { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+.leyenda-rep div { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid var(--borde); }
 .leyenda-rep b, .ver-dif b, .comp-mini p b, .balanza p b { white-space:nowrap; }
-.leyenda-rep span { display:inline-flex; align-items:center; gap:8px; color:var(--texto-claro-2); }
+.leyenda-rep span { display:inline-flex; align-items:center; gap:8px; color:var(--texto-2); }
 .leyenda-rep i { width:10px; height:10px; border-radius:3px; }
 .leyenda-rep b { font-family:var(--mono); }
 .igv-acc { margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
 .boton-claro { min-height:44px; padding:0 18px; border-radius:12px; border:0; background:var(--hielo); color:var(--azul-real); font:600 15px var(--sans); cursor:pointer; }
 .boton-claro:hover { box-shadow:inset 0 0 0 1px currentColor; }
-.igv-aviso { font-size:13px; color:var(--celeste-claro); }
+.igv-aviso { font-size:13px; color:var(--texto-2); }
 .comp-mini { margin-top:20px; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
-.comp-mini > div { border-radius:14px; padding:12px 14px; background:rgba(255,255,255,.06); border:1px dashed rgba(255,255,255,.22); font-size:13px; }
-.comp-mini p { display:flex; justify-content:space-between; gap:8px; padding:3px 0; color:var(--texto-claro-2); }
-.comp-mini p b { color:var(--fondo); font-family:var(--mono); font-weight:700; }
-.comp-mini .t { font:700 11px var(--mono); letter-spacing:.06em; color:var(--celeste-claro); margin-bottom:6px; display:block; }
+.comp-mini > div { border-radius:14px; padding:12px 14px; background:var(--tarjeta); border:1px dashed var(--borde-fuerte); font-size:13px; }
+.comp-mini p { display:flex; justify-content:space-between; gap:8px; padding:3px 0; color:var(--texto-2); }
+.comp-mini p b { color:var(--tinta); font-family:var(--mono); font-weight:700; }
+.comp-mini .t { font:700 11px var(--mono); letter-spacing:.06em; color:var(--texto-2); margin-bottom:6px; display:block; }
 @media (max-width:480px) { .comp-mini { grid-template-columns:minmax(0, 1fr); } }
 
 /* ---------- Cierre de caja ---------- */
@@ -91,7 +93,6 @@
   .riel i { transition:transform var(--duracion-panel) var(--curva-salida); }
 }
 .riel li.hecho { color:var(--cobalto); }
-.riel-barra { display:none; }
 .riel-tx { margin-top:12px; text-align:center; }
 @media (max-width:520px) { .riel li { font-size:12px; } .riel i { width:30px; height:30px; } .riel li::before { top:14px; } }
 .riel-tx { font:400 12px var(--mono); color:var(--texto-2); }
@@ -152,8 +153,9 @@
 .balanza p b { font-family:var(--mono); color:var(--cobalto); }
 .balanza .pista { height:12px; border-radius:12px; background:var(--superficie); overflow:hidden; }
 .balanza .pista span { display:block; height:100%; border-radius:12px; width:0; }
-.pista--deb .pista span { background:var(--cobalto-2); }
-.pista--hay .pista span { background:var(--franja); }
+/* Lo que debería haber es la referencia: en gris de rótulo; lo que hay, en el color de gráfico. Los dos llegan a 3 a 1 en claro y en oscuro. */
+.pista--deb .pista span { background:var(--texto-3); }
+.pista--hay .pista span { background:var(--grafico); }
 .ver-dif { margin-top:16px; display:flex; justify-content:space-between; align-items:baseline; padding-top:14px; border-top:1px solid var(--borde); font-weight:700; }
 .ver-dif b { font:700 22px var(--mono); }
 /* La cuenta del día (28-nov-2026): cinco pasos, una nota bajo cada casillero que la necesita, el
@@ -192,28 +194,32 @@
 .guia-pro { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:clamp(24px, 5vw, 72px); }
 @media (max-width:900px) { .guia-pro { grid-template-columns:minmax(0, 1fr); } .escena { position:relative !important; top:0 !important; order:-1; } }
 .pasos-pro { list-style:none; margin:0; padding:0; }
-.pasos-pro li { min-height:62vh; display:flex; flex-direction:column; justify-content:center; padding:24px 0; }
-.pasos-pro li:first-child { min-height:50vh; }
-.pasos-pro li:last-child { min-height:80vh; justify-content:flex-start; padding-top:calc(40vh - 60px); }
+/* Cada paso mide lo que mide su texto: la cuenta de al lado ya está entera, no hay nada que esperar al bajar. */
+.pasos-pro li { display:flex; flex-direction:column; padding:24px 0; border-top:1px solid var(--borde); }
+.pasos-pro li:first-child { border-top:0; }
 .pasos-pro .n { font:700 13px var(--mono); color:var(--azul-real); letter-spacing:.06em; }
-.pasos-pro h3 { margin-top:8px; font-size:clamp(24px, 1.4vw + 16px, 34px); line-height:1.1; letter-spacing:-.025em; }
+.pasos-pro h3 { margin-top:8px; font-size:var(--letra-titulo-3); line-height:1.3; letter-spacing:-.01em; font-weight:500; }
 .pasos-pro p { margin-top:10px; font-size:18px; line-height:1.6; color:var(--texto-2); max-width:44ch; }
-@media (max-width:900px) { .pasos-pro li { min-height:auto; padding:18px 0; border-top:1px solid var(--borde); } }
-.escena { position:sticky; top:110px; align-self:start; border-radius:28px; padding:clamp(22px, 3vw, 36px); background:var(--cobalto); color:var(--fondo); min-height:420px; overflow:hidden; }
+@media (max-width:900px) { .pasos-pro li { padding:18px 0; } .pasos-pro li:first-child { border-top:1px solid var(--borde); } }
+/* La cuenta de la guía, en claro como el resultado: cifras en --tinta, lo suyo en --resalte, el IGV en
+   --grafico-hoy (el ámbar tostado en claro) y lo que ya está bien en --correcto, con su ✓. */
+.escena { position:sticky; top:110px; align-self:start; border-radius:28px; padding:clamp(22px, 3vw, 36px); background:var(--seccion-alterna); border:1px solid var(--borde); color:var(--tinta); min-height:420px; overflow:hidden; }
 .escena > * { position:relative; }
-.escena .igv-et { color:var(--celeste-claro); }
 .ecu { margin-top:18px; display:grid; gap:12px; }
 /* Las líneas de la cuenta están a la vista desde el principio: nada aparece al bajar. */
-.ecu-l { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; font:700 clamp(22px, 1.6vw + 12px, 32px)/1.2 var(--mono); }
-.ecu-l small { font:500 14px var(--sans); color:var(--celeste-claro); }
-.ecu-l .am { color:var(--ambar); }
-.ecu-l .ce { color:var(--celeste); }
-.ecu-l .ok { color:#6FD3A5; }
-.escena-barra { margin-top:26px; display:flex; height:44px; border-radius:12px; overflow:hidden; background:rgba(255,255,255,.08); }
+/* Las letras crecen por escalones (48rem y 64rem), desde --letra-titulo-3: nunca con el ancho de la ventana. */
+.ecu-l { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; font:700 var(--letra-titulo-3)/1.2 var(--mono); }
+@media (min-width:48rem) { .ecu-l { font-size:calc(var(--letra-titulo-3) * 1.2); } }
+@media (min-width:64rem) { .ecu-l { font-size:calc(var(--letra-titulo-3) * 1.4); } }
+.ecu-l small { font:500 14px var(--sans); color:var(--texto-2); }
+.ecu-l .am { color:var(--grafico-hoy); }
+.ecu-l .ce { color:var(--resalte); }
+/* Lo que ya está bien: el verde de «correcto» (colores.css), siempre con su ✓ al lado, nunca solo el color. */
+.ecu-l .ok { color:var(--correcto); }
+.escena-barra { margin-top:26px; display:flex; height:44px; border-radius:12px; overflow:hidden; background:var(--borde); }
 .escena-barra div { display:flex; align-items:center; padding:0 12px; font:700 12px var(--mono); white-space:nowrap; overflow:hidden; flex-grow:0; }
-.escena-barra .s { background:var(--azul-real); }
-.escena-barra .i { background:var(--ambar); color:var(--cobalto); }
-.escena-pie { margin-top:14px; font-size:14px; color:var(--texto-claro-2); }
+.escena-barra .s { background:var(--resalte); color:var(--tarjeta); }
+.escena-barra .i { background:var(--grafico-hoy); color:var(--tarjeta); }
 
 .errores { margin-top:clamp(48px, 6vw, 80px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:16px; }
 .error-c { border-radius:22px; border:1px solid var(--borde); background:var(--tarjeta); padding:22px; }
@@ -232,16 +238,18 @@
 
 /* ---------- Mejoras v2 ---------- */
 
-
 .igv-cuenta { margin-top:24px; padding:16px 18px; border-radius:16px; background:var(--superficie); border:1px solid var(--borde); }
-.igv-cuenta-l { margin-top:6px; font:700 clamp(15px, .6vw + 11px, 18px)/1.7 var(--mono); color:var(--cobalto); }
-.igv-cuenta-l .ce { color:var(--azul-real); }
-.igv-cuenta-l .am { color:var(--ambar-tostado); }
+.igv-cuenta-l { margin-top:6px; font:700 var(--letra-cuerpo)/1.7 var(--mono); color:var(--tinta); }
+.igv-cuenta-l .ce { color:var(--resalte); }
+.igv-cuenta-l .am { color:var(--grafico-hoy); }
+/* Dentro del resultado (CTS y las otras laborales) la caja de la cuenta se separa con la tarjeta. */
+.igv-res .igv-cuenta { background:var(--tarjeta); }
 .igv-cuenta a { display:inline-block; margin-top:8px; font-size:14px; font-weight:600; }
-.comp-mini p.dni { margin-top:10px; display:none; justify-content:flex-start; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:12px; background:color-mix(in srgb, var(--ambar) 16%, transparent); border:1px solid color-mix(in srgb, var(--ambar) 55%, transparent); color:var(--ambar-claro); font-size:13px; font-weight:500; line-height:1.45; }
-.comp-mini p.dni b { color:#fff; font-family:var(--sans); font-weight:700; }
+/* El aviso del DNI es un estado: su fondo y su texto de aviso, con ícono y palabras, nunca solo el color. */
+.comp-mini p.dni { margin-top:10px; display:none; justify-content:flex-start; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:12px; background:var(--aviso-fondo); color:var(--aviso); font-size:13px; font-weight:500; line-height:1.45; }
+.comp-mini p.dni b { color:var(--aviso); font-family:var(--sans); font-weight:700; }
 .comp-mini p.dni.ve { display:flex; }
-.dni i { flex:none; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; background:var(--ambar); color:var(--cobalto); font:700 12px/1 var(--sans); font-style:normal; }
+.dni i { flex:none; width:20px; display:grid; place-items:center; color:var(--aviso); font:700 13px/1.45 var(--sans); font-style:normal; }
 
 .sugiere { margin-top:14px; display:grid; grid-template-columns:28px minmax(0, 1fr); gap:10px; padding:14px; border-radius:16px; background:var(--hielo); }
 .sugiere[hidden] { display:none; }
@@ -268,30 +276,33 @@
 
 .guia-indice { position:sticky; top:12px; z-index:5; margin-top:28px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:6px; border-radius:16px; background:var(--tarjeta); border:1px solid var(--borde); overflow:hidden; }
 .guia-indice a { min-height:36px; display:inline-flex; align-items:center; padding:0 14px; border-radius:10px; color:var(--texto-2); text-decoration:none; font-weight:600; font-size:14px; }
-.guia-indice a.activo { background:var(--cobalto); color:var(--fondo); }
-.escena-prueba { margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); font-size:14px; color:var(--texto-claro-2); }
-.escena-prueba label { font-weight:600; color:var(--fondo); }
-.escena-prueba .monto-e { display:flex; align-items:center; gap:6px; padding:0 10px; border-radius:10px; background:var(--cobalto); border:1px solid var(--borde-oscuro); }
-.escena-prueba input { width:110px; min-height:38px; border:0; background:transparent; color:var(--ambar); font:700 16px var(--mono); }
+.guia-indice a.activo { background:var(--boton-2); color:var(--boton-2-texto); }
+.escena-prueba { margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:var(--tarjeta); border:1px solid var(--borde); font-size:14px; color:var(--texto-2); }
+.escena-prueba label { font-weight:600; color:var(--tinta); }
+.escena-prueba .monto-e { display:flex; align-items:center; gap:6px; padding:0 10px; border-radius:10px; background:var(--tarjeta); border:1px solid var(--borde-control); }
+.escena-prueba input { width:110px; min-height:38px; border:0; background:transparent; color:var(--tinta); font:700 16px var(--mono); }
 .escena-prueba input:focus { outline:none; }
-.escena-prueba .monto-e:focus-within { border-color:var(--celeste); }
+.escena-prueba .monto-e:focus-within { border-color:var(--enlace); }
 
 .barra-movil { display:none; }
 @media (max-width:1100px) {
-  .barra-movil.ve { display:flex; justify-content:space-between; align-items:center; gap:12px; position:fixed; z-index:55; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); min-height:56px; padding:0 18px; border-radius:16px; background:var(--cobalto); color:var(--fondo); font-weight:700; text-decoration:none; }
-  .barra-movil b { font-family:var(--mono); color:var(--ambar); }
-  .barra-movil[data-e="cuadra"] { background:var(--correcto); }
-  .barra-movil[data-e="falta"] { background:var(--error); }
-  .barra-movil[data-e="cuadra"] b, .barra-movil[data-e="falta"] b { color:var(--fondo); }
+  .barra-movil.ve { display:flex; justify-content:space-between; align-items:center; gap:12px; position:fixed; z-index:55; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); min-height:56px; padding:0 18px; border-radius:16px; background:var(--tarjeta); border:1px solid var(--borde-control); box-shadow:var(--sombra-menu); color:var(--tinta); font-weight:700; text-decoration:none; }
+  .barra-movil b { font-family:var(--mono); color:var(--tinta); }
+  /* Un estado no rellena la barra con su color: lleva su fondo claro y su texto (guía de marca, regla 2). */
+  .barra-movil[data-e="cuadra"] { background:var(--correcto-fondo); color:var(--correcto); }
+  .barra-movil[data-e="falta"] { background:var(--error-fondo); color:var(--error); }
+  .barra-movil[data-e="sobra"] { background:var(--aviso-fondo); color:var(--aviso); }
+  .barra-movil[data-e="cuadra"] b { color:var(--correcto); }
+  .barra-movil[data-e="falta"] b { color:var(--error); }
+  .barra-movil[data-e="sobra"] b { color:var(--aviso); }
   .barra-movil span { font-weight:500; font-size:14px; }
 }
 
 @media (max-width:620px) {
   .lienzo { padding:16px; border-radius:24px; margin-inline:calc(-1 * var(--gutter) + 8px); }
   .igv-res, .veredicto, .escena { border-radius:20px; padding:18px; }
-  .igv-grande { font-size:44px; }
   .seg label { padding:0 10px; font-size:14px; }
-  .ecu-l { font-size:18px; gap:4px 8px; }
+  .ecu-l { font-size:var(--letra-bajada); gap:4px 8px; }
   .ecu-l small { flex-basis:100%; font-size:12px; margin-top:-2px; }
   .escena { min-height:0; }
   .escena-barra { height:38px; }
@@ -300,7 +311,7 @@
   .guia-indice a { flex:none; }
   .resumen30 { padding:18px; }
   .resumen30 p { font-size:16px; }
-  .pasos-pro h3 { font-size:22px; }
+
   .pasos-pro p { font-size:16px; }
   .paso { padding:16px; border-radius:18px; }
   .billete { grid-template-columns:60px auto minmax(0, 1fr); padding:6px 2px; }
@@ -314,16 +325,15 @@
 /* ---------- Piezas de las páginas reales ---------- */
 .her-sec { padding:clamp(28px, 4vw, 56px) 0 clamp(56px, 7vw, 96px); background:var(--superficie); }
 .her-sec .lienzo { margin-top:0; }
-.her-nota { margin-top:14px; font-size:13px; line-height:1.5; color:var(--texto-2); text-align:center; }
 .igv-aviso-anio { margin-top:10px; padding:10px 12px; border-radius:12px; background:var(--error-fondo); color:var(--error); font-size:14px; }
-.comp-mini .comp-no { font-size:12px; color:var(--texto-claro-2); line-height:1.45; }
-.comp-mini-rot { margin-top:10px; font:400 11px var(--mono); color:var(--celeste-claro); }
+.comp-mini .comp-no { font-size:12px; color:var(--texto-2); line-height:1.45; }
+.comp-mini-rot { margin-top:10px; font:400 11px var(--mono); color:var(--texto-2); }
 
 /* La guía bajo la herramienta: mismo ancho de lectura, con las piezas nuevas a lo ancho. */
 .guia-nueva .resumen30 { margin-top:28px; }
 .guia-nueva .guia-pro { margin-top:24px; }
 .guia-sec { scroll-margin-top:calc(var(--cab-h) + 70px); }
-.guia-sec-t { margin-top:clamp(48px, 6vw, 80px); font-size:clamp(26px, 1.6vw + 16px, 36px); line-height:1.1; letter-spacing:-.025em; font-weight:500; }
+.guia-sec-t { margin-top:clamp(48px, 6vw, 80px); font-size:var(--letra-titulo-2); line-height:1.15; letter-spacing:-.02em; font-weight:500; }
 .guia-texto { max-width:760px; margin-top:18px; font-size:18px; line-height:1.7; color:var(--texto-2); }
 .guia-texto p + p { margin-top:14px; }
 .guia-texto b { color:var(--cobalto); font-weight:600; }
@@ -334,18 +344,20 @@
 .guia-nueva .faq { margin-top:18px; max-width:860px; }
 .guia-nueva .verificada { max-width:860px; }
 /* Escena del cierre: filas «concepto / monto» en lugar de una ecuación. */
-.ecu-fila { display:flex; justify-content:space-between; align-items:baseline; gap:16px; font:700 clamp(17px, 1vw + 11px, 22px)/1.25 var(--mono); padding:6px 0; border-bottom:1px dashed rgba(255,255,255,.16); }
-.ecu-fila small { font:500 14px var(--sans); color:var(--texto-claro-2); }
+.ecu-fila { display:flex; justify-content:space-between; align-items:baseline; gap:16px; font:700 var(--letra-cuerpo)/1.25 var(--mono); padding:6px 0; border-bottom:1px dashed var(--borde-fuerte); }
+@media (min-width:64rem) { .ecu-fila { font-size:var(--letra-titulo-3); } }
+.ecu-fila small { font:500 14px var(--sans); color:var(--texto-2); }
 .ecu-fila.tot { border-bottom:0; padding-top:12px; }
-.ecu-fila .am { color:var(--ambar); }
-.ecu-fila .ce { color:var(--celeste); }
-.ecu-fila .ok { color:#FF9CAE; }
+.ecu-fila .am { color:var(--grafico-hoy); }
+.ecu-fila .ce { color:var(--resalte); }
+/* La falta ya anotada y firmada: el verde de «correcto» con su ✓, nunca solo el color. */
+.ecu-fila .ok { color:var(--correcto); }
 .escena-balanza { margin-top:20px; display:grid; gap:10px; }
-.escena-balanza p { display:flex; justify-content:space-between; font-size:13px; color:var(--texto-claro-2); }
-.escena-balanza i { display:block; height:10px; border-radius:10px; background:rgba(255,255,255,.1); overflow:hidden; }
+.escena-balanza p { display:flex; justify-content:space-between; font-size:13px; color:var(--texto-2); }
+.escena-balanza i { display:block; height:10px; border-radius:10px; background:var(--borde); overflow:hidden; }
 .escena-balanza i span { display:block; height:100%; width:var(--w, 0); border-radius:10px; }
-.escena-balanza .deb span { background:var(--celeste); }
-.escena-balanza .hay span { background:var(--franja); }
+.escena-balanza .deb span { background:var(--grafico); }
+.escena-balanza .hay span { background:var(--grafico-hoy); }
 
 /* ---------- Imprimir: en el cierre sale solo la hoja final, lista para firmar ---------- */
 @media print {
@@ -356,7 +368,7 @@
   body:has(#cierre) .cierre > :not(.hoja), body:has(#cierre) .hoja > :not(.paso--hoja) { display:none !important; }
   body:has(#cierre) .paso--hoja { border:0; padding:0; background:none; }
   body:has(#cierre) .paso--hoja h3 { display:none; }
-  body:has(#cierre) .ticket { width:100%; max-width:420px; box-shadow:none; border:1px solid #999; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body:has(#cierre) .ticket { width:100%; max-width:420px; box-shadow:none; border:1px solid var(--borde-control); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }
 
 /* Cada paso de la hoja es un <fieldset> con su <legend> (para lectores de pantalla). */
@@ -366,9 +378,8 @@
 .paso legend i { flex:none; width:28px; height:28px; border-radius:9px; display:inline-grid; place-items:center; background:var(--hielo); color:var(--azul-real); font:700 13px var(--mono); font-style:normal; }
 .paso legend small { font-weight:400; font-size:.75em; color:var(--texto-2); }
 .paso-ayuda { clear:both; padding-top:6px; font-size:15px; line-height:1.5; color:var(--texto-2); }
-.paso-campos--4 { grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); }
-.pasos-pro h4 { margin-top:8px; font-size:clamp(24px, 1.4vw + 16px, 34px); line-height:1.1; letter-spacing:-.025em; }
-@media (max-width:620px) { .pasos-pro h4 { font-size:22px; } }
+.pasos-pro h4 { margin-top:8px; font-size:var(--letra-titulo-3); line-height:1.3; letter-spacing:-.01em; font-weight:500; }
+
 .ver-desglose { margin-top:6px; display:grid; gap:2px; font-size:14px; color:var(--texto-2); }
 .ver-desglose p { display:flex; justify-content:space-between; gap:12px; }
 .ver-desglose b { font-family:var(--mono); color:var(--cobalto); white-space:nowrap; }
@@ -376,18 +387,19 @@
 .guia-sec .errores { margin-top:24px; }
 .ticket .pie-t { display:block; }
 
-/* ---------- Piezas de las calculadoras laborales dentro del resultado oscuro (CTS) ---------- */
-.igv-res .igv-ayuda { color:var(--texto-claro-2); }
-.igv-res .tres > div { border-color:rgba(255,255,255,.16); }
-.igv-res .tres > div:first-child { border-color:var(--celeste); }
-.igv-res .tres-t { color:var(--celeste-claro); }
-.igv-res .tres-d { color:var(--texto-claro-2); }
-/* La caja clara de «La cuenta» dentro del resultado oscuro: su rótulo vuelve al color para fondo claro. */
-.igv-res .igv-cuenta .igv-et { color:var(--texto-2); }
+/* ---------- Piezas de las calculadoras laborales dentro del resultado (CTS) ----------
+   El resultado ya es claro: .tres y .igv-ayuda usan sus colores de siempre (estilos.css). Las tres
+   tarjetas se separan del fondo con la tarjeta. */
+.igv-res .tres > div { background:var(--tarjeta); }
 /* Calendario del año en el resultado del costo real. */
-.costo-cal { margin:10px 0 0; padding:0; list-style:none; display:grid; gap:8px; font-size:14px; color:var(--texto-claro-2); }
-.costo-cal li { padding:10px 12px; border-radius:10px; background:rgba(255,255,255,.06); }
-.costo-cal b { display:block; font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--celeste-claro); margin-bottom:2px; }
+.costo-cal { margin:10px 0 0; padding:0; list-style:none; display:grid; gap:8px; font-size:14px; color:var(--texto-2); }
+.costo-cal li { padding:10px 12px; border-radius:10px; background:var(--tarjeta); border:1px solid var(--borde); }
+.costo-cal b { display:block; font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--texto-2); margin-bottom:2px; }
+
+/* Las casillas de las herramientas: 20 px, en --tinta (el cobalto de marca en claro) al marcarlas. Se tocan con la
+   etiqueta entera (el <label> la envuelve), que pasa de 24 px de alto. */
+.lienzo .casilla input { width:20px; height:20px; margin-top:2px; accent-color:var(--tinta); }
+.lienzo .casilla { min-height:24px; }
 
 /* ---------- Inventario por talla y color ----------
    Reusa el cierre de caja (.cierre, .riel, .paso, .veredicto, .sugiere, .barra-movil).
@@ -403,7 +415,8 @@
 .inv-ayuda { font-size:14px; line-height:1.5; color:var(--texto-2); }
 .inv-error { margin-top:12px; padding:10px 14px; border-radius:12px; background:var(--error-fondo); color:var(--error); font-size:14px; font-weight:600; }
 .inv-error[hidden] { display:none; }
-.inv-agregar { margin-top:16px; }
+/* «Agregar modelo» es secundario: el único ámbar de la página es el del cierre. */
+.inv-agregar { margin-top:16px; background:var(--boton-2); border-color:transparent; color:var(--boton-2-texto); }
 .inv-modo { margin-top:12px; display:grid; gap:6px; }
 .inv-switch { display:flex; align-items:center; gap:10px; min-height:44px; font-weight:600; cursor:pointer; }
 .inv-switch input { width:22px; height:22px; accent-color:var(--azul-real); flex:none; }
@@ -441,8 +454,8 @@
 .inv-difs:empty { display:none; }
 .inv-nota-costo { margin-top:8px; font-size:13px; color:var(--texto-2); }
 .inv-nota-costo[hidden] { display:none; }
-.inv-como { margin:20px 0 0; padding-left:1.3em; display:grid; gap:12px; max-width:70ch; color:var(--texto-2); }
-.inv-como b { color:var(--cobalto); }
+.inv-como { margin:var(--espacio-encabezado) 0 0; padding-left:1.3em; display:grid; gap:12px; max-width:70ch; color:var(--texto-2); }
+.inv-como b { color:var(--tinta); }
 @media (max-width:520px) { .inv-agrega input { width:110px; } .inv-modelo summary { padding:12px; } }
 
 /* Imprimir: solo la hoja (el turno y la cuadrícula). «Hoja para contar» sale con las celdas en blanco. */

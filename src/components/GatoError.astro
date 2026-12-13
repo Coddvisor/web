@@ -1,8 +1,10 @@
 ---
 // Escena de la página de error: el gato del logo, de pie y quieto junto a su ovillo. Solo parpadea
 // cuando el mouse pasa por encima (gato-vivo.js le pone .parpadea); nada se mueve solo.
-// La cabeza es el isotipo de la marca (misma figura y mismos ojos huecos), en ámbar como sobre
-// fondo oscuro. Cuerpo, patas y cola siguen la misma geometría: trazos gruesos y redondeados.
+// La cabeza es el isotipo de la marca (misma figura y mismos ojos huecos), en ámbar, sobre su propio
+// recuadro cobalto: sobre claro el gato nunca va en ámbar (guía de marca, «El logo»). El recuadro es
+// un dibujo que muestra la marca sobre su fondo, no un bloque fuerte: la página sigue clara.
+// Cuerpo, patas y cola siguen la misma geometría: trazos gruesos y redondeados.
 ---
 <div class="escena-gato" aria-hidden="true" data-gato-parpadea>
   <div class="ovillo">
@@ -42,8 +44,9 @@
 
 <style is:inline>
 /* ---------- Escena del gato (página de error) ---------- */
-.escena-gato { position:relative; height:clamp(170px, 20vw, 230px); margin-top:clamp(8px, 2vw, 24px); overflow:hidden; --gato-w:clamp(104px, 11vw, 150px); }
-.escena-piso { position:absolute; left:0; right:0; bottom:10px; height:1px; background:var(--linea-oscura); }
+.escena-gato { position:relative; max-width:420px; height:190px; margin-top:32px; overflow:hidden; border-radius:20px; background:var(--cobalto); --gato-w:120px; }
+@media (min-width:64rem) { .escena-gato { height:230px; --gato-w:150px; } }
+.escena-piso { position:absolute; left:0; right:0; bottom:10px; height:1px; background:var(--borde-oscuro); }
 /* El gato apoya las patas en el piso: el dibujo mide 140 × 110 y las patas llegan a y = 102. */
 .gato { position:absolute; left:calc(50% - var(--gato-w)); bottom:calc(10px - var(--gato-w) * 8 / 140); width:var(--gato-w); }
 .ovillo { position:absolute; left:calc(50% + 8px); bottom:11px; }
@@ -51,7 +54,7 @@
 .ovillo-bola { fill:var(--celeste); }
 .ovillo-vueltas path { stroke:var(--celeste-claro); stroke-width:1.8; }
 .gato-svg { display:block; width:100%; height:auto; overflow:visible; }
-.gato-sombra { fill:rgba(0, 0, 0, .28); }
+.gato-sombra { fill:var(--cobalto-profundo); }
 .gato-cuerpo, .gato-cara, .pata--cerca { fill:var(--ambar); }
 .gato-cara { stroke:var(--ambar); }
 .pata--lejos { fill:var(--ambar-tostado); }
@@ -64,22 +67,21 @@
   .escena-gato.parpadea .gato-parpados { animation:gato-parpadeo var(--duracion-puntero-sale) var(--curva-salida); }
 }
 
-/* ---------- Caminos (debajo de la portada de error) ---------- */
-.caminos { padding:var(--pad-sec) 0; }
+/* ---------- Caminos (debajo del encabezado de error, en la sección gris azulada) ---------- */
 .caminos-grupos { margin-top:40px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:28px; }
-.caminos-g-t { padding-bottom:10px; border-bottom:2px solid var(--cobalto); font:700 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--texto-2); }
+.caminos-g-t { padding-bottom:10px; border-bottom:1px solid var(--borde); font:700 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--texto-2); }
 .caminos-g ul { list-style:none; margin:12px 0 0; padding:0; display:grid; gap:10px; }
 /* Tarjeta plana: la separan el borde y el fondo. Al pasar el puntero, el borde cambia de golpe. */
-.camino { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:72px; padding:14px 18px; border-radius:18px; background:var(--tarjeta); border:1px solid var(--borde); color:var(--cobalto); text-decoration:none; }
-.camino:hover { border-color:var(--azul-real); }
+.camino { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:72px; padding:14px 18px; border-radius:18px; background:var(--contrario, var(--tarjeta)); border:1px solid var(--borde); color:var(--tinta); text-decoration:none; }
+.camino:hover { border-color:var(--enlace); }
+.camino:hover b { text-decoration:underline; text-underline-offset:3px; }
 .camino-tx { display:grid; gap:3px; min-width:0; }
 .camino-tx b { font-size:17px; font-weight:600; }
 .camino-tx small { font-size:14px; line-height:1.4; color:var(--texto-2); }
-.camino svg { flex:none; color:var(--azul-real); }
+.camino svg { flex:none; color:var(--enlace); }
 @media (prefers-reduced-motion: no-preference) {
   .camino svg { transition:transform var(--duracion-puntero-sale) var(--curva-salida); }
   .camino:hover svg { transition-duration:var(--duracion-puntero); transform:translateX(4px); }
 }
 .caminos-pie { margin-top:40px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; font-size:17px; color:var(--texto-2); }
-.portada--error .interior-in { padding-bottom:0; }
 </style>

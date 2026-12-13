@@ -1,0 +1,19 @@
+---
+// El dibujo de un tema del blog (src/datos/ilustraciones.ts), para la tarjeta de lectura y la
+// portada del artículo. Es decorativo: el título ya dice de qué trata, así que el lector de pantalla
+// no lo lee (aria-hidden). Toma el color de donde está (currentColor, la tinta) y su acento es
+// var(--grafico): sobre un fondo claro o dentro del bloque oscuro, se ve con los colores medidos.
+import { temas } from '../datos/temas';
+import { ilustraciones } from '../datos/ilustraciones';
+
+interface Props {
+  /** El nombre del tema, como lo escribe temas.ts («Planilla y beneficios»). */
+  tema: string;
+}
+const { tema } = Astro.props;
+const id = temas.find((t) => t.nombre === tema)?.id;
+const trazos = id ? ilustraciones[id] : undefined;
+// Un tema sin dibujo corta la publicación: la tarjeta saldría vacía sin que nadie lo note.
+if (!trazos) throw new Error(`El tema «${tema}» no tiene dibujo en src/datos/ilustraciones.ts.`);
+---
+<svg viewBox="0 0 120 80" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" set:html={trazos}></svg>

@@ -27,8 +27,9 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 const hostOficial = new URL(Astro.site!).host;
 ---
 <!doctype html>
-<!-- data-tema="claro": la página alterna sola franjas claras y oscuras, así que no sigue el modo
-     oscuro del teléfono (colores.css solo cambia la paleta cuando NO dice "claro").
+<!-- data-tema="claro": la página es clara, con secciones que alternan blanco y gris azulado y un solo
+     bloque cobalto, que lleva su propio data-tema="oscuro" adentro. Por eso no sigue el modo oscuro
+     del teléfono (colores.css solo cambia la paleta cuando NO dice "claro").
      No hay capa de movimiento: fondos planos y nada que se mueva solo (guía de marca, versión 6). -->
 <html lang="es-PE" data-tema="claro">
 <head>
@@ -38,7 +39,8 @@ const hostOficial = new URL(Astro.site!).host;
 {sinIndice && <meta name="robots" content="noindex, nofollow">}
 <meta name="description" content={descripcion}>
 <link rel="canonical" href={url}>
-<meta name="theme-color" content="#0B1841">
+<!-- El color de la barra del navegador en el celular: el blanco de la cabecera (--tarjeta en colores.css). -->
+<meta name="theme-color" content="#FFFFFF">
 <!-- Íconos: el gato va en cobalto si el sistema está en modo claro y en ámbar si está en
      modo oscuro. El SVG cambia solo; los dos PNG son el respaldo para navegadores que no
      leen SVG, y el navegador elige uno con media. El ?v=5 obliga a pedir el ícono de nuevo:

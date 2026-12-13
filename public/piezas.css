@@ -1,19 +1,13 @@
 /* Coddvisor, sitio público: las piezas del orden nuevo (6-dic-2026).
-   El teléfono que muestra el producto, los tres caminos, los problemas del día, la puerta por rubro,
-   y las herramientas de la portada.
+   El teléfono que muestra el producto, el camino liviano de la portada y los tres caminos.
    Usa los colores de colores.css y los tonos de apoyo de estilos.css: aquí no se escribe ningún color
    nuevo, solo mezclas de los de la marca. Se carga en todas las páginas, después de estilos.css.
    La calma: cada sección pinta su fondo plano y el teléfono cambia de pantalla solo con sus botones. */
 
-/* ---------- Títulos grandes ----------
-   El tamaño marca la jerarquía y el peso queda en 500, como todos los títulos grandes. La escala
-   gigante es para la franja de rubros, a pantalla completa. */
-.titular--gigante { max-width:20ch; font-size:clamp(44px, 4.4vw + 14px, 88px); line-height:.95; letter-spacing:-.05em; font-weight:500; }
-
 /* ---------- Portada: el camino más liviano, como enlace ---------- */
-.portada-otro { display:inline-flex; align-items:center; gap:6px; margin-top:16px; min-height:44px; color:var(--texto-claro-2); text-decoration:none; font-size:16px; }
-.portada-otro span:first-child { color:var(--fondo); text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--celeste) 60%, transparent); text-underline-offset:4px; }
-.portada-otro:hover span:first-child { text-decoration-color:var(--celeste); }
+.portada-otro { display:inline-flex; align-items:center; gap:6px; margin-top:16px; min-height:44px; color:var(--texto-2); text-decoration:none; font-size:16px; }
+.portada-otro span:first-child { color:var(--tinta); text-decoration:underline; text-decoration-color:var(--borde-control); text-underline-offset:4px; }
+.portada-otro:hover span:first-child { text-decoration-color:var(--tinta); }
 
 /* ---------- El teléfono ---------- */
 .tel-caja { --tel-w:248px; display:flex; flex-direction:column; align-items:center; gap:14px; }
@@ -37,7 +31,7 @@
 .tel-v { margin-top:-4px; font-size:26px; line-height:1; letter-spacing:-.04em; font-weight:500; }
 .tel-tarjeta { padding:12px; border-radius:16px; background:var(--tarjeta); border:1px solid var(--borde); }
 .tel-cifra { font-size:22px; line-height:1.1; letter-spacing:-.03em; font-weight:600; }
-.tel-barra { position:relative; margin-top:8px; height:8px; border-radius:999px; overflow:hidden; background:var(--franja); }
+.tel-barra { position:relative; margin-top:8px; height:8px; border-radius:999px; overflow:hidden; background:var(--grafico); }
 .tel-barra i { position:absolute; inset:0 0 0 auto; background:var(--linea-clara); }
 .tel-nota { display:flex; justify-content:space-between; gap:6px; margin-top:6px; font:400 9.5px/1.4 var(--mono); color:var(--texto-2); }
 .tel-lista { list-style:none; margin:0; padding:0; display:grid; }
@@ -52,7 +46,8 @@
 .tel-medios { display:grid; grid-template-columns:repeat(4, 1fr); gap:5px; }
 .tel-medios span { padding:7px 0; text-align:center; border-radius:10px; border:1px solid var(--borde); font-size:10.5px; }
 .tel-medios .sel { background:var(--cobalto-2); border-color:var(--cobalto-2); color:var(--fondo); font-weight:600; }
-.tel-boton { padding:11px; border-radius:13px; text-align:center; font-weight:700; background:var(--ambar); color:var(--cobalto); box-shadow:inset 0 -3px 0 var(--ambar-tostado); }
+/* El botón dentro de la maqueta va en hielo, como .pt-boton: el ámbar lleno es solo el de la página. */
+.tel-boton { padding:11px; border-radius:13px; text-align:center; font-weight:700; background:var(--boton-2); color:var(--boton-2-texto); }
 .tel-aviso { display:flex; align-items:center; gap:8px; padding:9px 11px; border-radius:12px; background:var(--correcto-fondo); color:var(--correcto); font-weight:600; font-size:11px; }
 .tel-aviso i { display:grid; place-items:center; width:18px; height:18px; border-radius:50%; background:var(--correcto); color:var(--fondo); flex:none; }
 .tel-tallas { display:grid; grid-template-columns:auto repeat(var(--cols), 1fr); gap:6px 4px; align-items:center; padding:12px 10px; border-radius:16px; background:var(--tarjeta); border:1px solid var(--borde); text-align:center; font:400 12px/1 var(--mono); }
@@ -65,85 +60,23 @@
 .tel-codigo b { font:700 34px/1.1 var(--mono); letter-spacing:.08em; color:var(--ambar); }
 .tel-codigo i { width:70%; height:3px; border-radius:2px; background:var(--celeste); }
 
-/* Los botones de cada pantalla: fuera del dibujo, para el teclado y los lectores. */
-.tel-mando { display:flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:color-mix(in srgb, var(--cobalto-profundo) 55%, transparent); border:1px solid var(--linea-oscura); }
-.tel-marca { position:relative; display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 11px; border:0; border-radius:999px; background:transparent; color:var(--texto-claro-2); font:600 12px/1 var(--sans); cursor:pointer; overflow:hidden; }
-.tel-marca i { position:absolute; left:10px; right:10px; bottom:6px; height:2px; border-radius:2px; background:var(--ambar); visibility:hidden; }
-.tel-marca:hover { color:var(--fondo); }
-.tel-caja .maqueta-rot { margin:0; }
+/* Los botones de cada pantalla: fuera del dibujo, para el teclado y los lectores. Van sobre una
+   sección clara: una cápsula del fondo de la otra sección (--contrario), con borde fino. El elegido va
+   en la tinta, con fondo blanco y su raya abajo, y lo dice también aria-pressed: no depende del color. */
+.tel-mando { display:flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:var(--contrario, var(--superficie)); border:1px solid var(--borde); }
+.tel-marca { position:relative; display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 11px; border:0; border-radius:999px; background:transparent; color:var(--texto-2); font:600 12px/1 var(--sans); cursor:pointer; overflow:hidden; }
+.tel-marca i { position:absolute; left:10px; right:10px; bottom:6px; height:2px; border-radius:2px; background:var(--tinta); visibility:hidden; }
+.tel-marca:hover { color:var(--tinta); }
+.tel-caja .maqueta-rot { margin:0; color:var(--texto-2); }
 
 /* La pantalla a la vista: la primera, o la que se eligió con su botón (sitio.js pone .fija y .es-fija). */
 .tel-p { visibility:hidden; }
 .tel-p[data-tel-p="0"], .tel-caja.fija .tel-p.es-fija { visibility:visible; }
 .tel-caja.fija .tel-p:not(.es-fija) { visibility:hidden; }
-.tel-marca.es-fija { color:var(--fondo); background:color-mix(in srgb, var(--fondo) 12%, transparent); }
-.tel-caja:not(.fija) .tel-marca[data-tel-ir="0"] { color:var(--fondo); }
+.tel-marca.es-fija, .tel-caja:not(.fija) .tel-marca[data-tel-ir="0"] { color:var(--tinta); background:var(--tarjeta); box-shadow:inset 0 0 0 1px var(--borde-control); }
 .tel-marca.es-fija i, .tel-caja:not(.fija) .tel-marca[data-tel-ir="0"] i { visibility:visible; }
 
-/* Portada: en computadora el teléfono va sobre el panel, abajo a la izquierda; en celular y tableta
-   lo reemplaza (el panel medía dos pantallas y media de alto). */
-.portada-panel { position:relative; }
-@media (min-width:1025px) {
-  .portada-panel { padding-bottom:72px; }
-  /* El teléfono asoma por la esquina de abajo a la izquierda, sobre la lista de pendientes: así no tapa
-     los nombres de las sedes ni las cifras del panel. */
-  .portada-panel .tel-caja { position:absolute; left:-168px; bottom:-24px; z-index:3; --tel-w:208px; }
-  .portada-panel .tel-caja .maqueta-rot { display:none; }
-  .portada-panel .panel-rot { text-align:right; }
-}
-@media (max-width:1024px) {
-  .portada-panel .panel, .portada-panel .panel-rot { display:none; }
-}
-
-/* ---------- Lo que le pasa hoy ---------- */
-.problemas { padding:var(--pad-sec) 0; }
-.problemas-lista { list-style:none; margin:clamp(28px, 4vw, 48px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
-.problemas-lista--dos { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-.problema { display:flex; flex-direction:column; gap:10px; padding:26px 24px 22px; border-radius:22px; background:var(--tarjeta); border:1px solid var(--borde); }
-.problema-dice { font-size:clamp(20px, .8vw + 13px, 25px); line-height:1.2; letter-spacing:-.02em; font-weight:400; color:var(--cobalto); text-wrap:balance; }
-.problema-cambia { color:var(--texto-2); font-size:16px; line-height:1.5; flex:1; }
-.problema-ir { align-self:flex-start; display:inline-flex; gap:6px; min-height:44px; align-items:center; font-weight:600; color:var(--azul-real); text-decoration:none; }
-.problema-ir:hover { text-decoration:underline; text-underline-offset:4px; }
-@media (max-width:980px) { .problemas-lista { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-@media (max-width:620px) {
-  .problemas-lista, .problemas-lista--dos { grid-template-columns:minmax(0, 1fr); gap:0; border-top:1px solid var(--borde); }
-  .problema { padding:16px 0 4px; border:0; border-bottom:1px solid var(--borde); border-radius:0; background:transparent; gap:4px; }
-  .problema-dice { font-size:19px; }
-  .problema-cambia { font-size:15px; }
-}
-/* En celular el 76.5 % va solo, sin las líneas que se juntan: piden un ancho que no hay. */
-@media (max-width:620px) { .dato .hilos { display:none; } }
-
-/* ---------- Por rubro: el color de marca a pantalla completa ---------- */
-.rubros { position:relative; overflow:clip; background:var(--cobalto); color:var(--fondo); padding:clamp(64px, 8vw, 128px) 0; }
 .ancla-vieja { position:absolute; top:0; }
-.rubros-in { position:relative; }
-.rubros-baj { margin-top:24px; max-width:36em; font-size:clamp(17px, .4vw + 15px, 20px); color:var(--texto-claro-2); }
-.rubros-lista { list-style:none; margin:clamp(40px, 6vw, 72px) 0 0; padding:0; border-top:1px solid var(--linea-oscura); }
-.rubro-fila { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr) auto; align-items:center; gap:8px 32px; padding:clamp(20px, 2.4vw, 32px) 0; border-bottom:1px solid var(--linea-oscura); color:var(--fondo); text-decoration:none; }
-.rubro-nombre { font-size:clamp(28px, 2.4vw + 12px, 48px); line-height:1.05; letter-spacing:-.035em; font-weight:350; }
-.rubro-frase { color:var(--texto-claro-2); font-size:17px; }
-.rubro-ir { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; border:1px solid var(--borde-oscuro); font-size:20px; }
-.rubro-fila--otro .rubro-nombre { color:var(--celeste-claro); }
-.rubro-fila:hover .rubro-nombre { color:var(--celeste); }
-.rubro-fila:hover .rubro-ir { background:var(--ambar); border-color:var(--ambar); color:var(--cobalto); }
-@media (max-width:720px) {
-  .rubro-fila { grid-template-columns:minmax(0, 1fr) auto; }
-  .rubro-frase { grid-column:1; font-size:15px; }
-  .rubro-ir { grid-row:1 / span 2; grid-column:2; width:44px; height:44px; }
-}
-
-/* ---------- Herramientas gratis en la portada ---------- */
-.herr-portada { padding:var(--pad-sec) 0; }
-.herr-cab { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 48px; margin-bottom:clamp(28px, 4vw, 44px); }
-.herr-baj { max-width:28em; color:var(--texto-2); }
-@media (max-width:620px) {
-  .herr-portada .tarjetas { gap:10px; }
-  .herr-portada .tarjeta { padding:16px 18px; border-bottom-width:3px; }
-  .herr-portada .tarjeta-cat { display:none; }
-  .herr-portada .tarjeta-t { margin-top:0; font-size:20px; }
-  .herr-portada .tarjeta-ir { margin-top:8px; }
-}
 
 /* ---------- Los tres caminos ---------- */
 .tres-caminos { padding:var(--pad-sec) 0; }
@@ -154,7 +87,7 @@
 }
 .tc-ico { grid-row:1 / span 3; display:grid; place-items:center; width:48px; height:48px; border-radius:14px; background:var(--hielo); color:var(--azul-real); }
 .tc-n { font:700 11px/1.4 var(--mono); letter-spacing:.08em; color:var(--texto-3); }
-.tc-texto { font-size:clamp(21px, .6vw + 16px, 26px); line-height:1.15; letter-spacing:-.02em; font-weight:500; }
+.tc-texto { font-size:var(--letra-titulo-3); line-height:1.15; letter-spacing:-.02em; font-weight:500; }
 .tc-frase { color:var(--texto-2); font-size:15.5px; line-height:1.5; }
 .tc-camino:hover { border-color:var(--azul-real); }
 .tc-camino--lleno { background:var(--ambar); border-color:var(--ambar); box-shadow:inset 0 -5px 0 var(--ambar-tostado); }
@@ -171,28 +104,9 @@
   .tc-ico { width:44px; height:44px; }
 }
 
-/* ---------- La página de un rubro ---------- */
-.rubro-portada { padding:clamp(48px, 6vw, 88px) var(--gutter) clamp(56px, 7vw, 96px); display:grid; grid-template-columns:minmax(0, 7fr) minmax(0, 4fr); gap:48px; align-items:center; }
-.rubro-portada .interior-t { max-width:14ch; }
-@media (max-width:900px) { .rubro-portada { grid-template-columns:minmax(0, 1fr); } }
-.rubro-partes, .rubro-lecturas { padding:var(--pad-sec) 0; }
-.rubro-partes-lista { list-style:none; margin:clamp(28px, 4vw, 48px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
-.rubro-partes-lista li { display:flex; flex-direction:column; gap:8px; padding:26px 24px; border-radius:22px; background:var(--tarjeta); border:1px solid var(--borde); }
-.rubro-partes-n { font:700 12px/1.4 var(--mono); color:var(--azul-real); }
-.rubro-partes-lista h3 { font-size:24px; line-height:1.15; letter-spacing:-.02em; font-weight:500; }
-.rubro-partes-lista p { color:var(--texto-2); flex:1; }
-.rubro-partes-lista a { min-height:44px; display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--azul-real); text-decoration:none; }
-@media (max-width:860px) { .rubro-partes-lista { grid-template-columns:minmax(0, 1fr); } }
-
 /* ---------- El pie: lo que está en desarrollo ---------- */
 .pie-des { color:var(--texto-3); }
 .pie .menu-etq { margin-left:4px; background:var(--hielo); border-color:transparent; color:var(--azul-real); }
-
-/* ---------- Etapa, más corta en celular ---------- */
-@media (max-width:620px) {
-  .etapa .pasos { margin-top:28px; gap:22px; }
-  .etapa .etapa-barra { margin-top:28px; }
-}
 
 /* «Se registra una vez»: el lienzo de la venta que vuela se sale 24 px por cada lado de su caja; en
    celular eso ensanchaba la página y se podía correr de lado. Se recorta solo a lo ancho. */

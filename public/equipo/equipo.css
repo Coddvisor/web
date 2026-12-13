@@ -22,7 +22,9 @@ button { font:inherit; }
 
 .eq { max-width:1120px; margin:0 auto; padding:24px 16px 64px; display:grid; gap:20px; }
 .rotulo { font:700 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--texto-2); }
-h1 { font-size:clamp(26px, 4vw, 34px); line-height:1.15; font-weight:500; }
+/* El título crece por escalones, nunca con el ancho de la ventana (guía de marca, versión 6). */
+h1 { font-size:26px; line-height:1.15; font-weight:500; }
+@media (min-width:48rem) { h1 { font-size:34px; } }
 h2 { font-size:19px; font-weight:500; }
 h3 { font-size:15px; font-weight:600; margin-top:16px; }
 .nota { color:var(--texto-2); font-size:14px; margin-top:4px; }
@@ -41,27 +43,26 @@ h3 { font-size:15px; font-weight:600; margin-top:16px; }
 .entrar input { min-height:48px; padding:0 14px; border:1px solid var(--borde-fuerte); border-radius:12px; background:var(--tarjeta); color:var(--tinta); font:inherit; }
 
 /* ---------- Cabecera y filtro ---------- */
-/* ---------- Franja de arriba y portada, como la cabecera y la portada del sitio ---------- */
-/* Tonos de apoyo del sitio (estilos.css), hechos con los colores de marca: ningún valor a mano. */
+/* ---------- Franja de arriba, como la cabecera del sitio ---------- */
+/* La franja de marca, igual que en estilos.css: solo como línea delgada. */
 :root {
-  --cobalto-2:color-mix(in srgb, var(--cobalto) 86%, var(--azul-real));
-  --linea-oscura:color-mix(in srgb, var(--cobalto) 78%, var(--azul-real));
-  --texto-claro-2:color-mix(in srgb, var(--fondo) 84%, var(--celeste));
   --franja:linear-gradient(90deg, var(--cobalto) 0 14.28%, var(--azul-real) 14.28% 28.57%, var(--celeste) 28.57% 42.85%, var(--celeste-claro) 42.85% 57.14%, var(--ambar-claro) 57.14% 71.42%, var(--ambar) 71.42% 85.71%, var(--ambar-tostado) 85.71%);
 }
 /* Sin sesión, /equipo/ se va a «Entrar» apenas abre (src/pages/equipo/index.astro). Mientras llega,
    no se dibuja nada del panel: solo la franja de arriba, que es igual en las dos páginas. */
 html[data-saliendo] main { visibility: hidden; }
 
-.eq-barra { background:var(--cobalto); color:var(--fondo); --logo-gato:var(--ambar); --logo-palabra:var(--fondo); }
+/* Blanca y plana, como la cabecera del sitio (guía de marca, versión 6): el logotipo y el gato en cobalto,
+   y la franja de marca como una línea delgada abajo. */
+.eq-barra { background:var(--tarjeta); color:var(--tinta); --logo-gato:var(--cobalto); --logo-palabra:var(--cobalto); }
 .eq-barra::after { content:""; display:block; height:3px; background:var(--franja); }
 .eq-barra-in { max-width:1120px; margin:0 auto; min-height:64px; padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
 .eq-marca { display:inline-flex; align-items:center; min-height:44px; }
 .eq-marca svg { display:block; width:150px; height:auto; }
-.eq-etiqueta { padding:3px 10px; border-radius:999px; border:1px solid var(--linea-oscura); font:700 11px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--celeste-claro); }
-.eq-quien { margin-left:auto; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; color:var(--texto-claro-2); font-size:14px; }
-.eq-salir { min-height:40px; padding:0 16px; border:0; border-radius:999px; background:var(--hielo); color:var(--azul-real); font:600 14px/1 var(--sans); cursor:pointer; }
-.eq-salir:focus-visible, .eq-marca:focus-visible { outline-color:var(--celeste); }
+.eq-etiqueta { padding:3px 10px; border-radius:999px; background:var(--superficie); font:700 11px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--texto-2); }
+.eq-quien { margin-left:auto; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; color:var(--texto-2); font-size:14px; }
+.eq-salir { min-height:40px; padding:0 16px; border:0; border-radius:999px; background:var(--boton-2); color:var(--boton-2-texto); font:600 14px/1 var(--sans); cursor:pointer; }
+.eq-salir:focus-visible, .eq-marca:focus-visible { outline-color:var(--enlace); }
 .eq-filtros { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
 .eq-periodo { font-weight:600; }
 .seg { display:inline-flex; padding:4px; gap:4px; border-radius:14px; background:var(--superficie); border:1px solid var(--borde); }
@@ -120,7 +121,7 @@ thead th { color:var(--texto-2); font-weight:600; font-size:13px; }
 .emb-pct { flex-basis:100%; color:var(--texto-2); font-size:13px; }
 .barra-det { color:var(--texto-3); font-size:12px; margin-top:4px; }
 .pista { height:10px; margin-top:6px; border-radius:4px; background:var(--superficie); overflow:hidden; }
-.pista-barra { height:100%; border-radius:0 4px 4px 0; background:var(--franja) left / 100% 100% no-repeat; }
+.pista-barra { height:100%; border-radius:0 4px 4px 0; background:var(--grafico); }
 .embudo .pista { height:16px; }
 
 /* ---------- Pedidos ---------- */
@@ -257,21 +258,26 @@ thead th { color:var(--texto-2); font-weight:600; font-size:13px; }
 .pr-motivo { min-height:40px; border:1px solid var(--borde-fuerte); border-radius:10px; padding:0 10px; font:inherit; font-size:14px; background:var(--tarjeta); color:inherit; }
 
 /* ---------- Fase 1: «Para hoy», tarjetas honestas, notas, rapidez y clientes ---------- */
-/* «Para hoy»: una franja angosta debajo de la cabecera, como el aviso de arriba del sitio. */
-.eq-aviso { background:var(--cobalto-2); color:var(--texto-claro-2); font-size:14px; line-height:1.45; }
+/* «Para hoy»: una franja angosta debajo de la cabecera, clara como el aviso de arriba del sitio. */
+.eq-aviso { background:var(--boton-2); color:var(--tinta); font-size:14px; line-height:1.45; border-bottom:1px solid var(--borde); }
 .eq-aviso-in { max-width:1120px; margin:0 auto; padding:8px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; }
 .eq-aviso-tx { display:flex; align-items:baseline; gap:10px; min-width:0; flex:1 1 320px; }
-.eq-aviso-tx b { color:var(--fondo); font-weight:600; }
-.eq-aviso-punto { flex:none; width:9px; height:9px; border-radius:50%; background:var(--ambar); transform:translateY(-1px); }
-.eq-aviso[data-nivel="ok"] .eq-aviso-punto { background:var(--celeste); }
-.eq-aviso[data-nivel="actuar"] .eq-aviso-punto { background:var(--error-fondo); outline:3px solid color-mix(in srgb, var(--error) 60%, transparent); }
+.eq-aviso-tx b { color:var(--tinta); font-weight:600; }
+/* El estado va en un ícono con su color, junto al texto que lo dice: nunca solo un punto de color. */
+.eq-aviso-punto { flex:none; font-style:normal; font-weight:600; color:var(--aviso); }
+.eq-aviso-punto::before { content:"▲"; }
+.eq-aviso[data-nivel="ok"] .eq-aviso-punto { color:var(--correcto); }
+.eq-aviso[data-nivel="ok"] .eq-aviso-punto::before { content:"✓"; }
+.eq-aviso[data-nivel="actuar"] .eq-aviso-punto { color:var(--error); }
+.eq-aviso[data-nivel="actuar"] .eq-aviso-punto::before { content:"✕"; }
 .eq-aviso-acc { display:flex; flex-wrap:wrap; gap:8px; }
-.eq-aviso-acc button { min-height:36px; padding:0 14px; border:1px solid var(--linea-oscura); border-radius:999px; background:transparent; color:var(--fondo); font:600 14px/1 var(--sans); cursor:pointer; }
-.eq-aviso-acc button:hover { border-color:var(--celeste); }
-.eq-aviso-acc button:focus-visible { outline-color:var(--celeste); }
+.eq-aviso-acc button { min-height:36px; padding:0 14px; border:1px solid var(--borde-control); border-radius:999px; background:var(--tarjeta); color:var(--tinta); font:600 14px/1 var(--sans); cursor:pointer; }
+.eq-aviso-acc button:hover { border-color:var(--enlace); }
+.eq-aviso-acc button:focus-visible { outline-color:var(--enlace); }
 
-/* La meta del mes, con la franja de marca como en el medidor del sitio. */
-.meta-barra { position:relative; height:8px; margin:6px 0 2px; border-radius:999px; overflow:hidden; background:var(--franja); }
+/* La meta del mes: una barra del color plano de los gráficos, como el medidor del sitio. La franja de
+   marca es solo una línea delgada, nunca el relleno de una barra. */
+.meta-barra { position:relative; height:8px; margin:6px 0 2px; border-radius:999px; overflow:hidden; background:var(--grafico); }
 .meta-resto { position:absolute; top:0; right:0; bottom:0; background:var(--superficie); }
 
 .tile-val--texto { font-size:20px; line-height:1.3; }

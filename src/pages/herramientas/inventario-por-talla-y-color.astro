@@ -14,7 +14,8 @@
 // del repositorio la revise y su guía esté escrita («Inventario de una tienda de ropa, por talla y color»). Mientras
 // tanto la página pide a los buscadores que no la muestren (noindex).
 import Base from '../../layouts/Base.astro';
-import { llamado } from '../../datos/navegacion';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import CierreFuerte from '../../components/CierreFuerte.astro';
 import { conVersion } from '../../layouts/version';
 
 // Listas de tallas listas para tocar. Se pueden escribir tallas propias además de estas.
@@ -30,19 +31,14 @@ const listas = [
 <link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
 <meta slot="cabeza" name="robots" content="noindex">
 
-<section class="portada portada--interior" aria-labelledby="inv-t">
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Herramienta gratis</p>
-    <h1 class="portada-t interior-t" id="inv-t">Cuente su inventario por talla y color.</h1>
-    <p class="portada-baj">Arme cada modelo con sus colores y tallas, cuente prenda por prenda y vea qué falta y qué sobra en cada talla. Una hoja por sede, para imprimir o abrir en Excel.</p>
-    <ul class="confianza">
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registrarse</li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le pedimos su correo</li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su computadora</li>
-    </ul>
-  </div>
-</section>
+<EncabezadoInterior rotulo="Herramienta gratis" titulo="Cuente su inventario por talla y color." id="inv-t">
+  <p class="bajada">Arme cada modelo con sus colores y tallas, cuente prenda por prenda y vea qué falta y qué sobra en cada talla. Una hoja por sede, para imprimir o abrir en Excel.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registrarse</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le pedimos su correo</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su computadora</li>
+  </ul>
+</EncabezadoInterior>
 
 <section class="her-sec" aria-label="Hoja de conteo de inventario">
   <div class="col col--ancho">
@@ -87,7 +83,7 @@ const listas = [
               <p class="inv-ayuda">Separe con comas. Si el modelo tiene un solo color, escriba ese color.</p>
             </div>
             <p class="inv-error" data-error role="alert" hidden></p>
-            <button type="button" class="btn inv-agregar" data-accion="agregar">Agregar modelo</button>
+            <button type="button" class="btn-2 inv-agregar" data-accion="agregar">Agregar modelo</button>
           </fieldset>
 
           <fieldset class="paso" data-conteo>
@@ -137,20 +133,23 @@ const listas = [
   <a class="barra-movil" href="#res-t" data-barra data-e="vacio"><span data-barra-tx>Agregue un modelo</span><b data-barra-n></b></a>
 </section>
 
-<section class="lista-sec" aria-labelledby="inv-como-t">
+<section class="seccion" aria-labelledby="inv-como-t">
   <div class="col">
-    <h2 class="tema-t" id="inv-como-t">Cómo contar sin equivocarse</h2>
+    <h2 class="titular" id="inv-como-t">Cómo contar sin equivocarse</h2>
     <ol class="inv-como">
       <li><b>Cuente con la tienda cerrada o en la hora más tranquila.</b> Si se vende mientras cuenta, la diferencia no se puede explicar.</li>
       <li><b>Cuente a ciegas.</b> Quien cuenta no mira cuánto debería haber. Después, otra persona anota lo que dice su cuaderno o su sistema y compara.</li>
       <li><b>Revise antes de cerrar.</b> Probador, prendas separadas para un cliente, cambios del día y el almacén. Ahí aparece casi todo lo que «falta».</li>
     </ol>
-    <div class="art-cierre">
-      <p>Coddvisor lleva el inventario por talla y color, en el piso y el almacén de cada sede.</p>
-      <div class="portada-acc"><a class="btn" href={llamado.href}>{llamado.texto}</a><a class="btn-2 btn-2--claro" href="/blog/inventario-talla-color/">Qué tallas reponer después de contar</a></div>
-    </div>
   </div>
 </section>
+
+<CierreFuerte
+  id="inv-cta-t"
+  titulo="Su inventario por talla y color, en cada sede."
+  texto="Coddvisor lleva el inventario por talla y color, en el piso y el almacén de cada sede."
+  secundario={{ texto: 'Qué tallas reponer después de contar', href: '/blog/inventario-talla-color/' }}
+/>
 
 <script is:inline src={conVersion('/herramientas/montos.js')} defer></script>
 <script is:inline src={conVersion('/herramientas/inventario-cuenta.js')} defer></script>

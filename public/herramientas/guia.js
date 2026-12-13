@@ -38,7 +38,7 @@
       enlaces.forEach(function (a) {
         var on = a === activo;
         a.classList.toggle('activo', on);
-        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
       });
       // En celular el índice se desliza de lado: el activo queda a la vista.
       if (activo && indice.scrollWidth > indice.clientWidth) {
@@ -47,6 +47,7 @@
       }
     };
     marcar();
+    // No anima: requestAnimationFrame solo junta los avisos del desplazamiento en uno por cuadro.
     window.addEventListener('scroll', function () { requestAnimationFrame(marcar); }, { passive: true });
     window.addEventListener('resize', marcar);
   }

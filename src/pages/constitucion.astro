@@ -3,19 +3,15 @@
 // Si el texto cambia, se regenera y se revisa de nuevo. Pendiente: la revisión de un abogado peruano
 // (el fundador la hará más adelante). Lo que una empresa ofrece en público se le puede exigir.
 import Base from '../layouts/Base.astro';
+import EncabezadoInterior from '../components/EncabezadoInterior.astro';
 ---
 <Base
   titulo="Constitución: los compromisos con los que construimos Coddvisor | Coddvisor"
   descripcion="Lo que nunca hacemos, cómo decidimos y lo que todavía no sabemos. Los compromisos con los que construimos Coddvisor.">
 
-<section class="portada portada--interior" aria-labelledby="con-t">
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Constitución</p>
-    <h1 class="portada-t interior-t" id="con-t">Los compromisos con los que construimos Coddvisor.</h1>
-    <p class="portada-baj">Estamos empezando. Parte de lo que aquí se lee todavía lo estamos construyendo. Son nuestros compromisos.</p>
-  </div>
-</section>
+<EncabezadoInterior rotulo="Constitución" titulo="Los compromisos con los que construimos Coddvisor." id="con-t" alterna>
+  <p class="bajada">Estamos empezando. Parte de lo que aquí se lee todavía lo estamos construyendo. Son nuestros compromisos.</p>
+</EncabezadoInterior>
 
 <article class="guia" aria-label="Constitución">
   <div class="col guia-in">

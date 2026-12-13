@@ -8,9 +8,16 @@
 // sus artículos salen en «Más guías», con el nombre de su tema en la tarjeta.
 // Un artículo con fecha de vencimiento ya pasada se marca «Terminó» (en el servidor al publicar, y
 // en el navegador de quien lee, por si nadie volvió a publicar el sitio).
+//
+// Cómo se ve (guía de marca, versión 6, sección 11): una portada clara y corta con los temas, una
+// sección por tema con fondos planos que alternan (blanco y gris azulado) y tarjetas de lectura sin
+// caja: el dibujo del tema, la etiqueta, el título y la fecha. Un solo enlace, el del título, cubre
+// la tarjeta entera. Al final, el único bloque cobalto de la página.
 import Base from '../../layouts/Base.astro';
-import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
+import TarjetaLectura from '../../components/TarjetaLectura.astro';
+import { herramientas } from '../../datos/herramientas';
 import { temas, minimoPublicados, ubicar } from '../../datos/temas';
+import { llamado } from '../../datos/navegacion';
 
 type Item = {
   titulo: string; resumen: string; categoria: string; subtema: string;
@@ -36,18 +43,26 @@ const todos = [...articulos, ...guias];
 todos.forEach((x) => ubicar(x.categoria, x.subtema, x.href));
 const masNuevo = (a: Item, b: Item) => b.publicada.localeCompare(a.publicada);
 
-// Temas con suficientes artículos, en el orden aprobado, con sus subtemas no vacíos.
+// Temas con suficientes artículos, en el orden aprobado. Dentro de cada uno, las tarjetas van por
+// subtema (en el orden de temas.ts) y, dentro del subtema, lo más nuevo primero. La etiqueta de la
+// tarjeta dice el subtema: el tema ya lo dice el título de la sección.
 const visibles = temas
   .map((t) => {
     const suyos = todos.filter((x) => x.categoria === t.nombre);
-    const subtemas = t.subtemas
-      .map((s) => ({ nombre: s, items: suyos.filter((x) => x.subtema === s).sort(masNuevo) }))
-      .filter((s) => s.items.length > 0);
-    return { ...t, total: suyos.length, subtemas };
+    const items = t.subtemas.flatMap((s) => suyos.filter((x) => x.subtema === s).sort(masNuevo));
+    return { ...t, total: suyos.length, items };
   })
   .filter((t) => t.total >= minimoPublicados);
 const nombresVisibles = new Set<string>(visibles.map((t) => t.nombre));
+// En «Más guías», la etiqueta dice el tema, porque ahí se juntan varios.
 const sueltos = todos.filter((x) => !nombresVisibles.has(x.categoria)).sort(masNuevo);
+
+const secciones = [
+  ...visibles.map((t) => ({ id: t.id, titulo: t.nombre, bajada: t.duda, items: t.items, etiqueta: (x: Item) => x.subtema })),
+  ...(sueltos.length > 0 ? [{ id: 'mas-guias', titulo: 'Más guías', bajada: 'De los temas que recién empiezan. Cada tarjeta dice a cuál pertenece.', items: sueltos, etiqueta: (x: Item) => x.categoria }] : []),
+];
+// Los fondos alternan: la portada es gris azulado, la primera sección blanca, y así.
+const fondo = (i: number) => (i % 2 === 0 ? 'seccion' : 'seccion seccion--alterna');
 
 const hoy = new Date().toISOString().slice(0, 10);
 ---
@@ -55,65 +70,47 @@ const hoy = new Date().toISOString().slice(0, 10);
   titulo="Blog: guías prácticas para llevar su negocio | Coddvisor"
   descripcion="Guías cortas y prácticas sobre caja, ventas, planilla y SUNAT para micro y pequeñas empresas del Perú, con herramientas gratis para hacerlo ahí mismo.">
 
-<section class="portada portada--interior" aria-labelledby="blog-t">
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Blog</p>
-    <h1 class="portada-t interior-t" id="blog-t">Guías prácticas para llevar su negocio.</h1>
-    <p class="portada-baj">Caja, ventas, planilla y SUNAT, explicados con ejemplos. La mayoría viene con una herramienta gratis para hacerlo ahí mismo.</p>
+<section class="seccion seccion--alterna blog-portada" aria-labelledby="blog-t">
+  <div class="col">
+    <p class="blog-rotulo">Blog</p>
+    <h1 class="titular titular--l blog-t" id="blog-t">Guías prácticas para llevar su negocio.</h1>
+    <p class="bajada">Caja, ventas, planilla y SUNAT, explicados con ejemplos. La mayoría viene con una herramienta gratis para hacerlo ahí mismo.</p>
+    <nav class="blog-temas" aria-label="Temas del blog">
+      <ul>
+        {secciones.map((s) => <li><a href={'#' + s.id}>{s.titulo} <span class="blog-temas-n">{s.items.length}</span></a></li>)}
+      </ul>
+    </nav>
   </div>
 </section>
 
-<div class="lista-sec">
-  <div class="col">
-    <nav class="temas-nav" aria-label="Temas del blog">
-      <p class="rotulo">Temas</p>
-      <ul>
-        {visibles.map((t) => <li><a href={'#' + t.id}>{t.nombre} <span class="temas-n">{t.total}</span></a></li>)}
-        {sueltos.length > 0 && <li><a href="#mas-guias">Más guías <span class="temas-n">{sueltos.length}</span></a></li>}
-      </ul>
-    </nav>
-
-    {visibles.map((t) => (
-      <section class="tema-sec" id={t.id} aria-labelledby={t.id + '-t'}>
-        <h2 class="tema-t" id={t.id + '-t'}>{t.nombre}</h2>
-        <p class="tema-duda">{t.duda}</p>
-        {t.subtemas.map((s) => (
-          <div class="subtema">
-            <h3 class="subtema-t">{s.nombre}</h3>
-            <ul class="tarjetas tarjetas--blog">
-              {s.items.map((x) => (
-                <li class="tarjeta" data-vence={x.vence}>
-                  {x.vence && <p class="tarjeta-cat"><span class="tarjeta-fin" hidden={!(hoy > x.vence)}>Terminó</span></p>}
-                  <h4 class="tarjeta-t"><a href={x.href}>{x.titulo}</a></h4>
-                  <p class="tarjeta-tx">{x.resumen}</p>
-                  <p class="tarjeta-meta">{autor}, <time datetime={x.publicada}>{fechaLarga(x.publicada)}</time>, {x.lectura} min de lectura</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+{secciones.map((s, i) => (
+  <section class={fondo(i)} id={s.id} aria-labelledby={s.id + '-t'}>
+    <div class="col">
+      <div class="seccion-cab">
+        <h2 class="titular" id={s.id + '-t'}>{s.titulo}</h2>
+        <p class="bajada">{s.bajada}</p>
+      </div>
+      <ul class="lecturas">
+        {s.items.map((x) => (
+          <TarjetaLectura href={x.href} titulo={x.titulo} tema={x.categoria} etiqueta={s.etiqueta(x)} publicada={x.publicada} lectura={x.lectura} vence={x.vence} vencida={!!x.vence && hoy > x.vence} />
         ))}
-      </section>
-    ))}
+      </ul>
+    </div>
+  </section>
+))}
 
-    {sueltos.length > 0 && (
-      <section class="tema-sec" id="mas-guias" aria-labelledby="mas-guias-t">
-        <h2 class="tema-t" id="mas-guias-t">Más guías</h2>
-        <p class="tema-duda">De los temas que recién empiezan. Cada tarjeta dice a cuál pertenece.</p>
-        <ul class="tarjetas tarjetas--blog">
-          {sueltos.map((x) => (
-            <li class="tarjeta" data-vence={x.vence}>
-              <p class="tarjeta-cat">{x.categoria}<span class="tarjeta-fin" hidden={!(x.vence && hoy > x.vence)}> (terminó)</span></p>
-              <h3 class="tarjeta-t"><a href={x.href}>{x.titulo}</a></h3>
-              <p class="tarjeta-tx">{x.resumen}</p>
-              <p class="tarjeta-meta">{autor}, <time datetime={x.publicada}>{fechaLarga(x.publicada)}</time>, {x.lectura} min de lectura</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+<!-- El único bloque cobalto de la página: su contenido toma los colores del tema oscuro. -->
+<section class={fondo(secciones.length)} aria-labelledby="blog-fin-t">
+  <div class="col">
+    <div class="bloque-fuerte">
+      <div data-tema="oscuro" class="blog-fin">
+        <h2 class="titular" id="blog-fin-t">Lo que lee aquí, su negocio lo puede llevar en un solo lugar.</h2>
+        <p class="blog-fin-tx">Venta, caja, inventario y planilla en Coddvisor. Estamos empezando y buscamos a los primeros negocios que quieran probarlo.</p>
+        <p class="blog-fin-acc"><a class="btn" href={llamado.href}>{llamado.texto}</a></p>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
 <script is:inline>
   (function () {
@@ -125,4 +122,20 @@ const hoy = new Date().toISOString().slice(0, 10);
     });
   })();
 </script>
+
+<style>
+  .blog-rotulo { font:500 14px/1.4 var(--sans); color:var(--texto-2); }
+  .blog-t { max-width:20ch; }
+  /* Los temas: píldoras con enlace, con borde de control (3 a 1) y texto en la tinta. */
+  .blog-temas { margin-top:var(--espacio-encabezado); }
+  .blog-temas ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .blog-temas a { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:1px solid var(--borde-control); border-radius:999px; color:var(--tinta); font:500 15px/1.2 var(--sans); text-decoration:none; }
+  .blog-temas a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .blog-temas a:focus-visible { outline:3px solid var(--enlace); outline-offset:3px; }
+  .blog-temas-n { font-size:13px; color:var(--texto-3); }
+  .blog-fin { max-width:720px; }
+  .blog-fin .titular { margin-top:0; }
+  .blog-fin-tx { margin-top:16px; max-width:56ch; font-size:var(--letra-bajada); line-height:1.5; color:var(--texto-2); }
+  .blog-fin-acc { margin-top:32px; }
+</style>
 </Base>

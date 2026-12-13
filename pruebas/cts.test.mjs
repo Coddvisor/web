@@ -254,13 +254,12 @@ test('la pantalla: con menos de 4 horas diarias no hay CTS', () => {
   assert.equal(p.r('frase'), 'Con menos de 4 horas diarias en promedio, no corresponde CTS.');
 });
 
-test('al tocar un botón, el número grande cuenta hasta su valor, y no salta', () => {
-  // El navegador avisa dos veces al tocar un botón, «input» y «change»: la segunda no debe cortar la
-  // cuenta que empezó la primera. La revisión independiente lo vio en la vista previa de la #135.
+test('al tocar un botón, el número grande escribe su valor de una vez, sin contar', () => {
+  // El navegador avisa dos veces al tocar un botón, «input» y «change»: las dos escriben lo mismo. Sin
+  // cuenta animada (la calma, guía de marca versión 6), la cifra a la vista es la final desde el inicio.
   const p = pagina({ animar: true });
   p.elegir({ regimen: 'pequena' });
-  p.avanzar(100);
-  assert.ok(!['S/ 875.00', 'S/ 406.25'].includes(p.r('cts')), `a medio camino, no ${p.r('cts')}`);
+  assert.equal(p.r('cts'), 'S/ 406.25');
   p.avanzar(1000);
   assert.equal(p.r('cts'), 'S/ 406.25');
 });

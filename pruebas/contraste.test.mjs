@@ -84,3 +84,85 @@ test('el azul real del enlace en claro no se lee sobre el cobalto: dentro del bl
   assert.ok(contraste(color(CLARO, '--enlace'), color(CLARO, '--cobalto')) < 4.5);
   assert.ok(contraste(color(CLARO, '--tinta'), color(CLARO, '--cobalto')) < 1.5, 'la tinta del claro es el cobalto mismo');
 });
+
+// ---------- Las parejas que el sitio usa sobre el bloque fuerte ----------
+// estilos.css pinta .bloque-fuerte con --bloque-fuerte (el cobalto) y su contenido va dentro de un hijo
+// con data-tema="oscuro". Lo que se mide aquí es lo que el sitio escribe dentro de ese bloque: si una
+// regla de .bloque-fuerte pide un color que no está en estas listas, la prueba de abajo lo dice.
+
+const ESTILOS = readFileSync(new URL('../public/estilos.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const DEL_SITIO = Object.fromEntries([...(/:root\s*\{([^}]*)\}/.exec(ESTILOS)?.[1] ?? '').matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+const EN_EL_BLOQUE = { ...OSCURO, ...DEL_SITIO };
+
+/** Las parejas del bloque: [texto o trazo, fondo del bloque, mínimo]. */
+const TEXTO_EN_EL_BLOQUE = ['--tinta', '--texto-2', '--texto-3', '--enlace', '--correcto', '--aviso', '--error'];
+const TRAZO_EN_EL_BLOQUE = ['--borde-control', '--enlace', '--grafico', '--boton'];
+
+test('el fondo del bloque fuerte es el cobalto, escrito como papel en estilos.css', () => {
+  assert.equal(DEL_SITIO['--bloque-fuerte'], 'var(--cobalto)');
+  assert.equal(DEL_SITIO['--seccion'], 'var(--tarjeta)');
+  assert.equal(DEL_SITIO['--seccion-alterna'], 'var(--superficie)');
+});
+
+test('dentro del bloque fuerte, cada texto se lee (4,5 a 1) y cada trazo se ve (3 a 1)', () => {
+  const fondo = color(CLARO, '--cobalto');
+  const faltan = [
+    ...TEXTO_EN_EL_BLOQUE.map((t) => [t, 4.5]),
+    ...TRAZO_EN_EL_BLOQUE.map((t) => [t, 3]),
+  ].map(([t, minimo]) => [t, minimo, contraste(color(EN_EL_BLOQUE, t), fondo)])
+    .filter(([, minimo, r]) => r < minimo).map(([t, minimo, r]) => `${t} sobre el bloque: ${r.toFixed(2)} a 1 (pide ${minimo})`);
+  assert.deepEqual(faltan, []);
+  assert.ok(contraste(color(EN_EL_BLOQUE, '--boton-texto'), color(EN_EL_BLOQUE, '--boton')) >= 4.5, 'el botón ámbar con su texto');
+});
+
+test('las reglas de .bloque-fuerte en estilos.css solo piden colores medidos', () => {
+  const medidos = new Set(['--bloque-fuerte', '--boton-texto', ...TEXTO_EN_EL_BLOQUE, ...TRAZO_EN_EL_BLOQUE]);
+  const reglas = [...ESTILOS.matchAll(/([^{}]*\.bloque-fuerte[^{}]*)\{([^}]*)\}/g)];
+  assert.ok(reglas.length > 0, 'estilos.css no tiene reglas de .bloque-fuerte');
+  const sinMedir = reglas.flatMap((m) => [...(m[2] ?? '').matchAll(/(color|background(?:-color)?|border(?:-[a-z]+)*|outline(?:-color)?|fill|stroke)\s*:\s*([^;]+)/g)]
+    .flatMap((d) => [...(d[2] ?? '').matchAll(/var\((--[a-z0-9-]+)/g)].map((v) => v[1]).filter((v) => !medidos.has(v)).map((v) => `${(m[1] ?? '').trim()} { ${d[1]}: ${v} }`)));
+  assert.deepEqual(sinMedir, []);
+});
+
+test('el azul real nunca va sobre el bloque fuerte: dentro, los papeles son los del oscuro', () => {
+  const reglas = [...ESTILOS.matchAll(/([^{}]*\.bloque-fuerte[^{}]*)\{([^}]*)\}/g)].map((m) => m[2] ?? '');
+  assert.deepEqual(reglas.filter((r) => /--azul-real|--hielo|--boton-2/.test(r)), []);
+  assert.match(ESTILOS, /\.bloque-fuerte\s*>\s*\[data-tema="oscuro"\]/, 'el hijo con data-tema="oscuro" lleva el contenido');
+});
+
+// Antes esta prueba pedía un .btn-2 de solo borde. La guía v6 (sección 4) prohíbe ese tercer estilo:
+// el segundo botón es hielo lleno, y en el cobalto el segundo camino es un enlace (.cierre-otro).
+test('el botón secundario es hielo lleno y se lee; en el cobalto, el segundo camino es un enlace que se lee', () => {
+  assert.match(ESTILOS, /\.btn-2\s*\{[^}]*background:var\(--boton-2\)[^}]*color:var\(--boton-2-texto\)/);
+  const r = contraste(color(CLARO, '--boton-2-texto'), color(CLARO, '--boton-2'));
+  assert.ok(r >= 4.5, `el texto del botón hielo: ${r.toFixed(2)} a 1`);
+  assert.match(ESTILOS, /\.cierre-otro\s*\{[^}]*color:var\(--enlace\)/);
+  const e = contraste(color(OSCURO, '--enlace'), color(EN_EL_BLOQUE, '--cobalto'));
+  assert.ok(e >= 4.5, `el enlace sobre el cobalto: ${e.toFixed(2)} a 1`);
+});
+
+// ---------- Sobre la sección alterna (el gris azulado) ----------
+
+test('sobre la sección alterna, el gráfico, el ámbar tostado y el borde se ven (3 a 1) y el texto 3 se lee (4,5 a 1)', () => {
+  const fondo = color({ ...CLARO, ...DEL_SITIO }, '--seccion-alterna');
+  const faltan = [['--grafico', 3], ['--grafico-hoy', 3], ['--ambar-tostado', 3], ['--borde-control', 3], ['--texto-3', 4.5]]
+    .map(([t, minimo]) => [t, minimo, contraste(color(CLARO, t), fondo)])
+    .filter(([, minimo, r]) => r < minimo).map(([t, minimo, r]) => `${t} sobre la alterna: ${r.toFixed(2)} a 1 (pide ${minimo})`);
+  assert.deepEqual(faltan, []);
+  assert.ok(contraste(color(CLARO, '--boton-2-texto'), color(CLARO, '--boton-2')) >= 4.5, 'el texto del botón secundario');
+});
+
+test('el botón del formulario es el secundario: hielo con su texto, nunca un tercer estilo', () => {
+  const regla = /\.form-btn\s*\{([^}]*)\}/.exec(ESTILOS)?.[1] ?? '';
+  assert.match(regla, /background:var\(--boton-2\)/);
+  assert.match(regla, /(?:^|;|\s)color:var\(--boton-2-texto\)/);
+  const encima = /\.form-btn:hover\s*\{([^}]*)\}/.exec(ESTILOS)?.[1] ?? '';
+  assert.doesNotMatch(encima, /cobalto/);
+});
+
+test('el color de la barra del navegador (theme-color) es el de la cabecera, --tarjeta', () => {
+  const base = readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8');
+  const meta = /<meta name="theme-color" content="([^"]+)"/.exec(base)?.[1];
+  assert.ok(meta, 'falta el meta theme-color');
+  assert.equal(meta.toUpperCase(), color(CLARO, '--tarjeta').toUpperCase());
+});

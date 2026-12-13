@@ -3,19 +3,15 @@
 // Si el texto cambia, se regenera y se revisa de nuevo. Pendiente: la revisión de un abogado peruano
 // (el fundador la hará más adelante). Lo que una empresa ofrece en público se le puede exigir.
 import Base from '../layouts/Base.astro';
+import EncabezadoInterior from '../components/EncabezadoInterior.astro';
 ---
 <Base
   titulo="Manifiesto: por qué existimos y qué nunca haremos | Coddvisor"
   descripcion="Por qué existe Coddvisor, qué apostamos y lo que nunca haremos.">
 
-<section class="portada portada--interior" aria-labelledby="man-t">
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Manifiesto</p>
-    <h1 class="portada-t interior-t" id="man-t">Que la gestión sea el camino a las oportunidades.</h1>
-    <p class="portada-baj">Estamos empezando. Parte de lo que aquí se lee todavía lo estamos construyendo. Son nuestros compromisos.</p>
-  </div>
-</section>
+<EncabezadoInterior rotulo="Manifiesto" titulo="Que la gestión sea el camino a las oportunidades." id="man-t" alterna>
+  <p class="bajada">Estamos empezando. Parte de lo que aquí se lee todavía lo estamos construyendo. Son nuestros compromisos.</p>
+</EncabezadoInterior>
 
 <article class="guia" aria-label="Manifiesto">
   <div class="col guia-in">

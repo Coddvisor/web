@@ -9,8 +9,9 @@
 // números de la persona y los comprobantes que se arman solos. La guía conserva TODO su texto: el
 // paso a paso se arma al bajar (y se prueba con el precio propio) y los errores van en tarjetas.
 import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import CierreFuerte from '../../components/CierreFuerte.astro';
 import PreguntasGuia from '../../components/PreguntasGuia.astro';
-import { llamado } from '../../datos/navegacion';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { conVersion } from '../../layouts/version';
 
@@ -21,19 +22,14 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
   descripcion="Calcule el IGV de una venta con boleta o factura: 18 %, tasa especial de restaurantes y hoteles, y Nuevo RUS. Gratis y sin registrarse.">
 <link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
 
-<section class="portada portada--interior" aria-labelledby="hi-t">
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Herramienta gratis</p>
-    <h1 class="portada-t interior-t" id="hi-t">Saque el IGV de cualquier precio.</h1>
-    <p class="portada-baj">Escriba el precio y vea cuánto es de la SUNAT y cuánto es suyo, y cómo se ve en una boleta y en una factura.</p>
-    <ul class="confianza">
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registrarse</li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tasas de 2026 comparadas con SUNAT</li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su computadora</li>
-    </ul>
-  </div>
-</section>
+<EncabezadoInterior rotulo="Herramienta gratis" titulo="Saque el IGV de cualquier precio." id="hi-t">
+  <p class="bajada">Escriba el precio y vea cuánto es de la SUNAT y cuánto es suyo, y cómo se ve en una boleta y en una factura.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registrarse</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tasas de 2026 comparadas con SUNAT</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su computadora</li>
+  </ul>
+</EncabezadoInterior>
 
 <section class="her-sec" aria-label="Calculadora de IGV">
   <div class="col col--ancho">
@@ -88,16 +84,16 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
             <div class="rep-ipm" data-b="ipm" style="flex-grow:2.5">IPM</div>
           </div>
           <div class="leyenda-rep">
-            <div><span><i style="background:var(--azul-real)"></i>Valor de venta (suyo)</span><b data-r="base">S/ 100.00</b></div>
-            <div><span><i style="background:var(--ambar)"></i><span data-r="lbl-igv">IGV (15.5 %)</span></span><b data-r="igv-solo">S/ 15.50</b></div>
-            <div><span><i style="background:var(--ambar-claro)"></i><span data-r="lbl-ipm">Municipal (2.5 %)</span></span><b data-r="ipm">S/ 2.50</b></div>
+            <div><span><i style="background:var(--resalte)"></i>Valor de venta (suyo)</span><b data-r="base">S/ 100.00</b></div>
+            <div><span><i style="background:var(--grafico-hoy)"></i><span data-r="lbl-igv">IGV (15.5 %)</span></span><b data-r="igv-solo">S/ 15.50</b></div>
+            <div><span><i style="background:var(--texto-3)"></i><span data-r="lbl-ipm">Municipal (2.5 %)</span></span><b data-r="ipm">S/ 2.50</b></div>
           </div>
           <div class="comp-mini">
             <div>
               <span class="t">BOLETA</span>
               <p>Total<b data-c="total">S/ 118.00</b></p>
               <p style="font-size:12px" data-r="c-boleta">El IGV va dentro; la boleta no lo separa.</p>
-              <p class="dni" data-c="dni"><i>!</i><span><b>Pasa de S/ 700.</b> La boleta lleva el nombre y el DNI del cliente.</span></p>
+              <p class="dni" data-c="dni"><i aria-hidden="true">▲</i><span><b>Pasa de S/ 700.</b> La boleta lleva el nombre y el DNI del cliente.</span></p>
             </div>
             <div data-c="factura">
               <span class="t">FACTURA</span>
@@ -282,19 +278,12 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
 <!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
 <PreguntasGuia variante="herramienta" />
 
-<section class="contacto" aria-labelledby="hi-cta-t">
-  <div class="enmarcado contacto-in contacto-in--simple">
-    <div class="contacto-tx">
-      <span class="franja-sello" aria-hidden="true"></span>
-      <h2 class="titular titular--contacto" id="hi-cta-t">Coddvisor hace esta cuenta solo, en cada venta.</h2>
-      <p class="contacto-baj">La boleta sale con el IGV separado y, al cerrar el mes, ya sabe cuánto es de la SUNAT y cuánto es suyo.</p>
-      <div class="portada-acc">
-        <a class="btn" href={llamado.href}>{llamado.texto}</a>
-        <a class="btn-2" href="/herramientas/">Ver más herramientas gratis</a>
-      </div>
-    </div>
-  </div>
-</section>
+<CierreFuerte
+  id="hi-cta-t"
+  titulo="Coddvisor hace esta cuenta solo, en cada venta."
+  texto="La boleta sale con el IGV separado y, al cerrar el mes, ya sabe cuánto es de la SUNAT y cuánto es suyo."
+  secundario={{ texto: 'Ver más herramientas gratis', href: '/herramientas/' }}
+/>
 
 <script is:inline src={conVersion('/herramientas/montos.js')} defer></script>
 <script is:inline src={conVersion('/herramientas/igv-cuenta.js')} defer></script>

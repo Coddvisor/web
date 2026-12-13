@@ -10,6 +10,7 @@
 // Lo que pide la hoja, las listas y los topes salen de servidor/libro.js; el proveedor, de
 // servidor/titular.js.
 import Base from '../layouts/Base.astro';
+import EncabezadoInterior from '../components/EncabezadoInterior.astro';
 import { titular, nombreLegal } from '../../servidor/titular.js';
 import { listas, tipos, bienes, documentos, largos, moneda, PLAZO_DIAS_HABILES } from '../../servidor/libro.js';
 import { conVersion } from '../layouts/version';
@@ -18,14 +19,9 @@ import { conVersion } from '../layouts/version';
   titulo="Libro de Reclamaciones | Coddvisor"
   descripcion="Deje su reclamo o queja en el libro de reclamaciones virtual de Coddvisor, sin crear una cuenta. Le enviamos una copia a su correo y le respondemos en 15 días hábiles.">
 
-<section class="portada portada--interior" aria-labelledby="lr-t">
-  <div class="enmarcado interior-in">
-    <span class="franja-sello" aria-hidden="true"></span>
-    <p class="rotulo portada-rot">Libro de Reclamaciones</p>
-    <h1 class="portada-t interior-t" id="lr-t">Cuéntenos qué pasó. Le respondemos por escrito.</h1>
-    <p class="portada-baj">Si no está conforme con lo que contrató o con cómo le atendimos, déjelo aquí. No necesita una cuenta. Le enviamos una copia a su correo al momento y le respondemos en {PLAZO_DIAS_HABILES} días hábiles como máximo.</p>
-  </div>
-</section>
+<EncabezadoInterior rotulo="Libro de Reclamaciones" titulo="Cuéntenos qué pasó. Le respondemos por escrito." id="lr-t" alterna>
+  <p class="bajada">Si no está conforme con lo que contrató o con cómo le atendimos, déjelo aquí. No necesita una cuenta. Le enviamos una copia a su correo al momento y le respondemos en {PLAZO_DIAS_HABILES} días hábiles como máximo.</p>
+</EncabezadoInterior>
 
 <article class="guia" aria-labelledby="lr-hoja-t">
   <div class="col guia-in">
@@ -125,7 +121,7 @@ import { conVersion } from '../layouts/version';
 
         <div class="trampa" aria-hidden="true"><label>Sitio web <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
 
-        <button type="submit" class="btn form-btn">Enviar mi hoja</button>
+        <button type="submit" class="btn lr-enviar">Enviar mi hoja</button>
         <p class="form-nota">Le respondemos en {PLAZO_DIAS_HABILES} días hábiles como máximo, sin prórroga. Presentar un reclamo no le impide acudir a otras vías de solución de controversias ni es requisito previo para presentar una denuncia ante el Indecopi. <a href="/privacidad/#libro">Qué hacemos con sus datos</a>.</p>
         <p class="form-estado" data-libro-estado role="status" aria-live="polite"></p>
       </form>
@@ -161,9 +157,10 @@ import { conVersion } from '../layouts/version';
 
 <script is:inline src={conVersion('/libro.js')} defer></script>
 <style is:global>
-  .lr-rot { font:700 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--texto-2); }
+  /* Un h2 chico con forma de rótulo: a 500, como todo título (guía de marca, versión 6). */
+  .lr-rot { font:500 14px/1.4 var(--mono); letter-spacing:.04em; text-transform:uppercase; color:var(--texto-2); }
   .lr-proveedor { padding:20px 22px; border:1px solid var(--borde); border-radius:18px; background:var(--tarjeta); margin-bottom:40px; }
-  .lr-prov-nombre { margin-top:6px; font-size:20px; font-weight:700; color:var(--cobalto); }
+  .lr-prov-nombre { margin-top:6px; font-size:20px; font-weight:600; color:var(--tinta); }
   .lr-dl { margin:10px 0 0; display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; font-size:16px; line-height:1.5; }
   .lr-dl dt { font-weight:600; color:var(--texto-2); }
   .lr-dl dd { margin:0; color:var(--cobalto); overflow-wrap:anywhere; white-space:pre-line; }
@@ -171,8 +168,11 @@ import { conVersion } from '../layouts/version';
   .lr-tipos { margin-top:14px; display:grid; gap:6px; font-size:16px; line-height:1.55; color:var(--texto-2); }
   .lr-tipos b { color:var(--cobalto); }
   .lr-form { margin-top:24px; box-shadow:none; border:1px solid var(--borde); }
+  /* Enviar la hoja es la acción principal de esta pantalla: el único ámbar (guía de marca, versión 6, sección 4). */
+  .lr-enviar { grid-column:1 / -1; margin-top:6px; }
+  .lr-enviar[disabled] { opacity:.7; cursor:progress; transform:none; }
   .lr-parte { margin:0; padding:0; border:0; min-width:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; }
-  .lr-parte > legend { padding:0; margin-bottom:4px; font-size:18px; font-weight:700; color:var(--cobalto); }
+  .lr-parte > legend { padding:0; margin-bottom:4px; font-size:18px; font-weight:600; color:var(--tinta); }
   .lr-parte + .lr-parte { padding-top:20px; border-top:1px solid var(--borde); }
   .lr-form textarea { width:100%; border:2px solid var(--borde-fuerte); border-bottom-color:var(--texto-3); border-radius:14px; padding:12px 14px; font:inherit; font-size:16px; line-height:1.5; background:var(--tarjeta); color:var(--cobalto); resize:vertical; }
   .lr-form label small, .lr-ayuda { display:block; font-weight:400; color:var(--texto-2); font-size:13px; line-height:1.45; }
@@ -199,11 +199,11 @@ import { conVersion } from '../layouts/version';
   @media (max-width:520px) { .lr-dl { grid-template-columns:1fr; gap:2px; } .lr-dl dd { margin-bottom:8px; } }
   @media print {
     /* Al imprimir sale solo la hoja guardada, con el proveedor arriba. */
-    body:has([data-libro-hoja]:not([hidden])) .portada,
+    body:has([data-libro-hoja]:not([hidden])) .encabezado,
     body:has([data-libro-hoja]:not([hidden])) .pie,
     body:has([data-libro-hoja]:not([hidden])) .lr-acciones,
     body:has([data-libro-hoja]:not([hidden])) .lr-copia { display:none; }
-    .lr-dl--hoja, .lr-proveedor { border:1px solid #999; break-inside:auto; }
+    .lr-dl--hoja, .lr-proveedor { border:1px solid var(--borde-control); break-inside:auto; }
     .guia { padding:0; }
   }
 </style>

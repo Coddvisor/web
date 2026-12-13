@@ -2,9 +2,15 @@
 // Una página por rubro: /rubros/<clave>/. Se arma entera con su entrada de src/datos/rubros.ts, así
 // que sumar un rubro no pide una página nueva. Le habla al dueño de ese tipo de negocio de principio
 // a fin: lo que le pasa hoy, lo que ya hace el sistema, guías que le sirven y los tres caminos.
+// La calma (guía de marca, versión 6): un encabezado claro partido en dos (el texto y el teléfono) y
+// secciones que alternan gris azulado y blanco, sin dos iguales seguidas. Sin bloque fuerte: el cierre
+// son los tres caminos.
 import Base from '../../layouts/Base.astro';
 import Telefono from '../../components/Telefono.astro';
 import Caminos from '../../components/Caminos.astro';
+import Problemas from '../../components/Problemas.astro';
+// El dibujo de cada tema (src/datos/ilustraciones.ts), en las tarjetas de lectura.
+import TarjetaLectura from '../../components/TarjetaLectura.astro';
 import { rubros, type Rubro } from '../../datos/rubros';
 import { productos } from '../../datos/navegacion';
 import { herramientas } from '../../datos/herramientas';
@@ -14,59 +20,47 @@ export function getStaticPaths() {
 }
 const { r } = Astro.props as { r: Rubro };
 
-// El nombre y la frase de cada lectura salen de donde viven: la lista de herramientas o el
-// encabezado del artículo. Una dirección que no existe no deja armar el sitio.
+// El nombre, la frase, el tema y la fecha de cada lectura salen de donde viven: la lista de
+// herramientas o el encabezado del artículo. Una dirección que no existe no deja armar el sitio.
 const articulos = import.meta.glob('../../articulos/*.md', { eager: true }) as Record<string, any>;
 const lecturas = r.lecturas.map((href) => {
   const h = herramientas.find((x) => x.href === href);
-  if (h) return { href, texto: h.nombre, frase: h.frase + '.', tipo: 'Herramienta gratis' };
+  if (h) return { href, texto: h.nombre, frase: h.frase + '.', tema: h.categoria, publicada: h.publicada, lectura: h.lectura };
   const clave = href.match(/^\/blog\/([^/]+)\/$/)?.[1];
   const md = clave && articulos[`../../articulos/${clave}.md`];
-  if (md) return { href, texto: md.frontmatter.titulo, frase: md.frontmatter.resumen, tipo: 'Guía' };
+  if (md) return { href, texto: md.frontmatter.titulo, frase: md.frontmatter.resumen, tema: md.frontmatter.categoria, publicada: md.frontmatter.publicada, lectura: md.frontmatter.lectura };
   throw new Error(`rubros.ts (${r.clave}): la lectura ${href} no es una herramienta ni un artículo del blog`);
 });
 ---
 <Base titulo={r.titulo} descripcion={r.descripcion}>
 
-<section class="portada portada--interior portada--rubro" aria-labelledby="rubro-t">
-  <div class="enmarcado rubro-portada">
+<!-- El encabezado: claro y partido en dos. El texto a un lado y, al otro, el teléfono con las pantallas
+     que más le importan a este rubro, en su marco blanco. -->
+<section class="seccion seccion--alterna rubro-cab" aria-labelledby="rubro-t">
+  <div class="col rubro-partida">
     <div>
-      <span class="franja-sello" aria-hidden="true"></span>
-      <p class="rotulo portada-rot">Por rubro: {r.nombre.toLowerCase()}</p>
-      <h1 class="portada-t interior-t" id="rubro-t">{r.encabezado[0]} {r.encabezado[1]}</h1>
-      <p class="portada-baj">{r.bajada}</p>
+      <p class="rotulo">Por rubro: {r.nombre.toLowerCase()}</p>
+      <h1 class="rubro-t" id="rubro-t">{r.encabezado[0]} {r.encabezado[1]}</h1>
+      <p class="bajada">{r.bajada}</p>
     </div>
-    <Telefono pantallas={['stock', 'vender', 'resumen', 'asistencia']} />
+    <div class="rubro-marco">
+      <Telefono pantallas={['stock', 'vender', 'resumen', 'asistencia']} />
+    </div>
   </div>
 </section>
 
-<section class="problemas" aria-labelledby="rubro-problemas-t">
-  <div class="col">
-    <div>
-      <p class="rotulo">Lo que le pasa hoy</p>
-      <h2 class="titular titular--ancho" id="rubro-problemas-t">Lo que se repite en una tienda de {r.nombre.toLowerCase()}. Y lo que cambia.</h2>
-    </div>
-    <ul class="problemas-lista problemas-lista--dos">
-      {r.problemas.map((pr) => (
-        <li class="problema">
-          <p class="problema-dice">«{pr.dice}»</p>
-          <p class="problema-cambia">{pr.cambia}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+<Problemas id="rubro-problemas-t" rotulo="Lo que le pasa hoy" titulo={`Lo que se repite en una tienda de ${r.nombre.toLowerCase()}. Y lo que cambia.`} problemas={r.problemas} columnas={2} />
 
-<section class="rubro-partes" aria-labelledby="rubro-partes-t">
+<section class="seccion seccion--alterna" aria-labelledby="rubro-partes-t">
   <div class="col">
-    <div>
+    <div class="seccion-cab">
       <p class="rotulo">Lo que ya funciona</p>
       <h2 class="titular titular--ancho" id="rubro-partes-t">Tres partes, una sola tienda.</h2>
     </div>
-    <ol class="rubro-partes-lista">
+    <ol class="partes">
       {productos.map((p, k) => (
         <li>
-          <span class="rubro-partes-n">{String(k + 1).padStart(2, '0')}</span>
+          <span class="partes-n">{String(k + 1).padStart(2, '0')}</span>
           <h3>{p.texto}</h3>
           <p>{p.frase}.</p>
           <a href={p.href}>Verlo en la portada <span aria-hidden="true">→</span></a>
@@ -76,25 +70,49 @@ const lecturas = r.lecturas.map((href) => {
   </div>
 </section>
 
-<section class="rubro-lecturas" aria-labelledby="rubro-lecturas-t">
+<!-- Guías y herramientas: tarjetas de lectura (dibujo, etiqueta, título y fecha; toda la tarjeta es un
+     solo enlace). -->
+<section class="seccion" aria-labelledby="rubro-lecturas-t">
   <div class="col">
-    <div>
+    <div class="seccion-cab">
       <p class="rotulo">Para leer y usar hoy</p>
       <h2 class="titular titular--ancho" id="rubro-lecturas-t">Guías y herramientas gratis para su tienda.</h2>
     </div>
-    <ul class="tarjetas">
+    <ul class="lecturas">
       {lecturas.map((l) => (
-        <li class="tarjeta">
-          <p class="tarjeta-cat">{l.tipo}</p>
-          <h3 class="tarjeta-t"><a href={l.href}>{l.texto}</a></h3>
-          <p class="tarjeta-tx">{l.frase}</p>
-          <span class="tarjeta-ir" aria-hidden="true">{l.tipo === 'Guía' ? 'Leer →' : 'Usar gratis →'}</span>
-        </li>
+        <TarjetaLectura href={l.href} titulo={l.texto} tema={l.tema} resumen={l.frase} publicada={l.publicada} lectura={l.lectura} />
       ))}
     </ul>
   </div>
 </section>
 
-<Caminos titulo={[`¿Tiene una tienda de ${r.nombre.toLowerCase()}?`, 'Elija cómo seguir.']} />
+<Caminos titulo={[`¿Tiene una tienda de ${r.nombre.toLowerCase()}?`, 'Elija cómo seguir.']} alterna />
 
 </Base>
+
+<style>
+  /* El encabezado: corto (48 y 64 de aire) y partido en dos desde 64rem. El título va en un solo color,
+     a peso 500, por escalones (34, 40 y 48): nunca con el ancho de la ventana. */
+  .rubro-cab { padding-block:48px; }
+  .rubro-partida { display:grid; grid-template-columns:minmax(0, 1fr); gap:32px; align-items:center; }
+  .rubro-t { margin-top:12px; max-width:18ch; font-size:34px; line-height:1.1; letter-spacing:-.025em; font-weight:500; color:var(--tinta); text-wrap:balance; }
+  .rubro-cab .bajada { max-width:44em; }
+  /* El marco del teléfono: el blanco de la otra sección; lo que va encima toma el gris. */
+  .rubro-marco { display:flex; justify-content:center; padding:24px 16px; border-radius:20px; background:var(--seccion); --contrario:var(--seccion-alterna); }
+  @media (min-width:48rem) { .rubro-t { font-size:40px; } }
+  @media (min-width:64rem) {
+    .rubro-cab { padding-block:64px; }
+    .rubro-partida { grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:48px; }
+  }
+  @media (min-width:75rem) { .rubro-t { font-size:48px; } }
+
+  /* Las tres partes: tarjetas planas sobre el gris, con su borde fino. */
+  .partes { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0, 1fr); gap:16px; }
+  @media (min-width:64rem) { .partes { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  .partes li { display:flex; flex-direction:column; gap:8px; padding:24px; border-radius:20px; background:var(--tarjeta); border:1px solid var(--borde); }
+  .partes-n { font:700 12px/1.4 var(--mono); color:var(--texto-3); }
+  .partes h3 { font-size:var(--letra-titulo-3); line-height:1.2; letter-spacing:-.015em; font-weight:500; }
+  .partes p { flex:1; color:var(--texto-2); }
+  .partes a { align-self:flex-start; min-height:44px; display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--enlace); text-decoration:underline; text-underline-offset:4px; }
+
+</style>

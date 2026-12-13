@@ -13,10 +13,11 @@ import {
 interface Props {
   /** En qué orden muestra las cuatro pantallas (el ciclo de piezas.css cuenta con cuatro). */
   pantallas?: ('resumen' | 'vender' | 'stock' | 'asistencia')[];
-  /** Texto del rótulo de maqueta: claro sobre fondo oscuro, o al revés. */
+  /** Texto del rótulo de maqueta: claro sobre fondo oscuro, o al revés. Desde la calma (guía de marca,
+   *  versión 6), el teléfono va en secciones claras: por eso el rótulo oscuro es el de siempre. */
   sobreOscuro?: boolean;
 }
-const { pantallas = ['resumen', 'vender', 'stock', 'asistencia'], sobreOscuro = true } = Astro.props;
+const { pantallas = ['resumen', 'vender', 'stock', 'asistencia'], sobreOscuro = false } = Astro.props;
 const nombres = { resumen: 'Resumen', vender: 'Vender', stock: 'Stock', asistencia: 'Asistencia' };
 const mediosDePago = ['Yape', 'Plin', 'Efectivo', 'Tarjeta'];
 const tallaSinPiso = stockDeEjemplo.tallas[stockDeEjemplo.filas[0].cantidades.indexOf(0)];

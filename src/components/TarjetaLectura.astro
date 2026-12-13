@@ -1,0 +1,37 @@
+---
+// La tarjeta de lectura (guía de marca, versión 6, sección 11): sin caja ni sombra. El dibujo del tema,
+// la etiqueta, el título y, si los hay, el resumen y la fecha. Un solo enlace, el del título, cubre la
+// tarjeta entera con su ::after; el título se subraya al pasar el puntero o al llegar con el tabulador
+// (EX-18). Los estilos viven en public/estilos.css (.tarjeta-lectura). La usan la portada, cada rubro,
+// el blog, el artículo («Siga leyendo») y las herramientas: un solo marcado para todas.
+import Ilustracion from './Ilustracion.astro';
+import { fechaLarga } from '../datos/herramientas';
+
+interface Props {
+  href: string;
+  titulo: string;
+  /** El tema de temas.ts: elige el dibujo. */
+  tema: string;
+  /** Lo que dice la píldora; si no se da, el tema. */
+  etiqueta?: string;
+  /** Una frase corta bajo el título (dos líneas como mucho). */
+  resumen?: string;
+  /** Fecha de publicación (AAAA-MM-DD) y minutos de lectura. */
+  publicada?: string;
+  lectura?: number;
+  /** Para lo que vence (un plazo legal): la fecha, y si ya pasó al armar la página. */
+  vence?: string;
+  vencida?: boolean;
+}
+
+const { href, titulo, tema, etiqueta = tema, resumen, publicada, lectura, vence, vencida = false } = Astro.props;
+---
+<li class="tarjeta-lectura" data-vence={vence}>
+  <figure class="tarjeta-lectura-dibujo" aria-hidden="true"><Ilustracion tema={tema} /></figure>
+  <span class="etiqueta">{etiqueta}</span>
+  <h3><a href={href}>{titulo}</a></h3>
+  {resumen && <p class="tarjeta-lectura-resumen">{resumen}</p>}
+  {publicada && (
+    <p class="tarjeta-lectura-fecha"><time datetime={publicada}>{fechaLarga(publicada)}</time>{lectura ? `, ${lectura} min de lectura` : ''}{vence && <span class="tarjeta-fin" hidden={!vencida}>. <span aria-hidden="true">✕</span> Terminó</span>}</p>
+  )}
+</li>

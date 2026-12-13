@@ -4,9 +4,12 @@
 // entra lo que la portada ya dice que existe; Compras y Producción en taller van marcadas
 // «EN DESARROLLO», como en «También lleva».
 // Todas las mini pantallas son maquetas con datos inventados (lo dice el rótulo de abajo).
+// El ✓ de un estado que está bien y la flecha de lo que subió: el estado se dice con ícono y texto, no
+// solo con el color (guía de marca, regla 2).
+const sube = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
 const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 ---
-<section class="modulos" aria-labelledby="modulos-t">
+<section class="seccion modulos" aria-labelledby="modulos-t">
   <div class="col">
     <div>
       <p class="rotulo">Lo que ya funciona</p>
@@ -50,7 +53,7 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
         <div class="mini" aria-hidden="true">
           <div class="mini-tallas">
             <span></span><span class="t">S</span><span class="t">M</span><span class="t">L</span><span class="t">XL</span>
-            <span class="r">Piso</span><span>3</span><span>5</span><span>4</span><span class="subio">1</span>
+            <span class="r">Piso</span><span>3</span><span>5</span><span>4</span><span class="subio">1<i aria-hidden="true" set:html={sube}></i></span>
             <span class="r">Almacén</span><span>6</span><span>8</span><span>2</span><span>0</span>
           </div>
           <span class="mini-paso">Traslado: 1 XL al piso</span>
@@ -117,7 +120,7 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
           <div class="mini-col mini-col--primera" style="--v:1"><i></i><span>Centro</span></div>
           <div class="mini-col" style="--v:.61"><i></i><span>Norte</span></div>
           <div class="mini-col" style="--v:.44"><i></i><span>Sur</span></div>
-          <p class="mini-resul"><span>Resultado del mes</span><b>Al día</b></p>
+          <p class="mini-resul"><span>Resultado del mes</span><b class="mini-estado"><i set:html={ok}></i>Al día</b></p>
         </div>
       </li>
 
@@ -137,9 +140,10 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
 </section>
 
 <style>
-  /* Tarjetas planas: se separan del fondo con un borde fino, nunca con sombra. */
-  .modulos { padding:var(--pad-sec) 0 0; }
-  .bento { list-style:none; margin:44px 0 0; padding:0; display:grid; gap:20px; grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  /* Tarjetas planas: se separan del fondo con un borde fino, nunca con sombra. El aire de arriba y
+     abajo es el de toda sección (.seccion, --espacio-seccion). */
+  .modulos { padding-block:var(--espacio-seccion); }
+  .bento { list-style:none; margin:var(--espacio-encabezado) 0 0; padding:0; display:grid; gap:20px; grid-template-columns:repeat(4, minmax(0, 1fr)); }
   .bloque--2 { grid-column:span 2; }
   @media (max-width:1080px) { .bento { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
   @media (max-width:640px) { .bento { grid-template-columns:minmax(0, 1fr); } .bloque--2 { grid-column:auto; } }
@@ -181,14 +185,16 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
   .mini-tallas .t { border-top:0; font:400 11px var(--mono); color:var(--texto-2); padding:2px 0; }
   .mini-tallas > span:first-child { border-top:0; }
   .mini-tallas .r { text-align:left; color:var(--texto-2); }
-  .mini-tallas .subio { background:var(--correcto-fondo); color:var(--correcto); border-radius:6px; font-weight:700; }
+  .mini-tallas .subio { display:inline-flex; align-items:center; justify-content:center; gap:2px; background:var(--correcto-fondo); color:var(--correcto); border-radius:6px; font-weight:700; }
+  .mini-tallas .subio i { display:inline-grid; }
   .mini-paso { display:inline-block; margin-top:10px; padding:5px 10px; border-radius:8px; background:var(--cobalto-2); color:var(--fondo); font-size:12px; font-weight:600; }
   .mini-codigo { background:var(--cobalto-2); border-color:var(--cobalto-2); color:var(--fondo); text-align:center; }
   .mini-codigo .mini-et { color:var(--celeste-claro); }
   .mini-codigo-n { font:700 40px/1.1 var(--mono); letter-spacing:.12em; color:var(--ambar); }
   .mini-estado { display:inline-flex; align-items:center; gap:6px; font-family:var(--sans) !important; color:var(--correcto); }
   .mini-barra { height:8px; margin:4px 0 12px; border-radius:8px; background:var(--superficie); overflow:hidden; }
-  .mini-barra span { display:block; height:100%; border-radius:8px; background:var(--franja); }
+  /* La barra se rellena con el color de los gráficos: la franja de siete tonos va solo como línea. */
+  .mini-barra span { display:block; height:100%; border-radius:8px; background:var(--grafico); }
   .mini-gente { display:flex; flex-wrap:wrap; gap:8px; }
   .mini-gente span { display:inline-flex; align-items:center; gap:6px; padding:4px 10px 4px 4px; border-radius:999px; background:var(--tarjeta); border:1px solid var(--borde); font-size:12px; color:var(--texto-2); }
   .mini-gente i { width:22px; height:22px; border-radius:50%; display:inline-grid; place-items:center; background:var(--hielo); color:var(--azul-real); font:700 9px var(--mono); font-style:normal; }
@@ -198,8 +204,9 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
   .mini-estados { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); grid-template-rows:140px auto; gap:12px 14px; align-items:end; }
   .mini-col { display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end; }
   .mini-col i { width:min(64px, 70%); height:calc(var(--v) * 110px); border-radius:10px 10px 4px 4px; background:var(--azul-real); }
-  .mini-col--primera i { background:var(--ambar); }
+  .mini-col--primera i { background:var(--grafico-hoy); }
   .mini-col span { font-size:12px; color:var(--texto-2); }
   .mini-resul { grid-column:1 / -1; display:flex; justify-content:space-between; padding-top:8px; border-top:1px solid var(--borde); font-size:13px; }
   .mini-resul b { color:var(--correcto); }
+  .mini-resul .mini-estado i { width:18px; height:18px; }
 </style>
