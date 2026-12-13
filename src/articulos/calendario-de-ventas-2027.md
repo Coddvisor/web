@@ -36,7 +36,7 @@ fuentes:
   - norma: "El Peruano, junio de 2023: el Día del Padre se celebra el tercer domingo de junio"
     enlace: "https://www.elperuano.pe/noticia/214877-dia-del-padre-en-peru-2023-que-fecha-cae-este-ano-y-por-que-es-importante-celebrarlo"
 ---
-En 2027, cuatro fechas mueven más las ventas de una tienda chica. Son la campaña escolar, el Día de la Madre (domingo 9 de mayo), Fiestas Patrias y Navidad. Cada una se prepara entre cuatro y seis semanas antes. Abajo tiene el año mes por mes, con el día de la semana de cada fecha y cuándo empezar.
+En 2027, cuatro fechas mueven más las ventas de una tienda chica. Son la campaña escolar, el Día de la Madre (domingo 9 de mayo), Fiestas Patrias y Navidad. Cada una se prepara entre uno y tres meses antes. Abajo tiene el año mes por mes, con el día de la semana de cada fecha y cuándo empezar.
 
 Rosa tiene una tienda de ropa y regalos en Huancayo. El año pasado se dio cuenta del Día de la Madre una semana antes. Ya no le llegaba mercadería nueva, y vendió lo que tenía en el piso. Este año marcó las fechas en enero. Así sabe cuándo pedir, cuándo buscar una ayudante y cuándo separar la plata de la gratificación.
 
@@ -97,8 +97,8 @@ Así, en julio la plata ya está. Y lo que venda en Fiestas Patrias puede ir a r
 
 Su proveedor también tiene temporada alta. Cuanto más cerca de la fecha pida, menos opciones tiene y más tarda en llegar. Como regla práctica:
 
-1. **Seis semanas antes:** mire qué vendió en la misma fecha del año pasado. La guía [Lo que sus ventas le dicen de su cliente](/blog/ventas-cliente/) explica cómo sacarlo de su cuaderno.
-2. **Cuatro a seis semanas antes:** haga el pedido.
+1. **Antes de pedir:** mire qué vendió en la misma fecha del año pasado. La guía [Lo que sus ventas le dicen de su cliente](/blog/ventas-cliente/) explica cómo sacarlo de su cuaderno.
+2. **Con el tiempo que marca la tabla (de uno a tres meses antes):** haga el pedido.
 3. **Dos semanas antes:** ponga la mercadería a la vista y avise a sus clientes.
 4. **La semana después:** anote qué sobró. Le sirve para el pedido del próximo año.
 
