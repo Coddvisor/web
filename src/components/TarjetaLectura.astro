@@ -32,6 +32,6 @@ const { href, titulo, tema, etiqueta = tema, resumen, publicada, lectura, vence,
   <h3><a href={href}>{titulo}</a></h3>
   {resumen && <p class="tarjeta-lectura-resumen">{resumen}</p>}
   {publicada && (
-    <p class="tarjeta-lectura-fecha"><time datetime={publicada}>{fechaLarga(publicada)}</time>{lectura ? `, ${lectura} min de lectura` : ''}{vence && <span class="tarjeta-fin" hidden={!vencida}>. <span aria-hidden="true">✕</span> Terminó</span>}</p>
+    <p class="tarjeta-lectura-fecha"><time datetime={publicada}>{fechaLarga(publicada)}</time>{lectura ? `, ${lectura} min de lectura` : ''}{vence && <span class="tarjeta-fin" data-vence={vence} hidden={!vencida}>. <span aria-hidden="true">✕</span> Terminó</span>}</p>
   )}
 </li>

@@ -28,3 +28,48 @@ test('la fecha del último cambio cuenta la fecha de fin solo cuando ya pasó', 
   assert.equal(ultimoCambio({ publicada: '2026-11-23' }, '2027-01-01'), '2026-11-23');
   assert.equal(ultimoCambio({}, '2027-01-01'), undefined, 'sin fechas, no se inventa una');
 });
+
+// ---------- En el navegador: public/vence.js ----------
+// Lo que cambia con la fecha lo cambia el navegador de quien lee, aunque el sitio no se haya vuelto a
+// publicar. Una sola pieza para el aviso del artículo, la marca «Terminó» de su tarjeta y el plazo de la
+// gratificación. La fecha de la prueba se fija: el reloj de la persona es el de `hoy`.
+
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const VENCE_JS = readFileSync(new URL('../public/vence.js', import.meta.url), 'utf8');
+
+/** Corre public/vence.js con el reloj en `hoy` (hora local) sobre elementos falsos. */
+function enElNavegador(hoy, elementos) {
+  const Reloj = class extends Date { constructor(...a) { if (a.length) super(...a); else super(hoy); } };
+  const todos = elementos.map(([atributo, fecha, hidden]) => ({ atributo, fecha, hidden, getAttribute: (n) => (n === atributo ? fecha : null) }));
+  const document = { querySelectorAll: (sel) => todos.filter((e) => sel === `[${e.atributo}]`) };
+  vm.runInContext(VENCE_JS, vm.createContext({ document, Date: Reloj }));
+  return todos.map((e) => e.hidden);
+}
+
+test('vence.js: lo que tiene data-vence aparece desde el día siguiente a su fecha', () => {
+  assert.deepEqual(enElNavegador('2026-12-15T23:59:00', [['data-vence', '2026-12-15', true]]), [true], 'el último día todavía no');
+  assert.deepEqual(enElNavegador('2026-12-16T00:01:00', [['data-vence', '2026-12-15', true]]), [false]);
+});
+
+test('vence.js: lo que tiene data-hasta se va desde el día siguiente a su fecha', () => {
+  assert.deepEqual(enElNavegador('2026-12-15T23:59:00', [['data-hasta', '2026-12-15', false]]), [false]);
+  assert.deepEqual(enElNavegador('2026-12-16T00:01:00', [['data-hasta', '2026-12-15', false]]), [true]);
+});
+
+test('vence.js: solo avanza; un reloj atrasado no deshace lo que la página ya trae al día', () => {
+  // La página armada después de la fecha ya trae el aviso visible y el plazo oculto (yaVencio, al armar).
+  assert.deepEqual(enElNavegador('2026-12-01T10:00:00', [['data-vence', '2026-12-15', false], ['data-hasta', '2026-12-15', true]]), [false, true]);
+});
+
+test('el artículo y la lista del blog usan vence.js, sin copia propia de la regla', () => {
+  for (const archivo of ['../src/pages/blog/[slug].astro', '../src/pages/blog/index.astro']) {
+    const p = readFileSync(new URL(archivo, import.meta.url), 'utf8');
+    assert.ok(p.includes("conVersion('/vence.js')"), `${archivo} carga vence.js`);
+    assert.ok(!p.includes("getAttribute('data-vence')"), `${archivo}: una copia de la regla`);
+  }
+  // La marca «Terminó» de la tarjeta lleva su fecha: vence.js la enciende.
+  const tarjeta = readFileSync(new URL('../src/components/TarjetaLectura.astro', import.meta.url), 'utf8');
+  assert.match(tarjeta, /class="tarjeta-fin" data-vence=\{vence\}/);
+});
