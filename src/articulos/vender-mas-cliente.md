@@ -48,8 +48,6 @@ fuentes:
   - norma: "D.S. 301-2025-EF, art. 1: la UIT de 2026 es S/ 5,500"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2469116-1"
 ---
-# Cómo vender más en su tienda de ropa: empiece por su cliente
-
 Para vender más, empiece por saber qué busca su cliente, tenerlo en su talla y atenderlo de forma que quiera volver. No hace falta gastar en anuncios: casi todo lo que sigue cuesta tiempo, no dinero. Son seis pasos: los cinco primeros mejoran lo que pasa dentro de su tienda, y el último ayuda a que lo encuentren desde afuera.
 
 ## 1. Conozca a su cliente

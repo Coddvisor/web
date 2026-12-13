@@ -50,8 +50,6 @@ fuentes:
   - norma: "D.S. 301-2025-EF, art. 1: la UIT de 2026 es S/ 5,500"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2469116-1"
 ---
-# ¿Boleta o factura? Qué hacer cuando le piden factura
-
 Si un cliente con RUC le pide factura porque la compra es para su negocio, usted se la debe dar, siempre que su régimen le permita emitir facturas. La boleta es para quien compra para su propio consumo. Si su negocio está en el Nuevo RUS, no puede emitir facturas: más abajo está qué hacer.
 
 ¿No sabe en qué régimen está? Pregúntele a su contador. Una pista: si cada mes paga solo una cuota fija y no lleva registros de compras ni de ventas, lo más probable es que esté en el Nuevo RUS; en el Régimen Especial, el MYPE Tributario o el General sí puede emitir facturas.

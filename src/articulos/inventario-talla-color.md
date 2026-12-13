@@ -30,8 +30,6 @@ fuentes:
   - norma: "D.S. 301-2025-EF, art. 1: la UIT de 2026 es S/ 5,500"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2469116-1"
 ---
-# Inventario de ropa por talla y color: qué tallas reponer
-
 Reponga por talla y color, no por modelo: cuente cuántas quedan de cada combinación, compárelo con lo que vendió y compre solo lo que de verdad sale. Un modelo puede tener «stock» y aun así no tener el polo M negro que le piden todos los días. Esa venta se pierde, mientras las XL blancas siguen colgadas en el gancho.
 
 ## Primero, cuente a ciegas

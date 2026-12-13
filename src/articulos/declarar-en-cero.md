@@ -48,8 +48,6 @@ fuentes:
   - norma: "D.S. 301-2025-EF, art. 1: la UIT de 2026 es S/ 5,500"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2469116-1"
 ---
-# Cómo declarar en cero, y cuándo no hace falta
-
 Si un mes no vendió ni compró nada, en el Régimen General, el MYPE Tributario y el Especial no está obligado a presentar la declaración mensual: desde 2016, SUNAT no se lo exige. En el Nuevo RUS es distinto: paga igual la cuota de S/ 20, porque pagar la cuota es su declaración. Esta guía le dice qué hacer en cada caso, qué pasa si ese mes compró y cuándo le conviene suspender sus actividades.
 
 ¿No sabe en qué régimen está? Si cada mes paga una cuota fija de S/ 20 o S/ 50 y no puede emitir facturas, está en el Nuevo RUS; si no, está en el Especial, el MYPE Tributario o el General. Su contador se lo confirma.
