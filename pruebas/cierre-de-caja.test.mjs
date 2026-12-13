@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import vm from 'node:vm';
 import { paginaFalsa, faltanEnLaPagina, guardadoFalso } from './pagina-falsa.mjs';
 
 const PAGINA = readFileSync(new URL('../src/pages/herramientas/cierre-de-caja.astro', import.meta.url), 'utf8');
@@ -200,4 +201,70 @@ test('la guía enlaza dentro del texto a las tres guías vecinas, y existen', { 
 
 test('la guía no dice si un faltante se le puede descontar a quien cerró (no está verificado)', () => {
   assert.doesNotMatch(GUIA, /descont/i);
+});
+
+// La cuenta de la hoja en blanco, hecha a mano como la haría la persona: cada fila se lee del papel
+// impreso, se reemplaza cada nombre por lo que escribió en ese casillero (o por una fila de arriba) y
+// se suma y resta. Tiene que dar lo mismo que la herramienta, anote o no cada venta.
+const cuentaDelPapel = (h, escrito) => {
+  const blanco = h.slice(h.indexOf('data-blanco'), h.indexOf('</form>'));
+  const valores = new Map([['el total del paso 3', escrito.hay]]);
+  // Los casilleros: por su etiqueta y por su etiqueta con el paso, para las que se repiten.
+  const repetidas = new Set();
+  for (const [bloque, n] of blanco.matchAll(/<i>(\d)<\/i>[\s\S]*?(?=<i>|$)/g)) {
+    for (const [, campo, fila] of bloque.matchAll(/data-campo="(\w+)"[^>]*>([\s\S]*?)<\/p>/g)) {
+      const etiqueta = texto(fila.replace(/<small>[\s\S]*?<\/small>/g, '')).replace(/S\/$/, '').trim().toLowerCase();
+      if (valores.has(etiqueta)) repetidas.add(etiqueta);
+      valores.set(etiqueta, campo);
+      valores.set(`${etiqueta} del paso ${n}`, campo);
+    }
+  }
+  for (const r of repetidas) valores.delete(r);
+  const valor = (nombre) => {
+    const t = nombre.toLowerCase();
+    assert.ok(valores.has(t), `la hoja en blanco nombra «${t}» y no hay casillero ni fila que se llame así`);
+    const v = valores.get(t);
+    return typeof v === 'string' ? escrito[v] ?? 0 : v;
+  };
+  const filas = {};
+  const cuenta = blanco.slice(blanco.indexOf('fb-cuenta'));
+  for (const [, fila] of cuenta.matchAll(/<p class="fb-fila"[^>]*>([\s\S]*?)<\/p>/g)) {
+    const m = texto(fila).match(/^(.*?) \((.*)\) S\/$/);
+    assert.ok(m, `fila de la cuenta sin su cuenta: «${texto(fila)}»`);
+    const [, etiqueta, como] = m;
+    let total = 0;
+    for (const [, signo, termino] of (' + ' + como).matchAll(/ ([+−]) (.+?)(?= [+−] |$)/g)) total += (signo === '−' ? -1 : 1) * valor(termino);
+    filas[etiqueta] = total;
+    valores.set(etiqueta.toLowerCase(), total);
+  }
+  return filas;
+};
+
+test('la cuenta de la hoja en blanco da lo mismo que la herramienta, anote o no cada venta', { skip: sinArmar }, () => {
+  const espacio = {};
+  for (const archivo of ['montos.js', 'cuenta-del-dia.js']) {
+    vm.runInNewContext(readFileSync(new URL(`../public/herramientas/${archivo}`, import.meta.url), 'utf8'), { window: espacio });
+  }
+  const C = espacio.CoddvisorCuentaDelDia;
+  // Un día de la guía, en céntimos: abrió con 50, vendió en efectivo 240, le pagaron un fiado de 15, salieron 62.
+  const dia = { fondo: 5000, entro: 1500, salio: 6200, hay: 22800, yape: 8000, plin: 1500, transf: 0, entro_cel: 1000, devolvio: 2000, tarjeta: 4000, fio: 1500 };
+  const herramienta = (d) => C.cuenta({ abrio: d.fondo, ventas: d.ventas ?? null, entro: d.entro, salio: d.salio, hay: d.hay,
+    yape: d.yape, plin: d.plin, transf: d.transf, devolvio: d.devolvio, entroCel: d.entro_cel, ventasCel: d.ventas_cel ?? null,
+    tarjeta: d.tarjeta, fio: d.fio });
+
+  // Anota cada venta: con un sol de menos en el cajón y dos de más en el celular, para que la diferencia se note.
+  const anota = { ...dia, ventas: 22600, ventas_cel: 6300 };
+  const r = herramienta(anota);
+  const papel = cuentaDelPapel(html(), anota);
+  assert.equal(papel['Diferencia en el cajón'], r.cajon.diferencia);
+  assert.equal(papel['Diferencia en el celular'], r.celular.diferencia);
+  assert.equal(papel['Venta del día'], r.venta);
+
+  // No anota cada venta: saca las dos ventas de la plata, las escribe en su casillero y suma.
+  const sinAnotar = herramienta(dia);
+  const deLaPlata = cuentaDelPapel(html(), dia);
+  assert.equal(deLaPlata['Ventas en efectivo según la plata'], sinAnotar.cajon.ventas);
+  assert.equal(deLaPlata['Ventas por celular según la plata'], sinAnotar.celular.ventas);
+  const conLasVentas = cuentaDelPapel(html(), { ...dia, ventas: deLaPlata['Ventas en efectivo según la plata'], ventas_cel: deLaPlata['Ventas por celular según la plata'] });
+  assert.equal(conLasVentas['Venta del día'], sinAnotar.venta);
 });

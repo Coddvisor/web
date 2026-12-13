@@ -390,6 +390,7 @@
 .formato-blanco .fb-conteo thead th, .formato-blanco .fb-conteo tfoot th { font-weight:700; }
 .formato-blanco .fb-conteo td:nth-child(2) { width:22%; }
 .formato-blanco .fb-conteo td:nth-child(3) { width:30%; font-family:var(--mono); }
+.formato-blanco .fb-sub { margin:6px 0 0; font-weight:700; font-style:italic; }
 .formato-blanco .fb-firma { margin-top:34px; padding-top:4px; border-top:1px solid var(--cobalto); width:60%; }
 .formato-blanco .pie-t { margin-top:10px; text-align:center; font-size:10px; }
 

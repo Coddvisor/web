@@ -54,7 +54,8 @@ const turno: DatoDelTurno[] = [
 // libreta de la guía; el lector de pantalla la lee junto con el casillero.
 // «vacio»: el casillero no muestra «0.00» en gris cuando está vacío, porque ahí vacío no es 0. Lo que
 // había al abrir es obligatorio, y unas ventas vacías dicen «no anoto cada venta».
-type Casillero = { id: string; nombre: string; etiqueta: string; aparte?: string; nota?: string; vacio?: boolean };
+// «propio»: la etiqueta es un nombre propio (Yape, Plin) y en medio de una cuenta sigue con mayúscula.
+type Casillero = { id: string; nombre: string; etiqueta: string; aparte?: string; nota?: string; vacio?: boolean; propio?: boolean };
 const cajon: Casillero[] = [
   { id: 'cc-fondo', nombre: 'fondo', etiqueta: 'Lo que había al abrir', vacio: true, nota: 'Si abrió con el cajón vacío, escriba 0.' },
   { id: 'cc-ventas', nombre: 'ventas', etiqueta: 'Ventas en efectivo', aparte: '(si anota cada venta)', vacio: true, nota: 'Ya sin las devoluciones. Si no anota cada venta, déjelo vacío: no escriba 0.' },
@@ -62,8 +63,8 @@ const cajon: Casillero[] = [
   { id: 'cc-salio', nombre: 'salio', etiqueta: 'Salió del cajón', nota: 'Compras, gastos, plata para la casa, depósitos y el cambio por un Yape. Una devolución no va aquí.' },
 ];
 const llego: Casillero[] = [
-  { id: 'cc-yape', nombre: 'yape', etiqueta: 'Yape' },
-  { id: 'cc-plin', nombre: 'plin', etiqueta: 'Plin' },
+  { id: 'cc-yape', nombre: 'yape', etiqueta: 'Yape', propio: true },
+  { id: 'cc-plin', nombre: 'plin', etiqueta: 'Plin', propio: true },
   { id: 'cc-transf', nombre: 'transf', etiqueta: 'Transferencias' },
 ];
 const celular: Casillero[] = [
@@ -77,13 +78,37 @@ const despues: Casillero[] = [
 ];
 
 // La hoja en blanco, para llenarla a mano cada noche, se arma de estas mismas listas: un casillero nuevo
-// aparece ahí solo. Sus cuentas se escriben con los nombres de los casilleros, como la guía de abajo.
-const casillero = (n: string) => [...cajon, ...llego, ...celular, ...despues].find((f) => f.nombre === n)!.etiqueta.toLowerCase();
-const cuentaEnBlanco = [
-  { etiqueta: 'Debería haber', como: `${casillero('fondo')} + ${casillero('ventas')} + ${casillero('entro')} − ${casillero('salio')}` },
-  { etiqueta: 'Hay contado', como: 'el total del paso 3' },
-  { etiqueta: 'Diferencia', como: 'hay contado − debería haber' },
-  { etiqueta: 'Venta del día', como: `${casillero('ventas')} + ${casillero('ventas_cel')} + ${casillero('tarjeta')} + ${casillero('fio')}` },
+// aparece ahí solo. Sus cuentas son las de cuenta-del-dia.js, escritas con los nombres de los casilleros
+// (si dos se llaman igual, con su paso), y se agrupan como la herramienta: el cuadre, para quien anota
+// cada venta, y la venta según la plata, para quien no. La prueba hace la cuenta del papel y la compara
+// con la de la herramienta.
+const enElPaso: [Casillero[], number][] = [[cajon, 2], [llego, 4], [celular, 4], [despues, 5]];
+const todos = enElPaso.flatMap(([lista, paso]) => lista.map((f) => ({ ...f, paso })));
+const casillero = (n: string) => {
+  const f = todos.find((x) => x.nombre === n)!;
+  const repetida = todos.filter((x) => x.etiqueta === f.etiqueta).length > 1;
+  return (f.propio ? f.etiqueta : f.etiqueta.toLowerCase()) + (repetida ? ` del paso ${f.paso}` : '');
+};
+type FilaDeLaCuenta = { etiqueta: string; como: string };
+const suma = (...partes: string[]) => partes.join(' + ').replace(/\+ −/g, '−');
+const cuentaEnBlanco: { titulo?: string; filas: FilaDeLaCuenta[] }[] = [
+  { filas: [
+    { etiqueta: 'Hay contado', como: 'el total del paso 3' },
+    { etiqueta: 'Le llegó al celular', como: suma(casillero('yape'), casillero('plin'), casillero('transf'), `− ${casillero('devolvio')}`) },
+  ] },
+  { titulo: 'Si anota cada venta', filas: [
+    { etiqueta: 'Debería haber', como: suma(casillero('fondo'), casillero('ventas'), casillero('entro'), `− ${casillero('salio')}`) },
+    { etiqueta: 'Diferencia en el cajón', como: 'hay contado − debería haber' },
+    { etiqueta: 'Debería llegar', como: suma(casillero('ventas_cel'), casillero('entro_cel')) },
+    { etiqueta: 'Diferencia en el celular', como: 'le llegó al celular − debería llegar' },
+  ] },
+  { titulo: 'Si no anota cada venta, sáquelas de la plata y escríbalas en su casillero', filas: [
+    { etiqueta: 'Ventas en efectivo según la plata', como: suma('hay contado', `− ${casillero('fondo')}`, casillero('salio'), `− ${casillero('entro')}`) },
+    { etiqueta: 'Ventas por celular según la plata', como: suma('le llegó al celular', `− ${casillero('entro_cel')}`) },
+  ] },
+  { filas: [
+    { etiqueta: 'Venta del día', como: suma(casillero('ventas'), casillero('ventas_cel'), casillero('tarjeta'), casillero('fio')) },
+  ] },
 ];
 ---
 <Base
@@ -278,7 +303,10 @@ const cuentaEnBlanco = [
             </div>
             <div class="fb-paso fb-cuenta">
               <p class="fb-t"><i>✓</i>La cuenta</p>
-              {cuentaEnBlanco.map((x) => <p class="fb-fila"><span>{x.etiqueta} <small>({x.como})</small></span><span class="fb-linea">S/</span></p>)}
+              {cuentaEnBlanco.map((g) => <>
+                {g.titulo && <p class="fb-sub">{g.titulo}</p>}
+                {g.filas.map((x) => <p class="fb-fila"><span>{x.etiqueta} <small>({x.como})</small></span><span class="fb-linea">S/</span></p>)}
+              </>)}
               <p class="fb-firma">Firma de quien cierra</p>
             </div>
             <p class="pie-t">Hoja en blanco de la herramienta gratis de coddvisor.com</p>
