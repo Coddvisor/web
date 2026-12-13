@@ -4,6 +4,8 @@
 //   dirección oficial (canonical) es esa misma, completa y con barra final;
 // - cada página que se deja guardar está en el mapa, y ninguna con «noindex» lo está;
 // - cada artículo de src/articulos y cada herramienta de src/datos/herramientas.ts está en el mapa;
+// - un artículo que ya terminó (su vence pasó) lleva un <lastmod> igual o posterior a su vence: desde
+//   ese día muestra el aviso, y el buscador tiene que volver a leerlo;
 // - la página de error lleva «noindex» y no lleva canonical.
 // Lee lo que dejó `npm run build`: sin dist/, no corre (npm run verificar arma el sitio antes de
 // probar, así que ahí siempre corre).
@@ -14,6 +16,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { herramientas } from '../src/datos/herramientas.ts';
+import { yaVencio } from '../src/datos/vence.ts';
 
 const SITIO = 'https://www.coddvisor.com';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -80,6 +83,26 @@ test('cada artículo y cada herramienta pública está en el mapa', { skip: sinD
   const deHerramientas = herramientas.map((h) => SITIO + h.href);
   const faltan = [...articulos, ...deHerramientas].filter((d) => !enElMapa.has(d));
   assert.deepEqual(faltan, []);
+});
+
+/** La fecha <lastmod> de cada dirección del mapa. */
+export const fechas = (xml) => new Map([...xml.matchAll(/<loc>([^<]*)<\/loc>(?:<lastmod>([^<]*)<\/lastmod>)?/g)].map((m) => [m[1], m[2]]));
+
+test('ejemplo: así se lee la fecha de cada dirección', () => {
+  assert.deepEqual([...fechas('<url><loc>https://x.com/a/</loc><lastmod>2026-12-31</lastmod></url><url><loc>https://x.com/</loc></url>')],
+    [['https://x.com/a/', '2026-12-31'], ['https://x.com/', undefined]]);
+});
+
+test('un artículo que ya terminó lleva en el mapa una fecha igual o posterior a su fin', { skip: sinDist }, () => {
+  const delMapa = fechas(readFileSync(MAPA, 'utf8'));
+  const carpeta = new URL('../src/articulos/', import.meta.url);
+  for (const n of readdirSync(carpeta).filter((x) => x.endsWith('.md'))) {
+    const vence = /^vence:\s*"?(\d{4}-\d{2}-\d{2})"?\s*$/m.exec(readFileSync(new URL(n, carpeta), 'utf8'))?.[1];
+    if (!yaVencio(vence)) continue;
+    const loc = `${SITIO}/blog/${n.replace(/\.md$/, '')}/`;
+    const lastmod = delMapa.get(loc);
+    assert.ok(lastmod && lastmod >= vence, `${loc} terminó el ${vence}, pero el mapa dice que cambió el ${lastmod}`);
+  }
 });
 
 test('lo que no se guarda en los buscadores no está en el mapa', { skip: sinDist }, () => {

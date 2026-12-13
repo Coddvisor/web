@@ -7,20 +7,19 @@
 // - cada artículo de src/articulos (el mismo que arma /blog/<nombre>/);
 // - cada rubro de src/datos/rubros.ts.
 // La fecha de cada página (<lastmod>) es la más nueva entre la publicada y la verificada contra la
-// norma: la del encabezado del artículo o la de src/datos/herramientas.ts. Una página sin fecha va
-// sin <lastmod>: una fecha inventada (la del día en que se publica el sitio) haría que los buscadores
-// dejen de creerle a todas.
+// norma: la del encabezado del artículo o la de src/datos/herramientas.ts. Si el artículo trae fecha
+// de fin (vence) y ya pasó, cuenta también: desde ese día la página muestra el aviso de que terminó, y
+// el buscador tiene que volver a leerla (src/datos/vence.ts). Una página sin fecha va sin <lastmod>:
+// una fecha inventada (la del día en que se publica el sitio) haría que los buscadores dejen de
+// creerle a todas.
 // Cada dirección es la misma que su canonical: completa y con barra final.
 // pruebas/mapa-del-sitio.test.mjs compara este mapa con las páginas armadas.
 import type { APIRoute } from 'astro';
 import { herramientas } from '../datos/herramientas';
 import { rubros, hrefDeRubro } from '../datos/rubros';
+import { ultimoCambio } from '../datos/vence';
 
 type Entrada = { ruta: string; fecha?: string };
-
-// La más nueva de dos fechas AAAA-MM-DD; si falta una, la otra.
-const masNueva = (...fechas: (string | undefined)[]) =>
-  fechas.filter((f): f is string => !!f).sort().pop();
 
 // «./herramientas/cts.astro» → «/herramientas/cts/»; «./index.astro» → «/».
 const rutaDe = (archivo: string) =>
@@ -37,13 +36,13 @@ const fijas: Entrada[] = Object.entries(fuentes)
   .map(([archivo]) => {
     const ruta = rutaDe(archivo);
     const h = herramientas.find((x) => x.href === ruta);
-    return { ruta, fecha: h && masNueva(h.publicada, h.verificada) };
+    return { ruta, fecha: h && ultimoCambio(h) };
   });
 
 const md = import.meta.glob('../articulos/*.md', { eager: true }) as Record<string, { frontmatter: Record<string, string> }>;
 const articulos: Entrada[] = Object.entries(md).map(([archivo, { frontmatter: a }]) => ({
   ruta: '/blog/' + archivo.split('/').pop()!.replace(/\.md$/, '') + '/',
-  fecha: masNueva(a.publicada, a.verificada),
+  fecha: ultimoCambio(a),
 }));
 
 const deRubros: Entrada[] = rubros.map((r) => ({ ruta: hrefDeRubro(r) }));
