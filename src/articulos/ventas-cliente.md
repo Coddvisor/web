@@ -19,6 +19,8 @@ fuentes:
     enlace: "https://www.sunat.gob.pe/legislacion/comprob/regla/capituloI.pdf"
   - norma: "SUNAT, Orientación tributaria, «05. Cálculo del impuesto» (revisada el 28-nov-2026): en 2026, la tasa del IGV con el Impuesto de Promoción Municipal es de 18 % (15.5 % más 2.5 %, según la Ley 32387)"
     enlace: "https://orientacion.sunat.gob.pe/3109-05-calculo-del-impuesto"
+  - norma: "Ley 32387: el 18 % se reparte cada año entre el IGV y el Impuesto de Promoción Municipal; en 2026, 15.5 % más 2.5 %; desde el 1 de enero de 2027, 15 % más 3 %; el total sigue en 18 %"
+    enlace: "https://busquedas.elperuano.pe/dispositivo/EX/2410141-1"
   - norma: "SUNAT, Emprender, «Regímenes tributarios» (revisada el 28-nov-2026): en el Régimen Especial, el MYPE Tributario y el General se paga el IGV de 18 %, que incluye el Impuesto de Promoción Municipal; en el Nuevo RUS se paga solo la cuota mensual"
     enlace: "https://emprender.sunat.gob.pe/ruc/regimenes-tributarios-mype/regimenes-tributarios"
   - norma: "D. Leg. 937 (Nuevo RUS), art. 4: el régimen comprende el Impuesto a la Renta, el IGV y el Impuesto de Promoción Municipal; arts. 7.1 y 8: categoría 1 hasta S/ 5,000 de ingresos y de compras al mes, con cuota de S/ 20, y categoría 2 hasta S/ 8,000, con cuota de S/ 50; art. 11: si los ingresos del mes cambian de categoría, se paga la cuota nueva desde ese mes"

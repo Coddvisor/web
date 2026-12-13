@@ -1,7 +1,8 @@
 // El IGV de una venta: la cuenta (public/herramientas/igv-cuenta.js) y su pantalla (igv.js).
 //
 // Las cifras esperadas salen de la guía de la página y de las normas que cita, comparadas contra
-// SUNAT el 19-nov-2026, y la tasa de restaurantes otra vez el 29-nov-2026 (src/datos/herramientas.ts, «verificada»):
+// SUNAT el 19-nov-2026, y la tasa de restaurantes otra vez el 29-nov-2026 (src/datos/herramientas.ts,
+// «verificada»). Las tasas viven en src/datos/igv.ts:
 // - 18 % y su reparto por año: TUO de la Ley del IGV, art. 17, y Ley 32387.
 // - La tasa especial de restaurantes, hoteles y alojamientos turísticos mype: Ley 31556, modificada
 //   por la Ley 32219. En 2026, 10.5 %; en 2027, 15 %; termina el 31 de diciembre de 2027. Pide
@@ -15,9 +16,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cargar, paginaFalsa, faltanEnLaPagina } from './pagina-falsa.mjs';
+import { tasasIgv, pct, divisor, sinIgv, repartoPorAnio, igvPorAnio, fraseEspecial, ejemplosMenu, primerAnio, ultimoAnio } from '../src/datos/igv.ts';
 
-// La cuenta, tal cual la recibe el navegador: después de montos.js, como en la página.
-const I = cargar(['montos.js', 'igv-cuenta.js']).CoddvisorIgv;
+// La cuenta, tal cual la recibe el navegador: después de montos.js y con la tabla de tasas que la página
+// le deja en window (src/datos/igv.ts), como en la página.
+const VENTANA = { CODDVISOR_TASAS_IGV: tasasIgv };
+const I = cargar(['montos.js', 'igv-cuenta.js'], { ...VENTANA }).CoddvisorIgv;
 const PAGINA = readFileSync(new URL('../src/pages/herramientas/igv.astro', import.meta.url), 'utf8');
 // Lo que lee la persona en la guía, sin las etiquetas: «S/ 118 ÷ 1.18 = <b>S/ 100</b>» se lee sin <b>.
 const GUIA = PAGINA.replace(/<[^>]+>/g, '');
@@ -71,7 +75,6 @@ test('los ejemplos de la guía dan lo que dice la guía', () => {
     ['S/ 118 ÷ 1.18 = S/ 100', venta(118), { base: 100, igv: 18, total: 118 }],
     ['Un producto a S/ 25.90: valor de venta S/ 25.90 ÷ 1.18 = S/ 21.95', venta(25.9), { base: 21.95, igv: 3.95, total: 25.9 }],
     ['Si vendió S/ 1,180 con IGV incluido, su venta es S/ 1,000', venta(1180), { base: 1000, igv: 180, total: 1180 }],
-    ['Un menú de S/ 50: valor de venta S/ 50 ÷ 1.105 = S/ 45.25', venta(50, { tipo: 'especial' }), { base: 45.25, igv: 4.75, total: 50 }],
   ];
   for (const [frase, x, esperado] of casos) {
     assert.ok(GUIA.includes(frase), `La guía ya no dice «${frase}». Si cambió el ejemplo, cambie también este caso.`);
@@ -102,9 +105,7 @@ test('la tasa especial: 10.5 % en 2026, 15 % en 2027 y ninguna desde 2028', () =
   assert.deepEqual(enSoles(venta(50, { anio: 2027, tipo: 'especial' })), { base: 43.48, igv: 6.52, total: 50 });
   // Desde 2028, si algo pide la especial, se cobra la general.
   assert.deepEqual(enSoles(venta(118, { anio: 2028, tipo: 'especial' })), { base: 100, igv: 18, total: 118 });
-  // La guía dice las tasas del año con las mismas cifras de la tabla.
-  assert.ok(GUIA.includes('En 2026 es 10.5 % (8 % de IGV + 2.5 % municipal), y en 2027 será 15 %'),
-    'La guía ya no dice las tasas especiales de la tabla: revise que digan lo mismo.');
+  // Lo que la guía dice de estas tasas sale de la misma tabla: lo revisan las pruebas de las frases, abajo.
 });
 
 test('un año fuera de la tabla no adivina: usa el reparto de su último año y avisa', () => {
@@ -161,12 +162,12 @@ test('lo escrito se lee como lo escribe una persona', () => {
 const pagina = (opciones = {}) => paginaFalsa({
   archivos: ['montos.js', 'igv-cuenta.js', 'igv.js'], formulario: 'igv', hoy: '2026-11-28T12:00:00',
   campos: { monto: '118.00' }, elegidos: { incluye: 'si', tasa: 'general' },
-  ocultos: ['[data-r="aviso-anio"]', '[data-c="sin-factura"]'], ...opciones,
+  ocultos: ['[data-r="aviso-anio"]', '[data-c="sin-factura"]'], ventana: { ...VENTANA }, ...opciones,
 });
 
 test('al abrir, la página pinta lo mismo que trae escrito para quien todavía no carga el programa', () => {
   const p = pagina();
-  for (const clave of ['igv', 'frase', 'base', 'lbl-igv', 'igv-solo', 'lbl-ipm', 'ipm', 'c-base', 'c-igv', 'c-igv-tasa', 'c-boleta']) {
+  for (const clave of ['igv', 'frase', 'base', 'lbl-igv', 'igv-solo', 'lbl-ipm', 'ipm', 'c-base', 'c-igv', 'c-igv-tasa', 'c-boleta', 'tasa-especial']) {
     const escrito = PAGINA.match(new RegExp(`data-r="${clave}"[^>]*>([^<]*)<`));
     assert.ok(escrito, `igv.astro no tiene data-r="${clave}"`);
     assert.equal(p.r(clave), escrito[1], clave);
@@ -320,4 +321,148 @@ test('la página dice los cuatro requisitos de la tasa de restaurantes, con el d
     assert.ok(hasta.includes(requisito), requisito);
   }
   assert.ok(pagina.includes('art. 2.4'), 'cita el artículo del requisito');
+});
+
+test('las tasas llegan de src/datos/igv.ts: la página se las pasa a la cuenta, y sin ellas no hay cuenta', () => {
+  // Un solo lugar para las tasas: el texto de la guía y la cuenta del navegador las leen de la misma tabla.
+  assert.ok(PAGINA.includes('define:vars={{ tasasIgv }}>window.CODDVISOR_TASAS_IGV = tasasIgv;'),
+    'igv.astro le pasa la tabla de src/datos/igv.ts a la cuenta');
+  assert.ok(PAGINA.indexOf('CODDVISOR_TASAS_IGV') < PAGINA.indexOf("'/herramientas/igv-cuenta.js'"), 'antes de la cuenta');
+  assert.ok(!/(igv|ipm):\s*[1-9]/.test(readFileSync(new URL('../public/herramientas/igv-cuenta.js', import.meta.url), 'utf8')),
+    'igv-cuenta.js no trae una copia de la tabla');
+  // Sin la tabla, la cuenta no se registra y la pantalla dice que no cargó, en vez de inventar una tasa.
+  assert.equal(cargar(['montos.js', 'igv-cuenta.js']).CoddvisorIgv, undefined);
+  const p = pagina({ ventana: {} });
+  assert.equal(p.r('frase'), 'No cargó la cuenta. Revise su conexión a internet y vuelva a cargar la página.');
+});
+
+test('el fin de la tasa especial sale de la tabla, no del programa', () => {
+  // Ley 31556, según la Ley 32219: termina el 31 de diciembre de 2027.
+  assert.equal(I.FIN_ESPECIAL, 2027);
+  // Si una ley la alargara un año, basta con la fila nueva en src/datos/igv.ts.
+  const alargada = { ...tasasIgv, 2028: { ...tasasIgv[2028], especial: { igv: 1200, ipm: 350 } } };
+  const p = pagina({ hoy: '2029-03-01T12:00:00', ventana: { CODDVISOR_TASAS_IGV: alargada } });
+  assert.match(p.r('ayuda-tasa'), /terminó el 31 de diciembre de 2028\.$/);
+  assert.equal(pagina({ hoy: '2028-03-01T12:00:00', ventana: { CODDVISOR_TASAS_IGV: alargada } }).r('tasa-especial'), '15.5 %');
+});
+
+// ---------- Las frases de la guía: salen de la misma tabla que la cuenta ----------
+// La página escribe sus frases con src/datos/igv.ts, desde el año en que se publica, y cada frase nombra
+// su año. Estas pruebas leen cada tasa escrita en esas frases y la comparan con la que la cuenta usa
+// para ese año: si no coinciden, fallan.
+const ANIOS = Object.keys(tasasIgv).map(Number);
+const DESDES = [...ANIOS, ANIOS[0] - 1, Math.max(...ANIOS) + 1];
+const tasa = (texto) => Math.round(Number(texto) * 100);
+
+test('la guía no escribe a mano ninguna tasa: fuera de la calculadora, solo 18 %, 70 % y 30 %', () => {
+  // La calculadora (el formulario) trae las cifras de 2026 para quien todavía no carga el programa; las
+  // revisa «al abrir». Todo lo demás con una tasa la toma de src/datos/igv.ts.
+  const fuera = PAGINA.replace(/<form[\s\S]*?<\/form>/, '').replace(/^---[\s\S]*?^---$/m, '');
+  const escritas = [...fuera.matchAll(/(\d+(?:\.\d+)?) ?%/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(escritas)].sort(), ['18', '30', '70'],
+    'una tasa escrita a mano en igv.astro: escríbala con src/datos/igv.ts, para que diga la de su año');
+  for (const uso of ['repartoPorAnio(anio)', 'repartoPorAnio(anio, 2)', 'igvPorAnio(anio)', 'fraseEspecial(anio)', 'ejemplosMenu(anio)']) {
+    assert.ok(PAGINA.includes(uso), `igv.astro escribe ${uso}`);
+  }
+  assert.ok(PAGINA.includes('const anio = new Date().getFullYear();'), 'desde el año en que se publica');
+});
+
+test('el reparto del 18 % que escribe la guía es el de la cuenta en cada año', () => {
+  assert.equal(repartoPorAnio(2026),
+    'en 2026, 15.5 % de IGV y 2.5 % municipal; en 2027, 15 % y 3 %; en 2028, 14.5 % y 3.5 %; y en 2029, 14 % y 4 %');
+  assert.equal(repartoPorAnio(2026, 2), 'en 2026, 15.5 % de IGV y 2.5 % municipal; y en 2027, 15 % y 3 %');
+  assert.equal(repartoPorAnio(2027, 2), 'en 2027, 15 % de IGV y 3 % municipal; y en 2028, 14.5 % y 3.5 %');
+  assert.equal(igvPorAnio(2026), '15.5 % o 15 %');
+  for (const desde of DESDES) {
+    const frase = repartoPorAnio(desde);
+    const dichos = [...frase.matchAll(/en (\d{4}), (\d+(?:\.\d+)?) %(?: de IGV)? y (\d+(?:\.\d+)?) %/g)];
+    assert.ok(dichos.length > 0, `desde ${desde}: ${frase}`);
+    for (const [, anio, igv, ipm] of dichos) {
+      assert.deepEqual({ igv: tasa(igv), ipm: tasa(ipm) }, plano(I.tasas(Number(anio)).general), `${anio}: ${frase}`);
+      assert.ok(Number(anio) >= Math.min(desde, Math.max(...ANIOS)), `desde ${desde} no dice años que ya pasaron: ${frase}`);
+    }
+    for (const igv of igvPorAnio(desde).split(/, | o /)) {
+      assert.ok(ANIOS.some((a) => a >= Math.min(desde, Math.max(...ANIOS)) && pct(I.tasas(a).general.igv) === igv), `desde ${desde}: ${igv}`);
+    }
+  }
+  assert.equal(`${primerAnio()} a ${ultimoAnio()}`, '2026 a 2029');
+});
+
+test('la tasa especial que escribe la guía es la de la cuenta en cada año, y dice cuándo termina', () => {
+  assert.equal(fraseEspecial(2026), 'En 2026 es 10.5 % (8 % de IGV + 2.5 % municipal); desde el 1 de enero de 2027, 15 % (12 % + 3 %). ' +
+    'Termina el 31 de diciembre de 2027: desde 2028, se paga la tasa general de 18 %.');
+  assert.equal(fraseEspecial(2027), 'En 2027 es 15 % (12 % de IGV + 3 % municipal). Termina el 31 de diciembre de 2027: desde 2028, se paga la tasa general de 18 %.');
+  assert.equal(fraseEspecial(2028), 'Terminó el 31 de diciembre de 2027: desde 2028, se paga la tasa general de 18 %.');
+  for (const desde of DESDES) {
+    const frase = fraseEspecial(desde);
+    for (const [, anio, total, igv, ipm] of frase.matchAll(/(?:En|de) (\d{4}),? (?:es )?(\d+(?:\.\d+)?) % \((\d+(?:\.\d+)?) %(?: de IGV)? \+ (\d+(?:\.\d+)?) %/g)) {
+      const e = I.tasas(Number(anio)).especial;
+      assert.ok(e, `${anio} no tiene tasa especial en la cuenta: ${frase}`);
+      assert.deepEqual({ igv: tasa(igv), ipm: tasa(ipm) }, plano(e), `${anio}: ${frase}`);
+      assert.equal(tasa(total), e.igv + e.ipm, `${anio}: ${frase}`);
+    }
+    assert.ok(frase.includes(`31 de diciembre de ${I.FIN_ESPECIAL}`), `dice el fin que usa la cuenta: ${frase}`);
+  }
+});
+
+test('el ejemplo del menú de S/ 50 da lo que da la cuenta con la tasa especial de su año', () => {
+  assert.deepEqual(ejemplosMenu(2026), [
+    'En 2026, con 10.5 %, se divide entre 1.105. Un menú de S/ 50: valor de venta S/ 50 ÷ 1.105 = S/ 45.25, e IGV = S/ 4.75.',
+    'Desde el 1 de enero de 2027, con 15 %, se divide entre 1.15. Un menú de S/ 50: valor de venta S/ 50 ÷ 1.15 = S/ 43.48, e IGV = S/ 6.52.',
+  ]);
+  assert.deepEqual(ejemplosMenu(2028), [], 'sin tasa especial, sin ejemplo');
+  for (const desde of DESDES) {
+    for (const ejemplo of ejemplosMenu(desde)) {
+      const [, anio, total, d, precio, base, igv] = ejemplo.match(/(\d{4}), con (\d+(?:\.\d+)?) %, se divide entre ([\d.]+)\. Un menú de S\/ ([\d.]+): valor de venta S\/ [\d.]+ ÷ [\d.]+ = S\/ ([\d.]+), e IGV = S\/ ([\d.]+)\./);
+      const e = I.tasas(Number(anio)).especial;
+      assert.equal(tasa(total), e.igv + e.ipm, ejemplo);
+      assert.equal(d, I.divisor(e.igv + e.ipm), ejemplo);
+      assert.deepEqual(enSoles(venta(Number(precio), { anio: Number(anio), tipo: 'especial' })),
+        { base: Number(base), igv: Number(igv), total: Number(precio) }, ejemplo);
+    }
+  }
+});
+
+test('las piezas de las frases escriben y cuentan igual que la cuenta, con cada tasa de la tabla', () => {
+  const tasas = ANIOS.flatMap((a) => [tasasIgv[a].general, tasasIgv[a].especial].filter(Boolean));
+  for (const t of tasas) {
+    for (const p of [t.igv, t.ipm, t.igv + t.ipm]) {
+      assert.equal(pct(p), I.pct(p));
+      assert.equal(divisor(p), I.divisor(p));
+    }
+    const total = t.igv + t.ipm;
+    for (let precio = 1; precio <= 200000; precio++) {
+      const x = I.cuenta({ monto: precio, incluye: true, tasa: t }), y = sinIgv(precio, total);
+      if (x.base !== y.base || x.igv !== y.impuesto) assert.fail(`S/ ${precio / 100} con ${total}: la guía y la cuenta no dan lo mismo`);
+    }
+  }
+});
+
+test('los artículos del blog que escriben el reparto del 18 % dicen el de la cuenta para su año', async () => {
+  // Un artículo no puede leer src/datos/igv.ts: escribe el reparto con su año («en 2026, 15.5 % más
+  // 2.5 %»). Esta prueba lee cada reparto escrito con su año y lo compara con la cuenta, para que el
+  // cambio de cada enero (Ley 32387) no deje una cifra vieja sin año. ventas-cliente.md lo pide el
+  // calendario de LEEME.md.
+  const { readdirSync } = await import('node:fs');
+  const carpeta = new URL('../src/articulos/', import.meta.url);
+  let leidos = 0;
+  for (const archivo of readdirSync(carpeta).filter((a) => a.endsWith('.md'))) {
+    const texto = readFileSync(new URL(archivo, carpeta), 'utf8');
+    // Primero cada reparto que sume 18 %, esté donde esté; después, su año: el último que se escribe
+    // antes de la cifra en la misma línea, sin otra cifra pegada (para no leer «2387» en «32387»).
+    for (const m of texto.matchAll(/(?<![\d.])(\d+(?:\.\d+)?) % (?:de IGV )?(?:más|y|\+) (\d+(?:\.\d+)?) %/g)) {
+      const [igv, ipm] = [tasa(m[1]), tasa(m[2])];
+      if (igv + ipm !== 1800) continue;
+      leidos++;
+      const antes = texto.slice(texto.lastIndexOf('\n', m.index) + 1, m.index);
+      const anio = [...antes.matchAll(/(?<!\d)\d{4}(?!\d)/g)].at(-1)?.[0];
+      assert.ok(anio, `${archivo}: «${m[0]}» no dice de qué año es el reparto`);
+      const t = I.tasas(Number(anio));
+      assert.ok(t.conocido, `${archivo}: «${m[0]}» nombra un año que no está en la tabla (${anio})`);
+      assert.deepEqual({ igv, ipm }, plano(t.general), `${archivo}: «${m[0]}» no es el reparto de ${anio}`);
+    }
+  }
+  assert.ok(leidos >= 5, `leyó ${leidos} repartos: ventas-cliente.md (2026 dos veces y 2027) y declarar-en-cero.md (dos)`);
+  const ventas = readFileSync(new URL('ventas-cliente.md', carpeta), 'utf8');
+  assert.ok(/1 de enero de 2027, 15 % más 3 %/.test(ventas), 'ventas-cliente.md dice el reparto de 2027');
 });

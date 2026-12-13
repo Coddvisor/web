@@ -11,6 +11,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { minimas, pensiones, costo, periodos } from '../src/datos/laboral.ts';
+import { tasasIgv } from '../src/datos/igv.ts';
 import { cargar, paginaFalsa } from './pagina-falsa.mjs';
 
 const CARPETA = new URL('../public/herramientas/', import.meta.url);
@@ -19,7 +20,7 @@ const programa = (archivo) => readFileSync(new URL(archivo, CARPETA), 'utf8');
 const programas = readdirSync(CARPETA).filter((a) => a.endsWith('.js'));
 
 // Las cuatro cuentas, tal cual las recibe el navegador: después de montos.js, como en cada página.
-const w = cargar(['montos.js', 'igv-cuenta.js', 'laboral.js', 'cuenta-del-dia.js', 'inventario-cuenta.js'], { CODDVISOR_MINIMAS: minimas });
+const w = cargar(['montos.js', 'igv-cuenta.js', 'laboral.js', 'cuenta-del-dia.js', 'inventario-cuenta.js'], { CODDVISOR_MINIMAS: minimas, CODDVISOR_TASAS_IGV: tasasIgv });
 const { CoddvisorMontos: M, CoddvisorIgv: I, CoddvisorLaboral: L, CoddvisorCuentaDelDia: C, CoddvisorInventario: V } = w;
 
 test('la regla de la coma decimal: es de miles solo si la siguen grupos de tres cifras', () => {
@@ -124,7 +125,7 @@ const HERRAMIENTAS = [
   { nombre: 'inventario', archivos: ['montos.js', 'inventario-cuenta.js', 'inventario.js'], formulario: 'inventario', cuenta: 'CoddvisorInventario', dice: ['veredicto', 'No cargó la cuenta'] },
 ];
 const abrir = (h, archivos) => paginaFalsa({ archivos, formulario: h.formulario, hoy: '2026-11-28T10:00:00',
-  ventana: { CODDVISOR_MINIMAS: minimas, CODDVISOR_COSTO: { pensiones, costo }, ...(h.periodo ? { CODDVISOR_PERIODO: h.periodo } : {}) } });
+  ventana: { CODDVISOR_MINIMAS: minimas, CODDVISOR_TASAS_IGV: tasasIgv, CODDVISOR_COSTO: { pensiones, costo }, ...(h.periodo ? { CODDVISOR_PERIODO: h.periodo } : {}) } });
 // Lo que pintó la página, elemento por elemento, y lo que guardó en el navegador.
 const pintado = (p) => ({
   elementos: Object.fromEntries([...p.elementos].map(([k, e]) => [k, [e.textContent, e.innerHTML, e.hidden, e.disabled,

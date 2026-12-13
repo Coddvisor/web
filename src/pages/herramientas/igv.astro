@@ -1,7 +1,8 @@
 ---
 // Herramienta gratis: IGV de una venta. La calculadora arriba y la guía debajo.
-// La cuenta y las tasas por año en public/herramientas/igv-cuenta.js (tabla TASAS), comparadas contra
-// SUNAT; la pantalla en public/herramientas/igv.js. Pruebas: pruebas/igv.test.mjs.
+// Las tasas por año, en src/datos/igv.ts: de ahí salen las frases de la guía y la tabla de la cuenta
+// (public/herramientas/igv-cuenta.js, que la recibe en window.CODDVISOR_TASAS_IGV). La pantalla está en
+// public/herramientas/igv.js. Pruebas: pruebas/igv.test.mjs.
 // La guía viene del borrador revisado por la sesión del blog (borradores/igv.md, ya retirado; está en la historia).
 //
 // Diseño (propuesta aprobada, docs/propuestas-herramientas/ de Coddvisor/coddvisor): un monto grande, botones de un toque
@@ -14,8 +15,13 @@ import CierreFuerte from '../../components/CierreFuerte.astro';
 import PreguntasGuia from '../../components/PreguntasGuia.astro';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { conVersion } from '../../layouts/version';
+import { tasasIgv, primerAnio, ultimoAnio, repartoPorAnio, igvPorAnio, fraseEspecial, ejemplosMenu } from '../../datos/igv';
 
 const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
+// Las frases con tasas se escriben con la tabla de src/datos/igv.ts, desde el año en que se publica la
+// página. Cada una nombra su año: sigue siendo cierta el 1 de enero aunque nadie vuelva a publicar.
+// La calculadora, arriba, elige sola la tasa del año de la persona (igv.js).
+const anio = new Date().getFullYear();
 ---
 <Base
   titulo="Calculadora de IGV gratis: sáquelo de un precio en segundos | Coddvisor"
@@ -26,7 +32,7 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
   <p class="bajada">Escriba el precio y vea cuánto es de la SUNAT y cuánto es suyo, y cómo se ve en una boleta y en una factura.</p>
   <ul class="confianza">
     <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registrarse</li>
-    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tasas de 2026 comparadas con SUNAT</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tasas de {primerAnio()} a {ultimoAnio()} comparadas con SUNAT</li>
     <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su computadora</li>
   </ul>
 </EncabezadoInterior>
@@ -148,7 +154,7 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
       <div class="guia-texto">
         <p>El IGV es el impuesto que paga quien compra. Usted lo cobra dentro del precio y luego lo entrega a la SUNAT cada mes. No es su ganancia: es dinero que solo pasa por su caja. Si su negocio está en el Nuevo RUS, no lo cobra: su cuota del mes lo reemplaza.</p>
         <p>La tasa general es <b>18 %</b>. Ese 18 % tiene dos partes: el IGV propiamente dicho y el Impuesto de Promoción Municipal, que va a las municipalidades. En la boleta y en la factura se muestran juntos, como un solo 18 %.</p>
-        <p>Desde 2026, el reparto interno cambia cada año: ahora es 15.5 % + 2.5 %, y en 2029 será 14 % + 4 %. El total sigue en 18 %, así que su cuenta no cambia.</p>
+        <p>Desde 2026, el reparto cambia cada año (Ley 32387): {repartoPorAnio(anio)}. El total sigue en 18 %, así que su cuenta no cambia.</p>
       </div>
     </section>
 
@@ -205,8 +211,8 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
     <section class="guia-sec" id="g-tasas" aria-labelledby="g-tasas-t">
       <h3 class="guia-sec-t" id="g-tasas-t">No todos los rubros pagan 18 %</h3>
       <div class="guia-texto">
-        <p><b>Restaurantes, hoteles y alojamientos turísticos.</b> Si su negocio es micro o pequeña empresa, vende hasta 1,700 UIT al año, al menos el 70 % de sus ingresos viene de esa actividad y no está vinculado económicamente con otras empresas, puede pagar una tasa especial. Estar vinculado no es solo tener los mismos dueños: también cuenta, por ejemplo, que usted, su pareja o un pariente cercano tenga más del 30 % de otra empresa, que compartan gerente o que le venda casi todo a una sola empresa. Su contador le confirma si es su caso. En 2026 es <b>10.5 %</b> (8 % de IGV + 2.5 % municipal), y en 2027 será 15 %. Si deja de cumplir un requisito, vuelve al 18 % desde el mes siguiente.</p>
-        <p>Con 10.5 %, se divide entre 1.105. Un menú de S/ 50: valor de venta S/ 50 ÷ 1.105 = S/ 45.25, e IGV = <b>S/ 4.75</b>.</p>
+        <p><b>Restaurantes, hoteles y alojamientos turísticos.</b> Si su negocio es micro o pequeña empresa, vende hasta 1,700 UIT al año, al menos el 70 % de sus ingresos viene de esa actividad y no está vinculado económicamente con otras empresas, puede pagar una tasa especial. Estar vinculado no es solo tener los mismos dueños: también cuenta, por ejemplo, que usted, su pareja o un pariente cercano tenga más del 30 % de otra empresa, que compartan gerente o que le venda casi todo a una sola empresa. Su contador le confirma si es su caso. {fraseEspecial(anio)} Si deja de cumplir un requisito, vuelve al 18 % desde el mes siguiente.</p>
+        {ejemplosMenu(anio).map((ejemplo) => <p>{ejemplo}</p>)}
         <p><b>Nuevo RUS.</b> Si su negocio está en el Nuevo RUS, usted no cobra IGV: su cuota del mes lo reemplaza. No divida su precio entre 1.18 ni le sume IGV. Solo emite boletas, no facturas.</p>
         <p><b>Productos exonerados.</b> Algunos bienes no pagan IGV, como ciertos productos agrarios sin procesar. La lista está en la ley y cambia cada cierto tiempo. Si vende alimentos frescos, confírmelo con su contador.</p>
         <p><b>¿No sabe en qué régimen está?</b> Entre con su Clave SOL a SUNAT Operaciones en Línea y revise su <a href="https://www.gob.pe/7475-obtener-ficha-ruc-electronica" rel="noopener" target="_blank">Ficha RUC</a>, que muestra su régimen tributario, o pregúntele a su contador. Ese dato decide si cobra IGV o no.</p>
@@ -250,8 +256,8 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
           <p>Puede que sí. El IGV no depende de si usted ganó: se calcula con lo que vendió menos el IGV de sus compras con factura. Por eso conviene pedir factura cuando compra para el negocio. En el Nuevo RUS no paga IGV: su cuota del mes lo reemplaza.</p>
         </details>
         <details>
-          <summary>Mi sistema dice 15.5 %. ¿Está mal?<span class="mas" aria-hidden="true">+</span></summary>
-          <p>No. Desde 2026 el 18 % se muestra en dos partes: 15.5 % de IGV y 2.5 % municipal. El total que cobra al cliente es el mismo.</p>
+          <summary>Mi sistema dice {igvPorAnio(anio)}, no 18 %. ¿Está mal?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. Desde 2026 el 18 % se muestra en dos partes, y el reparto cambia cada año: {repartoPorAnio(anio, 2)}. El total que cobra al cliente es el mismo.</p>
         </details>
         <details>
           <summary>¿El IGV es parte de mi venta?<span class="mas" aria-hidden="true">+</span></summary>
@@ -285,6 +291,8 @@ const h = herramientas.find((x) => x.href === '/herramientas/igv/')!;
   secundario={{ texto: 'Ver más herramientas gratis', href: '/herramientas/' }}
 />
 
+<!-- Las tasas por año salen de src/datos/igv.ts: un solo lugar para el texto de la guía y la cuenta. -->
+<script is:inline define:vars={{ tasasIgv }}>window.CODDVISOR_TASAS_IGV = tasasIgv;</script>
 <script is:inline src={conVersion('/herramientas/montos.js')} defer></script>
 <script is:inline src={conVersion('/herramientas/igv-cuenta.js')} defer></script>
 <script is:inline src={conVersion('/herramientas/igv.js')} defer></script>

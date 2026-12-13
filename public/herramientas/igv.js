@@ -72,7 +72,7 @@
     r('ayuda-tasa').textContent = !t ? 'En el Nuevo RUS no cobra IGV: su cuota del mes lo reemplaza.'
       : (tipo === 'especial' ? 'Solo restaurantes, hoteles y alojamientos mype que cumplen los requisitos de SUNAT (ver la guía).'
         : (conocido ? 'La mayoría de negocios paga 18 %. En ' + anio + ': ' + pct(t.igv) + ' de IGV + ' + pct(t.ipm) + ' municipal.' : 'La mayoría de negocios paga 18 %. Revise el reparto vigente en SUNAT.') +
-          (anio >= 2028 ? ' La tasa especial de restaurantes y hoteles terminó el 31 de diciembre de 2027.' : ''));
+          (I.FIN_ESPECIAL !== null && anio > I.FIN_ESPECIAL ? ' La tasa especial de restaurantes y hoteles terminó el 31 de diciembre de ' + I.FIN_ESPECIAL + '.' : ''));
 
     // Resultado.
     r('et').textContent = !t ? 'Nuevo RUS' : 'De esta venta, es de la SUNAT';
