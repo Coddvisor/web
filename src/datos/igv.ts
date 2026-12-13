@@ -3,8 +3,8 @@
 // página escribe sus frases con estas cifras al armarse y se las pasa a igv-cuenta.js con define:vars
 // (window.CODDVISOR_TASAS_IGV). Cuando cambie la norma, se cambia esta tabla y nada más.
 //
-// Tasas en centésimas de punto (18 % = 1800), para que la cuenta sea de números enteros. Comparadas
-// contra la norma el 13-dic-2026:
+// Tasas en centésimas de punto (18 % = 1800), para que la cuenta sea de números enteros. Son las
+// que ya decía la guía, comparadas contra la norma el 29-nov-2026 (src/datos/herramientas.ts, «verificada»):
 // - General: 18 % en total. Desde 2026 se reparte entre el IGV y el Impuesto de Promoción Municipal,
 //   y el reparto cambia cada año (Ley 32387): 2026, 15.5 % + 2.5 %; 2027, 15 % + 3 %; 2028,
 //   14.5 % + 3.5 %; 2029, 14 % + 4 %.

@@ -1,8 +1,8 @@
 // El IGV de una venta: la cuenta (public/herramientas/igv-cuenta.js) y su pantalla (igv.js).
 //
 // Las cifras esperadas salen de la guía de la página y de las normas que cita, comparadas contra
-// SUNAT el 19-nov-2026, la tasa de restaurantes otra vez el 29-nov-2026, y las tasas de 2027 el 13-dic-2026
-// (src/datos/herramientas.ts, «verificada»). Las tasas viven en src/datos/igv.ts:
+// SUNAT el 19-nov-2026, y la tasa de restaurantes otra vez el 29-nov-2026 (src/datos/herramientas.ts,
+// «verificada»). Las tasas viven en src/datos/igv.ts:
 // - 18 % y su reparto por año: TUO de la Ley del IGV, art. 17, y Ley 32387.
 // - La tasa especial de restaurantes, hoteles y alojamientos turísticos mype: Ley 31556, modificada
 //   por la Ley 32219. En 2026, 10.5 %; en 2027, 15 %; termina el 31 de diciembre de 2027. Pide
