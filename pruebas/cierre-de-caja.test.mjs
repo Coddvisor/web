@@ -174,6 +174,30 @@ test('la hoja en blanco trae los mismos campos que la herramienta, ni uno más n
   }
 });
 
+test('«Me falta plata en la caja» tiene su ancla, y el índice lleva a ella', { skip: sinArmar }, () => {
+  const h = html();
+  assert.match(h, /<section[^>]*id="me-falta-plata"/);
+  assert.match(h, /<h3[^>]*>Me falta plata en la caja: qué revisar primero<\/h3>/);
+  assert.match(h, /<a href="#me-falta-plata" data-ind="me-falta-plata">/);
+  // Las tarjetas «Si no cuadra» están una sola vez: se ordenaron, no se copiaron.
+  assert.equal((h.match(/class="error-c"/g) || []).length, 5);
+});
+
+test('el título es la búsqueda «cierre de caja diario formato», en menos de 60 letras', { skip: sinArmar }, () => {
+  const titulo = html().match(/<title>([^<]*)<\/title>/)[1].replace(/ \| Coddvisor$/, '');
+  assert.ok(titulo.toLowerCase().startsWith('cierre de caja diario: formato'), titulo);
+  assert.ok(titulo.length < 60, `${titulo.length} letras`);
+});
+
+test('la guía enlaza dentro del texto a las tres guías vecinas, y existen', { skip: sinArmar }, () => {
+  const h = html();
+  const guia = h.slice(h.indexOf('id="guia-t"'));
+  for (const ruta of ['/blog/anotar-ventas/', '/blog/cuanto-gana/', '/blog/yape-plin/']) {
+    assert.ok(guia.includes(`href="${ruta}"`), `falta el enlace a ${ruta}`);
+    assert.ok(existsSync(new URL(`../dist${ruta}index.html`, import.meta.url)), `${ruta} no existe`);
+  }
+});
+
 test('la guía no dice si un faltante se le puede descontar a quien cerró (no está verificado)', () => {
   assert.doesNotMatch(GUIA, /descont/i);
 });

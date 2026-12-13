@@ -87,12 +87,12 @@ const cuentaEnBlanco = [
 ];
 ---
 <Base
-  titulo="Cierre de caja gratis: cuadre la caja de su tienda en minutos | Coddvisor"
-  descripcion="Plantilla gratis para el cierre de caja de cada sede: cuente billetes y monedas y vea si la caja y el Yape cuadran. Con la venta del día, sin registrarse.">
+  titulo="Cierre de caja diario: formato gratis para imprimir | Coddvisor"
+  descripcion="Formato gratis para el cierre de caja diario de cada sede: imprímalo en blanco o llénelo aquí y vea si la caja y el Yape cuadran. Con la venta del día, sin registrarse.">
 <link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
 
 <EncabezadoInterior rotulo="Herramienta gratis" titulo="Cuadre la caja en pocos minutos." id="hc-t">
-  <p class="bajada">Cuente los billetes y monedas, anote lo que entró y salió, y vea al instante si cuadra y cuánto vendió. Una hoja por sede, lista para imprimir.</p>
+  <p class="bajada">Cuente los billetes y monedas, anote lo que entró y salió, y vea al instante si cuadra y cuánto vendió. Una hoja por sede, para imprimir llena o en blanco.</p>
   <ul class="confianza">
     <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registrarse</li>
     <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le pedimos su correo</li>
@@ -339,7 +339,7 @@ const cuentaEnBlanco = [
       <a href="#g-que" data-ind="g-que">Qué es</a>
       <a href="#g-pasos" data-ind="g-pasos">Paso a paso</a>
       <a href="#g-calculo" data-ind="g-calculo">Cómo se calcula</a>
-      <a href="#g-revisar" data-ind="g-revisar">Si no cuadra</a>
+      <a href="#me-falta-plata" data-ind="me-falta-plata">Si falta plata</a>
       <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
     </nav>
 
@@ -353,7 +353,8 @@ const cuentaEnBlanco = [
       <div class="guia-texto">
         <p>Es comparar dos números al final del turno. Uno es el efectivo que <b>debería</b> haber en el cajón, según lo que vendió, entró y salió. El otro, el que <b>hay</b> cuando se cuenta. Si son iguales, la caja cuadra. Si no, hay una diferencia que conviene encontrar el mismo día, cuando todavía se recuerda qué pasó.</p>
         <p>Cada caja se cierra por separado. Si tiene dos sedes, son dos cierres: mezclar el efectivo de las dos esconde dónde estuvo el error.</p>
-        <p>La misma hoja le da la venta del día: lo que vendió en efectivo, por Yape o Plin, con tarjeta y al fiado.</p>
+        <p>La misma hoja le da la venta del día: lo que vendió en efectivo, por Yape o Plin, con tarjeta y al fiado. La venta no es lo que gana: para saberlo, vea <a href="/blog/cuanto-gana/">cuánto gana de verdad su negocio</a>.</p>
+        <p>Si prefiere el papel, toque «Imprimir en blanco»: sale la misma hoja, vacía, para llenarla a mano cada noche.</p>
       </div>
     </section>
 
@@ -418,14 +419,19 @@ const cuentaEnBlanco = [
       </div>
     </section>
 
-    <section class="guia-sec" id="g-revisar" aria-labelledby="g-revisar-t">
-      <h3 class="guia-sec-t" id="g-revisar-t">Si no cuadra, revise esto primero</h3>
+    <!-- Lo que se busca cuando la caja no cuadra: «me falta plata en la caja». Son las mismas tarjetas de
+         «Si no cuadra», ordenadas para un faltante; la del «sobra» va al final. -->
+    <section class="guia-sec" id="me-falta-plata" aria-labelledby="me-falta-plata-t">
+      <h3 class="guia-sec-t" id="me-falta-plata-t">Me falta plata en la caja: qué revisar primero</h3>
+      <div class="guia-texto">
+        <p>Revise esto en orden, el mismo día, cuando todavía se recuerda qué pasó. Las cuatro primeras explican un faltante. La última, cuando sobra.</p>
+      </div>
       <ol class="errores" style="list-style:none;padding:0">
-        <li class="error-c"><span class="n">1</span><h4>Un Yape anotado como efectivo.</h4><p>Es la causa más común de un «falta»: la venta se cobró, pero no en la caja. Si en el celular sobra lo mismo que falta en el cajón, es eso.</p></li>
-        <li class="error-c"><span class="n">2</span><h4>Un pago de fiado sin anotar.</h4><p>Es la causa más común de un «sobra»: entró plata que no es venta. Anótela en «Entró y no es venta».</p></li>
-        <li class="error-c"><span class="n">3</span><h4>Un gasto sin anotar.</h4><p>El taxi, el agua, la bolsa de hielo. Pida que se apunte en el momento en que se paga.</p></li>
-        <li class="error-c"><span class="n">4</span><h4>El vuelto.</h4><p>Un billete de S/ 100 recibido como uno de S/ 10, o al revés.</p></li>
-        <li class="error-c"><span class="n">5</span><h4>El fondo inicial.</h4><p>Si no se contó al abrir, cualquier diferencia de la mañana aparece en la noche.</p></li>
+        <li class="error-c"><span class="n">1</span><h4>Un Yape anotado como efectivo.</h4><p>Es la causa más común de un «falta»: la venta se cobró, pero no en la caja. Si en el celular sobra lo mismo que falta en el cajón, es eso. Cómo separar y cuadrar esos cobros, en la guía de <a href="/blog/yape-plin/">Yape y Plin</a>.</p></li>
+        <li class="error-c"><span class="n">2</span><h4>Un gasto sin anotar.</h4><p>El taxi, el agua, la bolsa de hielo. Pida que se apunte en el momento en que se paga.</p></li>
+        <li class="error-c"><span class="n">3</span><h4>El vuelto.</h4><p>Un billete de S/ 100 recibido como uno de S/ 10, o al revés.</p></li>
+        <li class="error-c"><span class="n">4</span><h4>El fondo inicial.</h4><p>Si no se contó al abrir, cualquier diferencia de la mañana aparece en la noche.</p></li>
+        <li class="error-c"><span class="n">5</span><h4>Si sobra: un pago de fiado sin anotar.</h4><p>Es la causa más común de un «sobra»: entró plata que no es venta. Anótela en «Entró y no es venta».</p></li>
       </ol>
     </section>
 
@@ -442,7 +448,7 @@ const cuentaEnBlanco = [
         </details>
         <details>
           <summary>¿Tengo que anotar cada venta?<span class="mas" aria-hidden="true">+</span></summary>
-          <p>Para saber cuánto vendió, no: deje vacíos los casilleros de ventas y la herramienta lo saca con la plata. Pero así no sabrá si faltó plata. Si otra persona atiende la caja, conviene anotar cada venta.</p>
+          <p>Para saber cuánto vendió, no: deje vacíos los casilleros de ventas y la herramienta lo saca con la plata. Pero así no sabrá si faltó plata. Si otra persona atiende la caja, conviene anotar cada venta. Cómo hacerlo con un cuaderno, en la guía <a href="/blog/anotar-ventas/">Cómo anotar las ventas</a>.</p>
         </details>
         <details>
           <summary>¿Qué hago con una diferencia de pocos céntimos?<span class="mas" aria-hidden="true">+</span></summary>
