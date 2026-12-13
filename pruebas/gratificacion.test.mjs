@@ -133,6 +133,12 @@ test('el plazo sale del período y cambia solo al pasar la fecha, sin volver a p
   assert.ok(!/(lunes|martes|miércoles|jueves|viernes|sábado|domingo) \d/.test(PAGINA), 'un día de la semana escrito a mano');
   assert.ok(!/de 20\d\d/.test(PAGINA), 'un año escrito a mano');
   assert.ok(PAGINA.includes('Meses completos trabajados de {mesDe(periodo.desde)} a {mesDe(periodo.hasta)}'));
+  // Los meses del semestre salen del período en todas partes: solo el párrafo de «Qué es», que habla de
+  // las dos gratificaciones del año, nombra los semestres a mano.
+  const sinQueEs = PAGINA.replace(/<p>Es un pago extra que la ley da dos veces al año[^<]*<\/p>/, '');
+  assert.notEqual(sinQueEs, PAGINA, 'el párrafo de «Qué es» sigue ahí');
+  assert.ok(!/(de|a) (enero|febrero|marzo|abril|mayo|junio|julio|agosto|setiembre|septiembre|octubre|noviembre|diciembre) a (enero|febrero|marzo|abril|mayo|junio|julio|agosto|setiembre|septiembre|octubre|noviembre|diciembre)/.test(sinQueEs), 'meses del semestre escritos a mano');
+  assert.equal(PAGINA.split('{mesDe(periodo.desde)} a {mesDe(periodo.hasta)}').length - 1, 3, 'la etiqueta, el paso 2 y la cuenta paso a paso');
   // El período de la cuenta sigue en la gratificación de diciembre de 2026, también para la CTS de mayo.
   assert.equal(periodos.cts.grati, periodos.gratificacion);
 });

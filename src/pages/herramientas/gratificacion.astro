@@ -167,7 +167,7 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
       <div class="guia-pro">
         <ol class="pasos-pro" data-pasos>
           <li data-paso="0"><span class="n">PASO 1</span><h4>Confirme su régimen.</h4><p>Busque su RUC en la consulta del REMYPE. Si no está inscrito, paga como el régimen general, aunque su negocio sea pequeño.</p></li>
-          <li data-paso="1"><span class="n">PASO 2</span><h4>Cuente los meses completos.</h4><p>Cuente de julio a diciembre solo los meses calendario enteros trabajados. Si alguien entró el 10 de agosto, agosto no cuenta.</p></li>
+          <li data-paso="1"><span class="n">PASO 2</span><h4>Cuente los meses completos.</h4><p>Cuente de {mesDe(periodo.desde)} a {mesDe(periodo.hasta)} solo los meses calendario enteros trabajados. Si alguien entró el 10 de agosto, agosto no cuenta.</p></li>
           <li data-paso="2"><span class="n">PASO 3</span><h4>Arme la base.</h4><p>Tome el sueldo vigente al {corte} y súmele la asignación familiar si la recibe. Si hubo horas extra o comisiones en al menos 3 meses del semestre, súmelas, divida el total entre 6 y agréguelo.</p></li>
           <li data-paso="3"><span class="n">PASO 4</span><h4>Calcule la gratificación.</h4><p>Es la base completa si trabajó los 6 meses, o un sexto por cada mes completo. En la pequeña empresa, es la mitad.</p></li>
           <li data-paso="4"><span class="n">PASO 5</span><h4>Sume la bonificación.</h4><p>Agregue el 9 % de la gratificación, o el 6.75 % si la persona tiene EPS.</p></li>
@@ -177,7 +177,7 @@ const ico = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
           <p class="igv-et">La cuenta, paso a paso</p>
           <div class="ecu" aria-live="polite">
             <p class="ecu-l" data-l="0"><span>Régimen general</span> <small>gratificación completa</small></p>
-            <p class="ecu-l" data-l="1"><span>6 meses</span> <small>de julio a diciembre</small></p>
+            <p class="ecu-l" data-l="1"><span>6 meses</span> <small>de {mesDe(periodo.desde)} a {mesDe(periodo.hasta)}</small></p>
             <p class="ecu-l" data-l="2">Base = <span class="ce">1,500.00</span> <small>sueldo al {corte}</small></p>
             <p class="ecu-l" data-l="3">1,500.00 ÷ 6 × 6 = <span class="ce">1,500.00</span></p>
             <p class="ecu-l" data-l="4">1,500.00 × 9 % = <span class="am">135.00</span> <small>bonificación</small></p>
