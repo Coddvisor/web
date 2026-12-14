@@ -82,6 +82,8 @@ La factura solo se emite a quien tiene RUC. Si alguien le pide factura con su DN
 
 Si emite desde el sistema gratuito de SUNAT, la factura queda registrada en SUNAT en el momento en que la emite. Si usa un programa de facturación, contratado o propio, la factura debe llegar a SUNAT el mismo día o dentro de los 3 días calendario siguientes: revise que su programa la envíe y la marque como «aceptada». Una factura que no llega a tiempo no vale como factura electrónica, aunque ya se la haya entregado al cliente.
 
+Con las boletas electrónicas hay más margen: su programa puede mandarlas a SUNAT en un resumen de cada día, el mismo día o hasta el séptimo día calendario siguiente.
+
 **¿Puede negarse a dar factura?** No. La norma dice que la factura «se emite» cuando el cliente la pide para sustentar un gasto o un costo, y emitir una boleta cuando correspondía factura es una infracción. La multa es de 50 % de la UIT (S/ 2,750 en 2026) en el Régimen MYPE Tributario y en el General, y de 25 % de la UIT (S/ 1,375) en el Régimen Especial; desde la segunda vez, SUNAT puede cerrar el local.
 
 La primera vez no paga la multa si usted mismo presenta a SUNAT el Acta de Reconocimiento dentro de los 5 días hábiles siguientes a la infracción, o a que SUNAT se la notifique. Esa vez queda como antecedente: si vuelve a pasar, ya no se libra de la sanción.
