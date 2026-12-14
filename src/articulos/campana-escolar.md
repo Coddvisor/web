@@ -26,7 +26,7 @@ Doris tiene una tienda de uniformes y zapatos escolares en Chiclayo. El año pas
 
 El Ministerio de Educación (Minedu) fija cada año la fecha en una norma. La de 2026 salió en El Peruano el 8 de noviembre de 2025 (R.M. 501-2025-MINEDU), y los colegios públicos empezaron el lunes 16 de marzo de 2026.
 
-La de 2027 todavía no estaba publicada cuando revisamos esta guía, el 14 de diciembre de 2026. Mientras tanto, arme su plan con la fecha del año pasado como referencia. Cuando salga la nueva, búsquela en la página del Minedu en gob.pe y corra sus fechas si cambia.
+La de 2027 todavía no estaba publicada cuando revisamos esta guía, el 14 de diciembre de 2026. Mientras tanto, arme su plan con la fecha de 2026 (16 de marzo) como referencia. Cuando salga la nueva, búsquela en la página del Minedu en gob.pe y corra sus fechas si cambia.
 
 Lo que mueve su compra no es solo el primer día de clases. Es cuándo empezaron a comprar sus clientes el año pasado. Búsquelo en su cuaderno: la semana en que la venta subió y la semana en que bajó.
 
