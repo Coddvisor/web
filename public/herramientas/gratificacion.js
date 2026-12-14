@@ -1,4 +1,4 @@
-/* Herramienta gratis: gratificación de diciembre.
+/* Herramienta gratis: gratificación de julio y diciembre (hoy cuenta la del período de la página).
    Todo ocurre en el navegador: no se envía nada a ningún servidor.
    Las cuentas están en laboral.js (CoddvisorLaboral): aquí solo se leen los campos y se pinta.
 
@@ -8,7 +8,7 @@
    - La remuneración es la vigente a la fecha de corte: el 30 de noviembre para la de diciembre (art. 3.2).
      La asignación sale de la mínima de ese día, no de la de hoy. El período llega de la página
      (window.CODDVISOR_PERIODO, de src/datos/laboral.ts): este programa no escribe ninguna fecha.
-   - Plazo: hasta el 15 de diciembre (Ley 27735, art. 5). */
+   - Plazo: el 15 de julio o el 15 de diciembre (Ley 27735, art. 5). Lo escribe la página, no este programa. */
 (function () {
   'use strict';
   var L = window.CoddvisorLaboral;

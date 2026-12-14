@@ -158,18 +158,10 @@ const siga = [
 <!-- El índice marca la sección que se lee y cierra su barra en el celular. Solo va en el artículo. -->
 <script is:inline src={conVersion('/indice.js')} defer></script>
 
+<!-- El aviso de vencimiento se enciende en el navegador de quien lee, aunque el sitio no se haya
+     vuelto a publicar después de la fecha: public/vence.js, la misma pieza del blog y de las herramientas. -->
 {a.vence && (
-  <script is:inline>
-    // El aviso de vencimiento se enciende en el navegador de quien lee, aunque el sitio no se haya
-    // vuelto a publicar después de la fecha.
-    (function () {
-      var p = document.querySelector('[data-vence]');
-      if (!p) return;
-      var d = new Date(), dos = function (n) { return (n < 10 ? '0' : '') + n; };
-      var hoy = d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate());
-      if (hoy > p.getAttribute('data-vence')) p.hidden = false;
-    })();
-  </script>
+  <script is:inline src={conVersion('/vence.js')} defer></script>
 )}
 
 <style>
