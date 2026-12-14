@@ -69,6 +69,8 @@ Por eso la empresa que le compra insumos o mercadería le pide factura: sin ella
 | Una persona, para su consumo, por más de S/ 700 | Boleta | Apellidos, nombres y número de DNI u otro documento |
 | Una persona o empresa con RUC, para su negocio, que pide factura | Factura | RUC y nombre o razón social |
 
+Desde el 1 de enero de 2027, más clientes le pedirán boleta con su DNI, porque les suma un aporte para su pensión: lo explica [Boleta con DNI desde 2027](/blog/boleta-con-dni/).
+
 La factura solo se emite a quien tiene RUC. Si alguien le pide factura con su DNI, lo que corresponde es una boleta con su nombre y su DNI. Da igual si el RUC empieza en 10 (una persona con negocio) o en 20 (una empresa): los dos pueden recibir factura.
 
 ## Cuando le piden factura
