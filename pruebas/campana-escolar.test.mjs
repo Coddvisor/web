@@ -55,9 +55,36 @@ test('cada enlace interno lleva a una página armada que se deja guardar', { ski
   assert.deepEqual(malos, []);
 });
 
+const MESES = '(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)';
+
+/**
+ * Si una frase sobre las clases o el año escolar pone una fecha que no es de un año ya publicado.
+ * Toda fecha «día de mes» cuenta como inventada, salvo que diga su año y ese año no sea 2027: «el 15
+ * de marzo» sin año se lee como la fecha de 2027, y un día de la semana (de lunes a domingo) con
+ * fecha también.
+ */
+export function fechaDeClasesInventada(frase) {
+  if (!/clases|año escolar/i.test(frase)) return false;
+  return new RegExp(`\\b\\d{1,2} de ${MESES}\\b(?! de (?!2027)\\d{4}\\b)`, 'i').test(frase);
+}
+
+test('ejemplo: así se reconoce una fecha de clases inventada', () => {
+  const inventadas = [
+    'Las clases de 2027 empiezan el 15 de marzo.',
+    'Las clases empiezan el 15 de marzo.',
+    'Las clases empiezan el domingo 14 de marzo.',
+    'Las clases empiezan el lunes 15 de marzo de 2027.',
+  ];
+  const publicadas = [
+    'Las clases de 2026 empezaron el lunes 16 de marzo de 2026.',
+    'Arme su plan de clases con la fecha de 2026 como referencia.',
+  ];
+  assert.deepEqual(inventadas.filter((f) => !fechaDeClasesInventada(f)), []);
+  assert.deepEqual(publicadas.filter(fechaDeClasesInventada), []);
+});
+
 test('la guía no inventa la fecha de inicio de clases de 2027', () => {
   const { content } = parseFrontmatter(readFileSync(ARCHIVO, 'utf8'));
-  const frases = content.split(/(?<=[.!?])\s+|\n/).filter((f) => /clases|año escolar/i.test(f));
-  const inventadas = frases.filter((f) => /\b\d{1,2} de [a-záéíóú]+ de 2027\b/i.test(f) || /\b(lunes|martes|miércoles|jueves|viernes) \d{1,2} de [a-záéíóú]+\b(?! de 2026)/i.test(f));
-  assert.deepEqual(inventadas, [], 'estas frases ponen fecha al inicio de clases de 2027, que no estaba publicada');
+  const frases = content.split(/(?<=[.!?])\s+|\n/);
+  assert.deepEqual(frases.filter(fechaDeClasesInventada), [], 'estas frases ponen fecha al inicio de clases de 2027, que no estaba publicada');
 });
