@@ -38,7 +38,7 @@ Es el «aporte por consumo» de la Ley 32123 y su reglamento, el D.S. 189-2025-E
 
 Marta tiene una zapatería de barrio. El sábado 2 de enero, cuatro personas le piden boleta con DNI. Su vendedora no sabe dónde va el número, se equivoca en un dígito y la cola crece. Una señora se va molesta.
 
-Con diez minutos de práctica en diciembre, eso no pasa. Abajo están los pasos.
+Con diez minutos de práctica antes de abrir, eso no pasa. Abajo están los pasos.
 
 ## ¿Qué es el aporte por consumo?
 
@@ -88,9 +88,9 @@ Si su cliente devuelve un producto o usted le hace un descuento después de la v
 
 La nota tiene que salir hasta el 31 de diciembre del año de la boleta. Una devolución de una compra de fines de diciembre conviene atenderla antes de fin de año.
 
-## Cómo prepararse en diciembre
+## Cómo preparar su caja
 
-1. **Pruebe hoy su sistema o la App Emprender.** Emita una boleta de prueba con nombre y DNI y vea cuánto demora. Si no encuentra dónde van, pregunte ahora, no el 2 de enero.
+1. **Pruebe hoy su sistema o la App Emprender.** Emita una boleta de prueba con nombre y DNI y vea cuánto demora. Si no encuentra dónde van, pregunte ahora, no con la cola en caja.
 2. **Enséñele a su equipo la pregunta.** «¿Boleta con DNI?» Y que lean el número en voz alta antes de emitir.
 3. **Pida el DNI dicho o escrito, no la tarjeta.** Basta el número; su cliente no tiene que dejarle su documento.
 4. **No ponga el RUC si su cliente pide DNI.** Una boleta con RUC no le cuenta para su aporte.
@@ -106,7 +106,7 @@ No, si el cliente lo pide. El Reglamento de Comprobantes de Pago dice que, cuand
 No. Lo paga el Estado con el presupuesto público, a través de la ONP. Usted cobra y declara igual que siempre.
 
 **¿Cuánto le puede llegar a su cliente al año?**
-El 1 % de sus compras con boleta electrónica, hasta 8 UIT de compras al año. La UIT de 2027 todavía no se publica, por eso aquí no va el monto en soles.
+El 1 % de sus compras con boleta electrónica, hasta 8 UIT de compras al año. La UIT cambia cada año, y cuenta la del año de cada boleta: por eso aquí no va el monto en soles.
 
 **¿Tengo que dar boleta electrónica si todavía uso boletas de papel?**
 Esta ley no lo obliga: si usted debe emitir boletas electrónicas lo dicen otras normas de SUNAT, y su contador sabe si ya le toca. Pero la boleta de papel no le suma nada a su cliente, y él puede preferir comprar donde sí le suma.
