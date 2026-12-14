@@ -13,7 +13,7 @@ enlaces:
 fuentes:
   - norma: "Ley 32123, art. 35, num. 35.1, 35.5, 35.7 y 35.8: el aporte por consumo es el 1 % de lo comprado con boletas de venta electrónicas que llevan nombre y DNI, hasta 8 UIT al año; no cuentan las boletas de más de S/ 700; se paga con recursos del Tesoro Público; cesa al jubilarse o a los 65 años"
     enlace: "https://busquedas.elperuano.pe/normaslegales/ley-de-modernizacion-del-sistema-previsional-peruano-ley-n-32123-2328060-1/"
-  - norma: "Ley 32123, art. 36, num. 36.1: la boleta y sus notas de crédito o débito llevan nombre y DNI; no cuentan las de un emisor no habido, de baja en el RUC o sin capacidad operativa"
+  - norma: "Ley 32123, art. 36, num. 36.1 y 36.2: la boleta y sus notas de crédito o débito llevan nombre y DNI; no cuentan las de un emisor no habido, de baja en el RUC o sin capacidad operativa, ni las de la compra de equipos, vehículos y maquinarias"
     enlace: "https://busquedas.elperuano.pe/normaslegales/ley-de-modernizacion-del-sistema-previsional-peruano-ley-n-32123-2328060-1/"
   - norma: "D.S. 189-2025-EF, Reglamento de la Ley 32123, arts. 72 y 73: el aporte sale de las boletas de venta electrónicas y sus notas, se financia con el Tesoro Público y es para afiliados de menos de 65 años sin pensión, con una cuenta especial"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2435408-1"
@@ -62,6 +62,7 @@ No. El 1 % lo pone el Tesoro Público, con el presupuesto de cada año. La ONP l
 | Electrónica, de más de S/ 700 | No, aunque lleve su DNI |
 | Electrónica, con su RUC en lugar de su DNI | No |
 | De papel, de imprenta | No: solo cuentan las electrónicas |
+| Por la compra de equipos, vehículos o maquinaria | No, aunque sea de hasta S/ 700 y lleve su DNI |
 | Emitida mientras su negocio figura como no habido o de baja en el RUC | No, salvo que usted levante el no habido antes del 31 de diciembre de ese año |
 
 Los S/ 700 se miran con el total de la boleta. Una boleta de más de S/ 700 igual lleva el nombre y el documento del comprador: eso no cambió.
