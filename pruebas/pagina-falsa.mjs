@@ -161,9 +161,11 @@ export function paginaFalsa({ archivos, formulario, campos = {}, elegidos = {}, 
     querySelectorAll: (s) => [buscar(s)],
     addEventListener: (tipo, f) => { (oyentesDoc[tipo] ||= []).push(f); },
   };
+  // Lo que trae «ventana» le gana a lo de siempre (una prueba puede escuchar los eventos de window),
+  // salvo el guardado, que es el de la página falsa.
   const window = {
-    ...ventana, localStorage: guardado,
     matchMedia: () => ({ matches: !animar }), addEventListener() {}, confirm: () => true, alert() {},
+    ...ventana, localStorage: guardado,
   };
   const RelojBase = Date;
   class Reloj extends RelojBase {
