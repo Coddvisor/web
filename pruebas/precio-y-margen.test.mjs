@@ -235,8 +235,14 @@ test('con IGV, la pantalla muestra el precio con IGV y el IGV de cada venta', ()
   assert.equal(p.r('igv'), 'S/ 6.01');
   assert.equal(p.de('[data-fila="igv"]').hidden, false);
   assert.equal(p.r('queda'), 'S/ 13.39');
-  // La guía dice ese mismo precio.
-  assert.ok(PAGINA_().replace(/<[^>]+>/g, '').includes('S/ 39.40'));
+  assert.equal(p.r('exacto'), 'S/ 39.34');
+  // La guía dice los mismos montos que la pantalla, y ningún precio sin IGV que la pantalla no muestre.
+  const guia = PAGINA_().replace(/<[^>]+>/g, '');
+  for (const r of ['veredicto', 'exacto', 'sin-igv', 'igv']) {
+    const monto = p.r(r).replace(/^Cobre /, '');
+    assert.ok(guia.includes(monto), `la guía del IGV no dice ${monto} (${r})`);
+  }
+  assert.doesNotMatch(guia, /S\/ 33\.34 sin IGV/, 'con IGV, lo suyo es S/ 33.39, no S/ 33.34');
 });
 
 test('la tasa especial se escribe con la del año, y se apaga cuando termina', () => {
