@@ -31,6 +31,10 @@
 /* Dos opciones de igual ancho (.seg--2): la ficha se pone sola en la elegida, sin programa. */
 .seg--2 .seg-ficha { width:calc(50% - 4px); }
 .seg--2:has(input:nth-of-type(2):checked) .seg-ficha { transform:translateX(100%); }
+/* Tres opciones de igual ancho (.seg--3), igual que .seg--2. Una opción apagada no se puede elegir. */
+.seg--3 .seg-ficha { width:calc((100% - 8px) / 3); }
+.seg--3:has(input:nth-of-type(2):checked) .seg-ficha { transform:translateX(100%); }
+.seg--3:has(input:nth-of-type(3):checked) .seg-ficha { transform:translateX(200%); }
 /* La ficha se desliza a la opción elegida; su ancho cambia de golpe. */
 @media (prefers-reduced-motion: no-preference) {
   .seg-ficha { transition:transform var(--duracion-panel) var(--curva-salida); }
