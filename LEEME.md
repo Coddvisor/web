@@ -298,6 +298,12 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   «Probar con un ejemplo» (el caso de la guía: faltan S/ 10).
 - **IGV:** la cuenta escrita con los números de la persona, la barra «suyo / SUNAT» y los
   comprobantes que se arman solos (con el aviso del DNI en boletas de más de S/ 700).
+- **Hoja de fiado** (`/herramientas/hoja-de-fiado/`, 14-dic-2026): una hoja para imprimir, una por
+  cliente, con las palabras del cuaderno del fiado de `anotar-ventas.md` (Fecha, Fió, Pagó, Debe) más lo
+  que se llevó y la firma. No hace cuentas ni guarda nada: por eso no está en `src/datos/herramientas.ts`
+  ni en el menú. La lleva la guía `src/articulos/fiado.md`. Sus columnas viven en la lista de la página;
+  el botón de imprimir lo prende `public/herramientas/imprimir.js`, que sirve para cualquier hoja con un
+  botón `data-imprimir`. `pruebas/fiado.test.mjs` revisa las columnas y los enlaces.
 - **La guía conserva todo su texto** (es lo que posiciona en Google). Arriba, «En 30 segundos» y
   un índice que marca la parte que se lee. El paso a paso muestra la cuenta entera desde el principio,
   en la tarjeta de al lado (`data-paso` y `data-l`): no se arma al bajar.
