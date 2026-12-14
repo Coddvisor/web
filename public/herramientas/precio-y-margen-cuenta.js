@@ -51,6 +51,12 @@
     var q = Math.round(Math.abs(a) * 1000 / b);
     return a < 0 && q ? -q : q;
   }
+  /* El margen, lo que deja ÷ el precio, en décimas. Mientras haya costo, una parte del precio lo paga:
+     el margen nunca llega a 100 %, aunque al redondear lo pareciera. Se muestra 99.9 %. */
+  function margenDe(queda, precio) {
+    var m = decimas(queda, precio);
+    return queda < precio && m >= 1000 ? 999 : m;
+  }
   function escrito(x) { return x != null; }
   function malo(x) { return Number.isNaN(x); }
 
@@ -105,16 +111,17 @@
     }
     r.base = x.base; r.igv = x.igv; r.total = x.total;
     r.leQueda = r.base - costo;
-    r.margen = decimas(r.leQueda, r.base);
+    r.margen = margenDe(r.leQueda, r.base);
     r.recargo = costo > 0 ? decimas(r.leQueda, costo) : null;
 
     // El error que no se ve: confundir el % del precio con el % sobre el costo. Sin IGV, al céntimo.
+    // Solo se avisa si sumarle ese % al costo deja menos del % pedido. Con un % muy chico, el redondeo
+    // al céntimo puede dejar más, y entonces no hay error que avisar.
     if (!conPrecio && d.pct > 0) {
-      if (d.modo === 'margen') {
-        var sumado = arriba(costo * (10000 + d.pct), 10000);
-        r.comun = { pct: d.pct, precio: sumado, margen: decimas(sumado - costo, sumado) };
-      } else {
-        r.comun = { pct: d.pct, precio: d.pct < 10000 ? arriba(costo * 10000, 10000 - d.pct) : null, margen: decimas(r.exacto - costo, r.exacto) };
+      var sumado = d.modo === 'margen' ? arriba(costo * (10000 + d.pct), 10000) : r.exacto;
+      if ((sumado - costo) * 10000 < d.pct * sumado) {
+        r.comun = { pct: d.pct, margen: margenDe(sumado - costo, sumado),
+          precio: d.modo === 'margen' ? sumado : (d.pct < 10000 ? arriba(costo * 10000, 10000 - d.pct) : null) };
       }
     }
     return r;

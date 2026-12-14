@@ -168,6 +168,26 @@ test('con su precio: cuánto le deja, y si pierde', () => {
   assert.equal(P.veredicto(caso({ costo: 8, precio: 8, modo: 'precio' })).v, 'No le deja nada');
 });
 
+test('un margen que no llega a 100 % nunca se muestra como 100 %', () => {
+  const r = caso({ costo: 10, pct: 99.99 });
+  assert.equal(r.estado, 'listo');
+  assert.ok(r.margen < 1000, `le deja menos que todo el precio, y dice ${P.porciento(r.margen)}`);
+  assert.equal(r.margen, 999);
+  // Solo con costo cero el precio entero es suyo.
+  assert.equal(caso({ costo: 0, precio: 5, modo: 'precio' }).margen, 1000);
+});
+
+test('el error común solo se avisa si sumar al costo deja menos de lo pedido', () => {
+  // 0.01 % sobre S/ 10.00, al céntimo, es S/ 10.01: deja 0.1 %, más de lo pedido. No hay error que avisar.
+  const r = caso({ costo: 10, pct: 0.01 });
+  assert.equal(r.estado, 'listo');
+  assert.equal(P.comun(r), null);
+  assert.equal(P.comun(caso({ costo: 10, pct: 0.01, modo: 'recargo' })), null);
+  // Con un porcentaje de verdad, sí.
+  assert.ok(P.comun(caso({ costo: 20, pct: 40 })));
+  assert.ok(P.comun(caso({ costo: 20, pct: 40, modo: 'recargo' })));
+});
+
 test('lo que falta o no es un número se pide, sin adivinar', () => {
   assert.equal(caso({}).estado, 'vacio');
   assert.equal(caso({ pct: 30 }).estado, 'falta-costo');
