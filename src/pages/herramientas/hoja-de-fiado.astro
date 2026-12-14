@@ -1,0 +1,84 @@
+---
+// Hoja de fiado para imprimir: una hoja por cliente, para llenarla a mano junto al cajón.
+// Promete: se imprime tal cual, sin registrarse y sin dejar el correo. No guarda nada ni hace cuentas:
+// por eso no es una herramienta de src/datos/herramientas.ts (no sale en el menú ni en /herramientas/),
+// y la guía que la explica es «Cómo llevar el fiado de su negocio» (src/articulos/fiado.md).
+// Asume: las palabras del cuaderno del fiado de «Cómo anotar las ventas» (Fecha, Fió, Pagó, Debe). La
+// hoja suma lo que se llevó y la firma. Es de un solo cliente, porque lo que debe se saca persona por
+// persona: una hoja con todos los clientes mezclados no puede decir cuánto debe cada uno.
+// Las columnas viven en la lista de abajo, en un solo lugar (pruebas/fiado.test.mjs). Al imprimir sale
+// solo la hoja (herramienta.css, «La hoja de fiado»).
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import { conVersion } from '../../layouts/version';
+
+type Columna = { titulo: string; clase: string };
+const columnas: Columna[] = [
+  { titulo: 'Fecha', clase: 'hf-fecha' },
+  { titulo: 'Qué se llevó', clase: 'hf-que' },
+  { titulo: 'Fió', clase: 'hf-monto' },
+  { titulo: 'Pagó', clase: 'hf-monto' },
+  { titulo: 'Debe', clase: 'hf-monto' },
+  { titulo: 'Firma', clase: 'hf-firma' },
+];
+// Las filas que caben en una hoja A4 con su encabezado y su nota.
+const filas = 18;
+---
+<Base
+  titulo="Hoja de fiado para imprimir, gratis | Coddvisor"
+  descripcion="Hoja de fiado gratis para imprimir: una por cliente, con fecha, lo que se llevó, lo que pagó, lo que debe y su firma. Sin registrarse.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
+
+<EncabezadoInterior rotulo="Hoja gratis para imprimir" titulo="Hoja de fiado para imprimir." id="hf-t">
+  <p class="bajada">Una hoja por cliente: lo que se llevó, lo que pagó y lo que debe, con su firma. Imprímala y llénela a mano junto al cajón. No tiene que registrarse.</p>
+</EncabezadoInterior>
+
+<section class="her-sec" aria-label="Hoja de fiado">
+  <div class="col">
+    <div class="lienzo">
+      <div class="hoja-fiado" id="hoja-fiado">
+        <h2 class="hf-t">HOJA DE FIADO</h2>
+        <div class="hf-datos">
+          <p class="hf-campo" data-campo="cliente"><span>Cliente</span><span class="hf-linea"></span></p>
+          <p class="hf-campo" data-campo="tope"><span>Le fío hasta</span><span class="hf-linea">S/</span></p>
+          <p class="hf-campo" data-campo="dia-de-pago"><span>Me paga el día</span><span class="hf-linea"></span></p>
+        </div>
+        <div class="tabla-caja">
+          <table class="hf-tabla">
+            <thead>
+              <tr>{columnas.map((c) => <th scope="col" class={c.clase}>{c.titulo}</th>)}</tr>
+            </thead>
+            <tbody>
+              {Array.from({ length: filas }, () => <tr>{columnas.map((c) => <td class={c.clase}></td>)}</tr>)}
+            </tbody>
+          </table>
+        </div>
+        <ul class="hf-notas">
+          <li>En la primera línea, escriba lo que ya le debía al empezar esta hoja, y que los dos estén de acuerdo.</li>
+          <li>Una línea por cada fiado y por cada pago. Debe es lo de la línea de arriba, más lo que fió, menos lo que pagó.</li>
+          <li>Al fiar, firma el cliente. Al recibir un pago, firma usted.</li>
+        </ul>
+        <p class="hf-pie">Hoja gratis de coddvisor.com</p>
+      </div>
+      <p class="hf-acc">
+        <button type="button" class="boton-claro" data-imprimir hidden>Imprimir o guardar en PDF</button>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="hf-como-t">
+  <div class="col hf-como">
+    <h2 class="titular" id="hf-como-t">Cómo usarla</h2>
+    <ol>
+      <li><b>Una hoja por cliente.</b> Guárdelas juntas en un fólder, en orden alfabético, cerca del cajón.</li>
+      <li><b>Anote en el momento</b>, no al cerrar. Lea en voz alta lo que se lleva y cuánto debe.</li>
+      <li><b>Arriba, su tope y el día de pago</b>, acordados antes del primer fiado. Si lo que debe llega al tope, no fíe más hasta que pague.</li>
+      <li><b>No la deje a la vista de otros clientes.</b> Lo que debe una persona es un dato suyo.</li>
+    </ol>
+    <p>Cuándo fiar, cuánto y cómo cobrar sin perder al cliente está en la guía <a href="/blog/fiado/">Cómo llevar el fiado de su negocio</a>.</p>
+  </div>
+</section>
+
+<script is:inline src={conVersion('/herramientas/imprimir.js')} defer></script>
+</Base>
