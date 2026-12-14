@@ -37,7 +37,10 @@ test('la hoja de fiado existe y sus columnas salen de una sola lista', () => {
   assert.ok(existsSync(new URL(`../${PAGINA}`, import.meta.url)), `falta ${PAGINA}`);
   const fuente = leer(PAGINA);
   for (const c of COLUMNAS) assert.match(fuente, new RegExp(`titulo: '${c}'`), `la lista de columnas no trae «${c}»`);
-  assert.doesNotMatch(fuente, /<th scope="col">(Fecha|Fió|Pagó|Debe|Firma)<\/th>/, 'las columnas se pintan desde la lista, no a mano');
+  // Un solo <th en toda la página: el de columnas.map(...). Cualquier encabezado escrito a mano,
+  // con o sin clase, sería un segundo <th.
+  assert.equal((fuente.match(/<th\b/g) ?? []).length, 1, 'las columnas se pintan desde la lista, no a mano');
+  assert.match(fuente, /columnas\.map\(\([^)]*\) => <th\b/, 'el único <th sale de columnas.map(...)');
   // La hoja es de un cliente: su nombre va arriba, una vez, junto al tope.
   assert.match(fuente, /data-campo="cliente"/);
   assert.match(fuente, /data-campo="tope"/);
