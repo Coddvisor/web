@@ -83,3 +83,13 @@ test('el recordatorio antes del pago cae en un día hábil, como pide el horario
   assert.match(guia, /último día hábil antes/);
   assert.doesNotMatch(guia, /recordarle que mañana/, 'el mensaje no puede dar por hecho que el pago es al día siguiente');
 });
+
+test('las guías que hablan del fiado dan el mismo consejo: una hoja por cliente', () => {
+  // fiado.md pide una hoja por cliente, no una lista con todos mezclados. Otra guía que diga «una
+  // lista de lo que le deben» le daría a la persona el consejo contrario.
+  for (const ruta of ['src/articulos/ventas-cliente.md', 'src/articulos/anotar-ventas.md']) {
+    const texto = leer(ruta);
+    assert.doesNotMatch(texto, /lista de lo que le deben/, `${ruta} aconseja una lista con todos mezclados`);
+  }
+  assert.ok(leer('src/articulos/ventas-cliente.md').includes(`](${HOJA})`), 'ventas-cliente.md no lleva a la hoja de fiado');
+});
