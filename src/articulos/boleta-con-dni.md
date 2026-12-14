@@ -17,7 +17,7 @@ fuentes:
     enlace: "https://busquedas.elperuano.pe/normaslegales/ley-de-modernizacion-del-sistema-previsional-peruano-ley-n-32123-2328060-1/"
   - norma: "D.S. 189-2025-EF, Reglamento de la Ley 32123, arts. 72 y 73: el aporte sale de las boletas de venta electrónicas y sus notas, se financia con el Tesoro Público y es para afiliados de menos de 65 años sin pensión, con una cuenta especial"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2435408-1"
-  - norma: "D.S. 189-2025-EF, Reglamento de la Ley 32123, art. 75: tope de 8 UIT con la UIT del año de la boleta; no cuentan las boletas de más de S/ 700, las de un emisor no habido o de baja, las que llevan RUC ni las usadas para una deducción; la boleta lleva nombres, apellidos y DNI, y si el nombre no coincide vale el del DNI; las notas cuentan si se emiten hasta el 31 de diciembre; cuentan desde el mes siguiente a la apertura de la cuenta"
+  - norma: "D.S. 189-2025-EF, Reglamento de la Ley 32123, art. 75: tope de 8 UIT con la UIT del año de la boleta; no cuentan las boletas de más de S/ 700, las de un emisor no habido o de baja, las que llevan RUC ni las usadas para una deducción; la boleta lleva nombres, apellidos y DNI, y si el nombre no coincide vale el del DNI; las notas cuentan si se emiten hasta el 31 de diciembre, también para ver si la boleta pasa de S/ 700; cuentan desde el mes siguiente a la apertura de la cuenta"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2435408-1"
   - norma: "D.S. 189-2025-EF, Reglamento de la Ley 32123, arts. 77 y 78: SUNAT toma lo que consta en sus sistemas hasta el 31 de enero del año siguiente; el aporte es el 1 % de la base y lo paga la ONP con el presupuesto público"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2435408-1"
@@ -65,7 +65,7 @@ No. El 1 % lo pone el Tesoro Público, con el presupuesto de cada año. La ONP l
 | Por la compra de equipos, vehículos o maquinaria | No, aunque sea de hasta S/ 700 y lleve su DNI |
 | Emitida mientras su negocio figura como no habido o de baja en el RUC | No, salvo que usted levante el no habido antes del 31 de diciembre de ese año |
 
-Los S/ 700 se miran con el total de la boleta. Una boleta de más de S/ 700 igual lleva el nombre y el documento del comprador: eso no cambió.
+Los S/ 700 se miran con el total de la boleta, ya descontadas las notas de crédito emitidas hasta el 31 de diciembre. Una boleta de S/ 750 con una nota de crédito de S/ 100 queda en S/ 650, y sí cuenta. Una boleta de más de S/ 700 igual lleva el nombre y el documento del comprador: eso no cambió.
 
 ## ¿Qué datos lleva la boleta con DNI?
 
