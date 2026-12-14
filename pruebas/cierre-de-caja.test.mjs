@@ -153,6 +153,17 @@ test('«Imprimir en blanco» imprime la hoja vacía, y el otro botón, la llena'
   assert.ok(/data-accion="blanco"[^>]*>Imprimir en blanco</.test(PAGINA), 'el botón dice «Imprimir en blanco»');
 });
 
+test('en el celular, imprimir no detiene la página: la hoja en blanco espera a que termine de imprimir', () => {
+  // En el celular, print() vuelve enseguida y el navegador arma la hoja después. La clase que elige la
+  // hoja en blanco se queda hasta que el navegador avisa que terminó (afterprint), no un rato fijo.
+  const oyentes = {};
+  const p = pagina({ ventana: { print() {}, addEventListener: (tipo, f) => { (oyentes[tipo] ||= []).push(f); } } });
+  p.de('[data-accion="blanco"]').oyentes.click[0]();
+  assert.ok(p.form.classList.contains('cc--blanco'), 'sigue en blanco mientras el navegador imprime');
+  (oyentes.afterprint || []).forEach((f) => f());
+  assert.ok(!p.form.classList.contains('cc--blanco'), 'al terminar de imprimir vuelve a la hoja llena');
+});
+
 test('la hoja en blanco trae los mismos campos que la herramienta, ni uno más ni uno menos', { skip: sinArmar }, () => {
   const h = html();
   const form = h.slice(h.indexOf('<form'), h.indexOf('</form>'));

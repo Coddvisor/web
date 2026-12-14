@@ -239,12 +239,14 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
   // Imprimir: la hoja llena, o la hoja en blanco para llenarla a mano (la clase cc--blanco cambia cuál
-  // sale; herramienta.css). Lo escrito no se toca.
+  // sale; herramienta.css). Lo escrito no se toca. En el celular, print() vuelve enseguida y la hoja se
+  // arma después: la clase se quita cuando el navegador avisa que terminó (afterprint). Solo cambia lo
+  // que se imprime, así que mientras tanto la pantalla no cambia.
   function imprimir(blanco) {
     form.classList.toggle('cc--blanco', blanco);
     window.print();
-    setTimeout(function () { form.classList.remove('cc--blanco'); }, 500);
   }
+  window.addEventListener('afterprint', function () { form.classList.remove('cc--blanco'); });
   $('[data-accion="imprimir"]').addEventListener('click', function () { imprimir(false); });
   $('[data-accion="blanco"]').addEventListener('click', function () { imprimir(true); });
   $('[data-accion="borrar"]').addEventListener('click', function () {
