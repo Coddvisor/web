@@ -357,6 +357,7 @@ Fechas en que algo del sitio queda viejo si nadie lo revisa:
 | Cuándo | Qué revisar |
 |---|---|
 | 23 de diciembre de 2026 (desde esa fecha se dispone del subsidio) | `src/articulos/subsidio-microempresas.md`: ver en la página del Ministerio de Trabajo si cambió algo del pago y actualizar `verificada`. La lista salió el 29 de noviembre (R.M. 381-2026-TR) y el artículo se corrigió el 13 de diciembre |
+| Noviembre de cada año | `src/articulos/calendario-de-ventas-2027.md`: armar el del año que viene en un archivo nuevo (2028, 2029…), con sus fechas y días de la semana, y su prueba (`pruebas/calendario-2027.test.mjs`, con otro `AÑO`). El de 2027 se queda: desde el 2 de enero de 2028 muestra su aviso de vencido. Si el Gobierno traslada un feriado o cambia la lista del D. Leg. 713, corregir la tabla |
 | Noviembre de cada año | `src/articulos/feriado-trabajado.md`: poner la lista de feriados que vienen y mover `vence` al 1 de enero siguiente. Si el Gobierno declara no laborables el 24 o el 31 de diciembre, decir que obligan al sector privado solo si se acuerda |
 | 31 de diciembre de 2026 | El subsidio termina. El aviso sale solo; decidir si se retira el artículo |
 | Enero de 2027 | `src/articulos/declarar-en-cero.md`: cambiar el enlace al cronograma de SUNAT de 2027 |
