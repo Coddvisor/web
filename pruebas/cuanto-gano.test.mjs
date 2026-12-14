@@ -271,6 +271,15 @@ test('la guía de abajo cuenta los mismos pasos que la hoja, con el mismo númer
   assert.match(PAGINA_(), /<span class="n">PASO 4<\/span><h4>[^<]*casa/);
 });
 
+test('si cobra IGV, la hoja dice que las compras con factura y los conteos también van sin IGV', () => {
+  // Si solo las ventas van sin IGV y las compras con IGV, la ganancia sale más baja de lo que es.
+  assert.ok(ARTICULO.includes('lo que compra con factura va sin el IGV'), 'la guía dice cómo van las compras');
+  assert.ok(ARTICULO.includes('Lo que compra con boleta va con todo lo que pagó'));
+  const texto = PAGINA_().replace(/<[^>]+>/g, '');
+  assert.ok(texto.includes('Si cobra IGV, lo que compró con factura y sus conteos van sin el IGV.'), 'en el paso 2');
+  assert.match(PAGINA_(), /<summary>Tengo RUC\.[^]*?con boleta va con todo lo que pagó[^]*?href="\/blog\/cuanto-gana\/#si-tiene-ruc"/, 'en la pregunta del RUC');
+});
+
 test('si sabe lo que le costó, la página pide solo ese número', () => {
   const p = pagina();
   p.escribir({ vendio: '1000', costo: '400', compras: '999' });

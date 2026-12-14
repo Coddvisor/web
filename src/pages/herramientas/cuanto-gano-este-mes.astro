@@ -110,6 +110,7 @@ const ide = (nombre: string) => 'cg-' + nombre;
 
           <fieldset class="paso">
             <legend><i>2</i>Lo que le costó lo que vendió</legend>
+            <p class="paso-ayuda">Si cobra IGV, lo que compró con factura y sus conteos van sin el IGV. Lo comprado con boleta va con todo lo que pagó.</p>
             <p class="paso-ayuda" id="cg-g-modo">¿Sabe cuánto le costó lo que vendió este mes?</p>
             <div class="seg seg--2 cg-modo" role="radiogroup" aria-labelledby="cg-g-modo">
               <span class="seg-ficha" aria-hidden="true"></span>
@@ -307,7 +308,7 @@ const ide = (nombre: string) => 'cg-' + nombre;
         </details>
         <details>
           <summary>Tengo RUC. ¿Escribo mis ventas con IGV?<span class="mas" aria-hidden="true">+</span></summary>
-          <p>Si cobra IGV, escríbalas sin el IGV: esa parte no es suya. La <a href="/herramientas/igv/">calculadora del IGV</a> se lo separa. En el Nuevo RUS no cobra IGV: escriba todo lo que vendió y ponga su cuota en «Impuestos del mes».</p>
+          <p>Si cobra IGV, escríbalas sin el IGV: esa parte no es suya. La <a href="/herramientas/igv/">calculadora del IGV</a> se lo separa. Haga lo mismo con lo que compró con factura y con sus conteos: van sin el IGV, porque ese IGV lo descuenta. Lo que compró con boleta va con todo lo que pagó. Si pone las ventas sin IGV y las compras con IGV, le sale que ganó menos. Más detalle en <a href="/blog/cuanto-gana/#si-tiene-ruc">«Si tiene RUC»</a>. En el Nuevo RUS no cobra IGV: escriba todo lo que vendió y todo lo que compró, y ponga su cuota en «Impuestos del mes».</p>
         </details>
         <details>
           <summary>Me salió pérdida, pero tengo plata en la caja. ¿Cómo puede ser?<span class="mas" aria-hidden="true">+</span></summary>
