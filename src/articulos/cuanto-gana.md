@@ -163,7 +163,7 @@ Sume cada columna de su cuaderno. Hágalo por semana y después junte las semana
 
 **4. La ganancia** es lo que vendió, menos lo que le costó lo vendido, menos los gastos. Si el negocio tiene otros ingresos, como lo que le paga el banco por ser agente o un fiado perdido que le pagaron, súmelos.
 
-Con los totales de su cuaderno, la herramienta gratis [¿Cuánto ganó de verdad este mes?](/herramientas/cuanto-gano-este-mes/) hace estos cuatro pasos por usted. Además le dice en qué se fue la plata y si se llevaron a la casa más de lo que ganó.
+Con los totales de su cuaderno, la herramienta gratis [¿Cuánto ganó de verdad este mes?](/herramientas/cuanto-gano-este-mes/) hace esta cuenta por usted. Además le dice en qué se fue la plata y si se llevaron a la casa más de lo que ganó. Los otros ingresos no los pide: si tuvo alguno, súmelo a la ganancia que le da.
 
 ## Los gastos que se olvidan
 

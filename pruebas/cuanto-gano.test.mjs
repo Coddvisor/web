@@ -280,6 +280,15 @@ test('si cobra IGV, la hoja dice que las compras con factura y los conteos tambi
   assert.match(PAGINA_(), /<summary>Tengo RUC\.[^]*?con boleta va con todo lo que pagó[^]*?href="\/blog\/cuanto-gana\/#si-tiene-ruc"/, 'en la pregunta del RUC');
 });
 
+test('la herramienta no pide otros ingresos, y la guía y la hoja lo dicen', () => {
+  // El paso 4 de la guía suma otros ingresos (lo que paga el banco por ser agente, un fiado perdido que
+  // pagaron). La herramienta no tiene casillero para eso: ninguna de las dos puede prometer lo contrario.
+  assert.ok(!ARTICULO.includes('hace estos cuatro pasos por usted'));
+  assert.ok(ARTICULO.includes('Los otros ingresos no los pide: si tuvo alguno, súmelo a la ganancia que le da.'));
+  const texto = PAGINA_().replace(/<[^>]+>/g, '');
+  assert.ok(texto.includes('La herramienta no pide otros ingresos'), 'la hoja lo dice');
+});
+
 test('si sabe lo que le costó, la página pide solo ese número', () => {
   const p = pagina();
   p.escribir({ vendio: '1000', costo: '400', compras: '999' });
