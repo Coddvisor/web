@@ -1,0 +1,280 @@
+---
+// Herramienta gratis: precio de venta y margen. La herramienta arriba y su guía debajo.
+// Promesa: la persona escribe lo que le cuesta una prenda, un plato o un producto (y, si quiere, el
+// transporte o el empaque de cada uno) y cuánto quiere ganar, como % del precio o sumado al costo, y
+// sabe a cuánto venderlo. O escribe el precio que ya cobra y sabe cuánto le deja. Con o sin IGV. Se usa
+// sin registrarse y nada sale de su computadora.
+//
+// La cuenta es la del paso 3 de la guía «Cómo ponerle precio a lo que vende» (src/articulos/poner-precio.md)
+// y vive en public/herramientas/precio-y-margen-cuenta.js; la pantalla, en public/herramientas/precio-y-margen.js.
+// El IGV es el de la calculadora del IGV (igv-cuenta.js), con las tasas por año de src/datos/igv.ts, que
+// esta página le pasa en window.CODDVISOR_TASAS_IGV. Aquí no se escribe ninguna tasa a mano.
+// Pruebas: pruebas/precio-y-margen.test.mjs.
+//
+// Las dos páginas no compiten por la misma búsqueda: esta es la calculadora («calculadora de precio de
+// venta», «cómo calcular el margen de ganancia») y la guía del blog enseña de dónde sale lo que cada
+// venta tiene que dejarle (los gastos, lo que necesita la casa, lo que se vence). Esta guía de abajo no
+// copia la del blog: explica la cuenta y el error común, y enlaza allá lo largo.
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import CierreFuerte from '../../components/CierreFuerte.astro';
+import PreguntasGuia from '../../components/PreguntasGuia.astro';
+import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
+import { conVersion } from '../../layouts/version';
+import { tasasIgv, ultimoAnio, pct } from '../../datos/igv';
+
+const h = herramientas.find((x) => x.href === '/herramientas/precio-y-margen/')!;
+
+// Las tasas del año en que se publica la página, para quien todavía no carga el programa. El programa las
+// vuelve a escribir con el año de la persona.
+const fila = tasasIgv[Math.min(new Date().getFullYear(), ultimoAnio())];
+const tasaGeneral = pct(fila.general.igv + fila.general.ipm);
+const tasaEspecial = fila.especial ? pct(fila.especial.igv + fila.especial.ipm) : 'Especial';
+---
+<Base
+  titulo="Calculadora de precio de venta y margen, gratis | Coddvisor"
+  descripcion="Calcule a cuánto vender para ganar el porcentaje que quiere, con o sin IGV. Vea su margen y por qué sumar 30 % al costo no es ganar 30 %. Gratis y sin registrarse.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
+
+<EncabezadoInterior rotulo="Herramienta gratis" titulo="¿A cuánto vender para ganar lo que quiere?" id="pm-t">
+  <p class="bajada">Escriba lo que le cuesta y cuánto quiere ganar. Sabrá a cuánto venderlo, con o sin IGV, y cuánto le deja de verdad cada venta.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registrarse</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le pedimos su correo</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su computadora</li>
+  </ul>
+</EncabezadoInterior>
+
+<section class="her-sec" aria-label="Calculadora de precio de venta y margen">
+  <div class="col col--ancho">
+    <div class="lienzo">
+      <form class="cierre" id="precio" autocomplete="off" novalidate data-calculadora>
+        <div class="hoja">
+          <fieldset class="paso">
+            <legend><i>1</i>Lo que le cuesta</legend>
+            <div class="paso-campos paso-campos--2">
+              <div class="campo">
+                <label for="pm-costo">Lo que le cuesta cada uno</label>
+                <div class="monto"><span>S/</span><input id="pm-costo" name="costo" type="text" inputmode="decimal" aria-describedby="pm-costo-n"></div>
+                <small class="campo-nota" id="pm-costo-n">Lo que pagó por una prenda, un plato o un producto.</small>
+              </div>
+              <div class="campo">
+                <label for="pm-extra">Transporte o empaque de cada uno <small>(si quiere)</small></label>
+                <div class="monto"><span>S/</span><input id="pm-extra" name="extra" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="pm-extra-n"></div>
+                <small class="campo-nota" id="pm-extra-n">Lo que gasta en traerlo, o en la bolsa o el envase de cada uno.</small>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend><i>2</i>Lo que quiere saber</legend>
+            <div class="seg seg--2 pm-seg" role="radiogroup" aria-label="Lo que quiere saber">
+              <span class="seg-ficha" aria-hidden="true"></span>
+              <input type="radio" name="que" id="pm-cobrar" value="cobrar" checked><label for="pm-cobrar">A cuánto vender</label>
+              <input type="radio" name="que" id="pm-tengo" value="precio"><label for="pm-tengo">Ya tengo precio</label>
+            </div>
+            <div data-modo-campos="cobrar">
+              <p class="paso-ayuda pm-ayuda" id="pm-g-forma">¿Cómo quiere contar lo que gana?</p>
+              <div class="seg seg--2 pm-seg" role="radiogroup" aria-labelledby="pm-g-forma">
+                <span class="seg-ficha" aria-hidden="true"></span>
+                <input type="radio" name="forma" id="pm-margen" value="margen" checked><label for="pm-margen">% del precio</label>
+                <input type="radio" name="forma" id="pm-recargo" value="recargo"><label for="pm-recargo">% sobre el costo</label>
+              </div>
+              <div class="paso-campos paso-campos--2 pm-ayuda">
+                <div class="campo">
+                  <label for="pm-pct" data-r="pct-et">Cuánto quiere que le deje</label>
+                  <div class="monto pm-pct"><input id="pm-pct" name="pct" type="text" inputmode="decimal" aria-describedby="pm-pct-n"><span>%</span></div>
+                  <small class="campo-nota" id="pm-pct-n" data-r="pct-nota">En porcentaje del precio de venta. Si de cada S/ 100 quiere que le queden S/ 30, escriba 30.</small>
+                </div>
+              </div>
+            </div>
+            <div data-modo-campos="precio" hidden>
+              <div class="paso-campos paso-campos--2 pm-ayuda">
+                <div class="campo">
+                  <label for="pm-precio">El precio que cobra</label>
+                  <div class="monto"><span>S/</span><input id="pm-precio" name="precio" type="text" inputmode="decimal" aria-describedby="pm-precio-n"></div>
+                  <small class="campo-nota" id="pm-precio-n">El del letrero. Si cobra IGV, con el IGV.</small>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend><i>3</i>El IGV</legend>
+            <p class="paso-ayuda" id="pm-g-igv">¿Cobra IGV?</p>
+            <div class="seg seg--3 pm-seg" role="radiogroup" aria-labelledby="pm-g-igv">
+              <span class="seg-ficha" aria-hidden="true"></span>
+              <input type="radio" name="igv" id="pm-no" value="no" checked><label for="pm-no">No cobro</label>
+              <input type="radio" name="igv" id="pm-general" value="general"><label for="pm-general">{tasaGeneral}</label>
+              <input type="radio" name="igv" id="pm-especial" value="especial"><label for="pm-especial" data-r="tasa-especial">{tasaEspecial}</label>
+            </div>
+            <p class="paso-ayuda pm-ayuda" data-r="ayuda-igv">En el Nuevo RUS no cobra IGV: su cuota del mes lo reemplaza.</p>
+            <p class="paso-ayuda" data-r="aviso-anio" hidden>Las tasas de esta herramienta no llegan a este año. Confirme la tasa en SUNAT antes de usarla.</p>
+          </fieldset>
+        </div>
+
+        <aside class="veredicto" aria-labelledby="res-t">
+          <p class="igv-et" id="res-t">Su precio</p>
+          <div class="ver-estado" data-e="vacio" role="status" aria-live="polite">
+            <p class="ver-v" data-r="veredicto">Escriba lo que le cuesta</p>
+            <p class="ver-l" data-r="linea">Cuando escriba lo que le cuesta y cuánto quiere ganar, aquí verá a cuánto venderlo.</p>
+          </div>
+          <div class="ver-desglose">
+            <p><span>Le cuesta</span><b data-r="costo">—</b></p>
+            <p data-fila="exacto"><span>Sin redondear</span><b data-r="exacto">—</b></p>
+            <p data-fila="sin-igv" hidden><span>Precio sin IGV</span><b data-r="sin-igv">—</b></p>
+            <p data-fila="igv" hidden><span>IGV de cada venta</span><b data-r="igv">—</b></p>
+            <p><span>Le queda por cada uno</span><b data-r="queda">—</b></p>
+          </div>
+          <p class="ver-dif ver-total"><span>Margen, del precio</span><b data-r="margen">—</b></p>
+          <p class="ver-dif ver-total"><span>Recargo, sobre el costo</span><b data-r="recargo">—</b></p>
+          <div class="ver-celular" data-comun data-e="sobra" hidden>
+            <p><span>El error que no se ve</span></p>
+            <p class="ver-celular-l" data-r="comun"></p>
+          </div>
+          <div class="ver-acc">
+            <button type="button" class="boton-claro" data-accion="ejemplo">Probar con un ejemplo</button>
+            <button type="button" class="enlace-boton" data-accion="borrar">Empezar de nuevo</button>
+          </div>
+          <p class="ver-nota">El precio va redondeado para arriba, a los 10 céntimos, para que sea fácil dar vuelto. Lo que escribe se guarda solo en este navegador. No llega a nosotros.</p>
+        </aside>
+      </form>
+    </div>
+  </div>
+  <a class="barra-movil" href="#res-t" data-barra data-e="vacio"><span data-barra-tx>Escriba lo que le cuesta</span><b data-barra-n></b></a>
+</section>
+
+<!-- Guía: cómo usar la herramienta. Lo largo (cuánto tiene que dejarle cada venta, los gastos, lo que se
+     vence) está en la guía del blog «Cómo ponerle precio a lo que vende», y aquí se enlaza. -->
+<article class="guia guia-nueva" aria-labelledby="guia-t">
+  <div class="col">
+    <header class="guia-cab guia-in">
+      <p class="rotulo">Guía: {h.categoria}</p>
+      <h2 class="titular guia-t" id="guia-t">{h.guia}</h2>
+      <p class="guia-meta">{autor}, <time datetime={h.publicada}>{fechaLarga(h.publicada)}</time>, {h.lectura} min de lectura</p>
+    </header>
+
+    <nav class="guia-indice" aria-label="En esta guía">
+      <a href="#g-resumen" data-ind="g-resumen">En 30 segundos</a>
+      <a href="#g-cuanto" data-ind="g-cuanto">A cuánto vender</a>
+      <a href="#g-pasos" data-ind="g-pasos">Paso a paso</a>
+      <a href="#g-error" data-ind="g-error">El error</a>
+      <a href="#g-igv" data-ind="g-igv">Con IGV</a>
+      <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
+    </nav>
+
+    <div class="resumen30 guia-sec" id="g-resumen">
+      <b class="r">EN 30 SEGUNDOS</b>
+      <p>Para que una venta le deje el 40 % de su precio, divida lo que le cuesta entre 0.60: es 100 − 40, entre 100. Sumarle el 40 % a lo que le cuesta le deja menos. Escriba sus números arriba y la cuenta sale sola.</p>
+    </div>
+
+    <section class="guia-sec" id="g-cuanto" aria-labelledby="g-cuanto-t">
+      <h3 class="guia-sec-t" id="g-cuanto-t">¿A cuánto vendo para ganar lo que quiero?</h3>
+      <div class="guia-texto">
+        <p>Al precio que le deje lo que quiere después de pagar lo que le costó.</p>
+        <p><b>Un ejemplo.</b> Carmen tiene una tienda de ropa. Un polo le cuesta S/ 18.00, y traerlo y embolsarlo, S/ 2.00 más. Le cuesta S/ 20.00. Quiere que cada venta le deje el 40 % del precio. La cuenta: 20 ÷ 0.60 = 33.33… Redondeado para arriba, al céntimo, S/ 33.34. Para dar vuelto fácil, lo vende a <b>S/ 33.40</b>. Le quedan S/ 13.40 por polo: el 40.1 % de su precio. Es el ejemplo que sale al tocar «Probar con un ejemplo».</p>
+        <p>¿Cuánto tiene que dejarle cada venta? Depende de sus gastos del mes y de lo que necesita su casa. Cómo sacarlo lo explica la guía <a href="/blog/poner-precio/">«Cómo ponerle precio a lo que vende»</a>.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-pasos" aria-labelledby="g-pasos-t">
+      <h3 class="guia-sec-t" id="g-pasos-t">¿Cómo calculo mi precio de venta?</h3>
+      <div class="guia-pro">
+        <ol class="pasos-pro" data-pasos>
+          <li data-paso="0"><span class="n">PASO 1</span><h4>Escriba lo que le cuesta cada uno.</h4><p>Lo que pagó por él. Si gasta en traerlo o en su bolsa, escríbalo aparte: se suma solo.</p></li>
+          <li data-paso="1"><span class="n">PASO 2</span><h4>Elija cómo cuenta lo que gana.</h4><p>«% del precio» es lo que le queda de cada venta: su margen. «% sobre el costo» es lo que le suma a lo que le costó: su recargo. Si ya tiene un precio, elija «Ya tengo precio» y escríbalo.</p></li>
+          <li data-paso="2"><span class="n">PASO 3</span><h4>Diga si cobra IGV.</h4><p>Si lo cobra, la herramienta le suma el IGV al precio y le dice cuánto de cada venta es IGV.</p></li>
+          <li data-paso="3"><span class="n">PASO 4</span><h4>Ponga el precio redondeado.</h4><p>Sale redondeado para arriba, a los 10 céntimos. Así nunca le deja menos de lo que pidió.</p></li>
+        </ol>
+        <div class="escena" aria-hidden="true">
+          <p class="igv-et">El polo de Carmen</p>
+          <div class="ecu">
+            <p class="ecu-l ecu-fila" data-l="0"><span>Le cuesta</span><span>18.00 + 2.00 = 20.00</span></p>
+            <p class="ecu-l ecu-fila" data-l="1"><span>Para que le deje 40 %</span><span>20.00 ÷ 0.60</span></p>
+            <p class="ecu-l ecu-fila" data-l="2"><span>Sin redondear</span><span>33.34</span></p>
+            <p class="ecu-l ecu-fila tot" data-l="3"><span>Precio del letrero</span><span class="ok">33.40 ✓</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-error" aria-labelledby="g-error-t">
+      <h3 class="guia-sec-t" id="g-error-t">¿Por qué sumar 40 % al costo no es ganar 40 %?</h3>
+      <div class="guia-texto">
+        <p>Porque el porcentaje se saca de dos números distintos. El recargo se saca de lo que le costó. El margen, del precio, que es más grande.</p>
+        <p>Si Carmen le suma 40 % a sus S/ 20.00, cobra S/ 28.00. Le quedan S/ 8.00, y S/ 8.00 de S/ 28.00 es el 28.6 %, no el 40 %. Con sus S/ 33.40, en cambio, le quedan S/ 13.40: es el 40.1 % del precio y el 67 % sobre el costo. La herramienta le muestra los dos números.</p>
+        <p>Hable de margen cuando piense en sus gastos: se pagan con lo que le deja cada venta. Use el recargo solo si ya sabe qué margen le da.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-igv" aria-labelledby="g-igv-t">
+      <h3 class="guia-sec-t" id="g-igv-t">¿Y si cobro IGV?</h3>
+      <div class="guia-texto">
+        <p>El IGV no es suyo: es de SUNAT. Por eso el margen se saca del precio sin IGV, y el IGV se suma al final.</p>
+        <p>Si compró con factura, escriba lo que le cuesta sin el IGV. Si compró con boleta, con todo lo que pagó. El precio del letrero lleva el IGV, como explica <a href="/blog/poner-precio/#el-precio-que-muestra-es-el-que-cobra">«El precio que muestra es el que cobra»</a>.</p>
+        <p>Con IGV de {tasaGeneral}, el polo de Carmen sale S/ 33.34 sin IGV, y con IGV, <b>S/ 39.40</b> en el letrero. La herramienta usa la tasa del año de la venta, la misma de la <a href="/herramientas/igv/">calculadora del IGV</a>, que explica de dónde sale.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
+      <h3 class="guia-sec-t" id="g-preguntas-t">Preguntas frecuentes</h3>
+      <div class="faq guia-faq">
+        <details>
+          <summary>¿Cómo calculo el margen de un precio que ya cobro?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Al precio réstele lo que le cuesta, divida entre el precio y multiplique por 100. Si cobra IGV, use el precio sin IGV. O elija «Ya tengo precio» arriba y escríbalo.</p>
+        </details>
+        <details>
+          <summary>¿Por qué no puedo poner un margen de 100 %?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Porque una parte del precio siempre paga lo que le costó. El margen solo llega a 100 % si el producto le costó cero. El recargo sobre el costo sí puede pasar de 100 %: sumarle 100 % es cobrar el doble.</p>
+        </details>
+        <details>
+          <summary>¿Qué margen le pongo a mis productos?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>El que pague sus gastos del mes y lo que necesita su casa, en promedio. No todos tienen que dejarle lo mismo. La guía <a href="/blog/poner-precio/">«Cómo ponerle precio a lo que vende»</a> le enseña a sacarlo. Para ver si le alcanzó, use <a href="/herramientas/cuanto-gano-este-mes/">«¿Cuánto ganó este mes?»</a>.</p>
+        </details>
+        <details>
+          <summary>¿Alguien ve mis números?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. La cuenta se hace en su navegador y lo que escribe se guarda solo ahí. No le pedimos registrarse ni su correo.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-siga" aria-labelledby="g-siga-t">
+      <h3 class="guia-sec-t" id="g-siga-t">Para seguir</h3>
+      <div class="guia-texto">
+        <ul class="guia-lista">
+          <li><a href="/blog/poner-precio/">Cómo ponerle precio a lo que vende, sin perder plata</a>: cuánto tiene que dejarle cada venta.</li>
+          <li><a href="/herramientas/cuanto-gano-este-mes/">¿Cuánto ganó este mes?</a>: si sus precios le alcanzaron.</li>
+          <li><a href="/herramientas/igv/">Calculadora del IGV</a>: separe el IGV de un precio, con boleta o con factura.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</article>
+
+<!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
+<PreguntasGuia variante="herramienta" />
+
+<CierreFuerte
+  id="pm-cta-t"
+  titulo="Coddvisor guarda el costo y el precio de cada producto."
+  texto="Cada venta descuenta el stock y entra a la caja. Al cerrar el mes, sabe cuánto le dejó cada producto, sede por sede."
+  secundario={{ texto: 'Ver más herramientas gratis', href: '/herramientas/' }}
+/>
+
+<script is:inline define:vars={{ tasasIgv }}>window.CODDVISOR_TASAS_IGV = tasasIgv;</script>
+<script is:inline src={conVersion('/herramientas/montos.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/cuenta-del-dia.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/cuanto-gano-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/igv-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/precio-y-margen-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/precio-y-margen.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/guia.js')} defer></script>
+</Base>
+
+<style>
+  .pm-seg { width:100%; margin-top:10px; }
+  .pm-ayuda { margin-top:12px; }
+  /* El «%» va después del número. */
+  .monto.pm-pct span { left:auto; right:14px; }
+  .monto.pm-pct input { padding-left:14px !important; padding-right:40px !important; }
+</style>

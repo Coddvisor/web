@@ -116,6 +116,17 @@ export const herramientas: Herramienta[] = [
     publicada: '2026-12-13',
     lectura: 4,
   },
+  {
+    nombre: 'Precio de venta y margen',
+    frase: 'A cuánto vender para que le deje lo que quiere, con o sin IGV',
+    href: '/herramientas/precio-y-margen/',
+    guia: 'Calculadora de precio de venta: cómo calcular su margen',
+    resumen: 'Escriba lo que le cuesta y cuánto quiere ganar, y sepa a cuánto venderlo, con o sin IGV. Y por qué sumar 30 % al costo no es ganar 30 %.',
+    categoria: 'Finanzas del negocio',
+    subtema: 'Precios',
+    publicada: '2026-12-14',
+    lectura: 4,
+  },
 ];
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
