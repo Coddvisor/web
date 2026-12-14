@@ -88,3 +88,35 @@ test('trae de 3 a 5 preguntas frecuentes', () => {
   const preguntas = seccion.split(/^## /m)[0].match(/^\*\*¿.+\?\*\*$/gm) || [];
   assert.ok(preguntas.length >= 3 && preguntas.length <= 5, `trae ${preguntas.length}`);
 });
+
+// Lo que encontró la revisión independiente del 14-dic-2026, comprobado en el texto oficial.
+
+test('la tabla dice que no cuentan las compras de equipos, vehículos o maquinaria (Ley 32123, art. 36.2)', () => {
+  assert.match(cuerpo, /^\|[^|\n]*equipos, vehículos o maquinaria[^|\n]*\|\s*No\b/m);
+  const art36 = encabezado.fuentes.map((f) => f.norma).find((n) => /Ley 32123, arts?\. 36/.test(n)) ?? '';
+  assert.match(art36.split(':')[0], /36\.2/, 'la fuente del art. 36 nombra el num. 36.2');
+});
+
+test('los S/ 700 se miran ya descontadas las notas del año (D.S. 189-2025-EF, art. 75.3 e)', () => {
+  const parrafo = cuerpo.split(/\n\n/).find((p) => /Los S\/ 700 se miran/.test(p)) ?? '';
+  assert.match(parrafo, /notas? de crédito/);
+  assert.match(parrafo, /31 de diciembre/);
+});
+
+test('el no habido se levanta «a más tardar» el 31 de diciembre, no «antes» (Ley 32123, art. 36.1 d)', () => {
+  assert.doesNotMatch(cuerpo, /antes del 31 de diciembre/);
+  assert.equal((cuerpo.match(/a más tardar el 31 de diciembre/g) || []).length, 2);
+});
+
+test('«¿Boleta o factura?» da en su cuerpo el plazo de la boleta, que este artículo promete', () => {
+  const { content } = parseFrontmatter(leer('boleta-o-factura.md'));
+  assert.match(content, /séptimo día calendario/);
+});
+
+test('no lleva textos que dejan de ser ciertos en enero, y el calendario lo revisa', () => {
+  assert.doesNotMatch(cuerpo, /todavía no se publica/);
+  assert.doesNotMatch(cuerpo, /en diciembre(?! de \d{4})/);
+  const leeme = readFileSync(new URL('../LEEME.md', import.meta.url), 'utf8');
+  const calendario = leeme.split(/^## Calendario de revisión/m)[1].split(/^## /m)[0];
+  assert.match(calendario, /src\/articulos\/boleta-con-dni\.md/);
+});
