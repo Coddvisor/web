@@ -149,6 +149,14 @@ test('lo que le costó lo vendido sale de lo que compró y de su mercadería al 
   const imposible = mes({ vendio: 5000, inicio: 1000, compras: 500, fin: 2000 });
   assert.equal(imposible.estado, 'revisar');
   assert.equal(imposible.ganancia, null);
+  assert.equal(imposible.costo, null, 'un costo negativo no se muestra');
+  assert.equal(G.veredicto(imposible).l, 'Lo que le quedó al terminar, más los productos que se llevaron a la casa, no puede ser más que lo que tenía al empezar más lo que compró. Revise los conteos (paso 2) y los productos (paso 4).');
+  // Sin conteos, lo único que puede pasarse es lo de la casa: se le dice eso, no que revise conteos que no escribió.
+  const sinConteo = mes({ vendio: 1000, compras: 100, casaProductos: 200 });
+  assert.equal(sinConteo.estado, 'revisar-casa');
+  assert.equal(sinConteo.costo, null);
+  assert.deepEqual(plano(G.veredicto(sinConteo)), { e: 'sobra', v: 'Revise lo de la casa', monto: null,
+    l: 'Los productos que se llevaron a la casa no pueden ser más que lo que compró. Revise el paso 4.' });
 });
 
 test('si se llevaron más de lo que ganó, se lo dice; si menos, lo que quedó en el negocio', () => {
@@ -242,6 +250,13 @@ test('la pantalla marca el casillero que no es un monto, y lo desmarca al arregl
   p.escribir({ 'g-otros-1': '120 + 40' });
   assert.equal(p.de('campo g-otros-1').getAttribute('aria-invalid'), 'false');
   assert.equal(p.r('veredicto'), 'Ganó S/ 240.00');
+});
+
+test('si la mercadería no cuadra, «Le costó lo que vendió» no muestra un número negativo', () => {
+  const p = pagina();
+  p.escribir({ vendio: '1000', compras: '100', casa_prod: '200' });
+  assert.equal(p.r('veredicto'), 'Revise lo de la casa');
+  assert.equal(p.r('costo'), '—');
 });
 
 test('si sabe lo que le costó, la página pide solo ese número', () => {

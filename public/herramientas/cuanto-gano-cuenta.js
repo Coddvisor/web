@@ -109,8 +109,9 @@
     else if (!lleno(d.vendio)) r.estado = 'falta-ventas';
     else if (r.estado === 'falta-conteo') { /* ya está dicho */ }
     else if (r.costo == null) r.estado = 'falta-costo';
-    else if (r.costo < 0) r.estado = 'revisar';
-    if (r.estado !== 'listo') { r.costo = r.estado === 'revisar' ? r.costo : null; return r; }
+    // Un costo negativo es imposible. Sin conteos, solo puede venir de los productos de la casa.
+    else if (r.costo < 0) r.estado = r.aOjo ? 'revisar-casa' : 'revisar';
+    if (r.estado !== 'listo') { r.costo = null; return r; }
 
     r.bruta = d.vendio - r.costo;
     r.ganancia = r.bruta - r.gastos;
@@ -148,7 +149,8 @@
       case 'falta-ventas': return { e: 'vacio', v: 'Falta lo que vendió', l: 'Escriba lo que vendió en el mes (paso 1). Si no vendió nada, escriba 0.', monto: null };
       case 'falta-costo': return { e: 'vacio', v: 'Falta lo que le costó', l: 'Escriba lo que le costó la mercadería que vendió, o lo que compró en el mes (paso 2).', monto: null };
       case 'falta-conteo': return { e: 'vacio', v: 'Falta un conteo', l: 'Escriba su mercadería al empezar y al terminar el mes. Si no contó, deje los dos vacíos.', monto: null };
-      case 'revisar': return { e: 'sobra', v: 'Revise su mercadería', l: 'Al terminar el mes no puede tener más que lo que tenía al empezar más lo que compró. Revise los conteos (paso 2).', monto: null };
+      case 'revisar': return { e: 'sobra', v: 'Revise su mercadería', l: 'Lo que le quedó al terminar, más los productos que se llevaron a la casa, no puede ser más que lo que tenía al empezar más lo que compró. Revise los conteos (paso 2) y los productos (paso 4).', monto: null };
+      case 'revisar-casa': return { e: 'sobra', v: 'Revise lo de la casa', l: 'Los productos que se llevaron a la casa no pueden ser más que lo que compró. Revise el paso 4.', monto: null };
     }
     if (r.ganancia > 0) return { e: 'cuadra', v: 'Ganó ' + C.soles(r.ganancia), monto: r.ganancia,
       l: 'Es lo que le dejó el negocio este mes, después de pagar la mercadería que vendió y los gastos.' };
