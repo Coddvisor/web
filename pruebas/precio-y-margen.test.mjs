@@ -245,6 +245,13 @@ test('con IGV, la pantalla muestra el precio con IGV y el IGV de cada venta', ()
   assert.doesNotMatch(guia, /S\/ 33\.34 sin IGV/, 'con IGV, lo suyo es S/ 33.39, no S/ 33.34');
 });
 
+test('la fila y la escena del precio al céntimo no dicen «sin redondear»: ya va redondeado al céntimo', () => {
+  const pagina = PAGINA_();
+  assert.doesNotMatch(pagina, /Sin redondear/);
+  assert.match(pagina, /<p data-fila="exacto"><span>Precio al céntimo<\/span>/);
+  assert.match(pagina, /<span>Precio al céntimo<\/span><span>33\.34<\/span>/);
+});
+
 test('la tasa especial se escribe con la del año, y se apaga cuando termina', () => {
   assert.equal(pagina().r('tasa-especial'), '10.5 %');
   assert.equal(pagina({ hoy: '2027-03-01T12:00:00' }).r('tasa-especial'), '15 %');
