@@ -63,7 +63,7 @@ No. El 1 % lo pone el Tesoro Público, con el presupuesto de cada año. La ONP l
 | Electrónica, con su RUC en lugar de su DNI | No |
 | De papel, de imprenta | No: solo cuentan las electrónicas |
 | Por la compra de equipos, vehículos o maquinaria | No, aunque sea de hasta S/ 700 y lleve su DNI |
-| Emitida mientras su negocio figura como no habido o de baja en el RUC | No, salvo que usted levante el no habido antes del 31 de diciembre de ese año |
+| Emitida mientras su negocio figura como no habido o de baja en el RUC | No, salvo que usted levante el no habido a más tardar el 31 de diciembre de ese año |
 
 Los S/ 700 se miran con el total de la boleta, ya descontadas las notas de crédito emitidas hasta el 31 de diciembre. Una boleta de S/ 750 con una nota de crédito de S/ 100 queda en S/ 650, y sí cuenta. Una boleta de más de S/ 700 igual lleva el nombre y el documento del comprador: eso no cambió.
 
@@ -95,7 +95,7 @@ La nota tiene que salir hasta el 31 de diciembre del año de la boleta. Una devo
 3. **Pida el DNI dicho o escrito, no la tarjeta.** Basta el número; su cliente no tiene que dejarle su documento.
 4. **No ponga el RUC si su cliente pide DNI.** Una boleta con RUC no le cuenta para su aporte.
 5. **Revise que sus boletas lleguen a SUNAT.** Si usa un programa, que las marque como aceptadas.
-6. **Mantenga su RUC activo y su domicilio habido.** Si SUNAT lo tiene como no habido y usted no lo levanta antes del 31 de diciembre, las boletas de ese tiempo no le cuentan a nadie.
+6. **Mantenga su RUC activo y su domicilio habido.** Si SUNAT lo tiene como no habido y usted no lo levanta a más tardar el 31 de diciembre, las boletas de ese tiempo no le cuentan a nadie.
 
 ## Preguntas frecuentes
 
