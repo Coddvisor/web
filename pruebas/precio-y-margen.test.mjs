@@ -188,6 +188,14 @@ test('el error común solo se avisa si sumar al costo deja menos de lo pedido', 
   assert.ok(P.comun(caso({ costo: 20, pct: 40, modo: 'recargo' })));
 });
 
+test('con 0 % no le deja nada: se ve como su precio que no deja nada, no en verde', () => {
+  const r = caso({ costo: 10, pct: 0 });
+  assert.equal(r.leQueda, 0);
+  const v = P.veredicto(r);
+  assert.equal(v.e, 'venta');
+  assert.equal(v.e, P.veredicto(caso({ costo: 10, precio: 10, modo: 'precio' })).e, 'igual que con su precio');
+});
+
 test('lo que falta o no es un número se pide, sin adivinar', () => {
   assert.equal(caso({}).estado, 'vacio');
   assert.equal(caso({ pct: 30 }).estado, 'falta-costo');

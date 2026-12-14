@@ -141,7 +141,8 @@
     }
     var queda = r.tasa ? ' De cada venta, ' + M.soles(r.igv) + ' es IGV.' : '';
     if (r.modo !== 'precio') {
-      return { e: 'cuadra', v: 'Cobre ' + M.soles(r.total), monto: r.total, l: r.leQueda > 0
+      // Con 0 %, el precio solo recupera lo que le costó: se ve igual que un precio que no deja nada.
+      return { e: r.leQueda > 0 ? 'cuadra' : 'venta', v: 'Cobre ' + M.soles(r.total), monto: r.total, l: r.leQueda > 0
         ? 'Le deja ' + M.soles(r.leQueda) + ' por cada uno, el ' + P.porciento(r.margen) + ' de su precio.' + queda
         : 'No le deja nada: solo recupera lo que le costó.' + queda };
     }
