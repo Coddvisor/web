@@ -26,6 +26,7 @@ const INTERIORES = [
   'src/pages/herramientas/gratificacion.astro',
   'src/pages/herramientas/igv.astro',
   'src/pages/herramientas/inventario-por-talla-y-color.astro',
+  'src/pages/herramientas/precio-y-margen.astro',
   'src/pages/herramientas/vacaciones.astro',
 ];
 

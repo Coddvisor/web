@@ -8,6 +8,8 @@ verificada: "2026-11-28"
 publicada: "2026-11-28"
 cierre: "En Coddvisor, cada producto tiene su precio en la caja, y cada venta descuenta el stock y entra a la caja, sede por sede."
 enlaces:
+  - texto: "Calculadora de precio y margen"
+    href: "/herramientas/precio-y-margen/"
   - texto: "Calculadora del IGV"
     href: "/herramientas/igv/"
 fuentes:
@@ -108,6 +110,7 @@ Hay un error que hace perder plata sin que se note: sumarle al costo el porcenta
 
 Un producto le cuesta S/ 3.00 y quiere que le deje el 25 %. El 25 % de S/ 3.00 es S/ 0.75. Si se lo suma, cobra S/ 3.75 y le deja S/ 0.75. Pero S/ 0.75 de S/ 3.75 es el 20 %, no el 25 %.
 
+<!-- precio-y-margen -->
 La cuenta correcta es dividir el costo entre el número de esta tabla:
 
 | Para que le deje | Divida el costo entre |
@@ -125,6 +128,9 @@ Si su porcentaje no está en la tabla, réstelo de 100 y divida entre 100. Para 
 Con el producto de S/ 3.00: 3 ÷ 0.75 = **S/ 4.00**. Compruébelo: al precio réstele el costo, 4.00 − 3.00 = 1.00. Divida entre el precio, 1.00 ÷ 4.00 = 0.25. Multiplique por 100: es el 25 %. Si pone precios a ojo, haga esta comprobación con cada uno.
 
 **Redondee para arriba**, a un precio fácil de dar vuelto. Si le sale 2.875, cobre S/ 2.90; si le sale 2.6666…, S/ 2.70. Si redondea para abajo, le deja menos de lo que necesita.
+<!-- /precio-y-margen -->
+
+La [calculadora de precio y margen](/herramientas/precio-y-margen/) hace esta cuenta por usted, con o sin IGV, y le dice cuánto le deja cada precio.
 
 **Si en su zona el menú ya tiene un precio**, haga la cuenta al revés: multiplique el precio por el número de la tabla. Si el menú es a S/ 10 y necesita que le deje la mitad, cada plato le puede costar hasta 10 × 0.50 = **S/ 5.00**. Si un día el plato le cuesta más, no toque el precio: cambie el segundo o la presa, o cocine menos para no botar.
 
