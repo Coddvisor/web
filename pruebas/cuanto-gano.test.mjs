@@ -289,6 +289,12 @@ test('la herramienta no pide otros ingresos, y la guía y la hoja lo dicen', () 
   assert.ok(texto.includes('La herramienta no pide otros ingresos'), 'la hoja lo dice');
 });
 
+test('las comisiones se nombran por lo que son, no como plata por cobrar', () => {
+  // «Por cobrar» es plata que le deben: se leería como comisiones que todavía no recibe.
+  assert.ok(!PAGINA_().includes('Comisiones por cobrar'));
+  assert.equal(PAGINA_().split("etiqueta: 'Comisiones de tarjeta y celular'").length - 1, 2, 'el casillero y su renglón');
+});
+
 test('si sabe lo que le costó, la página pide solo ese número', () => {
   const p = pagina();
   p.escribir({ vendio: '1000', costo: '400', compras: '999' });
