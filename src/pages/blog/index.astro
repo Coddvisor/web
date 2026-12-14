@@ -19,6 +19,7 @@ import { herramientas } from '../../datos/herramientas';
 import { temas, minimoPublicados, ubicar } from '../../datos/temas';
 import { llamado } from '../../datos/navegacion';
 import { yaVencio } from '../../datos/vence';
+import { conVersion } from '../../layouts/version';
 
 type Item = {
   titulo: string; resumen: string; categoria: string; subtema: string;
@@ -112,16 +113,8 @@ const fondo = (i: number) => (i % 2 === 0 ? 'seccion' : 'seccion seccion--altern
   </div>
 </section>
 
-<script is:inline>
-  (function () {
-    var d = new Date(), dos = function (n) { return (n < 10 ? '0' : '') + n; };
-    var hoy = d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate());
-    document.querySelectorAll('[data-vence]').forEach(function (li) {
-      var fin = li.querySelector('.tarjeta-fin');
-      if (fin && hoy > li.getAttribute('data-vence')) fin.hidden = false;
-    });
-  })();
-</script>
+<!-- La marca «Terminó» de cada tarjeta se enciende en el navegador al pasar su fecha: public/vence.js. -->
+<script is:inline src={conVersion('/vence.js')} defer></script>
 
 <style>
   .blog-rotulo { font:500 14px/1.4 var(--sans); color:var(--texto-2); }

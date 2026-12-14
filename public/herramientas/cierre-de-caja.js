@@ -11,7 +11,8 @@
    - El cuadre del celular (Yape, Plin y transferencias), si anotó sus ventas por ahí.
    - «Dónde buscar» cuando algo no cuadra, y la venta del día por partes.
    - Los pasos de arriba, que se marcan cuando cada parte de la hoja tiene datos.
-   - La hoja final, que se arma mientras se llena; es lo único que sale al imprimir.
+   - La hoja final, que se arma mientras se llena; es lo único que sale al imprimir. Con «Imprimir en
+     blanco» sale, en cambio, la hoja vacía para llenarla a mano.
    - «Probar con un ejemplo», con el caso de la guía de abajo (faltan S/ 10).
 
    Lo escrito se guarda en este navegador (localStorage) para no perderlo si se cierra la página.
@@ -237,7 +238,17 @@
   form.addEventListener('input', function () { calcular(); guardar(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
-  $('[data-accion="imprimir"]').addEventListener('click', function () { window.print(); });
+  // Imprimir: la hoja llena, o la hoja en blanco para llenarla a mano (la clase cc--blanco cambia cuál
+  // sale; herramienta.css). Lo escrito no se toca. En el celular, print() vuelve enseguida y la hoja se
+  // arma después: la clase se quita cuando el navegador avisa que terminó (afterprint). Solo cambia lo
+  // que se imprime, así que mientras tanto la pantalla no cambia.
+  function imprimir(blanco) {
+    form.classList.toggle('cc--blanco', blanco);
+    window.print();
+  }
+  window.addEventListener('afterprint', function () { form.classList.remove('cc--blanco'); });
+  $('[data-accion="imprimir"]').addEventListener('click', function () { imprimir(false); });
+  $('[data-accion="blanco"]').addEventListener('click', function () { imprimir(true); });
   $('[data-accion="borrar"]').addEventListener('click', function () {
     if (!window.confirm('¿Borrar todo lo escrito y empezar una hoja nueva?')) return;
     form.reset();

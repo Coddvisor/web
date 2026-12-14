@@ -21,10 +21,12 @@ const INTERIORES = [
   'src/pages/404.astro',
   'src/pages/herramientas/cierre-de-caja.astro',
   'src/pages/herramientas/costo-real-de-un-integrante.astro',
+  'src/pages/herramientas/cuanto-gano-este-mes.astro',
   'src/pages/herramientas/cts.astro',
   'src/pages/herramientas/gratificacion.astro',
   'src/pages/herramientas/igv.astro',
   'src/pages/herramientas/inventario-por-talla-y-color.astro',
+  'src/pages/herramientas/precio-y-margen.astro',
   'src/pages/herramientas/vacaciones.astro',
 ];
 

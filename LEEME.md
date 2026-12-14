@@ -236,7 +236,10 @@ Reglas de toda herramienta:
    de cálculo no tocan la página: reciben datos y devuelven números. La del
    cierre de caja está en `cuenta-del-dia.js`, la del IGV en `igv-cuenta.js` (sus tasas por año, en
    `src/datos/igv.ts`, de donde la página escribe también las frases de la guía),
-   las laborales en `laboral.js` y la del inventario en `inventario-cuenta.js`.
+   las laborales en `laboral.js`, la del inventario en `inventario-cuenta.js` y la del precio y el
+   margen en `precio-y-margen-cuenta.js`, que no copia nada: toma el IGV de `igv-cuenta.js` y el lector
+   de montos de `cuanto-gano-cuenta.js`. Su paso 3 es el de la guía «Cómo ponerle precio», con su huella
+   en `pruebas/precio-y-margen.test.mjs`.
    `laboral.js` trae además las piezas de pantalla que comparten las
    laborales («S/ 0.00» sin la cuenta de antes, la ficha de los botones).
    Los montos de todas las herramientas están en `montos.js` (regla 8). Leer
@@ -298,6 +301,12 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   «Probar con un ejemplo» (el caso de la guía: faltan S/ 10).
 - **IGV:** la cuenta escrita con los números de la persona, la barra «suyo / SUNAT» y los
   comprobantes que se arman solos (con el aviso del DNI en boletas de más de S/ 700).
+- **Hoja de fiado** (`/herramientas/hoja-de-fiado/`, 14-dic-2026): una hoja para imprimir, una por
+  cliente, con las palabras del cuaderno del fiado de `anotar-ventas.md` (Fecha, Fió, Pagó, Debe) más lo
+  que se llevó y la firma. No hace cuentas ni guarda nada: por eso no está en `src/datos/herramientas.ts`
+  ni en el menú. La lleva la guía `src/articulos/fiado.md`. Sus columnas viven en la lista de la página;
+  el botón de imprimir lo prende `public/herramientas/imprimir.js`, que sirve para cualquier hoja con un
+  botón `data-imprimir`. `pruebas/fiado.test.mjs` revisa las columnas y los enlaces.
 - **La guía conserva todo su texto** (es lo que posiciona en Google). Arriba, «En 30 segundos» y
   un índice que marca la parte que se lee. El paso a paso muestra la cuenta entera desde el principio,
   en la tarjeta de al lado (`data-paso` y `data-l`): no se arma al bajar.
@@ -316,6 +325,12 @@ internas, y complete su encabezado: `titulo`, `resumen`, `categoria`,
 `enlaces` (una lista de herramientas a las que lleva) y `fuentes` (vea «Las fuentes de una guía», más abajo). Si el tema tiene fecha de fin, sume
 `vence` y `vencido`: desde el día siguiente el artículo muestra ese aviso
 arriba y el blog lo marca «Terminó», aunque nadie vuelva a publicar el sitio.
+Lo hace `public/vence.js`, la misma pieza para todo lo que cambia con una
+fecha: lo que lleva `data-vence="AAAA-MM-DD"` aparece desde el día siguiente y
+lo que lleva `data-hasta` se va. Al armarse, la página ya lo trae así si la
+fecha pasó (`yaVencio`, en `src/datos/vence.ts`). La calculadora de
+gratificación lo usa para su plazo. Lo que lee Google (el título, la
+descripción) no cambia sin volver a publicar: por eso no lleva fechas.
 
 **Las tablas.** Al armar el sitio, cada tabla de un artículo queda dentro de una caja: la pone
 `astro.config.mjs` y su estilo es `.tabla-caja`, en `public/estilos.css`. Una tabla más ancha que
@@ -353,13 +368,16 @@ Fechas en que algo del sitio queda viejo si nadie lo revisa:
 | 23 de diciembre de 2026 (desde esa fecha se dispone del subsidio) | `src/articulos/subsidio-microempresas.md`: ver en la página del Ministerio de Trabajo si cambió algo del pago y actualizar `verificada`. La lista salió el 29 de noviembre (R.M. 381-2026-TR) y el artículo se corrigió el 13 de diciembre |
 | Cuando se publique la ley que pasa feriados al lunes (el Gobierno la anunció para 2027; al 13-dic-2026 no existe) | De inmediato: la tabla y el aviso de `src/articulos/feriado-trabajado.md`, y una migración que mueva esas fechas en `sitio.feriados`, porque el libro de reclamaciones cuenta su plazo con ellas |
 | Noviembre de cada año | `src/articulos/feriado-trabajado.md`: poner la lista **completa** de feriados del año que viene (así la página no queda vieja después de cada uno) y, antes de ella, los que todavía falten del año en curso; con Jueves y Viernes Santo de ese año, las mismas fechas que `sitio.feriados`, y mover `vence` al 1 de enero posterior. Si el Gobierno declara no laborables el 24 o el 31 de diciembre, decir que obligan al sector privado solo si se acuerda |
+| Noviembre de cada año | `src/articulos/calendario-de-ventas-2027.md`: armar el del año que viene en un archivo nuevo (2028, 2029…), con sus fechas y días de la semana, y su prueba (`pruebas/calendario-2027.test.mjs`, con otro `AÑO`). El de 2027 se queda: desde el 2 de enero de 2028 muestra su aviso de vencido. Si el Gobierno traslada un feriado o cambia la lista del D. Leg. 713, corregir la tabla |
 | 31 de diciembre de 2026 | El subsidio termina. El aviso sale solo; decidir si se retira el artículo |
+| Enero de 2027 (cuando salga el D.S. de la UIT de 2027) | `src/articulos/boleta-con-dni.md`: decidir si el tope de 8 UIT se escribe en soles con la UIT de 2027 y su D.S. Si se escribe, ajustar en `pruebas/boleta-con-dni.test.mjs` la prueba que hoy prohíbe todo monto en soles junto a la UIT. La escena del 2 de enero queda en pasado: ver si se cambia |
 | Enero de 2027 | `src/articulos/declarar-en-cero.md`: cambiar el enlace al cronograma de SUNAT de 2027 |
 | Enero de 2027 | IGV: ya no hay que cambiar sus tasas. La calculadora elige la del año de la venta, y la guía escribe cada tasa con su año («en 2026 …; desde el 1 de enero de 2027 …»), desde `src/datos/igv.ts` (resuelto el 13-dic-2026). Falta: volver a publicar el sitio en enero, para que la guía deje de nombrar 2026, y antes del 1 de enero de 2028 confirmar en SUNAT que la tasa especial terminó y que no hay una ley que la alargue. Las cifras que la calculadora trae escritas para quien todavía no carga su programa siguen siendo las de 2026 (el programa las cambia al abrir, con el año de la persona): pasarlas a 2027 junto con su prueba «al abrir» de `pruebas/igv.test.mjs`. CTS: revisar si se aprobó el proyecto de ley que amplía el retiro total |
 | Enero de 2027 | `src/articulos/ventas-cliente.md`: la UIT del año nuevo y las multas en soles; el párrafo de diciembre, con los feriados, la gratificación y sus días de la semana. El reparto del 18 % del IGV en sus fuentes ya dice 2026 y 2027, y `pruebas/igv.test.mjs` lo compara con la cuenta (resuelto el 13-dic-2026) |
 | Cuando salga el decreto del mínimo de S/ 1,300 (primer semestre de 2027) | Agregar la fila en `src/datos/laboral.ts` y actualizar `src/articulos/sueldo-minimo.md` (su tabla dice «estimado»). La gratificación y la CTS toman solas la mínima de su fecha de corte. Si la fila rige desde el 30 de abril de 2027 o antes, cambia la asignación de la CTS de mayo: su prueba compara el ejemplo de la guía («S/ 123 de asignación familiar») con lo que pinta la página, y la guía se corrige con eso. Si la fila rige después del 30 de noviembre de 2026, la asignación de abril ya no es la de la gratificación de diciembre: el ejemplo tiene que nombrar las dos, y la prueba lo pide |
 | Después del 17 de mayo de 2027 | CTS: pasar al depósito de noviembre de 2027. En `periodos.cts` de `src/datos/laboral.ts`: el semestre de mayo a octubre, la fecha de corte del 31 de octubre (TUO de la Ley de CTS, art. 21), el depósito y la gratificación de julio de 2027, con su corte del 30 de junio. Después, los textos de la página, las fechas de ejemplo de sus campos de fecha (`value` en `cts.astro`; una prueba revisa que caigan en el semestre) y la ficha de la CTS en `src/datos/herramientas.ts`, que dice «mayo» |
-| Junio de 2027 | Gratificación: pasar al semestre de enero a junio y al plazo del 15 de julio. En `src/datos/laboral.ts`, el período nuevo en `periodos.gratificacion`, con la fecha de corte del 30 de junio (D.S. 005-2002-TR, art. 3.2); después, los textos de la página y la ficha de la gratificación en `src/datos/herramientas.ts`, que dice «diciembre» y «antes del 15». Si la fecha no cambia, la asignación sale con la mínima del 30 de noviembre |
+| 16 de diciembre de 2026 | Gratificación: nada que publicar. Desde ese día la página dice sola, en el navegador, que la de diciembre de 2026 venció el 15 y que la de julio se paga hasta el jueves 15 de julio de 2027 (`public/vence.js`; el plazo sale de `plazoGratificacion` y `plazoSiguienteGratificacion`, en `src/datos/laboral.ts`). Basta abrirla y ver que lo diga. El título y la descripción ya no llevan año (resuelto el 13-dic-2026) |
+| Fines de mayo de 2027 | Gratificación: pasar al semestre de enero a junio. En `src/datos/laboral.ts`, el período nuevo en `periodos.gratificacion`, con la fecha de corte del 30 de junio (D.S. 005-2002-TR, art. 3.2); el plazo del 15 de julio y el aviso de después salen solos de esa fecha. `periodos.cts.grati` sigue en la de diciembre de 2026 hasta el paso de la CTS de noviembre. Después, los ejemplos de la guía que nombran meses del semestre de julio a diciembre («entró el 10 de agosto», «se va el 31 de agosto») con su prueba, el título de la guía y su resumen en `src/datos/herramientas.ts` («Gratificación de diciembre», «antes del 15»). Si para entonces no salió el decreto de la mínima de 2027, la asignación sale con la mínima vigente al 30 de junio que esté en la tabla: comprobar que sea la que rige |
 | Abril y octubre de cada año | Revisión de las fórmulas laborales antes de los depósitos de CTS y las gratificaciones |
 | Noviembre de cada año | Libro de reclamaciones: cargar los feriados nacionales del año que viene en `sitio.feriados` (una migración nueva). El panel avisa si faltan. Si el Gobierno traslada feriados, también es una fila |
 | Cuando SUNAT cambie una norma del mapa (vea «Las fuentes de una guía»), y cada vez que se verifique una guía que cita una | `pruebas/normas-por-capitulo.json`: abrir los archivos de la carpeta de esa norma y ver que cada artículo siga en su capítulo. Poner la fecha en su `comprobado` y, si algo cambió, corregir el mapa. `pruebas/fuentes.test.mjs` falla si una guía se verificó después de esa fecha |

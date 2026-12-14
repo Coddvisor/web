@@ -160,6 +160,8 @@ Anote cada fiado en el momento, en la página de la persona. Al lado, anote qué
 
 Cuando le paguen, anote el pago en su página y réstelo de lo que debe. En la libreta, va en «Entró y no es venta»: no es una venta nueva, porque la venta fue el día que fió. Si da un fiado por perdido, márquelo «perdido», con la fecha.
 
+Puede imprimir una [hoja de fiado](/herramientas/hoja-de-fiado/) por persona. Cuándo fiar, cuánto y cómo cobrar sin perder al cliente está en [Cómo llevar el fiado de su negocio](/blog/fiado/).
+
 De la persona, anote solo el nombre: no hace falta su DNI ni su dirección. Lo que la ley pide para guardar datos de sus clientes está en la guía [Su lista de clientes en Excel](/blog/lista-clientes/).
 
 ## Qué hacer hoy

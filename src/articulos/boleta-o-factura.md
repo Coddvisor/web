@@ -69,6 +69,8 @@ Por eso la empresa que le compra insumos o mercadería le pide factura: sin ella
 | Una persona, para su consumo, por más de S/ 700 | Boleta | Apellidos, nombres y número de DNI u otro documento |
 | Una persona o empresa con RUC, para su negocio, que pide factura | Factura | RUC y nombre o razón social |
 
+Desde el 1 de enero de 2027, más clientes le pedirán boleta con su DNI, porque les suma un aporte para su pensión: lo explica [Boleta con DNI desde 2027](/blog/boleta-con-dni/).
+
 La factura solo se emite a quien tiene RUC. Si alguien le pide factura con su DNI, lo que corresponde es una boleta con su nombre y su DNI. Da igual si el RUC empieza en 10 (una persona con negocio) o en 20 (una empresa): los dos pueden recibir factura.
 
 ## Cuando le piden factura
@@ -79,6 +81,8 @@ La factura solo se emite a quien tiene RUC. Si alguien le pide factura con su DN
 4. **Envíela al cliente** por correo o por WhatsApp, y guarde su copia.
 
 Si emite desde el sistema gratuito de SUNAT, la factura queda registrada en SUNAT en el momento en que la emite. Si usa un programa de facturación, contratado o propio, la factura debe llegar a SUNAT el mismo día o dentro de los 3 días calendario siguientes: revise que su programa la envíe y la marque como «aceptada». Una factura que no llega a tiempo no vale como factura electrónica, aunque ya se la haya entregado al cliente.
+
+Con las boletas electrónicas hay más margen: su programa puede mandarlas a SUNAT en un resumen de cada día, el mismo día o hasta el séptimo día calendario siguiente.
 
 **¿Puede negarse a dar factura?** No. La norma dice que la factura «se emite» cuando el cliente la pide para sustentar un gasto o un costo, y emitir una boleta cuando correspondía factura es una infracción. La multa es de 50 % de la UIT (S/ 2,750 en 2026) en el Régimen MYPE Tributario y en el General, y de 25 % de la UIT (S/ 1,375) en el Régimen Especial; desde la segunda vez, SUNAT puede cerrar el local.
 

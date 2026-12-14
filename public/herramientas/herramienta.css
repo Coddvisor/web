@@ -28,6 +28,13 @@
 .seg input:disabled + label { opacity:.55; cursor:not-allowed; }
 .seg:not(:has(input:enabled)) .seg-ficha { opacity:.55; }
 .seg-ficha { position:absolute; z-index:0; top:4px; bottom:4px; left:4px; border-radius:10px; background:var(--tarjeta); box-shadow:inset 0 0 0 1px var(--borde); }
+/* Dos opciones de igual ancho (.seg--2): la ficha se pone sola en la elegida, sin programa. */
+.seg--2 .seg-ficha { width:calc(50% - 4px); }
+.seg--2:has(input:nth-of-type(2):checked) .seg-ficha { transform:translateX(100%); }
+/* Tres opciones de igual ancho (.seg--3), igual que .seg--2. Una opción apagada no se puede elegir. */
+.seg--3 .seg-ficha { width:calc((100% - 8px) / 3); }
+.seg--3:has(input:nth-of-type(2):checked) .seg-ficha { transform:translateX(100%); }
+.seg--3:has(input:nth-of-type(3):checked) .seg-ficha { transform:translateX(200%); }
 /* La ficha se desliza a la opción elegida; su ancho cambia de golpe. */
 @media (prefers-reduced-motion: no-preference) {
   .seg-ficha { transition:transform var(--duracion-panel) var(--curva-salida); }
@@ -369,7 +376,30 @@
   body:has(#cierre) .paso--hoja { border:0; padding:0; background:none; }
   body:has(#cierre) .paso--hoja h3 { display:none; }
   body:has(#cierre) .ticket { width:100%; max-width:420px; box-shadow:none; border:1px solid var(--borde-control); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  /* «Imprimir en blanco»: sale la hoja vacía en lugar de la llena. */
+  body:has(#cierre) .cc--blanco .hoja > .paso--hoja { display:none !important; }
+  body:has(#cierre) .cc--blanco .hoja > .formato-blanco { display:block !important; }
 }
+
+/* La hoja en blanco del cierre de caja, para llenarla a mano. Solo se imprime (vea arriba); sus filas
+   salen de las mismas listas que la herramienta (cierre-de-caja.astro). Cabe en una hoja A4. Va en
+   cobalto, que no cambia con el modo oscuro: es tinta sobre papel. */
+.formato-blanco { display:none; max-width:640px; font-size:12px; line-height:1.3; color:var(--cobalto); }
+.formato-blanco h4 { margin:0 0 6px; font:700 15px var(--mono); letter-spacing:.08em; text-align:center; }
+.formato-blanco .fb-paso { margin-top:8px; break-inside:avoid; }
+.formato-blanco .fb-t { display:flex; align-items:center; gap:6px; margin:0 0 2px; font-weight:700; font-size:13px; }
+.formato-blanco .fb-t i { font:700 11px var(--mono); border:1px solid var(--cobalto); border-radius:4px; width:18px; height:18px; display:inline-grid; place-items:center; }
+.formato-blanco small { font-weight:400; font-size:.9em; }
+.formato-blanco .fb-fila { display:grid; grid-template-columns:minmax(0, 1fr) 150px; align-items:end; gap:10px; min-height:22px; margin:0; }
+.formato-blanco .fb-linea { border-bottom:1px solid var(--cobalto); height:18px; font-family:var(--mono); }
+.formato-blanco .fb-conteo { width:100%; border-collapse:collapse; }
+.formato-blanco .fb-conteo th, .formato-blanco .fb-conteo td { border:1px solid var(--cobalto); padding:2px 6px; height:18px; text-align:left; font-weight:400; }
+.formato-blanco .fb-conteo thead th, .formato-blanco .fb-conteo tfoot th { font-weight:700; }
+.formato-blanco .fb-conteo td:nth-child(2) { width:22%; }
+.formato-blanco .fb-conteo td:nth-child(3) { width:30%; font-family:var(--mono); }
+.formato-blanco .fb-sub { margin:6px 0 0; font-weight:700; font-style:italic; }
+.formato-blanco .fb-firma { margin-top:34px; padding-top:4px; border-top:1px solid var(--cobalto); width:60%; }
+.formato-blanco .pie-t { margin-top:10px; text-align:center; font-size:10px; }
 
 /* Cada paso de la hoja es un <fieldset> con su <legend> (para lectores de pantalla). */
 .paso { margin:0; min-width:0; }
@@ -471,4 +501,40 @@
   #inventario.inv--vacia .veredicto, #inventario.inv--vacia [data-solo-ver] { display:none !important; }
   #inventario.inv--vacia .inv-n, #inventario.inv--vacia .inv-m-tot { color:transparent !important; }
   #inventario.inv--vacia .inv-celda { background:none !important; }
+}
+
+/* ---------- La hoja de fiado (/herramientas/hoja-de-fiado/) ----------
+   Una hoja por cliente para llenarla a mano. En la pantalla se ve tal como sale en el papel; al imprimir
+   sale solo la hoja. Va en cobalto, como la hoja en blanco del cierre: es tinta sobre papel. Sus
+   columnas salen de la lista de la página (hoja-de-fiado.astro). Cabe en una hoja A4. */
+.hoja-fiado { max-width:760px; margin-inline:auto; font-size:14px; line-height:1.35; color:var(--cobalto); }
+.hoja-fiado .hf-t { margin:0; font:500 17px var(--mono); letter-spacing:.08em; text-align:center; }
+.hoja-fiado .hf-datos { margin-top:14px; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px 24px; }
+.hoja-fiado .hf-campo[data-campo="cliente"] { grid-column:1 / -1; }
+.hoja-fiado .hf-campo { display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:end; gap:8px; margin:0; font-weight:700; }
+.hoja-fiado .hf-linea { border-bottom:1px solid var(--cobalto); min-height:22px; font:400 14px var(--mono); }
+.hoja-fiado .tabla-caja { margin-top:14px; }
+.hoja-fiado .hf-tabla { width:100%; min-width:560px; border-collapse:collapse; }
+.hoja-fiado .hf-tabla th, .hoja-fiado .hf-tabla td { border:1px solid var(--cobalto); padding:4px 6px; height:30px; text-align:left; }
+.hoja-fiado .hf-tabla th { font:700 13px var(--sans); }
+.hoja-fiado .hf-fecha { width:12%; }
+.hoja-fiado .hf-monto { width:13%; }
+.hoja-fiado .hf-firma { width:20%; }
+.hoja-fiado .hf-notas { margin:12px 0 0; padding-left:18px; display:grid; gap:4px; font-size:13px; }
+.hoja-fiado .hf-pie { margin-top:10px; text-align:center; font-size:11px; }
+.hf-acc { margin-top:20px; text-align:center; }
+.hf-como { max-width:70ch; }
+.hf-como ol { margin-top:var(--espacio-encabezado); padding-left:1.3em; display:grid; gap:12px; color:var(--texto-2); }
+.hf-como b { color:var(--tinta); }
+.hf-como > p { margin-top:20px; }
+@media (max-width:520px) { .hoja-fiado .hf-datos { grid-template-columns:minmax(0, 1fr); } }
+
+@media print {
+  body:has(#hoja-fiado) .aviso, body:has(#hoja-fiado) .cab, body:has(#hoja-fiado) .pie, body:has(#hoja-fiado) main > :not(.her-sec) { display:none !important; }
+  body:has(#hoja-fiado) .her-sec { padding:0; background:none; }
+  body:has(#hoja-fiado) .lienzo { border:0; box-shadow:none; padding:0; margin:0; }
+  body:has(#hoja-fiado) .hf-acc { display:none !important; }
+  #hoja-fiado { max-width:none; font-size:12px; }
+  #hoja-fiado .hf-tabla { min-width:0; }
+  #hoja-fiado .hf-tabla th, #hoja-fiado .hf-tabla td { height:34px; }
 }

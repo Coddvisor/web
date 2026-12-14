@@ -59,7 +59,7 @@ export const herramientas: Herramienta[] = [
   },
   {
     nombre: 'Gratificación',
-    frase: 'Cuánto pagar en diciembre según su régimen, con el 9 %',
+    frase: 'Cuánto pagar en julio y diciembre según su régimen, con el 9 %',
     href: '/herramientas/gratificacion/',
     guia: 'Gratificación de diciembre: cuánto pagar según su régimen',
     resumen: 'Cuánto pagar de gratificación según su régimen, cómo contar los meses y qué pasa si alguien entró en agosto o renuncia antes del 15.',
@@ -105,6 +105,28 @@ export const herramientas: Herramienta[] = [
     lectura: 6,
     verificada: '2026-11-21',
   },
+  {
+    nombre: 'Cuánto ganó este mes',
+    frase: 'Su ganancia del mes, en qué se fue la plata y si se llevó más de lo que ganó',
+    href: '/herramientas/cuanto-gano-este-mes/',
+    guia: 'Calculadora de ganancia de su negocio: cuánto ganó este mes',
+    resumen: 'Escriba lo que vendió, lo que le costó y sus gastos, y sepa cuánto ganó de verdad este mes, su margen y en qué se fue la plata.',
+    categoria: 'Finanzas del negocio',
+    subtema: '¿Su negocio gana?',
+    publicada: '2026-12-13',
+    lectura: 4,
+  },
+  {
+    nombre: 'Precio de venta y margen',
+    frase: 'A cuánto vender para que le deje lo que quiere, con o sin IGV',
+    href: '/herramientas/precio-y-margen/',
+    guia: 'Calculadora de precio de venta: cómo calcular su margen',
+    resumen: 'Escriba lo que le cuesta y cuánto quiere ganar, y sepa a cuánto venderlo, con o sin IGV. Y por qué sumar 30 % al costo no es ganar 30 %.',
+    categoria: 'Finanzas del negocio',
+    subtema: 'Precios',
+    publicada: '2026-12-14',
+    lectura: 4,
+  },
 ];
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -113,6 +135,15 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 export function fechaLarga(iso: string): string {
   const [a, m, d] = iso.split('-').map(Number);
   return `${d} de ${MESES[m - 1]} de ${a}`;
+}
+
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+/** "2026-12-15" → "martes 15 de diciembre de 2026": un plazo, con su día de la semana (sin depender del
+    reloj ni de la zona del visitante). */
+export function fechaConDia(iso: string): string {
+  const [a, m, d] = iso.split('-').map(Number);
+  return `${DIAS[new Date(Date.UTC(a, m - 1, d)).getUTCDay()]} ${fechaLarga(iso)}`;
 }
 
 /** "2026-11-30" → "30 de noviembre": la fecha de corte en el texto de una página. */
