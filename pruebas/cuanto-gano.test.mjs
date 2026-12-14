@@ -82,6 +82,25 @@ test('los céntimos salen exactos: S/ 0.10 + S/ 0.20 de gastos son S/ 0.30', () 
   assert.equal(G.monto('0'), 0, 'un 0 escrito sí es 0');
 });
 
+test('lo que no es un monto no se lee a medias: la herramienta pide revisar el casillero', () => {
+  // «120 - 40» no es 120, «mil» no es 0 y «-50» en un gasto no es 50 de más: ninguno se adivina.
+  for (const malo of ['120 - 40', 'mil', '-50', '50-', '1.500,50', '12 soles']) {
+    assert.ok(Number.isNaN(G.monto(malo)), `«${malo}» no es un monto`);
+  }
+  assert.equal(G.monto('S/ 120 + S/. 40,50'), 16050, 'lo que sí es un monto se sigue leyendo');
+  assert.equal(G.monto('120 +'), 12000, 'un «+» de sobra al final no cambia nada');
+  const r = G.cuenta({ modo: 'conteo', vendio: G.monto('mil'), compras: S(100), gastos: [] });
+  assert.equal(r.estado, 'no-es-monto');
+  assert.equal(r.ganancia, null);
+  assert.deepEqual(plano(G.veredicto(r)), { e: 'sobra', v: 'Revise un casillero', monto: null,
+    l: 'Escriba solo números, como 1500 o 1,500.50. Para sumar varios montos, use +: 120 + 40.' });
+  // También si el que está mal es un gasto: no se resta un gasto que no se sabe cuánto es.
+  const gasto = G.cuenta({ modo: 'directo', vendio: S(1000), costo: S(400), gastos: [{ grupo: 'otros', monto: G.monto('-50') }] });
+  assert.equal(gasto.estado, 'no-es-monto');
+  // Un casillero que la cuenta no usa (escondido en ese modo) no pide revisión.
+  assert.equal(G.cuenta({ modo: 'directo', vendio: S(1000), costo: S(400), compras: G.monto('mil'), gastos: [] }).estado, 'listo');
+});
+
 test('sin gastos, la ganancia es lo que le dejan sus ventas, y la herramienta pide revisar la lista', () => {
   const r = mes({ ...MES_DE_LA_GUIA, gastos: [] });
   assert.equal(r.estado, 'listo');
@@ -211,6 +230,18 @@ test('un casillero suma varios montos con «+», y lo de la casa pasa a la cuent
   assert.equal(p.de('[data-r="nota"]').hidden, false);
   p.escribir({ casa_plata: '300' });
   assert.equal(p.r('casa'), 'Se llevaron S/ 20.50 más de lo que ganó');
+});
+
+test('la pantalla marca el casillero que no es un monto, y lo desmarca al arreglarlo', () => {
+  const p = pagina();
+  p.escribir({ vendio: '1000', compras: '600', 'g-otros-1': '120 - 40' });
+  assert.equal(p.r('veredicto'), 'Revise un casillero');
+  assert.equal(p.de('campo g-otros-1').getAttribute('aria-invalid'), 'true');
+  assert.equal(p.de('campo vendio').getAttribute('aria-invalid'), 'false');
+  assert.equal(p.r('gastos-pie'), '—', 'el total de gastos no se muestra a medias');
+  p.escribir({ 'g-otros-1': '120 + 40' });
+  assert.equal(p.de('campo g-otros-1').getAttribute('aria-invalid'), 'false');
+  assert.equal(p.r('veredicto'), 'Ganó S/ 240.00');
 });
 
 test('si sabe lo que le costó, la página pide solo ese número', () => {

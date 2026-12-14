@@ -18,7 +18,8 @@
 
    Promete:
    - Todo monto entra y sale en céntimos (números enteros). Un casillero vacío es null: «no lo escribió»
-     no es lo mismo que «escribió 0» (no vender nada en el mes es un 0).
+     no es lo mismo que «escribió 0» (no vender nada en el mes es un 0). Lo que no es un monto es NaN, y
+     la cuenta no sale hasta que se arregle: nunca se lee a medias.
    - No toca la página: recibe montos y devuelve montos, estados y lo que hay que decir.
    - Los porcentajes salen en décimas (217 es 21.7 %), redondeados al entero más cercano, sin decimales
      sueltos.
@@ -36,16 +37,26 @@
 
   /* Lo escrito en un casillero → céntimos. Varios montos se suman con «+»: «120 + 40,50» es 160.50,
      como los recibos de un mes. Cada parte se lee con el lector del cierre de caja (C.centimos): acepta
-     «S/», «S/.», la coma decimal y la de miles. Vacío → null. */
+     «S/», «S/.», la coma decimal y la de miles. Vacío → null.
+     Lo que no es un monto (letras, un «−» o un número que solo se entiende a medias, como «1.500,50»)
+     → NaN: no se adivina. «120 - 40» leído a medias sería 120, y «mil», 0; los dos cambian la cuenta
+     sin que la persona lo note. Con NaN la cuenta pide revisar el casillero. */
+  var UN_MONTO = /^(\d+(\.\d*)?|\.\d+)$/;
   G.monto = function (texto) {
     var total = null;
     String(texto == null ? '' : texto).split('+').forEach(function (parte) {
-      var c = C.centimos(parte);
-      if (c != null) total = (total || 0) + c;
+      var s = M.sinSimbolo(parte);
+      if (s === '') return;
+      if (!UN_MONTO.test(M.conPunto(s))) { total = NaN; return; }
+      total = (total || 0) + C.centimos(parte);
     });
     return total;
   };
+  /* ¿Lo escrito en el casillero se entiende? Vacío también se entiende: es «no lo escribió». */
+  G.esMonto = function (c) { return !Number.isNaN(c); };
 
+  // Los casilleros que no son gastos, con su nombre en la cuenta.
+  var CASILLEROS = ['vendio', 'costo', 'inicio', 'compras', 'fin', 'casaPlata', 'casaProductos'];
   function cero(x) { return x == null ? 0 : x; }
   function lleno(x) { return x != null; }
   /* a ÷ b redondeado al entero más cercano, con b > 0. El signo se pone después para que −0.5 y 0.5
@@ -55,7 +66,7 @@
     return a < 0 && q ? -q : q;
   }
 
-  /* La cuenta. Recibe, en céntimos (null si está vacío):
+  /* La cuenta. Recibe, en céntimos (null si está vacío, NaN si lo escrito no es un monto):
        vendio                       lo que vendió en el mes, cobrado o fiado
        modo                         'conteo': el costo sale de lo que compró y de los conteos;
                                     'directo': la persona sabe lo que le costó lo que vendió (costo)
@@ -65,9 +76,13 @@
        casaPlata, casaProductos     lo que se llevaron a la casa (los productos, a lo que le costaron)
      Devuelve el estado y, si está 'listo', cada monto de la cuenta. */
   G.cuenta = function (d) {
-    var gastos = (d.gastos || []).filter(function (g) { return lleno(g.monto); });
-    var escrito = gastos.length > 0 || ['vendio', 'costo', 'inicio', 'compras', 'fin', 'casaPlata', 'casaProductos']
-      .some(function (k) { return lleno(d[k]); });
+    // Solo se revisan los casilleros que la cuenta usa: en «Ya lo sé» los conteos están escondidos, y
+    // con los conteos, lo que le costó. Un casillero escondido no puede pedir que lo revisen.
+    var noUsado = d.modo === 'directo' ? ['inicio', 'compras', 'fin'] : ['costo'];
+    var malo = !(d.gastos || []).every(function (g) { return G.esMonto(g.monto); }) ||
+      CASILLEROS.some(function (k) { return noUsado.indexOf(k) < 0 && !G.esMonto(d[k]); });
+    var gastos = (d.gastos || []).filter(function (g) { return lleno(g.monto) && G.esMonto(g.monto); });
+    var escrito = gastos.length > 0 || CASILLEROS.some(function (k) { return lleno(d[k]); });
     var r = {
       estado: 'listo', aOjo: false, vendio: d.vendio, costo: null, bruta: null, gastos: 0, ganancia: null,
       margenBruto: null, porCada100: null, sinGastos: gastos.length === 0, retiro: null, deMas: 0, reparto: []
@@ -89,7 +104,8 @@
       r.costo = cero(d.inicio) + cero(d.compras) - cero(d.fin) - cero(d.casaProductos);
     }
 
-    if (!escrito) r.estado = 'vacio';
+    if (malo) r.estado = 'no-es-monto';
+    else if (!escrito) r.estado = 'vacio';
     else if (!lleno(d.vendio)) r.estado = 'falta-ventas';
     else if (r.estado === 'falta-conteo') { /* ya está dicho */ }
     else if (r.costo == null) r.estado = 'falta-costo';
@@ -127,6 +143,7 @@
      falta algo que revisar, en ámbar: es para mirar con calma, no una alarma) o vacio. */
   G.veredicto = function (r) {
     switch (r.estado) {
+      case 'no-es-monto': return { e: 'sobra', v: 'Revise un casillero', l: 'Escriba solo números, como 1500 o 1,500.50. Para sumar varios montos, use +: 120 + 40.', monto: null };
       case 'vacio': return { e: 'vacio', v: 'Escriba sus números', l: 'Cuando escriba lo que vendió, lo que le costó y sus gastos, aquí verá cuánto ganó.', monto: null };
       case 'falta-ventas': return { e: 'vacio', v: 'Falta lo que vendió', l: 'Escriba lo que vendió en el mes (paso 1). Si no vendió nada, escriba 0.', monto: null };
       case 'falta-costo': return { e: 'vacio', v: 'Falta lo que le costó', l: 'Escriba lo que le costó la mercadería que vendió, o lo que compró en el mes (paso 2).', monto: null };

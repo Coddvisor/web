@@ -8,6 +8,7 @@
    - en qué se fue la plata, un renglón por grupo, a la escala de lo vendido;
    - si escribió lo de la casa, si se llevaron más de lo que ganó;
    - los pasos de arriba, que se marcan cuando cada parte tiene datos;
+   - el casillero donde lo escrito no es un monto, marcado (aria-invalid) hasta que se arregle;
    - «Probar con un ejemplo», con el mes completo de la guía (ganó S/ 1,200.00).
 
    El grupo de cada gasto sale del nombre de su casillero, «g-<grupo>-<detalle>»: los casilleros los arma
@@ -47,7 +48,7 @@
   function escrito(nombre) { return String(valor(nombre)).trim() !== ''; }
   function modo() { var m = $('input[name="modo"]:checked'); return m ? m.value : 'conteo'; }
   function elegirModo(v) { var r = $('input[name="modo"][value="' + v + '"]'); if (r) r.checked = true; }
-  function solesO(c) { return c == null ? '—' : C.soles(c); }
+  function solesO(c) { return c == null || !G.esMonto(c) ? '—' : C.soles(c); }
   function gastos() {
     return campos().filter(function (el) { return /^g-/.test(el.name); })
       .map(function (el) { return { grupo: el.name.split('-')[1], monto: G.monto(el.value) }; });
@@ -57,6 +58,12 @@
     var d = { modo: modo(), gastos: gastos() };
     Object.keys(CAMPOS).forEach(function (k) { d[CAMPOS[k]] = G.monto(valor(k)); });
     var r = G.cuenta(d);
+
+    // El casillero que no es un monto se marca, para que la persona sepa cuál revisar.
+    campos().forEach(function (el) {
+      if (el.name === 'modo' || /^que-/.test(el.name)) return;
+      el.setAttribute('aria-invalid', G.esMonto(G.monto(el.value)) ? 'false' : 'true');
+    });
 
     // Lo que se pide según el modo: los conteos o lo que le costó.
     ['conteo', 'directo'].forEach(function (m) { $('[data-modo-campos="' + m + '"]').hidden = d.modo !== m; });
@@ -75,7 +82,7 @@
     r$('bruta').textContent = solesO(r.bruta);
     r$('margen').textContent = G.porciento(r.margenBruto);
     r$('gastos').textContent = listo ? C.soles(r.gastos) : '—';
-    r$('gastos-pie').textContent = C.soles(r.gastos);
+    r$('gastos-pie').textContent = r.estado === 'no-es-monto' ? '—' : C.soles(r.gastos);
     if (r.ganancia == null) M.escribir(r$('ganancia'), '—'); else M.contar(r$('ganancia'), r.ganancia, C.soles);
     r$('por100').textContent = solesO(r.porCada100);
 
