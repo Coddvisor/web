@@ -236,7 +236,10 @@ Reglas de toda herramienta:
    de cálculo no tocan la página: reciben datos y devuelven números. La del
    cierre de caja está en `cuenta-del-dia.js`, la del IGV en `igv-cuenta.js` (sus tasas por año, en
    `src/datos/igv.ts`, de donde la página escribe también las frases de la guía),
-   las laborales en `laboral.js` y la del inventario en `inventario-cuenta.js`.
+   las laborales en `laboral.js`, la del inventario en `inventario-cuenta.js` y la del precio y el
+   margen en `precio-y-margen-cuenta.js`, que no copia nada: toma el IGV de `igv-cuenta.js` y el lector
+   de montos de `cuanto-gano-cuenta.js`. Su paso 3 es el de la guía «Cómo ponerle precio», con su huella
+   en `pruebas/precio-y-margen.test.mjs`.
    `laboral.js` trae además las piezas de pantalla que comparten las
    laborales («S/ 0.00» sin la cuenta de antes, la ficha de los botones).
    Los montos de todas las herramientas están en `montos.js` (regla 8). Leer
@@ -298,6 +301,12 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   «Probar con un ejemplo» (el caso de la guía: faltan S/ 10).
 - **IGV:** la cuenta escrita con los números de la persona, la barra «suyo / SUNAT» y los
   comprobantes que se arman solos (con el aviso del DNI en boletas de más de S/ 700).
+- **Hoja de fiado** (`/herramientas/hoja-de-fiado/`, 14-dic-2026): una hoja para imprimir, una por
+  cliente, con las palabras del cuaderno del fiado de `anotar-ventas.md` (Fecha, Fió, Pagó, Debe) más lo
+  que se llevó y la firma. No hace cuentas ni guarda nada: por eso no está en `src/datos/herramientas.ts`
+  ni en el menú. La lleva la guía `src/articulos/fiado.md`. Sus columnas viven en la lista de la página;
+  el botón de imprimir lo prende `public/herramientas/imprimir.js`, que sirve para cualquier hoja con un
+  botón `data-imprimir`. `pruebas/fiado.test.mjs` revisa las columnas y los enlaces.
 - **La guía conserva todo su texto** (es lo que posiciona en Google). Arriba, «En 30 segundos» y
   un índice que marca la parte que se lee. El paso a paso muestra la cuenta entera desde el principio,
   en la tarjeta de al lado (`data-paso` y `data-l`): no se arma al bajar.
@@ -361,6 +370,7 @@ Fechas en que algo del sitio queda viejo si nadie lo revisa:
 | Noviembre de cada año | `src/articulos/feriado-trabajado.md`: poner la lista de feriados que vienen y mover `vence` al 1 de enero siguiente. Si el Gobierno declara no laborables el 24 o el 31 de diciembre, decir que obligan al sector privado solo si se acuerda |
 | 31 de diciembre de 2026 | El subsidio termina. El aviso sale solo; decidir si se retira el artículo |
 | Cuando el Minedu publique la norma del año escolar 2027 | `src/articulos/campana-escolar.md`: el 14 de diciembre de 2026 no estaba publicada, y la guía cita la de 2026 (R.M. 501-2025-MINEDU, clases desde el 16 de marzo de 2026). Escribir la fecha de 2027 con su norma y su enlace en `fuentes`, y aflojar la prueba «no inventa la fecha» de `pruebas/campana-escolar.test.mjs`, que hoy prohíbe ponerle fecha. Desde el 1 de mayo de 2027 la guía muestra su aviso de vencida: en noviembre de 2027, armar la de 2028 |
+| Enero de 2027 (cuando salga el D.S. de la UIT de 2027) | `src/articulos/boleta-con-dni.md`: decidir si el tope de 8 UIT se escribe en soles con la UIT de 2027 y su D.S. Si se escribe, ajustar en `pruebas/boleta-con-dni.test.mjs` la prueba que hoy prohíbe todo monto en soles junto a la UIT. La escena del 2 de enero queda en pasado: ver si se cambia |
 | Enero de 2027 | `src/articulos/declarar-en-cero.md`: cambiar el enlace al cronograma de SUNAT de 2027 |
 | Enero de 2027 | IGV: ya no hay que cambiar sus tasas. La calculadora elige la del año de la venta, y la guía escribe cada tasa con su año («en 2026 …; desde el 1 de enero de 2027 …»), desde `src/datos/igv.ts` (resuelto el 13-dic-2026). Falta: volver a publicar el sitio en enero, para que la guía deje de nombrar 2026, y antes del 1 de enero de 2028 confirmar en SUNAT que la tasa especial terminó y que no hay una ley que la alargue. Las cifras que la calculadora trae escritas para quien todavía no carga su programa siguen siendo las de 2026 (el programa las cambia al abrir, con el año de la persona): pasarlas a 2027 junto con su prueba «al abrir» de `pruebas/igv.test.mjs`. CTS: revisar si se aprobó el proyecto de ley que amplía el retiro total |
 | Enero de 2027 | `src/articulos/ventas-cliente.md`: la UIT del año nuevo y las multas en soles; el párrafo de diciembre, con los feriados, la gratificación y sus días de la semana. El reparto del 18 % del IGV en sus fuentes ya dice 2026 y 2027, y `pruebas/igv.test.mjs` lo compara con la cuenta (resuelto el 13-dic-2026) |

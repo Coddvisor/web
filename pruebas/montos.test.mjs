@@ -125,6 +125,8 @@ const HERRAMIENTAS = [
   { nombre: 'inventario', archivos: ['montos.js', 'inventario-cuenta.js', 'inventario.js'], formulario: 'inventario', cuenta: 'CoddvisorInventario', dice: ['veredicto', 'No cargó la cuenta'] },
   // La ganancia del mes toma el lector y los soles de la cuenta del día: sin montos.js, ninguna de las dos se registra.
   { nombre: 'ganancia del mes', archivos: ['montos.js', 'cuenta-del-dia.js', 'cuanto-gano-cuenta.js', 'cuanto-gano.js'], formulario: 'gano', cuenta: 'CoddvisorGanancia', dice: ['veredicto', 'No cargó la cuenta'] },
+  // El precio toma el lector de la ganancia del mes y el IGV de su calculadora: sin montos.js, ninguna se registra.
+  { nombre: 'precio y margen', archivos: ['montos.js', 'cuenta-del-dia.js', 'cuanto-gano-cuenta.js', 'igv-cuenta.js', 'precio-y-margen-cuenta.js', 'precio-y-margen.js'], formulario: 'precio', cuenta: 'CoddvisorPrecio', dice: ['veredicto', 'No cargó la cuenta'] },
 ];
 const abrir = (h, archivos) => paginaFalsa({ archivos, formulario: h.formulario, hoy: '2026-11-28T10:00:00',
   ventana: { CODDVISOR_MINIMAS: minimas, CODDVISOR_TASAS_IGV: tasasIgv, CODDVISOR_COSTO: { pensiones, costo }, ...(h.periodo ? { CODDVISOR_PERIODO: h.periodo } : {}) } });

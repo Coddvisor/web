@@ -13,7 +13,7 @@
         "capituloV.pdf": ["17", "18", "19", "20", "21", "22", "23"]
       },
       "fuente": "https://www.sunat.gob.pe/legislacion/comprob/regla/",
-      "comprobado": "2026-11-28",
+      "comprobado": "2026-12-14",
       "como_se_comprobo": "Se bajó cada PDF de la carpeta con curl y se leyeron sus títulos «Artículo N.-» con pdftotext -layout. El índice de SUNAT enlaza solo los capítulos I a III, pero el IV y el V existen con el mismo nombre; capituloVI.pdf no existe. El índice nombra también las Disposiciones Finales y Transitorias, sin enlace, y no están en estos PDF."
     },
     {
