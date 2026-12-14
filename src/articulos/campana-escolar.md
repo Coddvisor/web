@@ -72,7 +72,7 @@ Cuente hacia atrás desde la semana en que empieza su venta fuerte:
 
 1. **Pregunte hoy a su proveedor cuántos días tarda en entregar.** En campaña él también está lleno, y tarda más que el resto del año.
 2. **A esos días, súmele una semana de colchón**, por si se atrasa.
-3. **Esa es la fecha límite para pedir.** Por ejemplo, su venta fuerte empezó a fines de enero y su proveedor tarda 20 días. Con la semana de colchón, pida a inicios de enero como muy tarde.
+3. **Esa es la fecha límite para pedir.** Por ejemplo, si su venta fuerte empieza el 25 de enero y su proveedor tarda 20 días, con la semana de colchón son 27 días: pida a más tardar el 29 de diciembre.
 
 El calendario de todo el año, con cuándo prepararse para cada fecha, está en el [calendario de ventas 2027](/blog/calendario-de-ventas-2027/).
 
