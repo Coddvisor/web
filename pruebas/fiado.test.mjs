@@ -73,3 +73,13 @@ test('la guía del fiado lleva a sus vecinas y cita la norma del cobro', () => {
   }
   assert.match(guia, /Código de Protección y Defensa del Consumidor \(Ley 29571\), arts?\. .*62/);
 });
+
+test('el recordatorio antes del pago cae en un día hábil, como pide el horario de cobro', () => {
+  // La guía pide no cobrar sábados, domingos ni feriados (Ley 29571, art. 62, inc. b), también por
+  // mensaje. Si el pago es un lunes, «un día antes» cae en domingo: el recordatorio va el último
+  // día hábil antes de la fecha, y el mensaje nombra el día en vez de decir «mañana».
+  const guia = leer(GUIA);
+  assert.doesNotMatch(guia, /un día antes/i, '«un día antes» puede caer en domingo o feriado');
+  assert.match(guia, /último día hábil antes/);
+  assert.doesNotMatch(guia, /recordarle que mañana/, 'el mensaje no puede dar por hecho que el pago es al día siguiente');
+});

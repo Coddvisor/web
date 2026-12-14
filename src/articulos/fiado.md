@@ -72,7 +72,7 @@ La boleta del fiado se entrega el día que se lleva el producto, no el día que 
 
 Acuerde el día de pago al abrir la cuenta, no cuando ya debe mucho. Lo más fácil es el día en que esa persona recibe su plata: la quincena, el fin de mes o el día que le pagan su trabajo.
 
-Escriba ese día arriba de su hoja. Un día antes, recuérdeselo con amabilidad. Si el día pasa y no le paga, recuérdeselo otra vez a los pocos días.
+Escriba ese día arriba de su hoja. El último día hábil antes de la fecha, recuérdeselo con amabilidad: si paga un lunes, escríbale el viernes, no el domingo. Si el día pasa y no le paga, recuérdeselo otra vez a los pocos días.
 
 ## ¿Cómo le cobro sin perder al cliente?
 
@@ -88,13 +88,13 @@ La ley de protección al consumidor prohíbe cobrar de formas que afecten su rep
 
 Cámbiele el nombre y el monto. Mándelos solo al número de esa persona, nunca a un grupo.
 
-**Un día antes de la fecha:**
+**El último día hábil antes de la fecha:**
 
-> Buenas tardes, señora Rosa. Le escribo de la bodega para recordarle que mañana quedamos para su pago de S/ 49.50. Muchas gracias.
+> Buenas tardes, señora Rosa. Le escribo de la bodega para recordarle que el lunes quedamos para su pago de S/ 49.50. Muchas gracias.
 
 **Unos días después de la fecha:**
 
-> Buenas tardes, señora Rosa. Le escribo por su cuenta de S/ 49.50, que quedamos para el viernes. ¿Qué día le queda bien pasar? Si le sirve, puede pagar una parte ahora.
+> Buenas tardes, señora Rosa. Le escribo por su cuenta de S/ 49.50, que quedamos para el lunes. ¿Qué día le queda bien pasar? Si le sirve, puede pagar una parte ahora.
 
 **Si ya pasaron varias semanas:**
 
