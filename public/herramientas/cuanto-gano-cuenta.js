@@ -84,7 +84,7 @@
     var gastos = (d.gastos || []).filter(function (g) { return lleno(g.monto) && G.esMonto(g.monto); });
     var escrito = gastos.length > 0 || CASILLEROS.some(function (k) { return lleno(d[k]); });
     var r = {
-      estado: 'listo', aOjo: false, vendio: d.vendio, costo: null, bruta: null, gastos: 0, ganancia: null,
+      estado: 'listo', modo: d.modo, aOjo: false, vendio: d.vendio, costo: null, bruta: null, gastos: 0, ganancia: null,
       margenBruto: null, porCada100: null, sinGastos: gastos.length === 0, retiro: null, deMas: 0, reparto: []
     };
     gastos.forEach(function (g) { r.gastos += g.monto; });
@@ -147,7 +147,9 @@
       case 'no-es-monto': return { e: 'sobra', v: 'Revise un casillero', l: 'Escriba solo números, como 1500 o 1,500.50. Para sumar varios montos, use +: 120 + 40.', monto: null };
       case 'vacio': return { e: 'vacio', v: 'Escriba sus números', l: 'Cuando escriba lo que vendió, lo que le costó y sus gastos, aquí verá cuánto ganó.', monto: null };
       case 'falta-ventas': return { e: 'vacio', v: 'Falta lo que vendió', l: 'Escriba lo que vendió en el mes (paso 1). Si no vendió nada, escriba 0.', monto: null };
-      case 'falta-costo': return { e: 'vacio', v: 'Falta lo que le costó', l: 'Escriba lo que le costó la mercadería que vendió, o lo que compró en el mes (paso 2).', monto: null };
+      case 'falta-costo': return { e: 'vacio', v: 'Falta lo que le costó', monto: null, l: r.modo === 'directo'
+        ? 'Escriba lo que le costó la mercadería que vendió (paso 2).'
+        : 'Escriba lo que compró de mercadería en el mes (paso 2). Si ya sabe lo que le costó lo que vendió, elija «Ya lo sé».' };
       case 'falta-conteo': return { e: 'vacio', v: 'Falta un conteo', l: 'Escriba su mercadería al empezar y al terminar el mes. Si no contó, deje los dos vacíos.', monto: null };
       case 'revisar': return { e: 'sobra', v: 'Revise su mercadería', l: 'Lo que le quedó al terminar, más los productos que se llevaron a la casa, no puede ser más que lo que tenía al empezar más lo que compró. Revise los conteos (paso 2) y los productos (paso 4).', monto: null };
       case 'revisar-casa': return { e: 'sobra', v: 'Revise lo de la casa', l: 'Los productos que se llevaron a la casa no pueden ser más que lo que compró. Revise el paso 4.', monto: null };

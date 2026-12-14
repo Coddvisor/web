@@ -136,6 +136,9 @@ test('lo que le costó lo vendido sale de lo que compró y de su mercadería al 
   assert.equal(directo.costo, S(2400));
   assert.equal(directo.retiro, S(100), 'pero sí son parte de lo que se llevaron');
   assert.equal(mes({ modo: 'directo', vendio: 5000 }).estado, 'falta-costo');
+  // Cada modo pide el casillero que se ve: en «Ya lo sé», lo que compró está escondido.
+  assert.equal(G.veredicto(mes({ modo: 'directo', vendio: 5000 })).l, 'Escriba lo que le costó la mercadería que vendió (paso 2).');
+  assert.equal(G.veredicto(mes({ vendio: 5000 })).l, 'Escriba lo que compró de mercadería en el mes (paso 2). Si ya sabe lo que le costó lo que vendió, elija «Ya lo sé».');
   // Sin contar: la cuenta a ojo de la guía, lo que compró menos los productos para la casa.
   const aOjo = mes({ vendio: 5000, compras: 3000, casaProductos: 100 });
   assert.equal(aOjo.costo, S(2900));
@@ -257,6 +260,15 @@ test('si la mercadería no cuadra, «Le costó lo que vendió» no muestra un n�
   p.escribir({ vendio: '1000', compras: '100', casa_prod: '200' });
   assert.equal(p.r('veredicto'), 'Revise lo de la casa');
   assert.equal(p.r('costo'), '—');
+});
+
+test('la guía de abajo cuenta los mismos pasos que la hoja, con el mismo número', () => {
+  const hoja = [...PAGINA_().matchAll(/<li data-riel="\d">[^<]*<i>\d<\/i>([^<]+)<\/li>/g)].map((m) => m[1]);
+  const guia = [...PAGINA_().matchAll(/<li data-paso="\d"><span class="n">PASO (\d)<\/span>/g)].map((m) => m[1]);
+  assert.equal(hoja.length, 4);
+  assert.deepEqual(guia, ['1', '2', '3', '4'], 'la guía tiene tantos pasos como la hoja');
+  // Lo que la hoja llama «paso 4» es lo de la casa, en la hoja y en la guía.
+  assert.match(PAGINA_(), /<span class="n">PASO 4<\/span><h4>[^<]*casa/);
 });
 
 test('si sabe lo que le costó, la página pide solo ese número', () => {
