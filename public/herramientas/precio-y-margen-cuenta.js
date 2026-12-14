@@ -131,7 +131,7 @@
      o hay algo que revisar, en ámbar) o vacio. */
   P.veredicto = function (r) {
     switch (r.estado) {
-      case 'no-es-monto': return { e: 'sobra', v: 'Revise un casillero', l: 'Escriba solo números, como 18.50 o 30.', monto: null };
+      case 'no-es-monto': return { e: 'sobra', v: 'Revise un casillero', l: 'Escriba solo números, sin signo menos, como 18.50 o 30.', monto: null };
       case 'vacio': return { e: 'vacio', v: 'Escriba lo que le cuesta', l: 'Cuando escriba lo que le cuesta y cuánto quiere ganar, aquí verá a cuánto venderlo.', monto: null };
       case 'falta-costo': return { e: 'vacio', v: 'Falta lo que le cuesta', l: 'Escriba lo que pagó por cada uno (paso 1).', monto: null };
       case 'falta-pct': return { e: 'vacio', v: 'Falta el porcentaje', l: r.modo === 'margen' ? 'Escriba cuánto quiere que le deje cada venta, como 30.' : 'Escriba cuánto quiere sumarle a lo que le cuesta, como 30.', monto: null };

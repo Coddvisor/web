@@ -196,6 +196,14 @@ test('con 0 % no le deja nada: se ve como su precio que no deja nada, no en verd
   assert.equal(v.e, P.veredicto(caso({ costo: 10, precio: 10, modo: 'precio' })).e, 'igual que con su precio');
 });
 
+test('un número con signo menos se explica: no basta con «escriba solo números»', () => {
+  for (const d of [{ costo: P.monto('-10'), pct: 3000 }, { costo: 1000, pct: P.porcentaje('-10') }]) {
+    const r = P.cuenta({ modo: 'margen', igv: 'no', anio: 2026, ...d });
+    assert.equal(r.estado, 'no-es-monto');
+    assert.match(P.veredicto(r).l, /signo menos/);
+  }
+});
+
 test('lo que falta o no es un número se pide, sin adivinar', () => {
   assert.equal(caso({}).estado, 'vacio');
   assert.equal(caso({ pct: 30 }).estado, 'falta-costo');
