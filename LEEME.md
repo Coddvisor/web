@@ -236,7 +236,10 @@ Reglas de toda herramienta:
    de cálculo no tocan la página: reciben datos y devuelven números. La del
    cierre de caja está en `cuenta-del-dia.js`, la del IGV en `igv-cuenta.js` (sus tasas por año, en
    `src/datos/igv.ts`, de donde la página escribe también las frases de la guía),
-   las laborales en `laboral.js` y la del inventario en `inventario-cuenta.js`.
+   las laborales en `laboral.js`, la del inventario en `inventario-cuenta.js` y la del precio y el
+   margen en `precio-y-margen-cuenta.js`, que no copia nada: toma el IGV de `igv-cuenta.js` y el lector
+   de montos de `cuanto-gano-cuenta.js`. Su paso 3 es el de la guía «Cómo ponerle precio», con su huella
+   en `pruebas/precio-y-margen.test.mjs`.
    `laboral.js` trae además las piezas de pantalla que comparten las
    laborales («S/ 0.00» sin la cuenta de antes, la ficha de los botones).
    Los montos de todas las herramientas están en `montos.js` (regla 8). Leer
