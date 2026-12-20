@@ -75,7 +75,7 @@ export const temas = [
     nombre: 'Buscar trabajo',
     id: 'trabajo',
     duda: 'Ir a una entrevista o a una cita de trabajo con cuidado.',
-    subtemas: ['Antes de una cita de trabajo'],
+    subtemas: ['Antes de una cita de trabajo', 'Antes de aceptar un trabajo'],
   },
 ] as const;
 
