@@ -12,11 +12,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { paginaFalsa, faltanEnLaPagina } from './pagina-falsa.mjs';
-import { paraElNavegador, comprobaciones, fuentes, loQueNoEs, invitacion, invitacionTalento } from '../src/datos/aviso-familiar.ts';
+import * as propia from '../src/datos/aviso-familiar.ts';
+import { invitacion as invitacionDeTalento } from '../src/talento/enlaces.ts';
+import { rotulos } from '../src/datos/talento-guias.ts';
 import { herramientas } from '../src/datos/herramientas.ts';
 import { temas, ubicar } from '../src/datos/temas.ts';
 import { talento } from '../src/datos/talento.ts';
 
+const { paraElNavegador, comprobaciones, fuentes, loQueNoEs } = propia;
 const leer = (ruta) => readFileSync(new URL(`../${ruta}`, import.meta.url), 'utf8');
 const PAGINA = 'src/pages/herramientas/aviso-a-un-familiar.astro';
 const HREF = '/herramientas/aviso-a-un-familiar/';
@@ -28,37 +31,30 @@ const abrir = (campos = {}, extra = {}) => paginaFalsa({ archivos: ARCHIVOS, for
 
 /* ---------- La invitación a Talento y su bandera ---------- */
 
-test('la invitación a Talento es la de la ficha, y con la bandera apagada no hay invitación', () => {
-  assert.equal(invitacionTalento.texto, 'Busque avisos de su ciudad en Talento. No le cuesta nada.');
-  assert.equal(invitacion({ abierto: false, href: 'https://talento.coddvisor.com/' }), null);
-  assert.equal(invitacion({ abierto: false }), null);
-  assert.equal(invitacion(undefined), null);
-  assert.equal(invitacion({ abierto: 'sí', href: 'https://talento.coddvisor.com/' }), null, 'solo un true de verdad la prende');
+// Una sola invitación en todo el sitio: la del componente de las guías de Talento, con su texto en
+// src/datos/talento-guias.ts y su decisión en src/talento/enlaces.ts. Esta herramienta no trae la suya
+// (antes tenía otra, con otro texto, y chocaba con la de las guías: defecto de la revisión).
+test('la invitación a Talento es la de las guías: con la bandera apagada no hay invitación, prendida lleva ?de=herramienta', () => {
+  assert.equal(invitacionDeTalento({ abierto: false, href: 'https://talento.coddvisor.com/' }), null);
+  const i = invitacionDeTalento({ abierto: true, href: 'https://talento.coddvisor.com/' });
+  assert.equal(i.texto, rotulos.invitacion.texto);
+  assert.equal(i.href, 'https://talento.coddvisor.com/?de=herramienta');
+  assert.equal(rotulos.invitacion.de, 'herramienta');
 });
 
-test('con la bandera prendida sale una sola invitación, con el enlace ?de=herramienta', () => {
-  const i = invitacion({ abierto: true, href: 'https://talento.coddvisor.com/' });
-  assert.deepEqual(plano(i), { texto: 'Busque avisos de su ciudad en Talento. No le cuesta nada.', href: 'https://talento.coddvisor.com/?de=herramienta' });
-  // Si la dirección de Talento ya trae algo, no se pisa.
-  assert.equal(invitacion({ abierto: true, href: 'https://talento.coddvisor.com/avisos/?ciudad=lima' }).href,
-    'https://talento.coddvisor.com/avisos/?ciudad=lima&de=herramienta');
+test('esta herramienta no define su propia invitación a Talento: los datos no la traen y la página usa el componente de las guías', () => {
+  assert.equal(propia.invitacion, undefined, 'aviso-familiar.ts no exporta `invitacion`');
+  assert.equal(propia.invitacionTalento, undefined, 'aviso-familiar.ts no exporta `invitacionTalento`');
+  const fuente = leer(PAGINA);
+  assert.equal((fuente.match(/<InvitacionTalento\b/g) ?? []).length, 1, 'una sola invitación en la página');
+  assert.match(fuente, /<InvitacionTalento\s*\/>/, 'sin propiedades: el componente lee su bandera y su texto');
+  assert.doesNotMatch(fuente, /datos\/talento'/, 'la página no importa la bandera: la lee el componente');
+  for (const dura of ['Busque avisos', 'Postule', 'talento.coddvisor.com', 'de=herramienta']) assert.ok(!fuente.includes(dura), `la página trae «${dura}» escrito`);
 });
 
 test('el archivo de la bandera trae lo que el sitio espera', () => {
   assert.equal(typeof talento.abierto, 'boolean');
   assert.match(talento.href, /^https:\/\/talento\.coddvisor\.com\/$/);
-});
-
-
-test('la página usa la bandera una sola vez y no escribe la invitación ni su enlace a mano', () => {
-  const fuente = leer(PAGINA);
-  assert.equal((fuente.match(/<InvitacionTalento\b/g) ?? []).length, 1, 'una sola invitación en la página');
-  assert.match(fuente, /import \{ talento \} from '\.\.\/\.\.\/datos\/talento'/);
-  assert.match(fuente, /<InvitacionTalento\b[^>]*talento=\{talento\}/);
-  for (const dura of ['Busque avisos', 'talento.coddvisor.com', 'de=herramienta']) assert.ok(!fuente.includes(dura), `la página trae «${dura}» escrito`);
-  const componente = leer('src/components/InvitacionTalento.astro');
-  assert.match(componente, /invitacion\(talento\)/);
-  for (const dura of ['Busque avisos', 'talento.coddvisor.com', 'de=herramienta']) assert.ok(!componente.includes(dura), `el componente trae «${dura}» escrito`);
 });
 
 const ARMADA = new URL('../dist/herramientas/aviso-a-un-familiar/index.html', import.meta.url);
@@ -67,7 +63,7 @@ const principal = (html) => /<main\b[^>]*>([\s\S]*)<\/main>/.exec(html)?.[1] ?? 
 
 test('la página armada sigue la bandera: apagada, no hay invitación en ninguna parte; prendida, una sola', { skip: sinDist }, () => {
   const html = readFileSync(ARMADA, 'utf8');
-  const veces = (html.match(/Busque avisos de su ciudad en Talento/g) ?? []).length;
+  const veces = (html.match(new RegExp(rotulos.invitacion.texto.slice(0, 30), 'g')) ?? []).length;
   const enlaces = (html.match(/https:\/\/talento\.coddvisor\.com\/\?de=herramienta/g) ?? []).length;
   if (talento.abierto) {
     assert.equal(veces, 1);
@@ -75,7 +71,7 @@ test('la página armada sigue la bandera: apagada, no hay invitación en ninguna
   } else {
     assert.equal(veces, 0, 'con la bandera apagada la invitación no se pinta');
     assert.equal(enlaces, 0);
-    assert.ok(!/No le cuesta nada/.test(principal(html)), 'tampoco su segunda frase');
+    assert.ok(!html.includes(rotulos.invitacion.enlace), 'tampoco el texto de su enlace');
     assert.ok(!/href="https:\/\/talento\.coddvisor\.com/.test(principal(html)), 'ni un enlace a Talento en la herramienta');
   }
 });
@@ -193,4 +189,25 @@ test('el botón de enviar no lleva el gancho [data-wa] del sitio: sitio.js le po
   assert.match(sitio, /querySelectorAll\('\[data-wa\]'\)/, 'el gancho del sitio sigue siendo [data-wa]');
   assert.doesNotMatch(leer(PAGINA), /\sdata-wa[\s=>]/, 'la página usa data-enviar');
   assert.doesNotMatch(leer('public/herramientas/aviso-familiar.js'), /data-wa\b/);
+});
+
+/* ---------- Lo que el contador del sitio cuenta aquí (y lo que la página dice que cuenta) ---------- */
+
+test('la respuesta de «¿Alguien ve lo que escribo?» dice lo que el contador sí cuenta, y nada más', () => {
+  const fuente = leer(PAGINA);
+  const respuesta = /<summary>¿Alguien ve lo que escribo\?[\s\S]*?<\/summary>\s*<p>([^<]+)<\/p>/.exec(fuente)?.[1] ?? '';
+  assert.ok(respuesta, 'falta la pregunta');
+  // public/contador.js suma la visita, el tiempo a la vista y que se escribió algo (data-calculadora), nunca el contenido.
+  assert.match(respuesta, /abren la página/);
+  assert.match(respuesta, /cuánto tiempo/);
+  assert.match(respuesta, /escribieron algo/);
+  assert.match(respuesta, /Nunca recibimos lo que (?:usted )?escrib/);
+  // Ya no promete «solo» contar los toques del botón: no es lo que se cuenta.
+  assert.doesNotMatch(respuesta, /solo sumamos|tocan el botón/);
+});
+
+test('el botón «Enviar a mi familiar» no cuenta como contacto a Coddvisor en el panel', () => {
+  const enviar = /<a\b[^>]*\bdata-enviar\b[^>]*>/.exec(leer(PAGINA))?.[0] ?? '';
+  assert.ok(enviar, 'falta el botón de enviar');
+  assert.match(enviar, /\sdata-sin-contacto\b/);
 });

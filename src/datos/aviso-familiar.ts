@@ -146,7 +146,7 @@ export const comprobaciones: Comprobacion[] = [
   con({
     id: 'deposito',
     texto: '¿Le piden un depósito o un pago para darle el puesto?',
-    detalle: 'El Ministerio de Trabajo advierte que la señal principal de una oferta falsa es que pidan dinero para darle el puesto.',
+    detalle: 'El Ministerio de Trabajo advierte que una de las principales señales de una oferta falsa es que pidan dinero para darle el puesto.',
   }, ['trabajo-10', 'trabajo-11']),
   con({
     id: 'curso',
@@ -170,7 +170,7 @@ export const comprobaciones: Comprobacion[] = [
   }, [], 'Esta pregunta es nuestra: no viene de una alerta de una autoridad.'),
   con({
     id: 'sueldo',
-    texto: '¿Le ofrecen un sueldo muy alto sin pedirle experiencia, en un lugar lejos de su casa?',
+    texto: '¿Le ofrecen un sueldo muy alto sin pedirle experiencia?',
     detalle: 'SUNAFIL avisa que un sueldo atractivo para quien no tiene experiencia puede ser el primer paso de una red de trabajo forzoso. Haga una pregunta más antes de ir.',
   }, ['sunafil']),
 ];
@@ -178,7 +178,8 @@ export const comprobaciones: Comprobacion[] = [
 export const lista = {
   titulo: 'Seis comprobaciones antes de salir',
   bajada: 'Responda sí o no a cada una. Un «sí» no prueba nada, pero es una razón para preguntar más antes de ir.',
-  fuente: 'Alerta del {autoridad}, {cuando}',
+  // Sin artículo: «del Ministerio», «de la Autoridad» y «de SUNAFIL» no se arman con una sola plantilla.
+  fuente: 'Alerta oficial: {autoridad}, {cuando}',
   nuestra: 'Pregunta de Coddvisor',
   pie: 'Fuentes de las alertas',
   pieNota: 'Las alertas se leyeron el {lectura}. Se revisan cada seis meses.',
@@ -187,16 +188,9 @@ export const lista = {
 /** Lo que esta lista no es. Va tal cual lo pide la ficha. */
 export const loQueNoEs = 'Esta lista no dice si una oferta es buena o mala: solo le ayuda a hacer preguntas. Si algo no le cuadra, no vaya y avise a alguien.';
 
-/* ---------- La invitación a Talento, apagada con su bandera ---------- */
-
-/** Una sola invitación en toda la página, y solo cuando Talento abrió del todo (src/datos/talento.ts).
-    `de` es lo que cuenta de dónde llegó la persona: «?de=herramienta». */
-export const invitacionTalento = { texto: 'Busque avisos de su ciudad en Talento. No le cuesta nada.', de: 'herramienta' };
-
-/** La invitación, o null si Talento todavía no abrió. Solo un `true` de verdad la prende. */
-export function invitacion(talento: { abierto?: unknown; href?: string } | undefined): { texto: string; href: string } | null {
-  if (!talento || talento.abierto !== true || !talento.href) return null;
-  const enlace = new URL(talento.href);
-  enlace.searchParams.set('de', invitacionTalento.de);
-  return { texto: invitacionTalento.texto, href: enlace.href };
+/** Lo que dice debajo de cada comprobación: de dónde sale. Con autoridad, la alerta y su fecha; sin ella, la nota
+    (o «Pregunta de Coddvisor»). */
+export function fuenteDe(c: Comprobacion): string {
+  if (!c.autoridad) return c.nota ?? lista.nuestra;
+  return lista.fuente.replace('{autoridad}', c.autoridad).replace('{cuando}', c.cuando ?? '');
 }

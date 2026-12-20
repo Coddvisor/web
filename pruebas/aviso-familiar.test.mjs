@@ -14,7 +14,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cargar, paginaFalsa } from './pagina-falsa.mjs';
-import { paraElNavegador, comprobaciones, fuentes, loQueNoEs, invitacionTalento } from '../src/datos/aviso-familiar.ts';
+import { paraElNavegador, comprobaciones, fuentes, loQueNoEs, fuenteDe, lista } from '../src/datos/aviso-familiar.ts';
+import { rotulos } from '../src/datos/talento-guias.ts';
 import { MESES, DIAS } from '../src/datos/herramientas.ts';
 
 const leer = (ruta) => readFileSync(new URL(`../${ruta}`, import.meta.url), 'utf8');
@@ -362,7 +363,8 @@ test('son seis comprobaciones, con depósito y curso separados, en el orden de l
   assert.match(comprobaciones[4].texto, /invertir/);
   assert.match(comprobaciones[5].texto, /sueldo/);
   assert.match(comprobaciones[5].texto, /experiencia/);
-  assert.match(comprobaciones[5].texto, /lejos/);
+  // «En un lugar lejos de su casa» no lo dice SUNAFIL: no va bajo su nombre (revisión del 20-dic-2026).
+  assert.doesNotMatch(comprobaciones[5].texto, /lejos|casa/i);
   for (const c of comprobaciones) assert.ok(c.texto.trim().endsWith('?'), `${c.id} es una pregunta, con un «sí» como señal`);
 });
 
@@ -379,6 +381,31 @@ test('cada comprobación trae su autoridad y su fecha, y solo de las alertas le�
   assert.equal(comprobaciones.find((c) => c.id === 'deposito').cuando, '10 y 11 de diciembre de 2026');
   assert.equal(comprobaciones.find((c) => c.id === 'curso').cuando, '28 de mayo de 2025');
   assert.equal(comprobaciones.find((c) => c.id === 'sueldo').cuando, '25 de septiembre de 2026');
+});
+
+test('la línea de la fuente de cada comprobación se lee bien, sea cual sea la autoridad', () => {
+  const dicha = Object.fromEntries(comprobaciones.map((c) => [c.id, fuenteDe(c)]));
+  assert.deepEqual(dicha, {
+    deposito: 'Alerta oficial: Ministerio de Trabajo, 10 y 11 de diciembre de 2026',
+    curso: 'Alerta oficial: Autoridad Nacional de Protección de Datos Personales, 28 de mayo de 2025',
+    datos: 'Alerta oficial: Ministerio de Trabajo, 10 y 11 de diciembre de 2026',
+    puesto: 'Alerta oficial: Ministerio de Trabajo, 10 y 11 de diciembre de 2026',
+    invertir: 'Esta pregunta es nuestra: no viene de una alerta de una autoridad.',
+    sueldo: 'Alerta oficial: SUNAFIL, 25 de septiembre de 2026',
+  });
+  // El artículo («del», «de la») depende de cada nombre: la plantilla no lo pone.
+  assert.doesNotMatch(lista.fuente, /\b(del|de la|de el)\b/i);
+  for (const l of Object.values(dicha)) assert.doesNotMatch(l, /Alerta del /);
+});
+
+test('lo que se atribuye a una autoridad no va más allá de lo que dice su alerta', () => {
+  const por = (id) => comprobaciones.find((c) => c.id === id);
+  // Las notas del Ministerio de Trabajo dicen «una de las principales señales de alerta», no «la señal principal».
+  assert.match(por('deposito').detalle, /una de las principales señales/);
+  assert.doesNotMatch(por('deposito').detalle, /la señal principal|la principal señal/);
+  // SUNAFIL habla de sueldos atractivos sin experiencia previa; la lejanía no es suya.
+  assert.doesNotMatch(por('sueldo').texto + por('sueldo').detalle, /lejos|lejan/i);
+  assert.match(por('sueldo').detalle, /SUNAFIL avisa/);
 });
 
 test('la pregunta del «medio tiempo» y «invertir» no se atribuye a ninguna autoridad', () => {
@@ -413,7 +440,7 @@ test('no cita a Indecopi, al Ministerio del Interior ni la alerta de la Policía
 });
 
 test('nunca dice que un negocio o una oferta sea «seguro» o «confiable», ni dice «gratis»', () => {
-  const todo = JSON.stringify({ comprobaciones, fuentes, loQueNoEs, paraElNavegador, invitacionTalento });
+  const todo = JSON.stringify({ comprobaciones, fuentes, loQueNoEs, paraElNavegador, invitacion: rotulos.invitacion });
   assert.doesNotMatch(todo, /\bseguro\b|\bsegura\b|\bseguros\b|confiable|gratis|gratuit/i);
 });
 

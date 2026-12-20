@@ -17,12 +17,10 @@ import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
 import InvitacionTalento from '../../components/InvitacionTalento.astro';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { conVersion } from '../../layouts/version';
-import { talento } from '../../datos/talento';
-import { paraElNavegador, comprobaciones, fuentes, lista, loQueNoEs } from '../../datos/aviso-familiar';
+import { paraElNavegador, comprobaciones, fuentes, lista, loQueNoEs, fuenteDe } from '../../datos/aviso-familiar';
 
 const h = herramientas.find((x) => x.href === '/herramientas/aviso-a-un-familiar/')!;
 const { limites, estados } = paraElNavegador;
-// «Alerta del Ministerio de Trabajo, 10 y 11 de diciembre de 2026».
 const dicha = (texto: string, valores: Record<string, string>) => texto.replace(/\{(\w+)\}/g, (_, k) => valores[k]);
 const lectura = fechaLarga(fuentes[0].lectura);
 ---
@@ -95,7 +93,7 @@ const lectura = fechaLarga(fuentes[0].lectura);
           <p class="af-mensaje" data-r="mensaje" hidden></p>
           <p class="af-avisos" data-r="avisos" hidden></p>
           <div class="ver-acc">
-            <a class="btn-2 af-enviar" data-enviar href="#af-res-t" target="_blank" rel="noopener noreferrer" hidden>Enviar a mi familiar</a>
+            <a class="btn-2 af-enviar" data-enviar data-sin-contacto href="#af-res-t" target="_blank" rel="noopener noreferrer" hidden>Enviar a mi familiar</a>
             <button type="button" class="boton-claro" data-copiar disabled>Copiar el mensaje</button>
             <p class="af-copiado" data-r="copiado" role="status" aria-live="polite"></p>
             <button type="button" class="boton-claro" data-accion="ejemplo">Probar con un ejemplo</button>
@@ -117,12 +115,12 @@ const lectura = fechaLarga(fuentes[0].lectura);
         <li data-comprobacion={c.id}>
           <p class="af-q">{c.texto}</p>
           <p class="af-d">{c.detalle}</p>
-          <p class="af-f">{c.autoridad ? dicha(lista.fuente, { autoridad: c.autoridad, cuando: c.cuando! }) : (c.nota ?? lista.nuestra)}</p>
+          <p class="af-f">{fuenteDe(c)}</p>
         </li>
       ))}
     </ol>
     <p class="af-no">{loQueNoEs}</p>
-    <InvitacionTalento talento={talento} />
+    <InvitacionTalento />
 
     <div class="af-fuentes">
       <h3 class="af-fuentes-t" id="af-fuentes-t">{lista.pie}</h3>
@@ -211,7 +209,7 @@ const lectura = fechaLarga(fuentes[0].lectura);
       <div class="faq guia-faq">
         <details>
           <summary>¿Alguien ve lo que escribo?<span class="mas" aria-hidden="true">+</span></summary>
-          <p>No. El mensaje se arma en su navegador y no se guarda. Solo sale cuando usted toca «Enviar a mi familiar»: va de su teléfono a WhatsApp, y de ahí a quien usted elija. Nosotros solo sumamos cuántas personas tocan el botón, sin su mensaje.</p>
+          <p>No. El mensaje se arma en su navegador y no se guarda. Solo sale cuando usted toca «Enviar a mi familiar»: va de su teléfono a WhatsApp, y de ahí a quien usted elija. Nosotros solo contamos cuántas personas abren la página, cuánto tiempo la usan y si escribieron algo en el formulario. Nunca recibimos lo que usted escribió, ni a quién se lo manda.</p>
         </details>
         <details>
           <summary>¿La lista me dice si el negocio es bueno?<span class="mas" aria-hidden="true">+</span></summary>

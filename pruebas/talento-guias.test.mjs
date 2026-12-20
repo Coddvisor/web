@@ -429,7 +429,10 @@ test('con la bandera apagada, ninguna página armada enlaza a Talento ni lo invi
   for (const archivo of paginasHtml(DIST)) {
     const html = readFileSync(join(DIST, archivo), 'utf8');
     assert.doesNotMatch(html, /talento\.coddvisor\.com/, archivo);
-    assert.doesNotMatch(html, /data-marca-invitacion-talento|talento-invitacion/, archivo);
+    // Se mira lo pintado (la etiqueta y las frases), no el nombre de la clase: una página que usa el
+    // componente (hoy, «Aviso a un familiar antes de ir») lleva su CSS en el <style> aunque no pinte nada.
+    assert.doesNotMatch(html, /data-marca-invitacion-talento|<aside\b[^>]*\btalento-invitacion/, archivo);
+    assert.ok(!html.includes(rotulos.invitacion.texto) && !html.includes(rotulos.invitacion.enlace), `${archivo}: trae la frase de la invitación`);
   }
   const portada = readFileSync(join(DIST, 'index.html'), 'utf8');
   assert.match(portada, /Talento <span class="menu-etq">En desarrollo<\/span>/);
