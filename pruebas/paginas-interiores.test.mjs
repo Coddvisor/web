@@ -20,6 +20,7 @@ const INTERIORES = [
   'src/pages/libro-de-reclamaciones.astro',
   'src/pages/404.astro',
   'src/pages/herramientas/cierre-de-caja.astro',
+  'src/pages/herramientas/compare-dos-ofertas.astro',
   'src/pages/herramientas/costo-real-de-un-integrante.astro',
   'src/pages/herramientas/cuanto-gano-este-mes.astro',
   'src/pages/herramientas/cts.astro',

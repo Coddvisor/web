@@ -307,6 +307,25 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   ni en el menú. La lleva la guía `src/articulos/fiado.md`. Sus columnas viven en la lista de la página;
   el botón de imprimir lo prende `public/herramientas/imprimir.js`, que sirve para cualquier hoja con un
   botón `data-imprimir`. `pruebas/fiado.test.mjs` revisa las columnas y los enlaces.
+- **Compare dos ofertas de trabajo** (`/herramientas/compare-dos-ofertas/`, 20-dic-2026; ficha 5, A10, de
+  `arquitectura/talento/contenidos/herramientas-gratuitas.md` de Coddvisor/coddvisor): es para quien busca
+  trabajo, y por eso no dice «gratis» sino «no le cuesta nada». De hasta tres ofertas, calcula con
+  fracciones exactas (BigInt) y un solo redondeo, mitad hacia arriba, lo que le queda al mes, las horas
+  entre trabajo y viaje y lo que vale su hora real, más la diferencia entre ofertas en dos números. Nunca
+  dice cuál elegir. Su cuenta está en `public/herramientas/ofertas-cuenta.js` y su pantalla en
+  `ofertas.js`. **Lo que puede variar vive en `src/datos/ofertas.ts`**: la convención de 52 ÷ 12 semanas
+  por mes (nuestra, no de una ley; la página la dice desde ese dato), los minutos de la hora, los topes de
+  cada casillero, el enlace de WhatsApp y el ejemplo. La página se lo pasa al programa en
+  `window.CODDVISOR_OFERTAS`; sin él, la cuenta no se registra. Compartir abre `https://wa.me/?text=` con
+  el resumen y, al pie, el enlace de la herramienta con `?de=compartido`: sin número, y nada pasa por
+  nuestro servidor. Lo escrito no se guarda solo: solo con «Guardar en este teléfono».
+  **La invitación a Talento** («Ver avisos de mi ciudad», con `?de=herramienta`) sale solo si
+  `talento.abierto` de `src/datos/talento.ts` es verdadero; con Talento cerrado no hay invitación ni
+  enlace (decisión 5 de la fundadora). No lleva la caja cobalto ni el botón ámbar. La página no enlaza a
+  `/talento/...` mientras las guías de Talento no existan. Su guía está en el tema «Planilla y beneficios»
+  por no haber uno para quien busca trabajo: un tema nuevo pide una migración en el sistema (los espacios
+  de la comunidad son uno por tema). Pruebas: `pruebas/compare-dos-ofertas.test.mjs` (la cuenta y sus
+  casos) y `pruebas/compare-dos-ofertas-pantalla.test.mjs` (la pantalla y la página).
 - **La guía conserva todo su texto** (es lo que posiciona en Google). Arriba, «En 30 segundos» y
   un índice que marca la parte que se lee. El paso a paso muestra la cuenta entera desde el principio,
   en la tarjeta de al lado (`data-paso` y `data-l`): no se arma al bajar.

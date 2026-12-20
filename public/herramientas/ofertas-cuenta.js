@@ -130,6 +130,26 @@
     }
   };
 
+
+  /** El aviso de una oferta que no se puede calcular, en una frase: lo que falta, o lo que está mal escrito. */
+  P.avisoDeOferta = function (r) {
+    var ps = r.problemas || [];
+    if (r.estado === 'incompleta') {
+      var nombres = ps.map(function (p) { return (DE[p.campo] || DE.sueldo).el; });
+      var plural = nombres.length > 1 || (DE[ps[0].campo] || {}).plural;
+      return (plural ? 'Faltan ' : 'Falta ') + nombres.join(' y ') + ' para hacer la cuenta de esta oferta.';
+    }
+    return ps.map(P.mensaje).join(' ');
+  };
+
+  /** Lo que dejó vacío y cuenta como cero, en una frase. null si no dejó vacío el pasaje, el viaje ni la comida
+      («otros» vacío es un cero que no sorprende a nadie). */
+  P.vaciosEnPalabras = function (letra, vacios) {
+    var dichos = (vacios || []).filter(function (k) { return k !== 'otros'; }).map(function (k) { return DE[k].el; });
+    if (!dichos.length) return null;
+    return 'En la oferta ' + letra + ', lo que dejó vacío (' + dichos.join(', ').replace(/, ([^,]*)$/, ' y $1') + ') cuenta como cero.';
+  };
+
   /* ---------- La cuenta de una oferta ---------- */
   /** Una oferta, tal como la escribió la persona (cada campo, un texto) → su estado y, si está lista, sus números:
         estado       'vacia' (ningún casillero escrito), 'incompleta' (le faltan sueldo, días u horas),

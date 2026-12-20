@@ -127,6 +127,17 @@ export const herramientas: Herramienta[] = [
     publicada: '2026-12-14',
     lectura: 4,
   },
+  {
+    nombre: 'Compare dos ofertas de trabajo',
+    frase: 'Cuánto le queda al mes y cuánto vale su hora, con el pasaje y el viaje',
+    href: '/herramientas/compare-dos-ofertas/',
+    guia: 'Cómo comparar dos ofertas de trabajo: cuánto le queda y cuánto vale su hora',
+    resumen: 'Cómo contar el pasaje, la comida y el tiempo de viaje para saber cuánto le queda de cada oferta, y qué preguntar antes de aceptar.',
+    categoria: 'Planilla y beneficios',
+    subtema: 'Contratar a alguien',
+    publicada: '2026-12-20',
+    lectura: 4,
+  },
 ];
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
