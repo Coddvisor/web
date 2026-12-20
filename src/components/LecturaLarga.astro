@@ -1,0 +1,145 @@
+---
+// La lectura larga de las guías de Talento: la portada partida, el texto con su índice «En esta página» y,
+// debajo, lo que la página ponga (guía de marca, versión 6, sección 11). Es la misma lectura que arma
+// src/pages/blog/[slug].astro, con las mismas clases (.art-*, .guia-indice): la portada, la columna del
+// texto y el índice se ven igual en las dos.
+// OJO, dos copias: el blog trae esta lectura escrita dentro de su página porque tres pruebas leen ese
+// archivo (lectura.test.mjs, calma.test.mjs y tablas.test.mjs). Un cambio de aspecto de la lectura se
+// hace en las dos hasta que una solicitud aparte lleve el blog a este componente y cambie esas pruebas.
+// - una portada clara partida en dos: a un lado la etiqueta, el título, la bajada y la fecha; al otro, el
+//   dibujo del tema (src/datos/ilustraciones.ts);
+// - el texto con su índice, armado con los h2 de la lectura. En la computadora va al lado y acompaña la
+//   lectura (sticky); en el celular es una barra que se abre. Sin programa ya funciona como lista de
+//   enlaces; public/indice.js marca la sección que se lee. No hay barra de avance de lectura;
+// - la tabla que no cabe recibe el foco del teclado (public/tablas.js) y el índice marca la sección que
+//   se lee (public/indice.js): los dos programas van en toda lectura.
+// Ranuras: «dato» (la línea bajo la bajada), la de siempre (lo que va dentro de la columna del texto) y
+// «despues» (lo que sigue al texto: «Siga leyendo»).
+import Ilustracion from './Ilustracion.astro';
+import { conVersion } from '../layouts/version';
+
+interface Props {
+  etiqueta: string;
+  titulo: string;
+  bajada: string;
+  /** El tema de temas.ts que elige el dibujo de la portada. */
+  tema: string;
+  volver: { href: string; texto: string };
+  /** Los h2 de la lectura, con el id que les pone el markdown. */
+  indice: { slug: string; text: string }[];
+}
+const { etiqueta, titulo, bajada, tema, volver, indice } = Astro.props;
+---
+<section class="seccion seccion--alterna art-portada" aria-labelledby="art-t">
+  <div class="col art-portada-in">
+    <div>
+      <p class="art-volver"><a href={volver.href}>{volver.texto}</a></p>
+      <span class="etiqueta">{etiqueta}</span>
+      <h1 class="titular art-h1" id="art-t">{titulo}</h1>
+      <p class="bajada art-bajada">{bajada}</p>
+      <p class="art-dato"><slot name="dato" /></p>
+    </div>
+    <figure class="art-dibujo" aria-hidden="true"><Ilustracion tema={tema} /></figure>
+  </div>
+</section>
+
+<!-- data-lectura: en esta lectura larga la cabecera se aparta al bajar y vuelve al subir (public/sitio.js, EX-17). -->
+<article class="seccion art-lectura" aria-labelledby="art-t" data-lectura>
+  <div class="col art-rejilla">
+    {indice.length > 0 && (
+      <nav class="guia-indice" aria-label="En esta página" data-indice>
+        <details class="indice-barra">
+          <summary><span class="indice-rot">En esta página</span><b class="indice-actual" data-indice-actual>Introducción</b></summary>
+          <ol class="indice-lista">
+            {indice.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}
+          </ol>
+        </details>
+        <div class="indice-lado">
+          <p class="indice-rot">En esta página</p>
+          <ol class="indice-lista">
+            {indice.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}
+          </ol>
+        </div>
+      </nav>
+    )}
+    <div class="art-texto">
+      <slot />
+    </div>
+  </div>
+</article>
+
+<slot name="despues" />
+
+<!-- La tabla que no cabe recibe el foco del teclado y un nombre, también en Safari: public/tablas.js.
+     Va en toda lectura: sin tablas no hace nada, y es el mismo archivo guardado para todos. -->
+<script is:inline src={conVersion('/tablas.js')} defer></script>
+<!-- El índice marca la sección que se lee y cierra su barra en el celular. Solo va en la lectura. -->
+<script is:inline src={conVersion('/indice.js')} defer></script>
+
+<style is:global>
+
+  /* ---------- La portada partida ---------- */
+  .art-portada-in { display:grid; grid-template-columns:minmax(0, 1fr); gap:32px; align-items:center; }
+  .art-volver { margin-bottom:24px; font-size:15px; }
+  .art-volver a { color:var(--enlace); text-decoration:underline; text-underline-offset:4px; }
+  /* El título de una lectura va en la escala de portada (guía v6, sección 5): 40, 52 y 62 por escalones. */
+  .art-h1 { margin-top:16px; max-width:24ch; font-size:var(--letra-portada); font-weight:500; line-height:1.05; letter-spacing:-.03em; }
+  .art-bajada { max-width:52ch; }
+  .art-dato { margin-top:16px; font-size:14px; color:var(--texto-3); }
+  .art-dibujo { display:none; margin:0; aspect-ratio:16 / 10; border-radius:20px; background:var(--contrario); color:var(--tinta); place-items:center; }
+  .art-dibujo svg { width:56%; height:auto; }
+  @media (min-width:48rem) {
+    .art-dibujo { display:grid; max-width:480px; }
+  }
+  @media (min-width:64rem) {
+    .art-portada-in { grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:48px; }
+    .art-dibujo { max-width:none; }
+  }
+
+  /* ---------- El texto y su índice ---------- */
+  .art-rejilla { display:grid; grid-template-columns:minmax(0, 1fr); gap:32px; }
+  .art-texto { min-width:0; max-width:720px; }
+  .art-texto .art-cuerpo { margin-top:0; }
+  .indice-rot { flex:none; font-size:14px; color:var(--texto-3); }
+  .indice-lista { list-style:none; margin:0; padding:0; }
+  .indice-lista a { display:flex; align-items:center; color:var(--texto-2); text-decoration:none; }
+  .indice-lista a:hover { color:var(--tinta); text-decoration:underline; text-underline-offset:4px; }
+  .indice-lista a[aria-current="location"] { color:var(--tinta); font-weight:500; }
+
+  /* En el celular y la tableta: una barra que acompaña la lectura bajo la cabecera y se abre. */
+  .guia-indice { position:sticky; top:var(--cab-h); z-index:5; margin-inline:calc(-1 * var(--gutter)); padding-inline:var(--gutter); background:var(--seccion); border-block:1px solid var(--borde); }
+  /* Cuando la cabecera se aparta (public/sitio.js), la barra sube con ella y queda pegada arriba.
+     Con «reducir movimiento» sube igual, sin transición. */
+  body.cab-fuera .guia-indice { transform:translateY(calc(-1 * var(--cab-h))); }
+  @media (prefers-reduced-motion: no-preference) { .guia-indice { transition:transform var(--duracion-panel) var(--curva-salida); } }
+  .indice-lado { display:none; }
+  .indice-barra { position:relative; }
+  .indice-barra summary { display:flex; align-items:center; gap:12px; min-height:56px; cursor:pointer; list-style:none; }
+  .indice-barra summary::-webkit-details-marker { display:none; }
+  .indice-barra summary::after { content:""; flex:none; width:8px; height:8px; margin-left:auto; border:solid var(--tinta); border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); }
+  .indice-barra[open] summary::after { transform:translateY(2px) rotate(-135deg); }
+  .indice-barra summary:focus-visible { outline:3px solid var(--enlace); outline-offset:2px; border-radius:8px; }
+  .indice-actual { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:16px; font-weight:500; color:var(--tinta); }
+  .indice-barra .indice-lista { position:absolute; top:calc(100% + 8px); left:0; right:0; max-height:70vh; overflow:auto; padding:8px; background:var(--seccion); border:1px solid var(--borde); border-radius:12px; box-shadow:var(--sombra-menu); }
+  .indice-barra .indice-lista a { min-height:48px; padding:0 16px; border-radius:8px; color:var(--tinta); text-decoration:underline; text-underline-offset:4px; }
+  .indice-barra .indice-lista a[aria-current="location"] { border-radius:0 8px 8px 0; box-shadow:inset 4px 0 0 var(--tinta); }
+  @media (prefers-reduced-motion: no-preference) {
+    .indice-barra[open] .indice-lista { animation:indice-abre var(--duracion-panel) var(--curva-salida); }
+  }
+  @keyframes indice-abre { from { opacity:0; transform:translateY(-4px); } }
+  /* El h2 al que se salta no queda tapado por la cabecera ni por la barra (WCAG 2.4.11). */
+  @media (max-width:63.99rem) { html { scroll-padding-top:calc(var(--cab-h) + 64px); } }
+
+  /* En la computadora: el índice va al lado y acompaña la lectura. */
+  @media (min-width:64rem) {
+    .art-rejilla { grid-template-columns:220px minmax(0, 720px); gap:64px; }
+    .guia-indice { position:static; margin-inline:0; padding-inline:0; background:none; border:0; transform:none; }
+    body.cab-fuera .guia-indice { transform:none; }
+    .indice-barra { display:none; }
+    .indice-lado { display:block; position:sticky; top:calc(var(--cab-h) + 32px); max-height:calc(100vh - var(--cab-h) - 64px); overflow:auto; }
+    .indice-lado .indice-lista { margin-top:12px; border-left:1px solid var(--borde); }
+    .indice-lado .indice-lista a { min-height:40px; padding:6px 0 6px 16px; margin-left:-1px; border-left:2px solid transparent; font-size:15px; line-height:1.35; }
+    .indice-lado .indice-lista a[aria-current="location"] { border-left-color:var(--tinta); }
+    .indice-lado .indice-lista a:focus-visible { outline:3px solid var(--enlace); outline-offset:2px; border-radius:4px; }
+  }
+</style>

@@ -1,0 +1,98 @@
+---
+// Una guía para quien busca trabajo. Cada una es un archivo de texto en src/talento/guias/<nombre>.md,
+// con el mismo encabezado que en el repositorio de Talento, y se publica en /talento/guias/<nombre>/.
+// Solo se arma lo que su estado deja publicar; un borrador no sale (src/talento/piezas.ts). El cuerpo llega
+// ya limpio: sin «# título», sin «Para quien revisa», sin comentarios y con sus claves de dato resueltas
+// (src/talento/cuerpo.ts).
+//
+// La plantilla dice el grado de revisión que de verdad tiene la pieza (grado(): «Sin revisión externa
+// todavía», o quién la revisó y cuándo) y hasta cuándo es cierta. Nunca usa la frase del blog sobre la norma:
+// aquí no hay sello que no sea cierto. La invitación a Talento va donde la pieza la pide y no pinta nada mientras la bandera
+// esté apagada (src/components/InvitacionTalento.astro). Sin cierre cobalto ni botón ámbar: estas guías
+// no venden el sistema.
+// Con TALENTO_VER_BORRADORES=1 se arman también los borradores, con su franja y «noindex».
+import Base from '../../../layouts/Base.astro';
+import LecturaLarga from '../../../components/LecturaLarga.astro';
+import TarjetaLectura from '../../../components/TarjetaLectura.astro';
+import InvitacionTalento from '../../../components/InvitacionTalento.astro';
+import { fechaLarga } from '../../../datos/herramientas';
+import { rotulos, seccion } from '../../../datos/talento-guias';
+import { cargarPiezas } from '../../../talento/piezas';
+import { ciertoHastaTexto, grado } from '../../../talento/reglas';
+
+export async function getStaticPaths() {
+  const { armadas } = await cargarPiezas();
+  return armadas.map((pieza) => ({ params: { slug: pieza.slug }, props: { pieza } }));
+}
+
+const { pieza } = Astro.props;
+const e = pieza.encabezado;
+const { texto: gradoTexto } = grado(e);
+const fuentes: { titulo: string; url: string; fecha_lectura?: string }[] = e.fuentes ?? [];
+// «Siga leyendo»: las otras guías que se arman, en su orden, empezando por las que siguen a esta.
+const { armadas } = await cargarPiezas();
+const i = armadas.findIndex((x) => x.ruta === pieza.ruta);
+const siga = [...armadas.slice(i + 1), ...armadas.slice(0, i)].slice(0, 3);
+---
+<Base titulo={e.titulo + ' | Coddvisor'} descripcion={e.descripcion} sinIndice={!pieza.publicable}>
+
+{!pieza.publicable && (
+  <div class="talento-franja" role="note">
+    <div class="col"><p><b>{rotulos.franja}</b>. {rotulos.franjaExplicacion} Motivo: {pieza.motivo}.</p></div>
+  </div>
+)}
+
+<LecturaLarga etiqueta={seccion.rotulo} titulo={e.titulo} bajada={e.descripcion} tema={seccion.dibujoDe} volver={{ href: seccion.ruta, texto: rotulos.volver }} indice={pieza.indice}>
+  <Fragment slot="dato">{seccion.autor}, <time datetime={e.redactado}>{fechaLarga(e.redactado)}</time>, {pieza.minutos} min de lectura</Fragment>
+
+  <div class="guia-cuerpo art-cuerpo">
+    <Fragment set:html={pieza.antes} />
+    {pieza.despues !== null && <InvitacionTalento />}
+    {pieza.despues !== null && <Fragment set:html={pieza.despues} />}
+  </div>
+
+  <div class="verificada talento-sello">
+    <p><b>{gradoTexto}</b></p>
+    <p>{rotulos.cierto} {ciertoHastaTexto(e)}.</p>
+    {fuentes.length > 0 && (
+      <>
+        <p class="talento-sello-t">{rotulos.fuentes}</p>
+        <ul>
+          {fuentes.map((f) => (
+            <li><a href={f.url} rel="noopener" target="_blank">{f.titulo}</a>{f.fecha_lectura && <>, {rotulos.leida} {fechaLarga(f.fecha_lectura)}</>}</li>
+          ))}
+        </ul>
+      </>
+    )}
+  </div>
+
+  <Fragment slot="despues">
+    {siga.length > 0 && (
+      <section class="seccion" aria-labelledby="siga-t">
+        <div class="col">
+          <div class="seccion-cab">
+            <h2 class="titular" id="siga-t">{rotulos.siga}</h2>
+          </div>
+          <ul class="lecturas">
+            {siga.map((x) => (
+              <TarjetaLectura href={x.ruta} titulo={x.encabezado.titulo} tema={seccion.dibujoDe} etiqueta={x.publicable ? seccion.etiquetaTarjeta : rotulos.borradorEtiqueta} publicada={x.encabezado.redactado} lectura={x.minutos} />
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+  </Fragment>
+</LecturaLarga>
+
+<style is:global>
+  /* El aviso «Sin revisión externa todavía»: lo arma src/talento/cuerpo.ts dentro del cuerpo. */
+  .talento-aviso { display:inline-block; margin:0 0 20px; padding:6px 14px; border-radius:999px; background:var(--superficie); border:1px solid var(--borde-control); color:var(--tinta); font-size:15px; font-weight:500; line-height:1.4; }
+  .talento-sello p + p { margin-top:8px; }
+  .talento-sello .talento-sello-t { margin-top:16px; color:var(--texto-2); font-size:14px; }
+  .talento-sello a { color:var(--enlace); text-decoration:underline; text-underline-offset:4px; }
+  /* La franja de la vista previa: nunca sale en producción. */
+  .talento-franja { padding:12px 0; background:var(--aviso-fondo); color:var(--aviso); font-size:15px; line-height:1.5; }
+  .talento-franja p { margin:0; }
+  .talento-franja p::before { content:"! "; font-weight:700; }
+</style>
+</Base>

@@ -7,6 +7,8 @@ import { defineConfig } from 'astro/config';
 // Sätteri es el programa con el que Astro 7 convierte el markdown de los artículos en HTML. Viene
 // con Astro: package.json lo nombra en la misma versión que pide Astro (pruebas/tablas.test.mjs).
 import { satteri } from '@astrojs/markdown-satteri';
+// El cuerpo de las guías de Talento (src/talento/guias/*.md): lo que se quita y lo que se resuelve al armarlas.
+import { pluginsDeTalento } from './src/talento/cuerpo.ts';
 
 // Cada tabla de un artículo (src/articulos/*.md) sale dentro de una caja que se desliza de lado:
 // <div class="tabla-caja"><table>…</table></div>. Una tabla más ancha que la columna se mueve
@@ -87,5 +89,5 @@ export default defineConfig({
   // Cada página se publica como /producto/ y no como /producto.html.
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  markdown: { processor: satteri({ hastPlugins: [envolverTablas] }) },
+  markdown: { processor: satteri({ mdastPlugins: pluginsDeTalento, hastPlugins: [envolverTablas] }) },
 });

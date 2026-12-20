@@ -11,6 +11,8 @@
 import { herramientas } from './herramientas';
 import { caminos } from './caminos';
 import { rubros, hrefDeRubro } from './rubros';
+import { talento } from './talento';
+import { entradaDelPie } from '../talento/enlaces';
 
 export type Enlace = {
   texto: string;
@@ -100,7 +102,8 @@ export const pie: { titulo: string; enlaces: EntradaPie[]; conLibro?: boolean }[
       { texto: 'En qué etapa estamos', href: '/#etapa' },
       { texto: 'Preguntas frecuentes', href: '/#preguntas' },
       { texto: 'Nosotros', href: '/nosotros/' },
-      { texto: 'Talento', enDesarrollo: true },
+      // Talento: «En desarrollo» mientras la bandera esté apagada; un enlace cuando abra (src/datos/talento.ts).
+      entradaDelPie(talento),
       { texto: 'Manifiesto', href: '/manifiesto/' },
       { texto: 'Constitución', href: '/constitucion/' },
       { texto: 'Privacidad', href: '/privacidad/' },

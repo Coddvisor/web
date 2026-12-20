@@ -1,0 +1,36 @@
+---
+// El índice de las guías para quien busca trabajo (/talento/guias/): una tarjeta por guía que se arma.
+// Es una ruta con «[...indice]» y no un index.astro a propósito: Astro arma siempre una página fija, aunque
+// no haya nada que mostrar, y sin ninguna guía publicable no debe haber índice ni nada de /talento/
+// (src/talento/piezas.ts). Con una lista vacía, getStaticPaths no devuelve ninguna dirección y la página
+// no se arma. Con TALENTO_VER_BORRADORES=1 se arman también los borradores, con «noindex».
+// El único h1 es el de EncabezadoInterior. Sin cierre cobalto ni botón ámbar.
+import Base from '../../../layouts/Base.astro';
+import EncabezadoInterior from '../../../components/EncabezadoInterior.astro';
+import TarjetaLectura from '../../../components/TarjetaLectura.astro';
+import { rotulos, seccion } from '../../../datos/talento-guias';
+import { cargarPiezas } from '../../../talento/piezas';
+
+export async function getStaticPaths() {
+  const { armadas } = await cargarPiezas();
+  return armadas.length > 0 ? [{ params: { indice: undefined } }] : [];
+}
+
+const { armadas, indiceEnMapa } = await cargarPiezas();
+---
+<Base titulo={seccion.titulo + ' | Coddvisor'} descripcion={seccion.descripcion} sinIndice={!indiceEnMapa}>
+
+<EncabezadoInterior rotulo={seccion.rotulo} titulo={seccion.titulo} id="guias-t" alterna>
+  <p class="bajada">{seccion.bajada}</p>
+</EncabezadoInterior>
+
+<section class="seccion" aria-label={seccion.titulo}>
+  <div class="col">
+    <ul class="lecturas">
+      {armadas.map((x) => (
+        <TarjetaLectura href={x.ruta} titulo={x.encabezado.titulo} tema={seccion.dibujoDe} etiqueta={x.publicable ? seccion.etiquetaTarjeta : rotulos.borradorEtiqueta} resumen={x.encabezado.descripcion} publicada={x.encabezado.redactado} lectura={x.minutos} />
+      ))}
+    </ul>
+  </div>
+</section>
+</Base>
