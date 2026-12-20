@@ -1,4 +1,5 @@
-diff a/LEEME.md b/LEEME.md	(rejected hunks)
+--- LEEME.md
++++ LEEME.md
 @@ -55,6 +55,8 @@ estas piezas, primero se une el lado que acepta la forma vieja y la nueva, y des
  | `servidor/sello.js`      | El sello del sitio: le prueba a la base que una hoja del libro pasó por el sitio (solo entonces sale la copia), y le dice desde qué dirección de internet |
  | `servidor/firma.js`      | Cómo se presenta quien pregunta: roles, rubros, regiones y tamaños, en un solo lugar |
