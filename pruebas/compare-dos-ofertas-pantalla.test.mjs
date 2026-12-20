@@ -7,7 +7,8 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { paginaFalsa, faltanEnLaPagina, guardadoFalso } from './pagina-falsa.mjs';
 import { ofertas } from '../src/datos/ofertas.ts';
 import { herramientas } from '../src/datos/herramientas.ts';
@@ -33,6 +34,35 @@ test('52 ÷ 12 no está escrito en la pantalla ni en la página: sale del dato',
   assert.doesNotMatch(pantalla, /\b52\b|\b4\.33\b|\b60\b/, 'ofertas.js: ninguna convención escrita');
   assert.doesNotMatch(pagina.replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, ''), /\b52\b/, 'la página escribe la convención desde el dato');
   assert.match(pagina, /ofertas\.convencion/);
+});
+
+/* ---------- Lo que la página importa está en el repositorio ---------- */
+
+// Un archivo que existe en la computadora de quien lo hizo pero no está subido (por ejemplo, ignorado a mano en
+// .git/info/exclude) deja la rama sin compilar en una copia limpia. Se revisa contra Git, no contra el disco.
+function subido(ruta) {
+  try { execFileSync('git', ['ls-files', '--error-unmatch', '--', ruta], { cwd: new URL('..', import.meta.url), stdio: 'ignore' }); return true; }
+  catch (e) { return false; }
+}
+const hayGit = (() => { try { execFileSync('git', ['rev-parse', '--git-dir'], { cwd: new URL('..', import.meta.url), stdio: 'ignore' }); return true; } catch (e) { return false; } })();
+
+test('todo lo que la página y sus pruebas importan de src/ está subido a Git, no solo en el disco', { skip: !hayGit && 'sin Git: no hay qué comparar' }, () => {
+  const fuentes = [PAGINA, 'pruebas/compare-dos-ofertas.test.mjs', 'pruebas/compare-dos-ofertas-pantalla.test.mjs'];
+  const vistos = new Set();
+  for (const f of fuentes) {
+    const texto = leer(f);
+    // `from '…'` y `import('…')` con una ruta relativa.
+    for (const m of texto.matchAll(/(?:from\s+|import\s*\(\s*)['"](\.{1,2}\/[^'"]+)['"]/g)) {
+      const absoluta = new URL(m[1], new URL(`../${f}`, import.meta.url));
+      const conExtension = ['', '.ts', '.astro', '.mjs'].map((x) => absoluta.pathname + x).find((x) => existsSync(x) && statSync(x).isFile());
+      assert.ok(conExtension, `${f}: no existe «${m[1]}»`);
+      const relativa = conExtension.slice(new URL('..', import.meta.url).pathname.length);
+      if (vistos.has(relativa)) continue;
+      vistos.add(relativa);
+      assert.ok(subido(relativa), `${f} importa ${relativa}, que no está en Git: en una copia limpia la rama no compila`);
+    }
+  }
+  assert.ok(vistos.has('src/datos/talento.ts'), 'la página lee la bandera de Talento de src/datos/talento.ts');
 });
 
 /* ---------- La pantalla ---------- */
