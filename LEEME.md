@@ -1260,7 +1260,8 @@ se deja guardar, que no entre ninguna con «noindex» y que cada dirección sea 
 
 Las guías de Talento (talento.coddvisor.com) se leen aquí, en el sitio, porque aquí está el lector
 cómodo, el mapa del sitio y las pruebas. Se escriben en `arquitectura/talento/contenidos/guias/`
-(repositorio del sistema) y se **copian tal cual** a `src/talento/guias/`, una por archivo. Esta
+(repositorio del sistema) y se **copian** a `src/talento/guias/`, una por archivo, sin tocar el cuerpo
+y con una sola diferencia en el encabezado: toda fecha va entre comillas. Esta
 sección es solo la infraestructura: ninguna pieza se publica hasta que su estado lo permita.
 
 **Qué se publica.** Solo las piezas con estado `verificado`, `con revisor` o `publicado en www`
@@ -1275,8 +1276,10 @@ se sube.
 
 **`cierto_hasta`.** Una pieza publicable con `cierto_hasta` vencido hace fallar la publicación. La
 primera fecha del campo es la que cuenta («2027-06-30, o antes si…» vence el 30 de junio). Las
-fechas del encabezado deben ir entre comillas; las piezas actuales las traen sin comillas y el sitio
-las entiende igual, pero hay una prueba pendiente (marcada «todo») que pide que Talento las cite.
+fechas del encabezado van entre comillas (`redactado: "2026-12-15"`), para que ningún lector de YAML las
+vuelva Date. La prueba «las piezas traen todas sus fechas entre comillas» está activa y detiene el
+armado si una copia nueva trae una fecha sin ellas; además, el sitio normaliza las fechas al leerlas.
+Al copiar una pieza de Talento, ponga las comillas en la copia (y, si puede, también en el original).
 
 **La plantilla no inventa un sello.** Dice el grado de revisión real (borrador, sin revisión
 externa, revisada por abogado, por abogado y contador), «Cierto hasta» con su fecha y las fuentes con

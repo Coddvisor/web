@@ -79,10 +79,11 @@ test('las fechas de una pieza llegan a la página como texto AAAA-MM-DD, nunca c
   }
 });
 
-// Las piezas se copian tal cual del repositorio del sistema. Hoy traen fechas sin comillas: el sitio las
-// lee igual (normalizarEncabezado). Lo pendiente es que Talento las escriba entre comillas, para que
-// ningún lector de YAML las vuelva Date. Mientras no sea así, esta prueba queda como pendiente a la vista.
-test('las piezas traen todas sus fechas entre comillas', { todo: 'copiadas tal cual de Talento: falta que allá las escriban entre comillas' }, () => {
+// Las piezas se copian del repositorio del sistema con una sola diferencia: en la copia, toda fecha del
+// encabezado va entre comillas, para que ningún lector de YAML la vuelva Date. El sitio igual las
+// normaliza (normalizarEncabezado), pero esta prueba es la barrera que detiene el armado si una copia
+// nueva trae una fecha sin comillas.
+test('las piezas traen todas sus fechas entre comillas', () => {
   const sin = reales.flatMap((p) => fechasSinComillas(separar(p.texto).yaml).map((l) => `${p.archivo}: ${l}`));
   assert.deepEqual(sin, []);
 });

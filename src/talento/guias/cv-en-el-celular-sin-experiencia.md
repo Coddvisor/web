@@ -11,18 +11,18 @@ publico: persona
 ruta: /talento/guias/cv-en-el-celular-sin-experiencia/
 estado: borrador
 revision: ninguna
-redactado: 2026-12-15
+redactado: "2026-12-15"
 cierto_hasta: 2027-06-30, o antes si cambian los pasos de WhatsApp o de Documentos de Google, o salen nuevas alertas sobre ofertas falsas
 datos: []
 fuentes:
   - titulo: Ministerio de Trabajo, alerta sobre ofertas de trabajo falsas (El Peruano)
     url: https://elperuano.pe/noticia/310717
-    fecha_norma: 2026-12-10
-    fecha_lectura: 2026-12-16
+    fecha_norma: "2026-12-10"
+    fecha_lectura: "2026-12-16"
   - titulo: Autoridad Nacional de Protección de Datos Personales, alerta sobre falsas ofertas de trabajo
     url: https://www.gob.pe/institucion/minjus/noticias/1177029
-    fecha_norma: 2025-05-28
-    fecha_lectura: 2026-12-16
+    fecha_norma: "2025-05-28"
+    fecha_lectura: "2026-12-16"
 ---
 
 # Su CV en el celular, paso a paso, sin experiencia

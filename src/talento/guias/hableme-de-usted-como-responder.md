@@ -11,18 +11,18 @@ publico: persona
 ruta: /talento/guias/hableme-de-usted-como-responder/
 estado: borrador
 revision: ninguna
-redactado: 2026-12-15
+redactado: "2026-12-15"
 cierto_hasta: 2027-06-30, o antes si salen nuevas alertas oficiales sobre cobros a quien postula
 datos: []
 fuentes:
   - titulo: Alerta del Ministerio de Trabajo sobre ofertas de trabajo falsas (El Peruano)
     url: https://elperuano.pe/noticia/310717
-    fecha_norma: 2026-12-10
-    fecha_lectura: 2026-12-16
+    fecha_norma: "2026-12-10"
+    fecha_lectura: "2026-12-16"
   - titulo: Alerta del Ministerio de Trabajo sobre ofertas de trabajo falsas, segunda nota (El Peruano)
     url: https://elperuano.pe/noticia/310843
-    fecha_norma: 2026-12-11
-    fecha_lectura: 2026-12-16
+    fecha_norma: "2026-12-11"
+    fecha_lectura: "2026-12-16"
 ---
 
 # Cómo responder «hábleme de usted» en una entrevista

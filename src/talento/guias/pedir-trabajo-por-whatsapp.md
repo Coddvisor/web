@@ -10,26 +10,26 @@ publico: persona
 ruta: /talento/guias/pedir-trabajo-por-whatsapp/
 estado: borrador
 revision: ninguna
-redactado: 2026-12-15
+redactado: "2026-12-15"
 cierto_hasta: 2027-06-30, o antes si salen nuevas alertas oficiales sobre cobros a quien postula
 datos: []
 fuentes:
   - titulo: Ministerio de Trabajo, alerta sobre ofertas falsas (El Peruano)
     url: https://elperuano.pe/noticia/310717
-    fecha_norma: 2026-12-10
-    fecha_lectura: 2026-12-16
+    fecha_norma: "2026-12-10"
+    fecha_lectura: "2026-12-16"
   - titulo: Ministerio de Trabajo, segunda alerta sobre ofertas falsas (El Peruano)
     url: https://elperuano.pe/noticia/310843
-    fecha_norma: 2026-12-11
-    fecha_lectura: 2026-12-16
+    fecha_norma: "2026-12-11"
+    fecha_lectura: "2026-12-16"
   - titulo: Autoridad Nacional de Protección de Datos, alerta por falsos cursos obligatorios
     url: https://www.gob.pe/institucion/minjus/noticias/1177029
-    fecha_norma: 2025-05-28
-    fecha_lectura: 2026-12-16
+    fecha_norma: "2025-05-28"
+    fecha_lectura: "2026-12-16"
   - titulo: Fiscalía, convocatoria falsa que cobraba una capacitación
     url: https://www.gob.pe/institucion/mpfn/noticias/1361552
-    fecha_norma: 2026-03-04
-    fecha_lectura: 2026-12-16
+    fecha_norma: "2026-03-04"
+    fecha_lectura: "2026-12-16"
 ---
 
 # Cómo pedir trabajo por WhatsApp: mensajes para copiar

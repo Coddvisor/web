@@ -11,7 +11,7 @@ publico: persona
 ruta: /talento/guias/preguntas-dificiles-de-entrevista/
 estado: borrador
 revision: ninguna
-redactado: 2026-12-16
+redactado: "2026-12-16"
 cierto_hasta: 2027-12-31, o antes si cambia alguna de las guías que se publican con esta
 datos: []
 fuentes: []
