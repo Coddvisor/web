@@ -65,9 +65,12 @@ export function guardadoFalso(datos = {}) {
  *   de las listas con nombre.
  * - ids: los ids de la página, además del formulario, que el programa busca con getElementById.
  * - guardado: lo que el navegador ya tenía guardado (guardadoFalso). Sin él, nada.
+ * - globales: lo que se suma a lo que ve el programa (un fetch, un XMLHttpRequest, un sessionStorage...), para
+ *   vigilar que no lo use: la prueba de silencio de «Aviso a un familiar» las reemplaza por espías. `navigator`
+ *   se mezcla con el de siempre (su portapapeles), no lo reemplaza.
  */
 export function paginaFalsa({ archivos, formulario, campos = {}, elegidos = {}, ventana = {}, animar = false, hoy,
-  ocultos = [], azar, listas = {}, ids = [], guardado = guardadoFalso() } = {}) {
+  ocultos = [], azar, listas = {}, ids = [], guardado = guardadoFalso(), globales = {} } = {}) {
   const elementos = new Map();
   const pedidos = new Set();
   let ahora = 0;
@@ -88,6 +91,7 @@ export function paginaFalsa({ archivos, formulario, campos = {}, elegidos = {}, 
       },
       setAttribute(a, v) { el.atributos[a] = String(v); },
       getAttribute(a) { return a in el.atributos ? el.atributos[a] : null; },
+      removeAttribute(a) { delete el.atributos[a]; },
       addEventListener(tipo, f) { (el.oyentes[tipo] ||= []).push(f); },
       querySelector: (s) => { pedidos.add(clave + ' ' + s); return elemento(clave + ' ' + s); },
       querySelectorAll: (s) => { pedidos.add(clave + ' ' + s); return [elemento(clave + ' ' + s)]; },
@@ -176,11 +180,12 @@ export function paginaFalsa({ archivos, formulario, campos = {}, elegidos = {}, 
     window, document, Date: Reloj, CSS: { escape: (s) => s },
     // El azar sale de una serie fija: varía como en el navegador, pero dos corridas pintan igual.
     Math: Object.assign(Object.create(Math), { random: azar || serie() }),
-    navigator: { clipboard: { writeText: (t) => { portapapeles = t; return Promise.resolve(); } } },
     performance: { now: () => ahora },
     requestAnimationFrame: (f) => { cuadros.push(f); },
     setTimeout: () => 0,
     console,
+    ...globales,
+    navigator: { clipboard: { writeText: (t) => { portapapeles = t; return Promise.resolve(); } }, ...globales.navigator },
   });
   for (const a of archivos) {
     const ruta = a instanceof URL ? a : new URL(a, HERRAMIENTAS);

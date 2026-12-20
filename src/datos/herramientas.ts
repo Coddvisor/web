@@ -140,7 +140,7 @@ export const herramientas: Herramienta[] = [
   },
 ];
 
-const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** "2026-11-19" → "19 de noviembre de 2026" (sin depender del reloj del visitante). */
 export function fechaLarga(iso: string): string {
@@ -148,7 +148,7 @@ export function fechaLarga(iso: string): string {
   return `${d} de ${MESES[m - 1]} de ${a}`;
 }
 
-const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+export const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
 /** "2026-12-15" → "martes 15 de diciembre de 2026": un plazo, con su día de la semana (sin depender del
     reloj ni de la zona del visitante). */
