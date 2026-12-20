@@ -138,6 +138,17 @@ export const herramientas: Herramienta[] = [
     publicada: '2026-12-20',
     lectura: 4,
   },
+  {
+    nombre: 'Aviso a un familiar antes de ir',
+    frase: 'Arme el mensaje con el lugar y la hora de su cita de trabajo, y revise seis comprobaciones',
+    href: '/herramientas/aviso-a-un-familiar/',
+    guia: 'Cómo avisar a un familiar antes de ir a una cita de trabajo',
+    resumen: 'Qué decirle a alguien de confianza antes de ir a una entrevista con un negocio que no conoce, y seis comprobaciones antes de salir.',
+    categoria: 'Buscar trabajo',
+    subtema: 'Antes de una cita de trabajo',
+    publicada: '2026-12-20',
+    lectura: 3,
+  },
 ];
 
 export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];

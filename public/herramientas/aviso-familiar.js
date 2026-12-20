@@ -23,7 +23,7 @@
 
   var CAMPOS = ['negocio', 'direccion', 'dia', 'hora', 'con', 'enlace'];
   var DE_FECHA = ['dia', 'hora'];
-  var wa = $('[data-wa]'), copiar = $('[data-copiar]');
+  var wa = $('[data-enviar]'), copiar = $('[data-copiar]');
   var ultimo = null;
 
   function valor(k) { return form.elements[k].value; }

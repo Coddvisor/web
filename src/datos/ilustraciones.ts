@@ -29,4 +29,6 @@ export const ilustraciones: Record<string, string> = {
   equipo: `<circle cx="44" cy="30" r="9"/><path d="M28 64a16 16 0 0 1 32 0"/><circle cx="78" cy="30" r="9" ${ACENTO}/><path d="M62 64a16 16 0 0 1 32 0" ${ACENTO}/>`,
   // Desarrollo Organizacional: una planta que crece.
   desarrollo: `<path d="M42 66h36"/><path d="M60 66V32"/><path d="M60 46c-12 0-20-7-20-18 12 0 20 7 20 18z"/><path d="M60 38c0-12 8-20 22-20 0 12-8 20-22 20z" ${ACENTO}/>`,
+  // Buscar trabajo: el punto en el mapa de a dónde va la persona, con su camino.
+  trabajo: `<path d="M60 12a16 16 0 0 1 16 16c0 12-16 28-16 28S44 40 44 28a16 16 0 0 1 16-16z"/><circle cx="60" cy="28" r="5" ${ACENTO}/><path d="M24 66h72"/><path d="M34 66h8M54 66h12M78 66h8" ${ACENTO}/>`,
 };

@@ -1,6 +1,6 @@
 // Temas del blog: UN solo lugar.
 //
-// Promete: los 9 temas del blog, en el orden en que se muestran, cada uno con la duda que resuelve
+// Promete: los 10 temas del blog, en el orden en que se muestran, cada uno con la duda que resuelve
 // y sus subtemas. Lo aprobó la fundadora el 21 de noviembre de 2026.
 // Asume: cada guía de herramienta (src/datos/herramientas.ts) y cada artículo (src/articulos/*.md)
 // dice su `categoria` y su `subtema` con estos mismos nombres, letra por letra.
@@ -68,6 +68,14 @@ export const temas = [
     id: 'desarrollo',
     duda: 'Que las personas buenas se queden y crezcan con su negocio.',
     subtemas: ['Cultura de su negocio', 'Clima y permanencia', 'Crecer dentro del negocio', 'Intraemprendimiento', 'Liderar'],
+  },
+  {
+    // El único tema que no es para quien lleva un negocio, sino para quien busca trabajo en uno. Va al
+    // final: el blog sigue siendo, sobre todo, para el dueño. Se muestra con tres artículos o más.
+    nombre: 'Buscar trabajo',
+    id: 'trabajo',
+    duda: 'Ir a una entrevista o a una cita de trabajo con cuidado.',
+    subtemas: ['Antes de una cita de trabajo'],
   },
 ] as const;
 

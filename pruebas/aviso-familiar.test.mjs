@@ -433,19 +433,19 @@ test('la pantalla arma el mensaje al escribir, y el botón lleva a WhatsApp con 
   p.escribir({ negocio: FICHA.negocio });
   assert.equal(p.de('.ver-estado').getAttribute('data-e'), 'falta');
   assert.match(p.r('linea'), /^Para armar el mensaje, falta la dirección o una referencia, el día y la hora\.$/);
-  assert.equal(p.de('[data-wa]').hidden, true);
+  assert.equal(p.de('[data-enviar]').hidden, true);
   p.escribir({ direccion: FICHA.direccion, dia: FICHA.dia, hora: FICHA.hora, con: FICHA.con });
   assert.equal(p.de('.ver-estado').getAttribute('data-e'), 'listo');
   assert.equal(p.r('veredicto'), paraElNavegador.estados.listo.v);
   const esperado = armar();
   assert.equal(p.r('mensaje'), esperado.mensaje);
-  assert.equal(p.de('[data-wa]').hidden, false);
-  assert.equal(p.de('[data-wa]').getAttribute('href'), esperado.enlace);
+  assert.equal(p.de('[data-enviar]').hidden, false);
+  assert.equal(p.de('[data-enviar]').getAttribute('href'), esperado.enlace);
   assert.equal(p.de('[data-copiar]').disabled, false);
   // Borrar un dato vuelve a esconder el botón.
   p.escribir({ direccion: '' });
-  assert.equal(p.de('[data-wa]').hidden, true);
-  assert.equal(p.de('[data-wa]').getAttribute('href'), null);
+  assert.equal(p.de('[data-enviar]').hidden, true);
+  assert.equal(p.de('[data-enviar]').getAttribute('href'), null);
   assert.equal(p.r('mensaje'), '');
 });
 
@@ -555,7 +555,7 @@ test('prueba de silencio: llenar cada campo, armar, copiar, el ejemplo y borrar 
   assert.deepEqual(abiertas, [], 'la página no abre nada por su cuenta: la persona toca el botón de WhatsApp');
   // El único camino hacia fuera es el botón, y lo toca la persona.
   p.escribir({ negocio: 'Tienda Las Flores', direccion: 'Jr. Lima 123', dia: '2027-01-12', hora: '09:30' });
-  assert.match(p.de('[data-wa]').getAttribute('href'), /^https:\/\/wa\.me\/\?text=/);
+  assert.match(p.de('[data-enviar]').getAttribute('href'), /^https:\/\/wa\.me\/\?text=/);
 });
 
 test('prueba de silencio: si el portapapeles no está, lo dice y tampoco sale nada', async () => {
