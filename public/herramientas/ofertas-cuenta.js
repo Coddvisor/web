@@ -33,6 +33,7 @@
   'use strict';
   var M = raiz.CoddvisorMontos, D = raiz.CODDVISOR_OFERTAS;
   if (!M || !D || !D.convencion || !D.maximo) return;
+  var MAX = D.maximo;
   var P = {};
   var SEMANAS = BigInt(D.convencion.semanas), MESES = BigInt(D.convencion.meses), MIN_HORA = BigInt(D.minutosPorHora);
   var CERO = 0n, UNO = 1n;
@@ -68,7 +69,8 @@
   /** Lo escrito → { vacio: true } | { error } | { valor: fracción }. Se lee como lo escribe una persona:
       «1500.5», «1,500.50», «1500,50» y «S/ 1,500.50» son lo mismo; el signo puede ser «+», «-» o «−».
       `dinero`: hasta dos decimales (céntimos); si no, hasta dos decimales también, con otro aviso.
-      `negativo`: si puede ser menor que cero. Un cero con signo («-0») es cero. */
+      `negativo`: si puede ser menor que cero. Un cero con signo («-0») es cero.
+      Cuántas cifras enteras y cuántos decimales se leen: D.maximo.cifras y D.maximo.decimales. */
   function leer(texto, dinero, negativo) {
     var t = M.sinSimbolo(texto == null ? '' : texto);
     if (t === '') return { vacio: true };
@@ -78,8 +80,8 @@
     var d = /^(\d*)(?:\.(\d+))?$/.exec(M.conPunto(t));
     if (!d || (d[1] === '' && d[2] === undefined)) return { error: 'no-es-numero' };
     var entera = d[1] || '', decimal = d[2] || '';
-    if (entera.length > 12) return { error: 'grande' };
-    if (decimal.length > 2) return { error: dinero ? 'centimos' : 'decimales' };
+    if (entera.length > MAX.cifras) return { error: 'grande' };
+    if (decimal.length > MAX.decimales) return { error: dinero ? 'centimos' : 'decimales' };
     var n = BigInt((entera + decimal) || '0');
     if (n === CERO) signo = UNO;
     if (signo < CERO && !negativo) return { error: 'negativo' };
@@ -87,15 +89,17 @@
   }
 
   /* Los casilleros, en el orden en que se piden. `requerido`: sin él no hay cuenta. `positivo`: no puede ser
-     cero. `tope`: lo más que cabe, de src/datos/ofertas.ts. Los vacíos que no se piden cuentan como cero. */
+     cero. `tope`: lo más que cabe, de src/datos/ofertas.ts. `cabe`: cómo se dice ese tope en el aviso (lo que
+     va antes y después de la cifra). Los vacíos que no se piden cuentan como cero. */
+  var SOLES_MES = { antes: 'S/ ', despues: ' al mes' }, SOLES_DIA = { antes: 'S/ ', despues: ' por día' };
   var CAMPOS = [
-    { k: 'sueldo', dinero: true, requerido: true, tope: D.maximo.dineroMes },
-    { k: 'dias', requerido: true, positivo: true, tope: D.maximo.diasSemana },
-    { k: 'horas', requerido: true, positivo: true, tope: D.maximo.horasSemana },
-    { k: 'pasaje', dinero: true, tope: D.maximo.dineroDia },
-    { k: 'viaje', tope: D.maximo.minutosDia },
-    { k: 'comida', dinero: true, tope: D.maximo.dineroDia },
-    { k: 'otros', dinero: true, negativo: true, tope: D.maximo.dineroMes }
+    { k: 'sueldo', dinero: true, requerido: true, tope: MAX.dineroMes, cabe: SOLES_MES },
+    { k: 'dias', requerido: true, positivo: true, tope: MAX.diasSemana, cabe: { antes: '', despues: ' días a la semana' } },
+    { k: 'horas', requerido: true, positivo: true, tope: MAX.horasSemana, cabe: { antes: '', despues: ' horas a la semana' } },
+    { k: 'pasaje', dinero: true, tope: MAX.dineroDia, cabe: SOLES_DIA },
+    { k: 'viaje', tope: MAX.minutosDia, cabe: { antes: '', despues: ' minutos de viaje por día' } },
+    { k: 'comida', dinero: true, tope: MAX.dineroDia, cabe: SOLES_DIA },
+    { k: 'otros', dinero: true, negativo: true, tope: MAX.dineroMes, cabe: SOLES_MES }
   ];
 
   /* ---------- Las palabras ---------- */
@@ -108,11 +112,17 @@
     comida: { el: 'la comida de cada día', nombre: 'La comida de cada día' },
     otros: { el: 'lo que escribió en «otros»', nombre: 'Lo que escribió en «otros»' }
   };
-  var TOPE_EN_PALABRAS = {
-    dias: 'Una semana tiene siete días.',
-    horas: 'Una semana tiene 168 horas.',
-    viaje: 'Un día tiene 1,440 minutos.'
-  };
+  /** Una cifra con su separador de miles: 1440 → «1,440». */
+  function miles(n) { return n.toLocaleString('en-US'); }
+  /** Lo más que cabe en un casillero, dicho con el tope del dato: «S/ 1,000,000 al mes», «7 días a la semana». */
+  function loQueCabe(campo) {
+    var c = CAMPOS.filter(function (x) { return x.k === campo; })[0];
+    return c ? c.cabe.antes + miles(c.tope) + c.cabe.despues : null;
+  }
+  /** «2 decimales», «un decimal»: los que se leen, según el dato. */
+  function decimalesEnPalabras() { return MAX.decimales === 1 ? 'un decimal' : MAX.decimales + ' decimales'; }
+  /** Un monto con esos decimales, como ejemplo del aviso: 6.50 con dos, 6.5 con uno. */
+  function ejemploDeMonto() { return MAX.decimales < 1 ? '6' : '6.5' + '0'.repeat(MAX.decimales - 1); }
   /** El aviso de un casillero que no sirve, en palabras sencillas. */
   P.mensaje = function (p) {
     var c = DE[p.campo] || DE.sueldo;
@@ -123,9 +133,9 @@
       case 'cero': return p.campo === 'dias'
         ? 'Escriba cuántos días a la semana va: no puede ser cero.'
         : 'Escriba cuántas horas a la semana trabaja: no puede ser cero.';
-      case 'mucho': return (TOPE_EN_PALABRAS[p.campo] || 'Ese monto es demasiado grande para un mes.') + ' Revise ' + c.el + '.';
-      case 'centimos': return c.nombre + ' lleva dos decimales como mucho, como 6.50.';
-      case 'decimales': return c.nombre + ' lleva dos decimales como mucho, como 44.5.';
+      case 'mucho': return 'Lo más que cabe es ' + (loQueCabe(p.campo) || loQueCabe('sueldo')) + '. Revise ' + c.el + '.';
+      case 'centimos': return c.nombre + ' lleva ' + decimalesEnPalabras() + ' como mucho, como ' + ejemploDeMonto() + '.';
+      case 'decimales': return c.nombre + ' lleva ' + decimalesEnPalabras() + ' como mucho, como 44.5.';
       default: return 'Ese número es demasiado grande. Revise ' + c.el + '.';
     }
   };

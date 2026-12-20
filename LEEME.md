@@ -315,7 +315,8 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   dice cuál elegir. Su cuenta está en `public/herramientas/ofertas-cuenta.js` y su pantalla en
   `ofertas.js`. **Lo que puede variar vive en `src/datos/ofertas.ts`**: la convención de 52 ÷ 12 semanas
   por mes (nuestra, no de una ley; la página la dice desde ese dato), los minutos de la hora, los topes de
-  cada casillero, el enlace de WhatsApp y el ejemplo. La página se lo pasa al programa en
+  cada casillero (también las cifras y los decimales que se leen; el aviso de «demasiado grande» dice el
+  tope desde ese dato y habla del mes o del día según el casillero), el enlace de WhatsApp y el ejemplo. La página se lo pasa al programa en
   `window.CODDVISOR_OFERTAS`; sin él, la cuenta no se registra. Compartir abre `https://wa.me/?text=` con
   el resumen y, al pie, el enlace de la herramienta con `?de=compartido`: sin número, y nada pasa por
   nuestro servidor. Lo escrito no se guarda solo: solo con «Guardar en este teléfono».
@@ -325,7 +326,8 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   `/talento/...` mientras las guías de Talento no existan. Su guía está en el tema «Planilla y beneficios»
   por no haber uno para quien busca trabajo: un tema nuevo pide una migración en el sistema (los espacios
   de la comunidad son uno por tema). Pruebas: `pruebas/compare-dos-ofertas.test.mjs` (la cuenta y sus
-  casos) y `pruebas/compare-dos-ofertas-pantalla.test.mjs` (la pantalla y la página).
+  casos) y `pruebas/compare-dos-ofertas-pantalla.test.mjs` (la pantalla y la página; cruza las cifras del ejemplo de la guía con la cuenta
+  corrida sobre `ofertas.ejemplo`, y revisa que todo lo que la página importa esté subido a Git).
 - **La guía conserva todo su texto** (es lo que posiciona en Google). Arriba, «En 30 segundos» y
   un índice que marca la parte que se lee. El paso a paso muestra la cuenta entera desde el principio,
   en la tarjeta de al lado (`data-paso` y `data-l`): no se arma al bajar.

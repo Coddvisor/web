@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { paginaFalsa, faltanEnLaPagina, guardadoFalso } from './pagina-falsa.mjs';
+import { paginaFalsa, faltanEnLaPagina, guardadoFalso, cargar } from './pagina-falsa.mjs';
 import { ofertas } from '../src/datos/ofertas.ts';
 import { herramientas } from '../src/datos/herramientas.ts';
 import { temas } from '../src/datos/temas.ts';
@@ -63,6 +63,43 @@ test('todo lo que la página y sus pruebas importan de src/ está subido a Git, 
     }
   }
   assert.ok(vistos.has('src/datos/talento.ts'), 'la página lee la bandera de Talento de src/datos/talento.ts');
+});
+
+/* ---------- La guía cuenta lo mismo que la herramienta ---------- */
+
+// La guía escribe el ejemplo de Ana con sus cifras (el texto de una guía no se arma con la cuenta). Para que no se
+// separe de lo que hace la herramienta, cada cifra que dice se cruza aquí con la cuenta, corrida sobre el
+// ejemplo del dato (ofertas.ejemplo), el mismo que sale al tocar «Probar con un ejemplo».
+test('las cifras del ejemplo de la guía son las que da la cuenta con el ejemplo del dato', () => {
+  const P = cargar(['montos.js', 'ofertas-cuenta.js'], { CODDVISOR_OFERTAS: { ...ofertas, enlace: ENLACE } }).CoddvisorOfertas;
+  const [e1, e2] = ofertas.ejemplo;
+  const a = P.oferta(e1), b = P.oferta(e2);
+  const dif = P.diferencia(a, b);
+  const guia = leer(PAGINA).replace(/<!--[\s\S]*?-->/g, '').replace(/\{diasAlMes\(\d+\)\}/g, (m) => String(((+m.match(/\d+/)[0]) * ofertas.convencion.semanas) / ofertas.convencion.meses));
+  const dice = (texto, que) => assert.ok(guia.includes(texto), `la guía debe decir «${texto}» (${que})`);
+  const miles = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+  const dosDecimales = (c) => (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // Oferta A
+  dice(`S/ ${miles(e1.sueldo)}`, 'el sueldo de A');
+  dice(`${e1.dias === '6' ? 'seis' : e1.dias} días a la semana, ${e1.horas} horas`, 'días y horas de A');
+  dice(`S/ ${dosDecimales(+e1.pasaje * 100)} al día`, 'el pasaje de A');
+  dice(`la comida S/ ${dosDecimales(+e1.comida * 100)}`, 'la comida de A');
+  dice(`${e1.viaje} minutos`, 'el viaje de A');
+  dice(`${a.diasMes / 10000} días`, 'los días al mes de A');
+  dice(`S/ ${dosDecimales(a.gasto)}`, 'lo que se le va a A');
+  dice(`S/ ${dosDecimales(a.neto)}`, 'lo que le queda a A');
+  dice(`${P.horasEn(a.horas).replace(/\.00$/, '')} horas`, 'las horas de A');
+  dice(`S/ ${dosDecimales(a.horaReal)}`, 'la hora real de A');
+  dice(`S/ ${miles(a.neto / 100)}`, 'el neto de A, en la sección de 30 segundos');
+  dice(`${dosDecimales(a.horaReal)} ✓`, 'la hora real de A, en la tarjeta');
+  // Oferta B
+  dice(`S/ ${miles(e2.sueldo)}`, 'el sueldo de B');
+  dice(`S/ ${dosDecimales(b.neto)}`, 'lo que le queda a B');
+  dice(`${P.horasEn(b.horas)} horas`, 'las horas de B');
+  dice(`S/ ${dosDecimales(b.horaReal)}`, 'la hora real de B');
+  // La diferencia
+  dice(`S/ ${dosDecimales(Math.abs(dif.neto))} más`, 'cuánto más le deja B');
+  dice(`${Math.abs(dif.horas) / 10} horas menos`, 'cuántas horas menos le toma B');
 });
 
 /* ---------- La pantalla ---------- */

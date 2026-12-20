@@ -13,8 +13,13 @@ export const ofertas = {
   minutosPorHora: 60,
   /** Hasta cuántas ofertas se comparan. */
   cuantas: 3,
-  /** Lo más que cabe en cada casillero. Más que esto es un error de escritura, no un dato. Los montos van en soles. */
-  maximo: { dineroMes: 1_000_000, dineroDia: 1_000, diasSemana: 7, horasSemana: 168, minutosDia: 1_440 },
+  /**
+   * Lo más que cabe en cada casillero. Más que esto es un error de escritura, no un dato. Los montos van en soles.
+   * El aviso de la pantalla dice estas mismas cifras: se arma desde aquí, no las trae escritas.
+   * `cifras`: cuántas cifras enteras se leen antes de decir «demasiado grande» sin ni siquiera calcularlo.
+   * `decimales`: cuántos decimales se leen en un monto, en los días y en las horas.
+   */
+  maximo: { dineroMes: 1_000_000, dineroDia: 1_000, diasSemana: 7, horasSemana: 168, minutosDia: 1_440, cifras: 12, decimales: 2 },
   /** Cómo se comparte: nada pasa por nuestro servidor, la persona elige el contacto en WhatsApp. */
   compartir: { abre: 'https://wa.me/?text=', parametro: 'de', alCompartir: 'compartido', alTalento: 'herramienta' },
   /** «Probar con un ejemplo»: las ofertas A y B de la guía de la página. */

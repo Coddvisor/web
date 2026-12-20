@@ -200,7 +200,7 @@ test('lo que no es un número, lo que tiene demasiados decimales y lo que es dem
   assert.deepEqual(problemas(con(A, { sueldo: 'Infinity' })), ['sueldo:no-es-numero']);
   assert.deepEqual(problemas(con(A, { pasaje: '3.505' })), ['pasaje:centimos'], 'un monto lleva dos decimales como mucho');
   assert.deepEqual(problemas(con(A, { horas: '40.123' })), ['horas:decimales']);
-  assert.deepEqual(problemas(con(A, { dias: '8' })), ['dias:mucho'], 'una semana tiene siete días');
+  assert.deepEqual(problemas(con(A, { dias: '8' })), ['dias:mucho'], 'más de siete días a la semana no cabe');
   assert.deepEqual(problemas(con(A, { horas: '169' })), ['horas:mucho'], 'una semana tiene 168 horas');
   assert.deepEqual(problemas(con(A, { viaje: '1441' })), ['viaje:mucho'], 'un día tiene 1,440 minutos');
   assert.deepEqual(problemas(con(A, { sueldo: '9'.repeat(40) })), ['sueldo:grande']);
@@ -261,6 +261,87 @@ test('si cambia la convención, cambia la cuenta: 4 semanas por mes (48 ÷ 12) d
   const otra = cargar(ARCHIVOS, { CODDVISOR_OFERTAS: { ...ofertas, convencion: { semanas: 48, meses: 12 } } }).CoddvisorOfertas;
   assert.equal(otra.oferta(A).diasMes, 240000, '6 × 48 ÷ 12 = 24 días');
   assert.equal(otra.oferta(A).neto, S(1500 - 24 * 14));
+});
+
+/* ---------- Los topes, en un solo lugar: lo que dice el aviso sale del dato ---------- */
+
+const CAMPOS_TOPE = {
+  sueldo: { tope: 'dineroMes', frase: /S\/ 1,000,000 al mes/ },
+  dias: { tope: 'diasSemana', frase: /\b7 días a la semana/ },
+  horas: { tope: 'horasSemana', frase: /\b168 horas a la semana/ },
+  pasaje: { tope: 'dineroDia', frase: /S\/ 1,000 por día/ },
+  viaje: { tope: 'minutosDia', frase: /\b1,440 minutos de viaje por día/ },
+  comida: { tope: 'dineroDia', frase: /S\/ 1,000 por día/ },
+  otros: { tope: 'dineroMes', frase: /S\/ 1,000,000 al mes/ },
+};
+const OTRO_DATO = { dineroMes: 5_000, dineroDia: 50, diasSemana: 6, horasSemana: 100, minutosDia: 600, cifras: 5, decimales: 3 };
+const dichos = (cuenta, entrada) => plano(cuenta.oferta(entrada).problemas).map((p) => `${p.campo}:${p.tipo}`);
+const cuentaCon = (maximo) => cargar(ARCHIVOS, { CODDVISOR_OFERTAS: { ...ofertas, maximo: { ...ofertas.maximo, ...maximo } } }).CoddvisorOfertas;
+
+test('el aviso de «demasiado grande» dice el tope de cada casillero, el que trae el dato', () => {
+  for (const [campo, { frase }] of Object.entries(CAMPOS_TOPE)) {
+    assert.match(P.mensaje({ campo, tipo: 'mucho' }), frase, campo);
+  }
+});
+
+test('el aviso de los montos habla del período del casillero: el pasaje y la comida son por día, no por mes', () => {
+  for (const campo of ['pasaje', 'comida']) {
+    const m = P.mensaje({ campo, tipo: 'mucho' });
+    assert.match(m, /por día/, campo);
+    assert.doesNotMatch(m, /mes/, `${campo}: «${m}» no habla de un mes`);
+  }
+  for (const campo of ['sueldo', 'otros']) assert.match(P.mensaje({ campo, tipo: 'mucho' }), /al mes/, campo);
+});
+
+test('si cambian los topes en el dato, cambia lo que dice el aviso y lo que se acepta', () => {
+  const otra = cuentaCon(OTRO_DATO);
+  const dicho = (campo) => otra.mensaje({ campo, tipo: 'mucho' });
+  assert.match(dicho('sueldo'), /S\/ 5,000 al mes/);
+  assert.match(dicho('otros'), /S\/ 5,000 al mes/);
+  assert.match(dicho('pasaje'), /S\/ 50 por día/);
+  assert.match(dicho('comida'), /S\/ 50 por día/);
+  assert.match(dicho('dias'), /\b6 días a la semana/);
+  assert.match(dicho('horas'), /\b100 horas a la semana/);
+  assert.match(dicho('viaje'), /\b600 minutos de viaje por día/);
+  for (const campo of Object.keys(CAMPOS_TOPE)) assert.doesNotMatch(dicho(campo), /1,000,000|1,440|\b168\b|\b7 días|S\/ 1,000\b/, `${campo}: ya no dice la cifra vieja`);
+  // Y lo que el aviso dice es lo que la cuenta hace: 6 días caben; 7, no.
+  assert.deepEqual(dichos(otra, con(A, { dias: '6' })), []);
+  assert.deepEqual(dichos(otra, con(A, { dias: '7' })), ['dias:mucho']);
+  assert.deepEqual(dichos(otra, con(A, { pasaje: '51' })), ['pasaje:mucho']);
+});
+
+test('el aviso del tope es verdad para cada casillero: lo que dice que cabe, cabe; un poco más, no', () => {
+  const casos = [['sueldo', '1000000', '1000001'], ['dias', '7', '7.01'], ['horas', '168', '168.01'], ['pasaje', '1000', '1000.01'],
+    ['viaje', '1440', '1441'], ['comida', '1000', '1000.01'], ['otros', '1000000', '1000000.01'], ['otros', '-1000000', '-1000000.01']];
+  for (const [campo, cabe, no] of casos) {
+    assert.deepEqual(dichos(P, con(A, { [campo]: cabe })), [], `${campo}=${cabe}`);
+    assert.deepEqual(dichos(P, con(A, { [campo]: no })), [`${campo}:mucho`], `${campo}=${no}`);
+  }
+});
+
+test('los decimales y las cifras que se leen también salen del dato, y el aviso lo dice', () => {
+  assert.match(P.mensaje({ campo: 'pasaje', tipo: 'centimos' }), /\b2 decimales/);
+  assert.match(P.mensaje({ campo: 'horas', tipo: 'decimales' }), /\b2 decimales/);
+  const otra = cuentaCon(OTRO_DATO);
+  assert.match(otra.mensaje({ campo: 'pasaje', tipo: 'centimos' }), /\b3 decimales/);
+  assert.match(otra.mensaje({ campo: 'horas', tipo: 'decimales' }), /\b3 decimales/);
+  assert.deepEqual(dichos(otra, con(A, { pasaje: '3.505' })), [], 'con tres decimales, 3.505 se lee');
+  assert.deepEqual(dichos(otra, con(A, { pasaje: '3.5051' })), ['pasaje:centimos']);
+  // Más cifras enteras que las del dato: «grande», sin leerlo.
+  assert.deepEqual(dichos(otra, con(A, { sueldo: '123456' })), ['sueldo:grande']);
+  assert.deepEqual(dichos(otra, con(A, { sueldo: '12345' })), ['sueldo:mucho']);
+  assert.equal(P.oferta(con(A, { sueldo: '1'.repeat(12) })).problemas[0].tipo, 'mucho', 'con el dato de hoy, 12 cifras aún se leen');
+  assert.equal(P.oferta(con(A, { sueldo: '1'.repeat(13) })).problemas[0].tipo, 'grande');
+});
+
+test('la cuenta no trae escrito ningún tope ni límite: ni «siete días», ni 168, ni 1,440, ni «dos decimales», ni 12 cifras', () => {
+  const cuenta = leer('public/herramientas/ofertas-cuenta.js').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(cuenta, /\b168\b|1,?440\b|\bsiete\b|\bdos decimales\b|\b7 días|\b12\b|demasiado grande para un mes/i);
+  assert.match(cuenta, /\.cifras\b/);
+  assert.match(cuenta, /\.decimales\b/);
+  for (const k of ['cifras', 'decimales', 'dineroMes', 'dineroDia', 'diasSemana', 'horasSemana', 'minutosDia']) {
+    assert.equal(Number.isInteger(ofertas.maximo[k]), true, `src/datos/ofertas.ts: maximo.${k}`);
+  }
 });
 
 test('sin sus datos (CODDVISOR_OFERTAS) o sin montos.js, la cuenta no se registra, ni a medias', () => {
