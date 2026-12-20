@@ -21,6 +21,7 @@ const INTERIORES = [
   'src/pages/404.astro',
   'src/pages/herramientas/aviso-a-un-familiar.astro',
   'src/pages/herramientas/cierre-de-caja.astro',
+  'src/pages/herramientas/cuanto-debo-vender.astro',
   'src/pages/herramientas/compare-dos-ofertas.astro',
   'src/pages/herramientas/costo-real-de-un-integrante.astro',
   'src/pages/herramientas/cuanto-gano-este-mes.astro',

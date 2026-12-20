@@ -149,6 +149,17 @@ export const herramientas: Herramienta[] = [
     publicada: '2026-12-20',
     lectura: 3,
   },
+  {
+    nombre: '¿Cuánto debo vender?',
+    frase: 'Cuánto vender al mes y por día para pagar sus gastos o el alquiler que le piden',
+    href: '/herramientas/cuanto-debo-vender/',
+    guia: '¿Cuánto debo vender al mes para pagar mis gastos y el alquiler?',
+    resumen: 'Divida sus gastos fijos entre lo que le deja cada venta y sepa cuánto vender al mes y por día. Con una imagen «Meta del día» para el mostrador.',
+    categoria: 'Finanzas del negocio',
+    subtema: '¿Su negocio gana?',
+    publicada: '2026-12-20',
+    lectura: 4,
+  },
 ];
 
 export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
