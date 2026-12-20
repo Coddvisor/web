@@ -289,6 +289,60 @@ test('dibujar escribe la meta con un contexto de dibujo y no carga nada de afuer
   assert.ok(pintados.length > 0 && pintados.every((v) => Object.values(colores).includes(v)), 'ningún color a mano: todos vienen de colores.css');
 });
 
+// Un contexto de dibujo que mide como una letra de verdad: cada carácter ocupa `ancho` veces el tamaño de la letra
+// puesta en ese momento (0.62 es lo que ocupa el dígito más ancho de una letra de palo seco en negrita).
+const contextoMedido = (ancho) => {
+  const hechas = [];
+  let letra = '';
+  const ctx = new Proxy({}, {
+    get: (_, k) => {
+      if (k === 'measureText') return (t) => ({ width: String(t).length * ancho * Number(/(\d+)px/.exec(letra)[1]) });
+      return (...a) => { hechas.push({ k, letra, a }); };
+    },
+    set: (_, k, v) => { if (k === 'font') letra = v; return true; },
+  });
+  return { ctx, hechas };
+};
+const colores = { fondo: 'F', tinta: 'T', acento: 'A', suave: 'S' };
+
+test('la cifra de la imagen cabe aunque sea enorme, con los montos más grandes que la herramienta acepta', () => {
+  const ancho = V.IMAGEN.ancho - 180; // lo que queda entre los márgenes de la imagen
+  // Alquiler y otros de S/ 100,000,000, un margen de 0.01 % y un solo día: «S/ 2,000,000,000,000».
+  const grande = caso({ gastos: [100000000, null, null, 100000000], margen: 0.01, dias: 1 });
+  assert.equal(grande.estado, 'listo');
+  assert.equal(V.imagen(grande, TEXTOS).meta, 'S/ 2,000,000,000,000');
+  // Los cuatro casilleros al tope: la meta más larga que puede salir, «S/ 4,000,000,000,000».
+  const tope = caso({ gastos: [100000000, 100000000, 100000000, 100000000], margen: 0.01, dias: 1 });
+  // Desde unos S/ 10,000,000,000 por día ya no cabía con la letra de 120 puntos.
+  const medio = caso({ gastos: [1000000], margen: 0.01, dias: 1 });
+  [grande, tope, medio].forEach((r) => {
+    const { ctx, hechas } = contextoMedido(0.62);
+    const im = V.imagen(r, TEXTOS);
+    assert.equal(V.dibujar(ctx, im, colores), true, `dibuja ${im.meta}`);
+    const cifra = hechas.find((h) => h.k === 'fillText' && h.a[0] === im.meta);
+    assert.ok(cifra, `escribe ${im.meta}`);
+    const px = Number(/(\d+)px/.exec(cifra.letra)[1]);
+    assert.ok(im.meta.length * 0.62 * px <= ancho, `${im.meta} a ${px}px mide ${im.meta.length * 0.62 * px} y solo hay ${ancho}`);
+  });
+  // Una cifra normal sigue saliendo grande: bajar el mínimo no achica lo de siempre.
+  const normal = contextoMedido(0.62);
+  V.dibujar(normal.ctx, V.imagen(caso({ gastos: [2500, 3000, 500], margen: 30, dias: 26 }), TEXTOS), colores);
+  const letraNormal = Number(/(\d+)px/.exec(normal.hechas.find((h) => h.k === 'fillText' && h.a[0] === 'S/ 770').letra)[1]);
+  assert.ok(letraNormal >= 200, `S/ 770 sale a ${letraNormal} puntos, no a la mínima`);
+});
+
+test('si la cifra no cabe ni con la letra mínima, no se dibuja la imagen: nunca una cifra cortada', () => {
+  const { ctx, hechas } = contextoMedido(5); // una letra imposible de ancha
+  const im = V.imagen(caso({ gastos: [100000000, null, null, 100000000], margen: 0.01, dias: 1 }), TEXTOS);
+  assert.equal(V.dibujar(ctx, im, colores), false);
+  assert.equal(hechas.length, 0, 'no pinta nada: ni fondo ni texto');
+});
+
+test('la meta escrita junto a la imagen se parte en renglones en vez de salirse de la pantalla', () => {
+  // A 375 puntos, «S/ 2,000,000,000,000» en letra de 36 puntos no cabe en una línea y quedaba cortada.
+  assert.match(PAGINA(), /\.vm-meta-p b \{[^}]*overflow-wrap:\s*anywhere/);
+});
+
 test('el botón de WhatsApp abre wa.me con el texto y sin número', () => {
   const r = caso({ gastos: [2500, 3000, 500], margen: 30, dias: 26, ticket: 25 });
   const url = V.whatsapp(r, TEXTOS);

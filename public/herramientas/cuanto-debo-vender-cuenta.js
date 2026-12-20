@@ -47,7 +47,9 @@
   var ESCALA = 10000n;             // un margen de 30 % es 3000 de 10000
   V.TOPES = { dias: DIAS_MAX, margen: MARGEN_MAX, centimos: MAX_CENTIMOS };
   /* El tamaño de la imagen «Meta del día», en puntos: 4 de ancho por 5 de alto, como una foto para el celular. */
-  V.IMAGEN = { ancho: 1080, alto: 1350 };
+  V.IMAGEN = { ancho: 1080, alto: 1350, cifra: { max: 360, min: 60 } };
+  /* La cifra de la imagen baja de `max` a `min` puntos hasta caber. Con los topes de arriba la meta más larga
+     es «S/ 4,000,000,000,000» (20 caracteres), que a 60 puntos mide unos 750 de los 900 que hay entre márgenes. */
 
   /* ---------- Leer lo escrito ---------- */
   /** Un monto → céntimos; vacío → null; lo que no es un monto → NaN. El de la ganancia del mes. */
@@ -204,13 +206,21 @@
     while (tam > min && ctx.measureText(texto).width > ancho) { tam -= 2; ctx.font = peso + tam + 'px ' + familia; }
   }
 
+  /* Pone en el contexto la letra de la cifra y dice si cabe en `ancho` con ella. */
+  function cabe(ctx, texto, ancho, sans) {
+    ajustar(ctx, texto, '700 ', V.IMAGEN.cifra.max, V.IMAGEN.cifra.min, ancho, sans);
+    return ctx.measureText(texto).width <= ancho;
+  }
+
   /** Dibuja la imagen en el contexto de un canvas de V.IMAGEN. `colores` trae fondo, tinta, acento y suave
       (y, si quiere, sans y mono): la página los lee de colores.css, aquí no se escribe ninguno. No carga
-      nada de afuera: solo rectángulos y texto. */
+      nada de afuera: solo rectángulos y texto. Devuelve true si la dibujó. Si la cifra no cabe ni con la
+      letra mínima no dibuja nada y devuelve false: nunca una cifra cortada en una imagen que se comparte. */
   V.dibujar = function (ctx, im, colores) {
-    if (!im) return;
+    if (!im) return false;
     var W = V.IMAGEN.ancho, H = V.IMAGEN.alto, X = W / 2, margen = 90, ancho = W - margen * 2;
     var sans = colores.sans || 'sans-serif', mono = colores.mono || 'monospace';
+    if (!cabe(ctx, im.meta, ancho, sans)) return false;
     ctx.fillStyle = colores.fondo; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = colores.acento; ctx.fillRect(0, 0, W, 28);
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -222,8 +232,8 @@
     var y = 330;
     envolver(ctx, im.antes, ancho).forEach(function (l) { ctx.fillText(l, X, y); y += 70; });
 
-    // La cifra, tan grande como quepa.
-    ajustar(ctx, im.meta, '700 ', 360, 120, ancho, sans);
+    // La cifra, tan grande como quepa (ya se comprobó arriba que cabe).
+    cabe(ctx, im.meta, ancho, sans);
     ctx.fillStyle = colores.tinta;
     ctx.fillText(im.meta, X, 700);
 
@@ -238,6 +248,7 @@
     ctx.fillText(im.marca, X, H - 110);
     ajustar(ctx, im.enlace, '700 ', 32, 18, ancho, sans);
     ctx.fillText(im.enlace, X, H - 62);
+    return true;
   };
 
   raiz.CoddvisorVender = V;

@@ -53,15 +53,16 @@
     var v = function (n) { return c ? c.getPropertyValue(n).trim() : ''; };
     return { fondo: v('--blanco'), tinta: v('--cobalto'), acento: v('--ambar'), suave: v('--texto-2'), sans: v('--sans'), mono: v('--mono') };
   }
+  /* Dibuja la imagen; devuelve false si no pudo dibujarla (la cifra no cabe): entonces no se ofrece. */
   function pintar(im) {
-    if (!im || !lienzo || !lienzo.getContext) return;
+    if (!im || !lienzo || !lienzo.getContext) return true;
     lienzo.width = V.IMAGEN.ancho;
     lienzo.height = V.IMAGEN.alto;
     var ctx = lienzo.getContext('2d');
-    if (ctx) V.dibujar(ctx, im, colores());
+    return ctx ? V.dibujar(ctx, im, colores()) : true;
   }
   // Las letras de la página pueden llegar después del primer dibujo: se dibuja otra vez con ellas.
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pintar(ultima); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ultima && !pintar(ultima)) $('[data-meta]').hidden = true; });
 
   function conImagen(hacer) {
     if (!lienzo || !lienzo.toBlob) return;
@@ -137,10 +138,11 @@
     // La imagen «Meta del día» y el botón de WhatsApp: solo cuando hay cuenta.
     var im = V.imagen(r, T);
     ultima = im;
+    // Si la cifra no cabe ni con la letra mínima, no se ofrece la imagen ni el botón de WhatsApp.
+    if (im && !pintar(im)) im = ultima = null;
     $('[data-meta]').hidden = !im;
     escribe(r$('meta-sol'), im ? im.meta : '—');
     if (im) {
-      pintar(im);
       lienzo.setAttribute('aria-label', im.descripcion);
       $('[data-wa]').setAttribute('href', V.whatsapp(r, T));
     }
