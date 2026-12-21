@@ -62,7 +62,7 @@ test('dispositivo, dominio y campaña', () => {
 });
 
 // Fase 2: las señales de cada página (migración 20261128234500).
-const { seMide, esWhatsApp, cronometro, QUIETO_MS } = espacio.CoddvisorContador;
+const { seMide, esWhatsApp, esContacto, cronometro, QUIETO_MS } = espacio.CoddvisorContador;
 
 test('la página de error no se cuenta como visita, pero sí se mide (la dirección que no existe)', () => {
   assert.equal(visita(base({ noEncontrada: true })), null);
@@ -82,6 +82,20 @@ test('enlaces a WhatsApp', () => {
   for (const no of ['https://www.coddvisor.com/blog/whatsapp-para-negocios/', 'https://wa.medium.com/x', '/contacto/', '', null]) {
     assert.equal(esWhatsApp(no), false, String(no));
   }
+});
+
+// Un enlace a WhatsApp cuenta como «Tocaron WhatsApp» (contacto con Coddvisor), salvo el que lleva
+// data-sin-contacto: el de una herramienta que manda un mensaje de la persona a otra, no a nosotros.
+const enlace = (href, sinContacto = false) => ({
+  getAttribute: (n) => (n === 'href' ? href : null),
+  closest: (sel) => (sel === '[data-sin-contacto]' && sinContacto ? {} : null),
+});
+
+test('un enlace a WhatsApp es contacto, salvo el marcado con data-sin-contacto', () => {
+  assert.equal(esContacto(enlace('https://wa.me/51987654321?text=Hola')), true);
+  assert.equal(esContacto(enlace('https://wa.me/?text=Hola', true)), false, 'el aviso a un familiar no es un contacto con Coddvisor');
+  assert.equal(esContacto(enlace('/contacto/')), false);
+  assert.equal(esContacto(null), false);
 });
 
 test('tiempo a la vista: corre mientras la persona se mueve, y cada pausa cuenta hasta el tope', () => {

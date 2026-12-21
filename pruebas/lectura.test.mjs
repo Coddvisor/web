@@ -25,8 +25,8 @@ const { ilustraciones } = await import(new URL('src/datos/ilustraciones.ts', SIT
 const TEMAS = [...leer('src/datos/temas.ts').matchAll(/nombre:\s*'([^']+)',\s*\n\s*id:\s*'([^']+)'/g)]
   .map((m) => ({ nombre: m[1], id: m[2] }));
 
-test('se leen los nueve temas del blog', () => {
-  assert.equal(TEMAS.length, 9, TEMAS.map((t) => t.id).join(', '));
+test('se leen los diez temas del blog', () => {
+  assert.equal(TEMAS.length, 10, TEMAS.map((t) => t.id).join(', '));
 });
 
 test('cada tema del blog tiene su dibujo', () => {

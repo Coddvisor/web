@@ -10,7 +10,7 @@
    Además, señales de cómo se usa cada página (función sitio_anotar_senal), que la base suma por día:
    - si llegó al final de una guía (lo marcado con data-fin-lectura) y con cuántos segundos a la vista;
    - cuánto tiempo estuvo la página a la vista mientras la persona la usaba;
-   - si tocó un enlace a WhatsApp, y si escribió algo en la calculadora (data-calculadora), sin
+   - si tocó un enlace a WhatsApp (menos los marcados con data-sin-contacto), y si escribió algo en la calculadora (data-calculadora), sin
      mandar lo que escribió;
    - cuánto tardó en verse lo principal de la página;
    - y, en la página de error, la dirección que no existe (en vez de contarla como visita).
@@ -67,6 +67,14 @@
 
   function esWhatsApp(href) { return WHATSAPP.test(href || ''); }
 
+  // ¿Este enlace es un contacto con Coddvisor? Un enlace a WhatsApp, salvo el marcado con data-sin-contacto:
+  // el de una herramienta que arma un mensaje de la persona para otra (hoy, «Aviso a un familiar»), que no
+  // nos escribe a nosotros y no debe sumar en «Tocaron WhatsApp».
+  function esContacto(a) {
+    if (!a || !esWhatsApp(a.getAttribute('href'))) return false;
+    return !(a.closest && a.closest('[data-sin-contacto]'));
+  }
+
   // Tiempo a la vista: corre mientras la página se ve y la persona se movió hace poco. Cada pausa
   // larga cuenta hasta `quieto` milisegundos, no más.
   function cronometro(quieto) {
@@ -82,7 +90,7 @@
 
   raiz.CoddvisorContador = {
     visita: visita, seMide: seMide, dispositivo: dispositivo, dominioDe: dominioDe, campanaDe: campanaDe,
-    esWhatsApp: esWhatsApp, cronometro: cronometro, QUIETO_MS: QUIETO_MS,
+    esWhatsApp: esWhatsApp, esContacto: esContacto, cronometro: cronometro, QUIETO_MS: QUIETO_MS,
   };
 
   if (typeof document === 'undefined' || !document.body) return;
@@ -187,7 +195,7 @@
     // Tocó un enlace a WhatsApp (cada vez) o escribió en la calculadora (una vez).
     document.addEventListener('click', function (ev) {
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
-      if (a && esWhatsApp(a.getAttribute('href'))) senal('clic_whatsapp', null, false);
+      if (esContacto(a)) senal('clic_whatsapp', null, false);
     }, true);
     var usoCalculadora = function (ev) {
       if (ev.isTrusted && ev.target && ev.target.closest && ev.target.closest('[data-calculadora]')) senal('calculo', null, true);

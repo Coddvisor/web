@@ -127,9 +127,42 @@ export const herramientas: Herramienta[] = [
     publicada: '2026-12-14',
     lectura: 4,
   },
+  {
+    nombre: 'Compare dos ofertas de trabajo',
+    frase: 'Cuánto le queda al mes y cuánto vale su hora, con el pasaje y el viaje',
+    href: '/herramientas/compare-dos-ofertas/',
+    guia: 'Cómo comparar dos ofertas de trabajo: cuánto le queda y cuánto vale su hora',
+    resumen: 'Cómo contar el pasaje, la comida y el tiempo de viaje para saber cuánto le queda de cada oferta, y qué preguntar antes de aceptar.',
+    categoria: 'Buscar trabajo',
+    subtema: 'Antes de aceptar un trabajo',
+    publicada: '2026-12-20',
+    lectura: 4,
+  },
+  {
+    nombre: 'Aviso a un familiar antes de ir',
+    frase: 'Arme el mensaje con el lugar y la hora de su cita de trabajo, y revise seis comprobaciones',
+    href: '/herramientas/aviso-a-un-familiar/',
+    guia: 'Cómo avisar a un familiar antes de ir a una cita de trabajo',
+    resumen: 'Qué decirle a alguien de confianza antes de ir a una entrevista con un negocio que no conoce, y seis comprobaciones antes de salir.',
+    categoria: 'Buscar trabajo',
+    subtema: 'Antes de una cita de trabajo',
+    publicada: '2026-12-20',
+    lectura: 3,
+  },
+  {
+    nombre: '¿Cuánto debo vender?',
+    frase: 'Cuánto vender al mes y por día para pagar sus gastos o el alquiler que le piden',
+    href: '/herramientas/cuanto-debo-vender/',
+    guia: '¿Cuánto debo vender al mes para pagar mis gastos y el alquiler?',
+    resumen: 'Divida sus gastos fijos entre lo que le deja cada venta y sepa cuánto vender al mes y por día. Con una imagen «Meta del día» para el mostrador.',
+    categoria: 'Finanzas del negocio',
+    subtema: '¿Su negocio gana?',
+    publicada: '2026-12-20',
+    lectura: 4,
+  },
 ];
 
-const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** "2026-11-19" → "19 de noviembre de 2026" (sin depender del reloj del visitante). */
 export function fechaLarga(iso: string): string {
@@ -137,7 +170,7 @@ export function fechaLarga(iso: string): string {
   return `${d} de ${MESES[m - 1]} de ${a}`;
 }
 
-const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+export const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
 /** "2026-12-15" → "martes 15 de diciembre de 2026": un plazo, con su día de la semana (sin depender del
     reloj ni de la zona del visitante). */

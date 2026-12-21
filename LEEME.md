@@ -55,6 +55,8 @@ estas piezas, primero se une el lado que acepta la forma vieja y la nueva, y des
 | `servidor/sello.js`      | El sello del sitio: le prueba a la base que una hoja del libro pasó por el sitio (solo entonces sale la copia), y le dice desde qué dirección de internet |
 | `servidor/firma.js`      | Cómo se presenta quien pregunta: roles, rubros, regiones y tamaños, en un solo lugar |
 | `src/components/PreguntasGuia.astro`, `public/preguntas.js` | «¿Le sirvió?» y las preguntas al final de cada guía; `src/pages/pregunta.astro` es `/pregunta/`, donde cada persona ve su respuesta |
+| `src/datos/aviso-familiar.ts`, `public/herramientas/aviso-familiar-cuenta.js`, `public/herramientas/aviso-familiar.js` | «Aviso a un familiar antes de ir»: todo lo que dice (el mensaje, las seis comprobaciones, sus fuentes, «Lo que no es» y la invitación a Talento), el armado del mensaje y la pantalla (ver «Aviso a un familiar antes de ir») |
+| `src/components/InvitacionTalento.astro`, `src/datos/talento.ts` | La invitación a Talento, una sola por página, y la bandera que la prende (hoy apagada) |
 | `public/contador.js`     | El contador de puerta: suma cada página abierta (ver «Visitas y panel del equipo») |
 | `src/pages/equipo/`, `public/equipo/` | El panel `/equipo/` y su página de entrada. No salen en el menú ni en Google |
 | `servidor/supabase.js`   | Dónde está la base del sitio (Supabase) y su llave pública, en un solo lugar |
@@ -305,8 +307,92 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   cliente, con las palabras del cuaderno del fiado de `anotar-ventas.md` (Fecha, Fió, Pagó, Debe) más lo
   que se llevó y la firma. No hace cuentas ni guarda nada: por eso no está en `src/datos/herramientas.ts`
   ni en el menú. La lleva la guía `src/articulos/fiado.md`. Sus columnas viven en la lista de la página;
+- **¿Cuánto debo vender?** (`/herramientas/cuanto-debo-vender/`, 20-dic-2026, fichas C13 y C14): gastos fijos
+  del mes (o solo el alquiler que le piden) ÷ el margen sobre el precio, por mes, por día y en ventas del
+  tamaño promedio. Todo para arriba y desde la fracción exacta, con enteros (BigInt): la cuenta, con sus topes
+  (1 a 31 días, margen hasta 100 %), en `public/herramientas/cuanto-debo-vender-cuenta.js`, que toma el lector
+  de montos de `cuanto-gano-cuenta.js` y no escribe ninguna dirección. Los enlaces y los textos que se comparten
+  (la imagen «Meta del día», dibujada en la página con los colores de `colores.css`, y el mensaje de
+  WhatsApp, `wa.me` sin número) viven en `src/datos/vender.ts`. La cifra de la imagen baja de 360 a 60 puntos
+  hasta caber (la meta más larga, S/ 4,000,000,000,000, cabe); si ni así cabe, no se dibuja la imagen ni se
+  ofrece el botón de WhatsApp: nunca una cifra cortada. **Esta herramienta no guarda lo escrito en el
+  navegador** (a diferencia de las otras, que lo guardan para no perderlo): nada se guarda sin que la persona lo
+  pida. Pruebas: `pruebas/cuanto-debo-vender.test.mjs`, con los casos de la ficha comprobados aparte con
+  fracciones exactas. Sin datos de ley: no tiene fecha de revisión.
   el botón de imprimir lo prende `public/herramientas/imprimir.js`, que sirve para cualquier hoja con un
   botón `data-imprimir`. `pruebas/fiado.test.mjs` revisa las columnas y los enlaces.
+<<<<<<< ours
+- **Compare dos ofertas de trabajo** (`/herramientas/compare-dos-ofertas/`, 20-dic-2026; ficha 5, A10, de
+  `arquitectura/talento/contenidos/herramientas-gratuitas.md` de Coddvisor/coddvisor): es para quien busca
+  trabajo, y por eso no dice «gratis» sino «no le cuesta nada». De hasta tres ofertas, calcula con
+  fracciones exactas (BigInt) y un solo redondeo, mitad hacia arriba, lo que le queda al mes, las horas
+  entre trabajo y viaje y lo que vale su hora real, más la diferencia entre ofertas en dos números. Nunca
+  dice cuál elegir. Su cuenta está en `public/herramientas/ofertas-cuenta.js` y su pantalla en
+  `ofertas.js`. **Lo que puede variar vive en `src/datos/ofertas.ts`**: la convención de 52 ÷ 12 semanas
+  por mes (nuestra, no de una ley; la página la dice desde ese dato), los minutos de la hora, los topes de
+  cada casillero (también las cifras y los decimales que se leen; el aviso de «demasiado grande» dice el
+  tope desde ese dato y habla del mes o del día según el casillero), el enlace de WhatsApp y el ejemplo. La página se lo pasa al programa en
+  `window.CODDVISOR_OFERTAS`; sin él, la cuenta no se registra. Compartir abre `https://wa.me/?text=` con
+  el resumen y, al pie, el enlace de la herramienta con `?de=compartido`: sin número, y nada pasa por
+  nuestro servidor. Lo escrito no se guarda solo: solo con «Guardar en este teléfono».
+  **La invitación a Talento** («Ver avisos de mi ciudad», con `?de=herramienta`) sale solo si
+  `talento.abierto` de `src/datos/talento.ts` es verdadero; con Talento cerrado no hay invitación ni
+  enlace (decisión 5 de la fundadora). No lleva la caja cobalto ni el botón ámbar. La página no enlaza a
+  `/talento/...` mientras las guías de Talento no existan. Su guía está en el tema «Planilla y beneficios»
+  por no haber uno para quien busca trabajo: un tema nuevo pide una migración en el sistema (los espacios
+  de la comunidad son uno por tema). Pruebas: `pruebas/compare-dos-ofertas.test.mjs` (la cuenta y sus
+  casos) y `pruebas/compare-dos-ofertas-pantalla.test.mjs` (la pantalla y la página; cruza las cifras del ejemplo de la guía con la cuenta
+  corrida sobre `ofertas.ejemplo`, y revisa que todo lo que la página importa esté subido a Git).
+=======
+- **Aviso a un familiar antes de ir** (`/herramientas/aviso-a-un-familiar/`, 20-dic-2026, ficha 11,
+  A14): es para quien va a una entrevista o a una cita con un negocio que no conoce. Escribe el negocio,
+  la dirección, el día y la hora (y, si quiere, con quién se ve y el enlace del aviso) y arma un mensaje
+  de WhatsApp sin número (`https://wa.me/?text=`): ella elige a quién se lo manda. Debajo, seis
+  comprobaciones con la alerta de donde sale cada una, «Lo que no es» y las fuentes con su enlace.
+  - **Nada se guarda ni se envía.** La página no usa localStorage, cookies, `fetch` ni `window.open`:
+    solo habla con el contador propio del sitio, que nunca manda lo escrito. El formulario es
+    `method="dialog"` y sin `action`, para que Enter no mande nada a ninguna dirección. Lo prueba la
+    «prueba de silencio» de `pruebas/aviso-familiar.test.mjs` (llena todos los campos y comprueba que
+    ninguna petición sale a otra dirección) y las pruebas de la página armada.
+  - **Todo lo que dice vive en `src/datos/aviso-familiar.ts`.** La cuenta (`aviso-familiar-cuenta.js`)
+    y la pantalla (`aviso-familiar.js`) no traen textos, ni la zona horaria, ni los días y meses:
+    los leen de ahí, igual que las otras herramientas. La hora es la de Lima (UTC-5, sin horario de
+    verano), tomada de `zona.minutosDesdeUtc`.
+  - **Las seis comprobaciones** son preguntas de sí o no, donde «sí» es la señal. Cinco salen de una
+    alerta de una autoridad (Ministerio de Trabajo, Autoridad Nacional de Protección de Datos
+    Personales, SUNAFIL) y dicen cuál y de qué fecha. La del «medio tiempo» que termina en «invertir»
+    **no** viene de una alerta: se dice «Pregunta de Coddvisor» y no se atribuye a nadie. No se citan
+    alertas de Indecopi ni del Ministerio del Interior. Nunca se dice que un negocio o una oferta sea
+    segura o confiable, ni «gratis».
+  - **No lleva «Preguntas de otros dueños» (`PreguntasGuia`) ni el cierre de Coddvisor**, a propósito:
+    esas preguntas guardan lo que la persona escribe, y esta herramienta no puede guardar nada. La
+    única invitación es la de Talento.
+  - **La invitación a Talento es la de las guías de Talento**, la misma de todo el sitio: la pinta
+    `src/components/InvitacionTalento.astro` (sin propiedades; el componente lee su bandera y su
+    texto), con el texto en `src/datos/talento-guias.ts` y la decisión en `src/talento/enlaces.ts`, y
+    el enlace marcado con `?de=herramienta`. Solo sale si `talento.abierto` es `true` en
+    `src/datos/talento.ts`. Hoy está en `false`: no aparece ni el texto ni el enlace. Para prenderla,
+    cambiar esa línea y volver a publicar; `pruebas/aviso-familiar-pagina.test.mjs` prueba las dos
+    cosas. Esta herramienta ya no tiene una invitación propia (tenía otra, con otro texto, y chocaba).
+  - **El botón «Enviar a mi familiar» no lleva `data-wa`.** Ese nombre lo usa `public/sitio.js` para
+    ponerle el WhatsApp de Coddvisor a los botones de contacto; si lo llevara, el mensaje iría a
+    Coddvisor. Por eso se llama `data-enviar` (hay una prueba).
+  - **El botón de enviar no suma en «Tocaron WhatsApp».** Lleva `data-sin-contacto`, que
+    `public/contador.js` (`esContacto`) respeta: ese clic manda un mensaje de la persona a su familiar,
+    no un contacto con Coddvisor. Lo que el contador sí suma en esta página: la visita, el tiempo a la
+    vista y que se escribió algo (`data-calculadora`), nunca lo escrito. La respuesta «¿Alguien ve lo
+    que escribo?» dice exactamente eso (hay una prueba).
+  - **De dónde sale cada alerta.** Debajo de cada pregunta dice «Alerta oficial: autoridad, fecha»
+    (`fuenteDe`, en `src/datos/aviso-familiar.ts`): sin artículo, porque «del Ministerio», «de la
+    Autoridad» y «de SUNAFIL» no caben en una sola plantilla. Cada detalle repite lo que dice la
+    alerta y no más: la pregunta del sueldo no habla de «un lugar lejos de su casa» porque SUNAFIL no lo
+    dice.
+  - **Su tema del blog** es nuevo: «Buscar trabajo» (`src/datos/temas.ts`), el primero que no es para
+    quien lleva un negocio. Mientras tenga menos de tres guías, la suya sale en «Más guías».
+  - Pruebas: `pruebas/aviso-familiar.test.mjs` (la cuenta, los casos de la ficha, el largo del enlace,
+    la pantalla y el silencio) y `pruebas/aviso-familiar-pagina.test.mjs` (la página armada, la bandera
+    y las fuentes).
+>>>>>>> theirs
 - **La guía conserva todo su texto** (es lo que posiciona en Google). Arriba, «En 30 segundos» y
   un índice que marca la parte que se lee. El paso a paso muestra la cuenta entera desde el principio,
   en la tarjeta de al lado (`data-paso` y `data-l`): no se arma al bajar.
@@ -365,6 +451,7 @@ Fechas en que algo del sitio queda viejo si nadie lo revisa:
 
 | Cuándo | Qué revisar |
 |---|---|
+| 30 de junio de 2027 (las alertas se leyeron el 15 de diciembre de 2026; se revisan cada seis meses) y antes, si una autoridad publica una alerta nueva | `src/datos/aviso-familiar.ts`: volver a leer las cuatro alertas de El Peruano de `fuentes` (que sigan en pie, con su fecha y su enlace), y poner la fecha de lectura nueva. Si una autoridad publica una alerta nueva sobre ofertas de trabajo falsas, agregarla a una comprobación con su `fuentes`; una comprobación sin alerta se queda como «Pregunta de Coddvisor» |
 | 23 de diciembre de 2026 (desde esa fecha se dispone del subsidio) | `src/articulos/subsidio-microempresas.md`: ver en la página del Ministerio de Trabajo si cambió algo del pago y actualizar `verificada`. La lista salió el 29 de noviembre (R.M. 381-2026-TR) y el artículo se corrigió el 13 de diciembre |
 | Cuando se publique la ley que pasa feriados al lunes (el Gobierno la anunció para 2027; al 13-dic-2026 no existe) | De inmediato: la tabla y el aviso de `src/articulos/feriado-trabajado.md`, y una migración que mueva esas fechas en `sitio.feriados`, porque el libro de reclamaciones cuenta su plazo con ellas |
 | Noviembre de cada año | `src/articulos/feriado-trabajado.md`: poner la lista **completa** de feriados del año que viene (así la página no queda vieja después de cada uno) y, antes de ella, los que todavía falten del año en curso; con Jueves y Viernes Santo de ese año, las mismas fechas que `sitio.feriados`, y mover `vence` al 1 de enero posterior. Si el Gobierno declara no laborables el 24 o el 31 de diciembre, decir que obligan al sector privado solo si se acuerda |
@@ -551,7 +638,7 @@ mantiene el sitio para insertarlo. Hecho eso, la base D1 y su conexión en Pages
 Decisión de la fundadora del 26-nov-2026. La propuesta completa, y cómo sigue hacia la comunidad,
 está en `arquitectura/propuestas/comunidad.md` de Coddvisor/coddvisor.
 
-Al final de cada guía (las seis herramientas con guía y todos los artículos de `src/articulos/`):
+Al final de cada guía (las seis herramientas con guía y todos los artículos de `src/articulos/`; la de «Aviso a un familiar antes de ir» no las lleva, porque la herramienta no puede guardar nada de lo que la persona escribe):
 
 1. **«¿Le sirvió esta guía?»** Sí o No. Si dice No, puede escribir «¿Qué le faltó?», sin nombre. Se
    suma por día y página (`sitio.opiniones_dia`), como el contador. Desde fuera de
@@ -1101,7 +1188,8 @@ cookies, ni lo que alguien escribe.
     «¿Le sirvió?») y estuvo al menos el mínimo de segundos con la página a la vista.
   - *Tiempo a la vista:* corre mientras la página se ve y la persona se movió en los últimos 30
     segundos (`QUIETO_MS` en `contador.js`).
-  - *Tocaron WhatsApp:* cada clic en un enlace a WhatsApp.
+  - *Tocaron WhatsApp:* cada clic en un enlace a WhatsApp, salvo los marcados con `data-sin-contacto`
+    (el botón de enviar de «Aviso a un familiar»: ese mensaje no es para Coddvisor).
   - *Usaron la calculadora:* escribió o eligió algo en un formulario con `data-calculadora`.
   - *Qué tan rápido se vio:* cuánto tardó en verse lo principal de la página.
   - *Dirección que no existe:* la página de error ya no se suma como visita: anota la dirección
@@ -1255,6 +1343,50 @@ verificada; una página sin fecha va sin ella.
 
 `pruebas/mapa-del-sitio.test.mjs` compara el mapa con las páginas armadas: que no falte ninguna que
 se deja guardar, que no entre ninguna con «noindex» y que cada dirección sea su canonical.
+
+## Guías para buscar trabajo: `/talento/guias/` (infraestructura, 20-dic-2026)
+
+Las guías de Talento (talento.coddvisor.com) se leen aquí, en el sitio, porque aquí está el lector
+cómodo, el mapa del sitio y las pruebas. Se escriben en `arquitectura/talento/contenidos/guias/`
+(repositorio del sistema) y se **copian** a `src/talento/guias/`, una por archivo, sin tocar el cuerpo
+y con una sola diferencia en el encabezado: toda fecha va entre comillas. Esta
+sección es solo la infraestructura: ninguna pieza se publica hasta que su estado lo permita.
+
+**Qué se publica.** Solo las piezas con estado `verificado`, `con revisor` o `publicado en www`
+(lista en `src/datos/talento-guias.ts`, `estadosPublicables`). Una pieza con `revision` distinta de
+`ninguna` pide además `revisor` y `revisado` (AAAA-MM-DD) en su encabezado. Si ninguna se puede
+publicar, no se arma ni el índice ni nada bajo `/talento/` y nada de eso entra al mapa del sitio.
+Hoy las cuatro copiadas están en `borrador`: no se publica ninguna.
+
+**Verlas antes (vista previa).** `TALENTO_VER_BORRADORES=1 npx astro build --outDir <carpeta>` arma
+también los borradores, con la franja «Borrador: no publicar» y `noindex`. Es solo para mirar: no
+se sube.
+
+**`cierto_hasta`.** Una pieza publicable con `cierto_hasta` vencido hace fallar la publicación. La
+primera fecha del campo es la que cuenta («2027-06-30, o antes si…» vence el 30 de junio). Las
+fechas del encabezado van entre comillas (`redactado: "2026-12-15"`), para que ningún lector de YAML las
+vuelva Date. La prueba «las piezas traen todas sus fechas entre comillas» está activa y detiene el
+armado si una copia nueva trae una fecha sin ellas; además, el sitio normaliza las fechas al leerlas.
+Al copiar una pieza de Talento, ponga las comillas en la copia (y, si puede, también en el original).
+
+**La plantilla no inventa un sello.** Dice el grado de revisión real (borrador, sin revisión
+externa, revisada por abogado, por abogado y contador), «Cierto hasta» con su fecha y las fuentes con
+su fecha de lectura. «Verificada contra la norma» es del blog y no se usa aquí.
+
+**Datos y enlaces.** `[texto]{dato=clave}` se vuelve el texto con la marca `data-dato`; la clave debe
+estar declarada en `datos:` y la misma clave debe decir lo mismo en toda la pieza. Un enlace a una
+página de Talento que todavía no existe va en `src/datos/talento-pendientes.ts`: mientras tanto se
+muestra solo su texto, sin enlace. Cuando la página exista, se quita de esa lista.
+
+**La puerta.** `src/datos/talento.ts` (`abierto` y `href`) es el único lugar que dice si Talento ya
+abrió. Apagada, el pie dice «Talento» en gris con «En desarrollo» y no se pinta ninguna invitación.
+Prendida, el pie enlaza y cada guía invita una sola vez, con `?de=herramienta`. Los textos están en
+`src/datos/talento-guias.ts`.
+
+**Pruebas.** `pruebas/talento-guias.test.mjs` (con `pruebas/talento-apoyo.mjs` y los ejemplos de
+`pruebas/talento-guias/`). La página usa `src/components/LecturaLarga.astro`, una copia hecha a
+propósito del molde del blog: tres pruebas (`lectura`, `calma`, `tablas`) leen el código de
+`blog/[slug].astro`, y unir los dos moldes pide cambiarlas en otra solicitud.
 
 ## El logotipo
 

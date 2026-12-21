@@ -1,0 +1,299 @@
+---
+// Herramienta gratis: ¿Cuánto debo vender? (fichas C13 y C14). La herramienta arriba y su guía debajo.
+// Promesa: la persona escribe sus gastos fijos del mes (o solo el alquiler que le piden), el margen que le
+// deja cada venta y los días que abre, y sabe cuánto tiene que vender al mes y por día para no perder.
+// Si además escribe lo que vende en promedio cada vez, sabe cuántas ventas son. Se lleva la imagen «Meta del
+// día» para el mostrador. Se usa sin registrarse, nada sale de su computadora y nada se guarda.
+//
+// La cuenta vive en public/herramientas/cuanto-debo-vender-cuenta.js y la pantalla, en
+// public/herramientas/cuanto-debo-vender.js. Los enlaces y los textos que se comparten, en
+// src/datos/vender.ts: esta página los toma de allí y se los deja al programa en window.CODDVISOR_VENDER.
+// Pruebas: pruebas/cuanto-debo-vender.test.mjs.
+//
+// La invitación del cierre es la de siempre (CierreFuerte). Con qué palabras invita, y si cada herramienta
+// lleva a Coddvisor o a Talento, lo decide la fundadora (decisión 6, pendiente): esta página no lo cambia.
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import CierreFuerte from '../../components/CierreFuerte.astro';
+import PreguntasGuia from '../../components/PreguntasGuia.astro';
+import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
+import { vender } from '../../datos/vender';
+import { conVersion } from '../../layouts/version';
+
+const h = herramientas.find((x) => x.href === vender.href)!;
+
+// Lo que el programa necesita saber de la página: el enlace que se comparte y las frases de lo que se comparte.
+const datos = {
+  enlace: new URL(vender.href + vender.compartido, Astro.site).href,
+  imagen: vender.imagen,
+  whatsapp: vender.whatsapp,
+};
+---
+<Base
+  titulo="¿Cuánto debo vender al mes para pagar mis gastos? | Coddvisor"
+  descripcion="Sepa cuánto vender al mes y por día para pagar sus gastos o el alquiler que le piden. Con la imagen «Meta del día» para el mostrador. Gratis y sin registrarse.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
+
+<EncabezadoInterior rotulo="Herramienta gratis" titulo="¿Cuánto debo vender para pagar mis gastos?" id="vm-t">
+  <p class="bajada">Escriba sus gastos del mes, o el alquiler que le piden, y lo que le deja cada venta. Sabrá cuánto vender al mes y por día para no perder.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registrarse</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le pedimos su correo</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su computadora ni se guarda</li>
+  </ul>
+</EncabezadoInterior>
+
+<section class="her-sec" aria-label="Calculadora de cuánto debo vender">
+  <div class="col col--ancho">
+    <div class="lienzo">
+      <form class="cierre" id="vender" autocomplete="off" novalidate data-calculadora>
+        <div class="hoja">
+          <fieldset class="paso">
+            <legend><i>1</i>Lo que quiere saber</legend>
+            <div class="seg seg--2 vm-seg" role="radiogroup" aria-label="Lo que quiere saber">
+              <span class="seg-ficha" aria-hidden="true"></span>
+              <input type="radio" name="que" id="vm-todos" value="todos" checked><label for="vm-todos">Mis gastos</label>
+              <input type="radio" name="que" id="vm-alquiler" value="alquiler"><label for="vm-alquiler">Un alquiler</label>
+            </div>
+            <p class="paso-ayuda" data-solo="todos">Cuánto vender para pagar todo lo que paga cada mes, venda o no venda.</p>
+            <p class="paso-ayuda" data-solo="alquiler" hidden>Cuánto vender para pagar el alquiler que le piden, antes de firmar. Si quiere, sume otros gastos fijos.</p>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend><i>2</i>Sus gastos fijos al mes</legend>
+            <div class="paso-campos paso-campos--2">
+              <div class="campo">
+                <label for="vm-alquiler-c" data-r="et-alquiler">Alquiler del local</label>
+                <div class="monto"><span>S/</span><input id="vm-alquiler-c" name="alquiler" type="text" inputmode="decimal" aria-describedby="vm-g-n"></div>
+              </div>
+              <div class="campo" data-solo="todos">
+                <label for="vm-sueldos">Sueldos y pagos al equipo</label>
+                <div class="monto"><span>S/</span><input id="vm-sueldos" name="sueldos" type="text" inputmode="decimal" aria-describedby="vm-g-n"></div>
+              </div>
+              <div class="campo" data-solo="todos">
+                <label for="vm-servicios">Luz, agua, internet y otros servicios</label>
+                <div class="monto"><span>S/</span><input id="vm-servicios" name="servicios" type="text" inputmode="decimal" aria-describedby="vm-g-n"></div>
+              </div>
+              <div class="campo">
+                <label for="vm-otros" data-r="et-otros">Otros gastos fijos (si quiere)</label>
+                <div class="monto"><span>S/</span><input id="vm-otros" name="otros" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="vm-g-n"></div>
+              </div>
+            </div>
+            <p class="campo-nota vm-nota" id="vm-g-n">Lo que paga cada mes aunque no venda. Para sumar varios recibos en un casillero, use +: 120 + 80.</p>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend><i>3</i>Lo que le deja cada venta y cuánto abre</legend>
+            <div class="paso-campos paso-campos--2">
+              <div class="campo">
+                <label for="vm-margen">Margen medio</label>
+                <div class="monto vm-pct"><input id="vm-margen" name="margen" type="text" inputmode="decimal" aria-describedby="vm-margen-n"><span>%</span></div>
+                <small class="campo-nota" id="vm-margen-n">Lo que le queda de cada S/ 100 que vende, ya pagado lo que le costó. Del precio, no del costo. ¿No lo sabe? <a href={vender.enlaces.precioYMargen}>Sáquelo aquí</a>.</small>
+              </div>
+              <div class="campo">
+                <label for="vm-dias">Días que abre al mes</label>
+                <input id="vm-dias" name="dias" type="text" inputmode="numeric" aria-describedby="vm-dias-n">
+                <small class="campo-nota" id="vm-dias-n">De 1 a 31. Si abre de lunes a sábado, son unos 26.</small>
+              </div>
+              <div class="campo campo--ancho">
+                <label for="vm-ticket">Lo que vende en promedio cada vez <small>(si quiere)</small></label>
+                <div class="monto"><span>S/</span><input id="vm-ticket" name="ticket" type="text" inputmode="decimal" aria-describedby="vm-ticket-n"></div>
+                <small class="campo-nota" id="vm-ticket-n">Lo que paga un cliente en una compra típica. Con eso le decimos cuántas ventas son.</small>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="veredicto" aria-labelledby="res-t">
+          <p class="igv-et" id="res-t">Lo que tiene que vender</p>
+          <div class="ver-estado" data-e="vacio" role="status" aria-live="polite">
+            <p class="ver-v" data-r="veredicto">Escriba sus gastos fijos</p>
+            <p class="ver-l" data-r="linea">Cuando escriba sus gastos del mes, su margen y los días que abre, aquí verá cuánto tiene que vender.</p>
+          </div>
+          <div class="ver-desglose">
+            <p><span>Gastos fijos al mes</span><b data-r="gastos">—</b></p>
+            <p><span>Margen</span><b data-r="margen">—</b></p>
+            <p><span>Vender al mes</span><b data-r="mes">—</b></p>
+            <p><span>Vender por día</span><b data-r="dia">—</b></p>
+            <div data-fila="promedio" hidden>
+              <p><span>Ventas promedio al mes</span><b data-r="ventas-mes">—</b></p>
+              <p><span>Ventas promedio por día</span><b data-r="ventas-dia">—</b></p>
+            </div>
+          </div>
+          <div class="ver-acc">
+            <button type="button" class="boton-claro" data-accion="ejemplo">Probar con un ejemplo</button>
+            <button type="button" class="enlace-boton" data-accion="borrar">Empezar de nuevo</button>
+          </div>
+          <p class="ver-nota">{vender.noEs} Lo que escribe no se envía ni se guarda: al cerrar la página, se borra.</p>
+        </aside>
+      </form>
+
+      <section class="vm-meta" data-meta aria-labelledby="vm-meta-t" hidden>
+        <h2 class="vm-meta-t" id="vm-meta-t">Su meta del día, para el mostrador</h2>
+        <div class="vm-meta-in">
+          <canvas class="vm-lienzo" data-lienzo role="img" aria-label="Meta del día"></canvas>
+          <div class="vm-meta-txt">
+            <p class="vm-meta-p">Hoy, al menos: <b data-r="meta-sol">—</b></p>
+            <p class="vm-meta-d">Es lo que hace falta cada día abierto, subido al sol entero. Descargue la imagen e imprímala, o mándela por WhatsApp. La imagen se hace en su teléfono: no se envía a ningún lado.</p>
+            <div class="vm-acc">
+              <button type="button" class="boton-claro" data-accion="descargar">Descargar la imagen</button>
+              <button type="button" class="boton-claro" data-accion="compartir" hidden>Compartir la imagen</button>
+              <a class="boton-claro" data-wa target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <a class="barra-movil" href="#res-t" data-barra data-e="vacio"><span data-barra-tx>Escriba sus gastos fijos</span><b data-barra-n></b></a>
+</section>
+
+<!-- Guía: cómo usar la herramienta. Las cifras son las del ejemplo que sale al tocar «Probar con un ejemplo»
+     (los gastos de una bodega) y las de dos alquileres, comprobadas en pruebas/cuanto-debo-vender.test.mjs. -->
+<article class="guia guia-nueva" aria-labelledby="guia-t">
+  <div class="col">
+    <header class="guia-cab guia-in">
+      <p class="rotulo">Guía: {h.categoria}</p>
+      <h2 class="titular guia-t" id="guia-t">{h.guia}</h2>
+      <p class="guia-meta">{autor}, <time datetime={h.publicada}>{fechaLarga(h.publicada)}</time>, {h.lectura} min de lectura</p>
+    </header>
+
+    <nav class="guia-indice" aria-label="En esta guía">
+      <a href="#g-resumen" data-ind="g-resumen">En 30 segundos</a>
+      <a href="#g-cuanto" data-ind="g-cuanto">Cuánto vender</a>
+      <a href="#g-pasos" data-ind="g-pasos">Paso a paso</a>
+      <a href="#g-alquiler" data-ind="g-alquiler">Un alquiler</a>
+      <a href="#g-margen" data-ind="g-margen">El margen</a>
+      <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
+    </nav>
+
+    <div class="resumen30 guia-sec" id="g-resumen">
+      <b class="r">EN 30 SEGUNDOS</b>
+      <p>Divida lo que paga cada mes entre el margen que le deja cada venta. Con S/ 6,000 de gastos y un margen de 30 %, son S/ 6,000 ÷ 0.30 = S/ 20,000 de ventas al mes. Use el margen sobre el precio, no sobre el costo. Escriba sus números arriba y la cuenta sale sola.</p>
+    </div>
+
+    <section class="guia-sec" id="g-cuanto" aria-labelledby="g-cuanto-t">
+      <h3 class="guia-sec-t" id="g-cuanto-t">¿Cuánto tengo que vender para pagar mis gastos?</h3>
+      <div class="guia-texto">
+        <p>Lo que le queda de cada venta, después de pagar lo que le costó el producto, es su margen. Con eso se pagan los gastos fijos: el alquiler, los sueldos, los servicios. Por eso, para saber cuánto tiene que vender, divida sus gastos fijos entre su margen. En los libros se llama punto de equilibrio: es la venta con la que ni gana ni pierde.</p>
+        <p><b>Un ejemplo.</b> Julia tiene una bodega y abre 26 días al mes. Paga S/ 2,500 de alquiler, S/ 3,000 de sueldos y S/ 500 de servicios: son S/ 6,000. De cada venta le queda el 30 %. La cuenta: 6,000 ÷ 0.30 = <b>S/ 20,000 al mes</b>. Por día: 20,000 ÷ 26 = 769.23…, que sube a <b>S/ 769.24</b>. Si en promedio cada cliente le compra S/ 25, son 800 ventas al mes, y 31 ventas por día (30.77 sube a 31). En el letrero del mostrador queda <b>S/ 770</b>. Es el ejemplo que sale al tocar «Probar con un ejemplo».</p>
+        <p>Es lo mínimo, no una meta de ganar. Con esas ventas queda en cero: ni gana ni pierde. Si quiere llevarse plata a su casa, súmela a los gastos.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-pasos" aria-labelledby="g-pasos-t">
+      <h3 class="guia-sec-t" id="g-pasos-t">¿Cómo calculo cuánto debo vender?</h3>
+      <div class="guia-pro">
+        <ol class="pasos-pro" data-pasos>
+          <li data-paso="0"><span class="n">PASO 1</span><h4>Escriba lo que paga cada mes.</h4><p>El alquiler, los sueldos, los servicios y lo demás que paga aunque no venda. Se suman solos.</p></li>
+          <li data-paso="1"><span class="n">PASO 2</span><h4>Escriba su margen.</h4><p>Lo que le queda de cada S/ 100 que vende, ya pagado lo que le costó. Si no lo sabe, la herramienta de precio y margen lo saca.</p></li>
+          <li data-paso="2"><span class="n">PASO 3</span><h4>Escriba los días que abre.</h4><p>De 1 a 31. De lunes a sábado son unos 26.</p></li>
+          <li data-paso="3"><span class="n">PASO 4</span><h4>Lleve su meta del día.</h4><p>Descargue la imagen para el mostrador. Sube al sol entero: nunca le queda corta.</p></li>
+        </ol>
+        <div class="escena" aria-hidden="true">
+          <p class="igv-et">La bodega de Julia</p>
+          <div class="ecu">
+            <p class="ecu-l ecu-fila" data-l="0"><span>Gastos fijos</span><span>2,500 + 3,000 + 500 = 6,000</span></p>
+            <p class="ecu-l ecu-fila" data-l="1"><span>Al mes, con 30 %</span><span>6,000 ÷ 0.30 = 20,000</span></p>
+            <p class="ecu-l ecu-fila" data-l="2"><span>Por día, en 26 días</span><span>769.24</span></p>
+            <p class="ecu-l ecu-fila tot" data-l="3"><span>Meta del mostrador</span><span class="ok">S/ 770 ✓</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-alquiler" aria-labelledby="g-alquiler-t">
+      <h3 class="guia-sec-t" id="g-alquiler-t">¿Cuánto tengo que vender para pagar un alquiler?</h3>
+      <div class="guia-texto">
+        <p>Haga esta cuenta antes de firmar, no después. Elija «Un alquiler» y escriba lo que le piden.</p>
+        <p>Si le piden S/ 1,800 al mes y su margen es 25 %, necesita vender 1,800 ÷ 0.25 = <b>S/ 7,200 al mes</b>, o <b>S/ 240 por día</b> si abre 30 días. Si además paga S/ 900 de otros gastos fijos, la cuenta es 2,700 ÷ 0.25 = <b>S/ 10,800 al mes</b>, o <b>S/ 360 por día</b>.</p>
+        <p>Pregúntese si su local vende eso hoy. Si no, ese alquiler es más grande de lo que el negocio aguanta.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-margen" aria-labelledby="g-margen-t">
+      <h3 class="guia-sec-t" id="g-margen-t">¿Qué margen pongo? ¿El del precio o el del costo?</h3>
+      <div class="guia-texto">
+        <p>El del precio. El margen es lo que le queda de lo que cobra, no de lo que pagó. Si el costo de un producto es S/ 70 y lo vende a S/ 100, le quedan S/ 30: es un margen de 30 %, no 43 %. El 43 % sería sobre el costo (30 ÷ 70).</p>
+        <p>Importa porque la cuenta cambia mucho: con 30 %, S/ 300 de gastos se pagan con S/ 1,000 de ventas. Con 43 % parecerían bastar S/ 700, y le faltaría plata. Si no sabe su margen, sáquelo con <a href={vender.enlaces.precioYMargen}>«Precio de venta y margen»</a>. Use el promedio de lo que más vende.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
+      <h3 class="guia-sec-t" id="g-preguntas-t">Preguntas frecuentes</h3>
+      <div class="faq guia-faq">
+        <details>
+          <summary>¿Por qué siempre sube el número?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Porque redondear para abajo deja una pérdida, aunque sea de un céntimo. Con S/ 1,000 de gastos y 33 % de margen, vender S/ 3,030.30 no alcanza: hacen falta S/ 3,030.31. Por eso la herramienta siempre sube: el mes y el día al céntimo, las ventas al entero y la meta del mostrador al sol.</p>
+        </details>
+        <details>
+          <summary>¿Qué hago con la imagen «Meta del día»?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Descárguela, imprímala y péguela donde su equipo la vea, o mándela por WhatsApp. Se hace en su teléfono con lo que usted escribió. No se envía a ningún lado hasta que usted la manda.</p>
+        </details>
+        <details>
+          <summary>¿Incluye impuestos?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Solo si usted los puso en sus gastos o en su margen. Es una cuenta de arranque, no un plan financiero.</p>
+        </details>
+        <details>
+          <summary>¿Alguien ve mis números?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. La cuenta se hace en su navegador y lo que escribe no se envía ni se guarda: al cerrar la página, se borra. No le pedimos registrarse ni su correo.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-siga" aria-labelledby="g-siga-t">
+      <h3 class="guia-sec-t" id="g-siga-t">Para seguir</h3>
+      <div class="guia-texto">
+        <ul class="guia-lista">
+          <li><a href={vender.enlaces.precioYMargen}>Precio de venta y margen</a>: saque el margen de lo que vende.</li>
+          <li><a href={vender.enlaces.cuantoGano}>¿Cuánto ganó este mes?</a>: si lo que vendió le alcanzó.</li>
+          <li><a href={vender.enlaces.poner}>Cómo ponerle precio a lo que vende, sin perder plata</a>: cuánto tiene que dejarle cada venta.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</article>
+
+<!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
+<PreguntasGuia variante="herramienta" />
+
+<CierreFuerte
+  id="vm-cta-t"
+  titulo="Que su caja le diga cada noche si llegó a la meta."
+  texto="Pruebe Coddvisor."
+  secundario={{ texto: 'Ver más herramientas gratis', href: '/herramientas/' }}
+/>
+
+<script is:inline define:vars={{ datos }}>window.CODDVISOR_VENDER = datos;</script>
+<script is:inline src={conVersion('/herramientas/montos.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/cuenta-del-dia.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/cuanto-gano-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/cuanto-debo-vender-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/cuanto-debo-vender.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/guia.js')} defer></script>
+</Base>
+
+<style>
+  .vm-seg { width:100%; margin-top:10px; }
+  .vm-nota { margin-top:12px; }
+  /* El «%» va después del número. */
+  .monto.vm-pct span { left:auto; right:14px; }
+  .monto.vm-pct input { padding-left:14px !important; padding-right:40px !important; }
+  /* La imagen «Meta del día» y sus botones, debajo de la hoja y el resultado. */
+  .vm-meta { margin-top:clamp(24px, 3vw, 36px); padding-top:clamp(20px, 3vw, 32px); border-top:1px solid var(--borde); }
+  .vm-meta[hidden] { display:none; }
+  .vm-meta-t { font-size:22px; font-weight:500; letter-spacing:-.01em; line-height:1.25; }
+  .vm-meta-in { margin-top:18px; display:grid; grid-template-columns:minmax(0, 240px) minmax(0, 1fr); gap:clamp(18px, 3vw, 36px); align-items:start; }
+  .vm-lienzo { display:block; width:100%; height:auto; aspect-ratio:4 / 5; border-radius:14px; border:1px solid var(--borde); background:var(--tarjeta); }
+  .vm-meta-p { font-size:16px; color:var(--texto-2); }
+  .vm-meta-p b { display:block; margin-top:2px; overflow-wrap:anywhere; font:700 36px/1.1 var(--mono); color:var(--cobalto); }
+  .vm-meta-d { margin-top:10px; font-size:15px; line-height:1.55; color:var(--texto-2); max-width:52ch; }
+  .vm-acc { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; }
+  .vm-acc .boton-claro { display:inline-flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; }
+  .vm-acc [hidden] { display:none; }
+  @media (max-width:36rem) {
+    .vm-meta-in { grid-template-columns:minmax(0, 1fr); }
+    .vm-lienzo { max-width:280px; margin:0 auto; }
+    .vm-acc .boton-claro { width:100%; }
+  }
+</style>

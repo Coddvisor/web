@@ -1,0 +1,31 @@
+---
+// La invitación a Talento. No pinta nada mientras la bandera esté apagada (src/datos/talento.ts,
+// `abierto: false`): una invitación a un aviso que todavía no se puede publicar gasta la confianza que la
+// guía acaba de ganar. Con la bandera prendida pinta, una vez, su texto y un enlace con ?de= (de dónde viene
+// la visita). El texto y la dirección viven en un solo lugar: src/datos/talento-guias.ts y src/datos/talento.ts.
+// La decide src/talento/enlaces.ts, que las pruebas prenden sin tocar el archivo de datos.
+import { talento } from '../datos/talento';
+import { rotulos } from '../datos/talento-guias';
+import { invitacion } from '../talento/enlaces';
+
+interface Props {
+  /** De dónde viene la visita (?de=). Si no se da, el de src/datos/talento-guias.ts. */
+  de?: string;
+}
+const { de } = Astro.props;
+const inv = invitacion(talento, de);
+---
+{inv && (
+  <aside class="talento-invitacion" aria-label={rotulos.invitacion.nombre}>
+    <p>{inv.texto}</p>
+    <p><a href={inv.href}>{inv.enlace}</a></p>
+  </aside>
+)}
+
+<style>
+  .talento-invitacion { margin-top:32px; padding:18px 20px; border-radius:16px; background:var(--superficie); border:1px solid var(--borde); }
+  .talento-invitacion p { margin:0; color:var(--tinta); font-size:17px; line-height:1.5; }
+  .talento-invitacion p + p { margin-top:10px; }
+  .talento-invitacion a { display:inline-flex; align-items:center; min-height:44px; color:var(--enlace); text-decoration:underline; text-underline-offset:4px; font-weight:500; }
+  .talento-invitacion a:focus-visible { outline:3px solid var(--enlace); outline-offset:3px; border-radius:4px; }
+</style>

@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { minimas, pensiones, costo, periodos } from '../src/datos/laboral.ts';
 import { tasasIgv } from '../src/datos/igv.ts';
+import { vender } from '../src/datos/vender.ts';
 import { cargar, paginaFalsa } from './pagina-falsa.mjs';
 
 const CARPETA = new URL('../public/herramientas/', import.meta.url);
@@ -127,9 +128,11 @@ const HERRAMIENTAS = [
   { nombre: 'ganancia del mes', archivos: ['montos.js', 'cuenta-del-dia.js', 'cuanto-gano-cuenta.js', 'cuanto-gano.js'], formulario: 'gano', cuenta: 'CoddvisorGanancia', dice: ['veredicto', 'No cargó la cuenta'] },
   // El precio toma el lector de la ganancia del mes y el IGV de su calculadora: sin montos.js, ninguna se registra.
   { nombre: 'precio y margen', archivos: ['montos.js', 'cuenta-del-dia.js', 'cuanto-gano-cuenta.js', 'igv-cuenta.js', 'precio-y-margen-cuenta.js', 'precio-y-margen.js'], formulario: 'precio', cuenta: 'CoddvisorPrecio', dice: ['veredicto', 'No cargó la cuenta'] },
+  // ¿Cuánto debo vender? toma el lector de la ganancia del mes; la página le deja sus textos en CODDVISOR_VENDER.
+  { nombre: 'cuánto debo vender', archivos: ['montos.js', 'cuenta-del-dia.js', 'cuanto-gano-cuenta.js', 'cuanto-debo-vender-cuenta.js', 'cuanto-debo-vender.js'], formulario: 'vender', cuenta: 'CoddvisorVender', dice: ['veredicto', 'No cargó la cuenta'], ventana: { CODDVISOR_VENDER: { enlace: 'https://www.coddvisor.com/herramientas/cuanto-debo-vender/?de=compartido', imagen: vender.imagen, whatsapp: vender.whatsapp } } },
 ];
 const abrir = (h, archivos) => paginaFalsa({ archivos, formulario: h.formulario, hoy: '2026-11-28T10:00:00',
-  ventana: { CODDVISOR_MINIMAS: minimas, CODDVISOR_TASAS_IGV: tasasIgv, CODDVISOR_COSTO: { pensiones, costo }, ...(h.periodo ? { CODDVISOR_PERIODO: h.periodo } : {}) } });
+  ventana: { CODDVISOR_MINIMAS: minimas, CODDVISOR_TASAS_IGV: tasasIgv, CODDVISOR_COSTO: { pensiones, costo }, ...(h.periodo ? { CODDVISOR_PERIODO: h.periodo } : {}), ...(h.ventana || {}) } });
 // Lo que pintó la página, elemento por elemento, y lo que guardó en el navegador.
 const pintado = (p) => ({
   elementos: Object.fromEntries([...p.elementos].map(([k, e]) => [k, [e.textContent, e.innerHTML, e.hidden, e.disabled,
