@@ -12,13 +12,17 @@ cierre: "Un buen primer día pide preparación, no un programa. Coddvisor está 
 
 **La respuesta corta.** Nombre a una persona que acompañe, enseñe pocas tareas y bien, y converse diez minutos al final del turno. El primer día no se trata de rendir, sino de que la persona sepa dónde está y quiera volver.
 
-Aquí hablamos del recibimiento. Los papeles del ingreso son otro tema: véalos antes, con quien le lleva las cuentas.
+Aquí hablamos del recibimiento. Los papeles del ingreso se ven antes, con quien le lleva las cuentas. Uno no puede esperar: el alta en planilla (T-Registro) vence el mismo día en que la persona empieza. Vea [cómo registrarla](/blog/t-registro/).
+
+## Antes de fijar el primer día: ¿es mayor de edad?
+
+Al ofrecerle el puesto, y antes de fijar el primer día, pida ver su DNI (documento de identidad). No es para elegir por edad, sino para saber qué reglas se aplican. Si tiene menos de 18 años, no puede empezar sin la autorización de la Autoridad de Trabajo, su jornada es más corta y hay trabajos que no puede hacer. Por regla general, se puede desde los 14 años: si tiene menos, no la contrate sin consultar antes a la Autoridad de Trabajo. Vea los [requisitos que informa El Peruano con la SUNAFIL](https://elperuano.pe/noticia/305907-un-adolescente-puede-trabajar-conoce-los-requisitos-y-limites-de-jornada-establecidos-por-sunafil).
 
 ## La víspera
 
 Mande un mensaje corto:
 
-> Buenas tardes, [nombre]. Mañana le esperamos a las [hora] en [dirección]. Pregunte por [quien acompaña]. Venga con [ropa y calzado]. El refrigerio es a las [hora]; [puede traer su comida / aquí se da].
+> Buenas tardes, [nombre]. Mañana le esperamos a las [hora] en [dirección]. Pregunte por [quien acompaña]. Venga con [ropa y calzado] y traiga su DNI. El refrigerio es a las [hora]; [puede traer su comida / aquí se da].
 
 Y deje listo:
 

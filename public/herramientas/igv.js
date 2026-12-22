@@ -79,7 +79,8 @@
     // El número grande cuenta hasta el IGV (montos.js). En el Nuevo RUS, el texto detiene la cuenta que
     // iba, para que no lo pise: el caso de la #125.
     if (!t) M.escribir(r('igv'), 'No cobra IGV'); else M.contar(r('igv'), igv);
-    r('frase').textContent = vacio ? (t ? 'Escriba el precio de una venta y verá cuánto es del IGV.' : 'Escriba el precio de una venta.')
+    var mal = M.porCorregir([[incluye ? 'Precio' : 'Valor de venta', form.elements.monto.value]]);
+    r('frase').textContent = mal ? mal : vacio ? (t ? 'Escriba el precio de una venta y verá cuánto es del IGV.' : 'Escriba el precio de una venta.')
       : (!t ? 'El cliente paga ' + soles(total) + '. Usted paga su cuota fija del Nuevo RUS.'
         : (incluye ? 'De los ' + soles(total) + ' que paga el cliente, ' + soles(base) + ' son suyos.'
                    : 'Cobre ' + soles(total) + ': su valor de venta más el IGV.'));

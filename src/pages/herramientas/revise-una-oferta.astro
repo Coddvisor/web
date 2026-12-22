@@ -15,7 +15,8 @@ import InvitacionTalento from '../../components/InvitacionTalento.astro';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { conVersion } from '../../layouts/version';
 import { fuentes, lista } from '../../datos/aviso-familiar';
-import { paraElNavegador, preguntas, limites, fuenteDe, queHacer, estados, enlaceParaPasar } from '../../datos/revise-oferta';
+import { rotulos } from '../../datos/talento-guias';
+import { paraElNavegador, preguntas, limites, fuenteDe, queHacer, estados, enlaceParaPasar, otrasSenales, denuncias, leidasLasDenuncias } from '../../datos/revise-oferta';
 
 const h = herramientas.find((x) => x.href === '/herramientas/revise-una-oferta/')!;
 const pasar = enlaceParaPasar(new URL(h.href, Astro.site).href);
@@ -82,6 +83,7 @@ const lectura = fechaLarga(fuentes[0].lectura);
             <ol>
               {queHacer.map((q) => <li><b>{q.titulo}</b> {q.texto}</li>)}
             </ol>
+            <p><a href="#g-denunciar">A dónde denunciar</a></p>
             <p><a href="/herramientas/aviso-a-un-familiar/">Si decide ir, avise a un familiar</a></p>
           </div>
           <div class="ver-acc">
@@ -105,10 +107,13 @@ const lectura = fechaLarga(fuentes[0].lectura);
       <p class="guia-meta">{autor}, <time datetime={h.publicada}>{fechaLarga(h.publicada)}</time>, {h.lectura} min de lectura</p>
     </header>
 
+    <div class="talento-aviso" role="note">{rotulos.sinRevision}</div>
+
     <nav class="guia-indice" aria-label="En esta guía">
       <a href="#g-resumen" data-ind="g-resumen">En 30 segundos</a>
       <a href="#g-alertas" data-ind="g-alertas">Qué advierten</a>
       <a href="#g-comprobar" data-ind="g-comprobar">Cómo comprobar</a>
+      <a href="#g-denunciar" data-ind="g-denunciar">Dónde denunciar</a>
       <a href="#g-errores" data-ind="g-errores">Errores comunes</a>
       <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
       <a href="#g-fuentes" data-ind="g-fuentes">Fuentes</a>
@@ -116,7 +121,7 @@ const lectura = fechaLarga(fuentes[0].lectura);
 
     <div class="resumen30 guia-sec" id="g-resumen">
       <b class="r">EN 30 SEGUNDOS</b>
-      <p>Si le piden dinero para darle el puesto, la oferta puede ser falsa. Lo mismo si no dice qué negocio es ni qué hará usted, o si le pide sus datos por un enlace que no conoce. No pague ni envíe nada hasta comprobarla.</p>
+      <p>Si le piden dinero para darle el puesto, la oferta puede ser falsa. Lo mismo si no dice qué negocio es ni qué hará usted, o si le pide sus datos por un enlace que no conoce. Tampoco dé claves ni códigos. No pague ni envíe nada hasta comprobarla.</p>
     </div>
 
     <section class="guia-sec" id="g-alertas" aria-labelledby="g-alertas-t">
@@ -128,6 +133,10 @@ const lectura = fechaLarga(fuentes[0].lectura);
           <li><b>Autoridad Nacional de Protección de Datos Personales (28 de mayo de 2025).</b> Advierte de quienes se hacen pasar por una institución o un negocio conocido y piden dinero por un «curso obligatorio» antes de contratar.</li>
           <li><b>SUNAFIL (25 de septiembre de 2026).</b> Avisa que un sueldo atractivo para quien no tiene experiencia puede ser el primer paso de una red de trabajo forzoso.</li>
         </ul>
+        <p>Hay otras señales que conviene mirar. Son criterio de Coddvisor, no de una autoridad:</p>
+        <ul class="guia-lista">
+          {otrasSenales.map((o) => <li>{o.consejo}</li>)}
+        </ul>
       </div>
     </section>
 
@@ -137,7 +146,19 @@ const lectura = fechaLarga(fuentes[0].lectura);
         <ol class="guia-lista">
           {queHacer.map((q) => <li><b>{q.titulo}</b> {q.texto}{q.propio && ' Es criterio de Coddvisor.'}</li>)}
         </ol>
-        <p>Si cree que corre peligro ahora, no espere: vaya a la comisaría más cercana.</p>
+        <p>Si cree que corre peligro ahora, no espere: llame al 105 o vaya a la comisaría más cercana.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-denunciar" aria-labelledby="g-denunciar-t">
+      <h3 class="guia-sec-t" id="g-denunciar-t">¿Dónde denuncio una oferta falsa?</h3>
+      <div class="guia-texto">
+        <ul class="guia-lista">
+          {denuncias.map((d) => (
+            <li><b>{d.caso}.</b> {d.canal} {d.ir.map((x) => <a class="ro-ir" href={x.href} rel="noopener noreferrer">{x.texto}</a>)} Fuente: <a href={d.fuente.url} target="_blank" rel="noopener noreferrer">{d.fuente.nombre}, {fechaLarga(d.fuente.fecha)}<span class="oculto"> (se abre en otra pestaña)</span></a></li>
+          ))}
+        </ul>
+        <p>Los canales se leyeron el {fechaLarga(leidasLasDenuncias)}.</p>
       </div>
     </section>
 
@@ -166,7 +187,7 @@ const lectura = fechaLarga(fuentes[0].lectura);
         </details>
         <details>
           <summary>¿Qué hago si ya pagué o di mis datos?<span class="mas" aria-hidden="true">+</span></summary>
-          <p>Guarde las capturas y denuncie ante la policía. Avise a su banco o billetera digital, y cambie sus contraseñas si las compartió.</p>
+          <p>Guarde las capturas y denuncie en la línea 1818 o en una comisaría. Avise a su banco o billetera digital, y cambie sus contraseñas si las compartió.</p>
         </details>
         <details>
           <summary>¿Me escribieron por WhatsApp desde un número que no conozco?<span class="mas" aria-hidden="true">+</span></summary>
@@ -182,7 +203,7 @@ const lectura = fechaLarga(fuentes[0].lectura);
     <section class="guia-sec" id="g-fuentes" aria-labelledby="g-fuentes-t">
       <h3 class="guia-sec-t" id="g-fuentes-t">{lista.pie}</h3>
       <div class="guia-texto">
-        <p>Las alertas se leyeron el {lectura}. La pregunta sobre el nombre del negocio es de Coddvisor.</p>
+        <p>Las alertas se leyeron el {lectura}. La pregunta sobre el nombre del negocio, lo de claves, códigos y fotos, y las otras señales son de Coddvisor.</p>
         <ul class="guia-lista">
           {fuentes.map((f) => (
             <li><a href={f.url} target="_blank" rel="noopener noreferrer">{f.autoridad}, {fechaLarga(f.fecha)}<span class="oculto"> (se abre en otra pestaña)</span></a>: {f.titulo}.</li>
@@ -202,6 +223,8 @@ const lectura = fechaLarga(fuentes[0].lectura);
 
 <style>
   /* La hoja: el mensaje, las siete preguntas y, al lado, el resultado. Los colores salen de colores.css. */
+  /* El mismo aviso de revisión de las demás piezas (la clase de las guías de Talento). */
+  .talento-aviso { display:inline-block; margin:0 0 20px; padding:6px 14px; border-radius:999px; background:var(--superficie); border:1px solid var(--borde-control); color:var(--tinta); font-size:15px; font-weight:500; line-height:1.4; }
   .ro-campo { margin-top:14px; }
   .ro textarea { width:100%; min-height:120px; border:2px solid var(--borde-fuerte); border-radius:14px; padding:12px 14px; font:400 16px/1.5 var(--sans); background:var(--tarjeta); color:var(--cobalto); resize:vertical; }
   .ro-lista { clear:both; padding-top:4px; }
@@ -226,6 +249,7 @@ const lectura = fechaLarga(fuentes[0].lectura);
   .ro-que b { color:var(--tinta); }
   .ro-que a { display:inline-flex; align-items:center; min-height:44px; color:var(--enlace); text-underline-offset:3px; }
   .ro [hidden] { display:none !important; }
+  .ro-ir { display:inline-flex; align-items:center; min-height:44px; margin-right:14px; font-weight:600; }
   .ro-pasar { display:inline-flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; }
   @media (max-width:1100px) {
     .ro .barra-movil[data-e="alerta"] { background:var(--error-fondo); color:var(--error); }

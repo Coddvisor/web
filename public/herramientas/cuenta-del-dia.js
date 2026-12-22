@@ -8,7 +8,8 @@
 
    Promete:
    - Todo monto entra y sale en céntimos (números enteros). Un casillero vacío entra como null, porque
-     «no lo escribió» no es lo mismo que «escribió 0», como un cajón que abrió vacío.
+     «no lo escribió» no es lo mismo que «escribió 0», como un cajón que abrió vacío. Lo que no se
+     entiende como monto entra como NaN, y con uno así no hay cuadre ni venta: se pide revisarlo.
    - No toca la página: recibe montos y devuelve montos, estados y lo que hay que decir.
    - Lee la coma y escribe los soles con montos.js, que la página carga antes. Sin ese archivo, esta
      cuenta no se registra y la hoja dice «No cargó la cuenta».
@@ -55,11 +56,11 @@
   if (!M) return;
   var C = {};
 
-  /* Lo escrito → céntimos. Vacío → null. Acepta «12,50», «12.5», «S/ 12.50», «S/. 12.50» y «1,234.50»;
-     el símbolo y la coma se leen con las piezas de montos.js (M.sinSimbolo y M.conPunto).
+  /* Lo escrito → céntimos. Vacío → null. Acepta «12,50», «12.5», «S/ 12.50», «S/. 12.50», «1,234.50» y
+     «1.234,50»; el símbolo y el número se leen con las piezas de montos.js (M.sinSimbolo y M.dinero).
      El signo menos vale solo en las ventas de la hoja (conSigno): la guía pone ahí las devoluciones
      con un menos, y el total puede quedar negativo. En los demás casilleros, «−62» en «Salió del
-     cajón» quiere decir que salieron 62: se lee sin el signo. Lo que no es un número cuenta como 0. */
+     cajón» quiere decir que salieron 62: se lee sin el signo. Lo que no se entiende → NaN, nunca 0. */
   C.centimos = function (texto, conSigno) {
     var menos = false;
     var sinSigno = function (t) { return t.replace(/^[-−–]/, function () { menos = true; return ''; }); };
@@ -67,9 +68,9 @@
     // después del símbolo: «−S/ 10» y «S/ −10» son lo mismo.
     var s = sinSigno(M.sinSimbolo(sinSigno(String(texto == null ? '' : texto).replace(/^\s+/, ''))));
     if (s === '') return null;
-    var n = parseFloat(M.conPunto(s));
-    if (!isFinite(n)) return 0;
-    var c = Math.round(Math.abs(n) * 100);
+    var n = M.dinero(s);
+    if (n === null) return NaN;
+    var c = Math.round(parseFloat(n) * 100);
     return menos && conSigno && c > 0 ? -c : c;
   };
 
@@ -85,14 +86,25 @@
   function lleno(x) { return x != null; }
   function comparar(diferencia) { return diferencia === 0 ? 'cuadra' : (diferencia > 0 ? 'sobran' : 'faltan'); }
 
-  /* La cuenta. Recibe los casilleros en céntimos (null si están vacíos):
+  // Cada casillero como lo lee la persona en la hoja, para decirle cuál revisar.
+  var NOMBRES = {
+    abrio: '«Lo que había al abrir» (paso 2)', ventas: '«Ventas en efectivo» (paso 2)', entro: '«Entró y no es venta» (paso 2)',
+    salio: '«Salió del cajón» (paso 2)', yape: '«Yape» (paso 4)', plin: '«Plin» (paso 4)', transf: '«Transferencias» (paso 4)',
+    entroCel: '«Entró y no es venta» (paso 4)', devolvio: '«Lo que devolvió» (paso 4)', ventasCel: '«Ventas por celular» (paso 4)',
+    tarjeta: '«Tarjeta» (paso 5)', fio: '«Lo que fió» (paso 5)'
+  };
+
+  /* La cuenta. Recibe los casilleros en céntimos (null si están vacíos, NaN si no se entienden):
        abrio, ventas, entro, salio        el cajón (ventas: las de la hoja, si anota cada venta)
        hay                                lo contado al cerrar (null si no contó)
        yape, plin, transf, devolvio       lo que le llegó al celular y lo que devolvió por ahí
        entroCel, ventasCel                lo que entró por el celular y no es venta, y las ventas de la hoja
        tarjeta, fio                       lo que marca el aparato y lo que fió
      Devuelve los montos de cada parte y dos estados: el del cajón y el del celular. */
-  C.cuenta = function (d) {
+  C.cuenta = function (leido) {
+    var ilegibles = Object.keys(NOMBRES).filter(function (k) { return Number.isNaN(leido[k]); });
+    var d = {};
+    Object.keys(leido).forEach(function (k) { d[k] = Number.isNaN(leido[k]) ? null : leido[k]; });
     var escrito = ['abrio', 'ventas', 'entro', 'salio', 'hay', 'yape', 'plin', 'transf', 'devolvio', 'entroCel', 'ventasCel', 'tarjeta', 'fio']
       .some(function (k) { return lleno(d[k]); });
 
@@ -142,14 +154,23 @@
     else if (lleno(d.abrio) && lleno(d.hay)) cajon.ventas = d.hay - d.abrio + cero(d.salio) - cero(d.entro);
 
     var tarjeta = cero(d.tarjeta), fiado = cero(d.fio);
+    // Con un monto que no se entiende no se cuadra ni se suma la venta: saldría una cifra que no es.
+    if (ilegibles.length) {
+      cajon.estado = celular.estado = 'ilegible';
+      cajon.deberia = cajon.diferencia = cajon.ventas = celular.deberia = celular.diferencia = null;
+      if (['yape', 'plin', 'transf', 'devolvio', 'entroCel', 'ventasCel'].some(function (k) { return ilegibles.indexOf(k) >= 0; })) celular.ventas = null;
+      if (ilegibles.indexOf('tarjeta') >= 0) tarjeta = null;
+      if (ilegibles.indexOf('fio') >= 0) fiado = null;
+    }
     return {
+      ilegibles: ilegibles,
       cajon: cajon,
       celular: celular,
       tarjeta: tarjeta,
       fiado: fiado,
       // No hay venta del día sin la parte del cajón (falta contar o lo de la mañana), ni cuando lo del
       // celular no cuadra consigo mismo: daría una venta que no es.
-      venta: cajon.ventas == null || celular.estado === 'revisar' ? null : cajon.ventas + celular.ventas + tarjeta + fiado
+      venta: ilegibles.length || cajon.ventas == null || celular.estado === 'revisar' ? null : cajon.ventas + celular.ventas + tarjeta + fiado
     };
   };
 
@@ -173,6 +194,7 @@
   C.veredicto = function (r) {
     var caj = r.cajon, cel = r.celular;
     switch (caj.estado) {
+      case 'ilegible': return { e: 'falta', v: 'Revise un monto', l: 'No se entiende lo escrito en ' + NOMBRES[r.ilegibles[0]] + '. Escriba solo números, como 1500 o 1,500.50.', monto: null };
       case 'vacio': return { e: 'vacio', v: 'Llene la hoja', l: 'Cuando cuente el efectivo, aquí verá si la caja cuadra y cuánto vendió. O pruebe con un ejemplo.', monto: null };
       case 'falta-abrio': return { e: 'vacio', v: 'Llene la hoja', l: 'Falta lo que había en el cajón al abrir (paso 2). Si abrió con el cajón vacío, escriba 0.', monto: null };
       case 'falta-conteo': return { e: 'vacio', v: 'Llene la hoja', l: 'Falta contar los billetes y monedas (paso 3).', monto: null };

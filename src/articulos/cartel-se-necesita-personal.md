@@ -23,7 +23,7 @@ Ante esa duda pasan dos cosas. Unas personas no preguntan, por vergüenza o por 
 
 ## Las seis líneas del cartel
 
-Copie este molde en una hoja. Cambie lo que está entre corchetes. Si prefiere, [Arme su aviso](/herramientas/arme-su-aviso/) escribe el texto y le imprime el cartel.
+Copie este molde en una hoja. Cambie lo que está entre corchetes. Si prefiere, [Arme su aviso](/herramientas/arme-su-aviso/) escribe el texto y le imprime un cartel con el puesto, el horario, los días, el sueldo y cómo preguntar. No tiene casillero para la fecha de inicio: añádala a mano en la hoja impresa.
 
 > **SE NECESITA [PUESTO]**\
 > Horario: de [hora] a. m. a [hora] p. m.\
@@ -35,7 +35,7 @@ Copie este molde en una hoja. Cambie lo que está entre corchetes. Si prefiere, 
 1. **El puesto.** «Ayudante de cocina» dice más que «personal». Escríbalo de forma que sirva para cualquier persona que sepa hacerlo.
 2. **El horario.** Ponga la entrada y la salida. Si hay turnos, escríbalos.
 3. **Los días.** Diga si se trabaja sábado, domingo o feriados.
-4. **El sueldo.** Un monto claro. Si hay comisión, separe lo fijo de lo que cambia.
+4. **El sueldo.** Un monto claro. Si hay comisión, separe lo fijo de lo que cambia. Si trabaja 4 horas o más al día en promedio, le corresponde por lo menos el [sueldo mínimo](/blog/sueldo-minimo/) completo. Si trabaja menos, el mínimo es en proporción a sus horas.
 5. **Cuándo se empieza.** Así quien sale de otro trabajo sabe si llega a tiempo.
 6. **Cómo postular.** Un nombre, una hora y un número del negocio.
 
@@ -81,7 +81,7 @@ Estos son consejos de Coddvisor, no normas.
 ## Qué conviene quitar
 
 - **«Buena presencia».** No dice qué se necesita. Escriba lo que sí importa: «trato amable con clientes».
-- **Edad o sexo.** Pida lo que la persona debe saber hacer.
+- **Edad, sexo o estado civil.** No es cuestión de gusto: la [Ley 26772](https://leyes.congreso.gob.pe/Documentos/Leyes/26772.pdf) prohíbe que una oferta de empleo tenga requisitos discriminatorios, como los que distinguen por estos motivos sin una justificación objetiva y razonable. Pida lo que la persona debe saber hacer. Que sea mayor de edad se [confirma al ofrecerle el puesto](/blog/primer-dia-de-su-nuevo-integrante/), antes de fijar el primer día.
 - **«Sueldo a convenir».** Quien lee se imagina lo peor y no pregunta.
 - **«Urgente», en letras enormes.** Apura, pero no informa.
 - **Pedidos de papeles o foto.** Para preguntar basta con el nombre. No pida en el cartel copia del DNI (documento de identidad).

@@ -17,7 +17,7 @@ export type Camino = {
 /** De menor a mayor compromiso. El último es el único botón lleno (ámbar) del sitio. */
 export const caminos = {
   herramienta: {
-    texto: 'Use una herramienta gratis',
+    texto: 'Use una herramienta',
     frase: 'Cierre de caja, IGV, gratificación y más. Se usan ahí mismo, sin registrarse.',
     href: '/herramientas/',
   },

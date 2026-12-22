@@ -10,8 +10,9 @@
 // (convención de la fase 2 del panel). Publicadas: 2026-11-28 (fase 1 del panel) y 2026-11-29 (el
 // libro de reclamaciones y la fase 2, unidos el 28-nov con esa fecha). El sello del libro:
 // 2026-11-29.2. Las preguntas de las guías también en la comunidad (comunidad.coddvisor.com), con
-// la copia entre las dos bases en Brasil: 2026-11-29.3. Si se publica otro día, va la fecha de ese día.
-export const AVISO_VERSION = '2026-11-29.3';
+// la copia entre las dos bases en Brasil: 2026-11-29.3. Qué herramientas guardan lo escrito
+// en el navegador (antes el aviso decía que ninguna): 2026-12-22. Si se publica otro día, va la fecha de ese día.
+export const AVISO_VERSION = '2026-12-22';
 
 // La fecha desde la que rige, sin el «.2» de los cambios del mismo día: la que muestra /privacidad/.
 export const AVISO_VIGENTE_DESDE = AVISO_VERSION.slice(0, 10);

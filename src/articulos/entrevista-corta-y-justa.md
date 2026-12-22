@@ -44,6 +44,8 @@ Diga el horario, los días, el sueldo y lo que cuesta del trabajo. Por ejemplo: 
 
 Quien no puede con eso lo dice ahora, y no en la segunda semana.
 
+Sobre el sueldo: si trabaja 4 horas o más al día en promedio, le corresponde por lo menos el [sueldo mínimo](/blog/sueldo-minimo/) completo. Si trabaja menos, el mínimo es en proporción a sus horas.
+
 ### 2. Pregunte por cosas que pasaron
 
 Una respuesta sobre algo vivido dice más que «soy responsable». Use esta forma:
@@ -91,6 +93,8 @@ Si al decidir aparece una razón nueva, pregúntese si tiene que ver con el trab
 ## Lo que no hace falta preguntar
 
 Hijos, pareja, edad, religión, salud o de dónde viene su familia no le dicen cómo hará el trabajo. Pregunte por el horario y por las tareas. No pida foto ni documentos para conversar.
+
+Confirmar que es mayor de edad es otra cosa. No sirve para elegir por edad: se hace con la persona elegida, [al ofrecerle el puesto](/blog/primer-dia-de-su-nuevo-integrante/) y antes de fijar el primer día, porque un menor tiene reglas propias.
 
 ## Errores comunes
 

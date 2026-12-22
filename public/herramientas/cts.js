@@ -109,7 +109,10 @@
     // todavía no cumple un mes (D.S. 004-97-TR, art. 9); y quien no tiene tiempo que contar, porque sus
     // faltas lo cubren todo.
     var sinJornada = !el('horas4').checked;
-    var porque = sinJornada ? 'Con menos de 4 horas diarias en promedio, no corresponde CTS.'
+    var mal = L.porCorregir([['Sueldo', el('sueldo').value], ['Horas extra y comisiones', el('extras').value],
+      ['Gratificación de diciembre', gratiTocada ? el('grati').value : '']]);
+    var porque = mal ? mal
+      : sinJornada ? 'Con menos de 4 horas diarias en promedio, no corresponde CTS.'
       : sueldo === 0 ? 'Escriba el sueldo para ver el depósito.'
       : !noSabe && regimen === 'micro' ? 'La microempresa inscrita en el REMYPE no deposita CTS. Si no está inscrita, paga como el régimen general.'
       : cese && !fechaCese ? 'Escriba el último día de trabajo para ver cuánto pagarle.'
