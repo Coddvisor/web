@@ -225,6 +225,8 @@ const lectura = fechaLarga(fuentes[0].lectura);
   /* La hoja: el mensaje, las siete preguntas y, al lado, el resultado. Los colores salen de colores.css. */
   /* El mismo aviso de revisión de las demás piezas (la clase de las guías de Talento). */
   .talento-aviso { display:inline-block; margin:0 0 20px; padding:6px 14px; border-radius:999px; background:var(--superficie); border:1px solid var(--borde-control); color:var(--tinta); font-size:15px; font-weight:500; line-height:1.4; }
+  /* Las direcciones de denuncia son largas y sin espacios: sin esto ensanchan la pantalla del celular. */
+  #g-denunciar li { min-width:0; overflow-wrap:anywhere; }
   .ro-campo { margin-top:14px; }
   .ro textarea { width:100%; min-height:120px; border:2px solid var(--borde-fuerte); border-radius:14px; padding:12px 14px; font:400 16px/1.5 var(--sans); background:var(--tarjeta); color:var(--cobalto); resize:vertical; }
   .ro-lista { clear:both; padding-top:4px; }
