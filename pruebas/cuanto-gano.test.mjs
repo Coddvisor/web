@@ -84,7 +84,7 @@ test('los céntimos salen exactos: S/ 0.10 + S/ 0.20 de gastos son S/ 0.30', () 
 
 test('lo que no es un monto no se lee a medias: la herramienta pide revisar el casillero', () => {
   // «120 - 40» no es 120, «mil» no es 0 y «-50» en un gasto no es 50 de más: ninguno se adivina.
-  for (const malo of ['120 - 40', 'mil', '-50', '50-', '1.500,50', '12 soles']) {
+  for (const malo of ['120 - 40', 'mil', '-50', '50-', '1.500.50', '12 soles']) {
     assert.ok(Number.isNaN(G.monto(malo)), `«${malo}» no es un monto`);
   }
   assert.equal(G.monto('S/ 120 + S/. 40,50'), 16050, 'lo que sí es un monto se sigue leyendo');

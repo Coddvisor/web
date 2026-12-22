@@ -53,8 +53,9 @@
     $('[data-tres]').hidden = !noSabe;
     $('[data-uno]').hidden = noSabe;
 
-    if (sueldo === 0) {
-      L.sinMonto(form, r('total'), 'Escriba el sueldo para ver cuánto pagar.');
+    var mal = L.porCorregir([['Sueldo', el('sueldo').value], ['Horas extra y comisiones', el('extras').value]]);
+    if (mal || sueldo === 0) {
+      L.sinMonto(form, r('total'), mal || 'Escriba el sueldo para ver cuánto pagar.');
       return L.fichas(form);
     }
 

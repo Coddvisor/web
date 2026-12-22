@@ -26,6 +26,7 @@
       «S/ 1,500.50» y «S/. 1,500.50» son lo mismo. Es el lector de montos.js, el mismo del IGV. 0 si no
       es un monto. */
   L.centimos = M.centimos;
+  L.porCorregir = M.porCorregir;
   L.entero = function (t, max) {
     var n = parseInt(String(t == null ? '' : t).trim(), 10);
     if (!isFinite(n) || n < 0) return 0;

@@ -6,8 +6,9 @@
 
    Promete:
    - Los montos entran y salen en céntimos (números enteros), como en todas las cuentas.
-   - M.conPunto, M.centimos, M.numero, M.soles y M.solesCortos no tocan la página: reciben un dato y
-     devuelven otro.
+   - M.conPunto, M.dinero, M.centimos, M.ilegible, M.porCorregir, M.numero, M.soles y M.solesCortos no
+     tocan la página: reciben un dato y devuelven otro.
+   - Un monto que no se entiende nunca se calcula a medias: se pide corregir.
    - M.contar y M.escribir sí la tocan: escriben en el número grande, de una vez. Nada cuenta hasta su
      valor ni se anima (la calma, guía de marca versión 6): la cifra que se lee es siempre la final.
    - Si este archivo no llegó, ninguna cuenta se registra y la pantalla dice «No cargó la cuenta».
@@ -15,7 +16,8 @@
 
    Aquí va solo lo que usan dos herramientas o más. Lo que decide cada una se queda en su cuenta: el
    cierre de caja lee el signo menos y distingue un casillero vacío de un 0, y el inventario no acepta
-   lo que no sea un monto. Las dos leen la coma con la misma regla (M.conPunto). El IGV, las laborales
+   lo que no sea un monto. Las dos leen la coma con la misma regla (M.conPunto); el punto de miles lo
+   lee M.dinero, y el inventario, que no la usa, pide corregir «1.500». El IGV, las laborales
    y el cierre quitan el «S/» o el «S/.» de delante con la misma pieza (M.sinSimbolo); el inventario
    todavía no lo acepta. */
 (function (raiz) {
@@ -36,12 +38,40 @@
   M.conPunto = function (s) {
     return /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.');
   };
-  /** Lo escrito → céntimos, como lo escribe una persona: «1500,50», «1500.50», «1,500.50»,
+  /** Un monto de DINERO, ya sin símbolo ni espacios → el texto con punto decimal («1500.50»), o null si
+      no se entiende. En el Perú la coma es de miles y el punto, decimal; pero «1.500» también se
+      escribe queriendo decir mil quinientos. Por eso un punto seguido de grupos de exactamente tres
+      cifras, con parte entera que no empieza en 0, es de miles («1.500», «1.500,50»). «0.125» y «1.50»
+      siguen siendo decimales. Todo el texto tiene que ser el monto: «1,500 soles» no se lee a medias.
+      No sirve para porcentajes ni cantidades: ahí «33.333» es un decimal. */
+  M.dinero = function (s) {
+    if (/^[1-9]\d{0,2}(\.\d{3})+(,\d{1,2})?$/.test(s)) return s.replace(/\./g, '').replace(',', '.');
+    // «1,5000» no son miles ni céntimos: se pide corregir, no se lee como 1.50.
+    if (/,\d{3}/.test(s) && !/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) return null;
+    // El punto de sobra de «1,500.» es el de quien todavía está escribiendo los decimales.
+    var t = M.conPunto(s.replace(/(,\d{3})\.$/, '$1'));
+    // Sin parte entera, solo céntimos: «S/.. 1500» queda «.1500» y no es un monto.
+    return /^(\d+(\.\d*)?|\.\d{1,2})$/.test(t) ? t : null;
+  };
+  /** Lo escrito → céntimos, como lo escribe una persona: «1500,50», «1500.50», «1,500.50», «1.500,50»,
       «S/ 1,500.50» y «S/. 1,500.50» son lo mismo. 0 si no es un monto mayor que cero. Lo usan el IGV y
-      las laborales. */
+      las laborales, que antes preguntan M.ilegible para no calcular con ese 0. */
   M.centimos = function (t) {
-    var n = parseFloat(M.conPunto(M.sinSimbolo(t == null ? '' : t)));
-    return isFinite(n) && n > 0 ? Math.round(n * 100) : 0;
+    var s = M.dinero(M.sinSimbolo(t == null ? '' : t));
+    return s === null ? 0 : Math.round(parseFloat(s) * 100);
+  };
+  /** ¿Escribió algo que no se entiende como monto? Vacío no: es «no lo escribió». */
+  M.ilegible = function (t) {
+    var s = M.sinSimbolo(t == null ? '' : t);
+    return s !== '' && M.dinero(s) === null;
+  };
+  /** Recibe [[nombre del casillero, lo escrito], ...] y devuelve qué decir del primero que no se
+      entiende, o null si todos se entienden. */
+  M.porCorregir = function (casilleros) {
+    for (var i = 0; i < casilleros.length; i++) {
+      if (M.ilegible(casilleros[i][1])) return 'No se entiende el monto de «' + casilleros[i][0] + '». Escríbalo solo con números, como 1500 o 1,500.50.';
+    }
+    return null;
   };
 
   /* ---------- Escribir en soles ---------- */

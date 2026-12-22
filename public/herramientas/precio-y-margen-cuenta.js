@@ -37,9 +37,10 @@
   /** Un monto → céntimos; vacío → null; lo que no es un monto → NaN. El de la ganancia del mes. */
   P.monto = G.monto;
   /** Un porcentaje → centésimas de punto: «30», «30 %» y «22,5». Vacío → null; lo demás, NaN. Se lee
-      con el mismo lector de montos: 30 son 3000 centésimas, como 30 soles son 3000 céntimos. */
+      como los montos (30 son 3000 centésimas, como 30 soles son 3000 céntimos), pero sin punto de
+      miles (G.cifra). */
   P.porcentaje = function (texto) {
-    return G.monto(String(texto == null ? '' : texto).replace(/%\s*$/, ''));
+    return G.cifra(String(texto == null ? '' : texto).replace(/%\s*$/, ''));
   };
   /** 217 → «21.7 %». La de la ganancia del mes. */
   P.porciento = G.porciento;

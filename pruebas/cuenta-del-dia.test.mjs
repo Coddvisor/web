@@ -359,7 +359,7 @@ test('los montos se escriben como la persona los escribe', () => {
   assert.equal(C.centimos(''), null);
   assert.equal(C.centimos('  '), null);
   assert.equal(C.centimos('-'), null);
-  assert.equal(C.centimos('abc'), 0);
+  assert.ok(Number.isNaN(C.centimos('abc')), 'lo que no se entiende no cuenta como 0');
   // «−62» en «Salió del cajón» quiere decir que salieron 62. En las ventas de la hoja, el menos vale.
   assert.equal(C.centimos('-62'), 6200);
   assert.equal(C.centimos('−15'), 1500);

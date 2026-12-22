@@ -19,7 +19,7 @@ enlaces:
 
 Tenga a mano tres cosas:
 
-1. **La ficha del puesto:** qué se hace, horario, días, sueldo, zona y cuándo se empieza.
+1. **La ficha del puesto:** qué se hace, horario, días, sueldo, zona y cuándo se empieza. Sobre el sueldo: si trabaja 4 horas o más al día en promedio, le corresponde por lo menos el [sueldo mínimo](/blog/sueldo-minimo/) completo. Si trabaja menos, el mínimo es en proporción a sus horas.
 2. **Sus horas libres para entrevistar.** Por ejemplo, martes y jueves de 3:00 a 5:00 p. m.
 3. **Una lista de seguimiento.** En un cuaderno o en el celular: nombre, fecha en que escribió, qué respondió y el paso que sigue.
 
@@ -35,7 +35,7 @@ Mucha gente escribe solo «hola, ¿sigue el trabajo?». No lo tome a mal. Contes
 
 Con esas tres preguntas ya sabe si conviene conversar en persona.
 
-**Qué no pedir por mensaje:** DNI (documento de identidad), foto, fecha de nacimiento, estado civil, sexo ni datos de su familia. Nada de eso le dice si la persona sabe hacer el trabajo.
+**Qué no pedir por mensaje:** DNI (documento de identidad), foto, fecha de nacimiento, estado civil, sexo ni datos de su familia. Nada de eso le dice si la persona sabe hacer el trabajo. Que sea mayor de edad se confirma con la persona elegida, [al ofrecerle el puesto](/blog/primer-dia-de-su-nuevo-integrante/) y antes de fijar el primer día.
 
 ## Mensaje 2: citar a la entrevista
 

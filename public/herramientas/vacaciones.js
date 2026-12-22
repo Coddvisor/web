@@ -65,6 +65,8 @@
     r('nota').hidden = true;
     r('nota-mype').hidden = true;
 
+    var mal = L.porCorregir([['Sueldo', el('sueldo').value]]);
+    if (mal) { aviso(null, mal); return L.fichas(form); }
     if (!el('horas4').checked) {
       aviso(null, modo === 'anio'
         ? 'Con menos de 4 horas al día no le tocan los días completos, pero sí al menos 6 días de descanso pagado al año: así lo reconocen la SUNAFIL y la Corte Suprema. Désele esos 6 días.'

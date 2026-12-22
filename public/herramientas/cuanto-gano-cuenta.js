@@ -36,21 +36,28 @@
   G.GRUPOS = ['mercaderia', 'local', 'equipo', 'servicios', 'transporte', 'cobros', 'impuestos', 'otros'];
 
   /* Lo escrito en un casillero → céntimos. Varios montos se suman con «+»: «120 + 40,50» es 160.50,
-     como los recibos de un mes. Cada parte se lee con el lector del cierre de caja (C.centimos): acepta
-     «S/», «S/.», la coma decimal y la de miles. Vacío → null.
-     Lo que no es un monto (letras, un «−» o un número que solo se entiende a medias, como «1.500,50»)
+     como los recibos de un mes. Cada parte se lee con el lector de dinero de montos.js (M.dinero): acepta
+     «S/», «S/.», la coma decimal y la de miles, y el punto de miles («1.500»). Vacío → null.
+     Lo que no es un monto (letras, un «−» o un número que solo se entiende a medias, como «12 soles»)
      → NaN: no se adivina. «120 - 40» leído a medias sería 120, y «mil», 0; los dos cambian la cuenta
      sin que la persona lo note. Con NaN la cuenta pide revisar el casillero. */
   var UN_MONTO = /^(\d+(\.\d*)?|\.\d+)$/;
-  G.monto = function (texto) {
+  function sumar(texto, leer) {
     var total = null;
     String(texto == null ? '' : texto).split('+').forEach(function (parte) {
       var s = M.sinSimbolo(parte);
       if (s === '') return;
-      if (!UN_MONTO.test(M.conPunto(s))) { total = NaN; return; }
-      total = (total || 0) + C.centimos(parte);
+      var n = leer(s);
+      if (n === null) { total = NaN; return; }
+      total = (total || 0) + Math.round(parseFloat(n) * 100);
     });
     return total;
+  }
+  G.monto = function (texto) { return sumar(texto, M.dinero); };
+  /* Lo mismo para una cifra que NO es dinero (un porcentaje, en centésimas): ahí el punto siempre es
+     decimal, y «33.333» no son treinta y tres mil. */
+  G.cifra = function (texto) {
+    return sumar(texto, function (s) { var n = M.conPunto(s); return UN_MONTO.test(n) ? n : null; });
   };
   /* ¿Lo escrito en el casillero se entiende? Vacío también se entiende: es «no lo escribió». */
   G.esMonto = function (c) { return !Number.isNaN(c); };

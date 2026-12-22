@@ -97,8 +97,10 @@
 
     $('[data-tres]').hidden = !noSabe;
     $('[data-uno]').hidden = false;
-    if (d.sueldo === 0) {
-      L.sinMonto(form, r('costo'), 'Escriba el sueldo para ver cuánto le cuesta de verdad.');
+    var mal = L.porCorregir([[d.porHoras ? 'Pago por hora' : 'Sueldo', el(d.porHoras ? 'tarifa' : 'sueldo').value],
+      ['Horas extra al mes', el('extras').value], ['Prima mensual del SCTR', el('sctr').checked ? el('prima').value : '']]);
+    if (mal || d.sueldo === 0) {
+      L.sinMonto(form, r('costo'), mal || 'Escriba el sueldo para ver cuánto le cuesta de verdad.');
       return L.fichas(form);
     }
 

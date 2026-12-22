@@ -16,7 +16,7 @@ cierre: "Lo más importante aquí es cumplir lo ofrecido y conversar. Coddvisor 
 
 El sueldo, el horario y los días que dijo en el aviso son su palabra. Revise cada semana:
 
-- **El pago** llega el día que dijo, completo y con la cuenta clara.
+- **El pago** llega el día que dijo, completo y con la cuenta clara. Si trabaja 4 horas o más al día en promedio, le corresponde por lo menos el [sueldo mínimo](/blog/sueldo-minimo/) completo. Si trabaja menos, el mínimo es en proporción a sus horas.
 - **El horario** es el que se conversó. Si debe cambiar, se habla antes y no el mismo día.
 - **El descanso** se sabe con anticipación. Pegue los turnos donde todos los vean.
 - **Las tareas** se parecen a las que contó. Quien entró para ventas y solo carga cajas se siente engañado.
@@ -103,7 +103,7 @@ Por cada «no», elija qué hará esta semana. Después pregunte a la persona c�
 
 ## Preguntas frecuentes
 
-**Pago lo que puedo. ¿Qué más ofrezco?** Turnos avisados con tiempo, buen trato y aprender algo que le sirva. No reemplazan un pago justo, pero pesan. Si el sueldo quedó corto para lo que pide el puesto, revíselo.
+**Pago lo que puedo. ¿Qué más ofrezco?** Turnos avisados con tiempo, buen trato y aprender algo que le sirva. No reemplazan un pago justo, pero pesan, y no permiten pagar menos de lo que manda la ley. Si trabaja 4 horas o más al día en promedio, le corresponde por lo menos el [sueldo mínimo](/blog/sueldo-minimo/) completo. Si trabaja menos, el mínimo es en proporción a sus horas. Si el sueldo quedó corto para lo que pide el puesto, revíselo.
 
 **¿Y si no tengo tiempo para conversar cada semana?** Diez minutos cuestan menos que volver a buscar, entrevistar y enseñar desde cero.
 

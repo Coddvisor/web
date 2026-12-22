@@ -279,3 +279,20 @@ test('la cuenta de la hoja en blanco da lo mismo que la herramienta, anote o no 
   const conLasVentas = cuentaDelPapel(html(), { ...dia, ventas: deLaPlata['Ventas en efectivo según la plata'], ventas_cel: deLaPlata['Ventas por celular según la plata'] });
   assert.equal(conLasVentas['Venta del día'], sinAnotar.venta);
 });
+
+test('un monto que no se entiende se marca, se dice cuál es y la hoja no suma la venta', () => {
+  const p = pagina();
+  ejemplo(p);
+  p.de('campo salio').value = '20 soles';
+  p.evento('input');
+  assert.equal(p.r('veredicto'), 'Revise un monto');
+  assert.match(p.r('linea'), /«Salió del cajón» \(paso 2\)/);
+  assert.equal(p.r('v-total'), '—');
+  assert.equal(p.de('campo salio').atributos['aria-invalid'], 'true');
+  assert.equal(p.de('[data-t="salio"]').textContent, '—', 'la hoja impresa no pone 0.00');
+  assert.equal(p.de('[data-t="estado"]').textContent, 'Sin cerrar');
+  // Con punto de miles sí se entiende.
+  p.de('campo salio').value = '1.025';
+  p.evento('input');
+  assert.equal(p.r('veredicto'), 'Faltan S/ 10.00');
+});

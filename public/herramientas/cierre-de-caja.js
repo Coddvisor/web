@@ -88,7 +88,10 @@
     });
 
     var d = { hay: hayConteo ? hay : null };
-    Object.keys(CAMPOS).forEach(function (k) { d[CAMPOS[k]] = C.centimos(valor(k), CON_SIGNO[k]); });
+    Object.keys(CAMPOS).forEach(function (k) {
+      d[CAMPOS[k]] = C.centimos(valor(k), CON_SIGNO[k]);
+      if (form.elements[k]) form.elements[k].setAttribute('aria-invalid', Number.isNaN(d[CAMPOS[k]]) ? 'true' : 'false');
+    });
     var r = C.cuenta(d);
     var caj = r.cajon, cel = r.celular;
     // Sin la hoja de ventas, la venta sale de la plata: no hay «debería haber» que mostrar.
@@ -127,9 +130,9 @@
 
     // La venta del día, por partes.
     r$('v-efectivo').textContent = solesO(caj.ventas);
-    r$('v-celular').textContent = C.soles(cel.ventas);
-    r$('v-tarjeta').textContent = C.soles(r.tarjeta);
-    r$('v-fiado').textContent = C.soles(r.fiado);
+    r$('v-celular').textContent = solesO(cel.ventas);
+    r$('v-tarjeta').textContent = solesO(r.tarjeta);
+    r$('v-fiado').textContent = solesO(r.fiado);
     contar(r$('v-total'), r.venta);
 
     // Pasos de arriba: cada uno se marca cuando su parte tiene datos.
@@ -154,8 +157,8 @@
     t$('cab').textContent = cab || 'Sede, fecha y quién cierra';
     t$('fondo').textContent = numeroO(caj.abrio);
     t$('ventas').textContent = numeroO(caj.anotado);
-    t$('entro').textContent = C.numero(d.entro || 0);
-    t$('salio').textContent = C.numero(d.salio || 0);
+    t$('entro').textContent = Number.isNaN(d.entro) ? '—' : C.numero(d.entro || 0);
+    t$('salio').textContent = Number.isNaN(d.salio) ? '—' : C.numero(d.salio || 0);
     t$('deb').textContent = numeroO(caj.deberia);
     t$('hay').textContent = C.numero(hay);
     t$('estado').setAttribute('data-e', COLOR[caj.estado] || 'vacio');
@@ -166,9 +169,9 @@
     t$('entro-cel').textContent = C.numero(cel.entro);
     t$('celular').textContent = 'Celular: ' + enLaHoja(cel.estado, cel.diferencia);
     t$('v-efectivo').textContent = numeroO(caj.ventas);
-    t$('v-celular').textContent = C.numero(cel.ventas);
-    t$('v-tarjeta').textContent = C.numero(r.tarjeta);
-    t$('v-fiado').textContent = C.numero(r.fiado);
+    t$('v-celular').textContent = numeroO(cel.ventas);
+    t$('v-tarjeta').textContent = numeroO(r.tarjeta);
+    t$('v-fiado').textContent = numeroO(r.fiado);
     t$('total').textContent = numeroO(r.venta);
     t$('firma').textContent = valor('quien').trim() ? 'Firma de ' + valor('quien').trim() : 'Firma de quien cierra';
 
@@ -194,7 +197,11 @@
     if (!datos) {
       datos = leer(CLAVE_V1);
       if (datos && datos.salio == null && (String(datos.gastos || '').trim() || String(datos.retiros || '').trim())) {
-        datos.salio = C.numero((C.centimos(datos.gastos) || 0) + (C.centimos(datos.retiros) || 0)).replace(/,/g, '');
+        var g = C.centimos(datos.gastos), t = C.centimos(datos.retiros);
+        // Si algo no se entiende, pasa tal cual: la hoja pide revisarlo en vez de sumarlo como 0.
+        datos.salio = Number.isNaN(g) || Number.isNaN(t)
+          ? [datos.gastos, datos.retiros].filter(function (x) { return String(x || '').trim(); }).join(' y ')
+          : C.numero((g || 0) + (t || 0)).replace(/,/g, '');
       }
     }
     if (!datos) return;

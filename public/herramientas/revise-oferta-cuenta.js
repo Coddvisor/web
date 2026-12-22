@@ -26,9 +26,14 @@
     var partes = normal(palabra).split(' ').map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:es|s)?'; });
     return new RegExp('(^|[^a-z0-9])' + partes.join(' ') + '(?![a-z0-9])');
   }
-  var BUSQUEDAS = [];
+  var BUSQUEDAS = [], PATRONES = [];
   D.preguntas.forEach(function (p, i) {
     p.palabras.forEach(function (palabra) { BUSQUEDAS.push({ re: expresion(palabra), palabra: palabra, i: i }); });
+    p.patrones.forEach(function (x) { PATRONES.push({ re: new RegExp(x.re), palabra: x.palabra, i: i }); });
+  });
+  var NEUTRAS = D.neutras.map(function (re) { return new RegExp(re, 'g'); });
+  var OTRAS = D.otras.map(function (s) {
+    return { s: s, grupos: s.grupos.map(function (g) { return g.map(function (re) { return new RegExp(re); }); }) };
   });
   var ENLACE = new RegExp(D.enlaces.patron);
   var DEL_ENLACE = D.preguntas.map(function (p) { return p.id; }).indexOf(D.enlaces.pregunta);
@@ -45,12 +50,25 @@
       vistos[clave] = true;
       hallados.push({ i: i, palabra: palabra });
     }
-    BUSQUEDAS.forEach(function (b) { if (b.re.test(texto)) anotar(b.i, b.palabra); });
+    // Las palabras se buscan sin las frases que no deben alarmar; los enlaces, en el mensaje entero.
+    var limpio = NEUTRAS.reduce(function (t, re) { return t.replace(re, ' . '); }, texto);
+    BUSQUEDAS.forEach(function (b) { if (b.re.test(limpio)) anotar(b.i, b.palabra); });
+    // Las expresiones solo hablan de una pregunta que ninguna palabra señaló: así no se dice dos veces.
+    var conPalabra = {};
+    hallados.forEach(function (h) { conPalabra[h.i] = true; });
+    PATRONES.forEach(function (x) { if (!conPalabra[x.i] && x.re.test(limpio)) anotar(x.i, x.palabra); });
     if (ENLACE.test(texto)) anotar(DEL_ENLACE, D.enlaces.palabra);
-    return hallados.sort(function (a, b) { return a.i - b.i; }).map(function (h) {
+    var deLasPreguntas = hallados.sort(function (a, b) { return a.i - b.i; }).map(function (h) {
       var p = D.preguntas[h.i];
       return { palabra: h.palabra, pregunta: p.id, numero: h.i + 1, frase: llenar(D.estados.hallazgo, { palabra: h.palabra, numero: h.i + 1, corta: p.corta }) };
     });
+    // Las señales que no son de ninguna pregunta: sin número, con su consejo.
+    var deLasOtras = OTRAS.filter(function (o) {
+      return o.grupos.some(function (g) { return g.every(function (re) { return re.test(limpio); }); });
+    }).map(function (o) {
+      return { palabra: o.s.palabra, pregunta: o.s.id, numero: 0, frase: llenar(D.estados.otra, { palabra: o.s.palabra, consejo: o.s.consejo }) };
+    });
+    return deLasPreguntas.concat(deLasOtras);
   }
 
   /** datos: { respuestas: { id: 'si' | 'no' }, mensaje: texto }. Devuelve:
