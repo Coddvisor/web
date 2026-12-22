@@ -74,8 +74,8 @@ export const temas = [
     // final: el blog sigue siendo, sobre todo, para el dueño. Se muestra con tres artículos o más.
     nombre: 'Buscar trabajo',
     id: 'trabajo',
-    duda: 'Ir a una entrevista o a una cita de trabajo con cuidado.',
-    subtemas: ['Antes de una cita de trabajo', 'Antes de aceptar un trabajo'],
+    duda: 'Armar su CV, pedir trabajo e ir a una entrevista con cuidado.',
+    subtemas: ['Su CV', 'Pedir trabajo', 'Antes de una cita de trabajo', 'Antes de aceptar un trabajo'],
   },
 ] as const;
 

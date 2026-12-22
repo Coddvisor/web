@@ -1,7 +1,7 @@
 ---
 // Página de error. Cloudflare la muestra sola cuando alguien entra a una dirección que no existe.
 // No culpa a la persona: le ofrece los caminos más probables, ordenados en tres grupos
-// (Producto, Herramientas gratis y Coddvisor), los mismos del pie de página.
+// (Producto, Herramientas y Coddvisor), los mismos del pie de página.
 // Arriba, el gato del logo, quieto junto a su ovillo (GatoError.astro). Es solo decoración: los
 // lectores de pantalla no lo anuncian.
 import Base from '../layouts/Base.astro';
@@ -13,7 +13,7 @@ import { herramientas } from '../datos/herramientas';
 const grupos = [
   { titulo: 'Producto', enlaces: [...porRubro, ...productos].map((e) => ({ texto: e.texto, frase: e.frase, href: e.href })) },
   {
-    titulo: 'Herramientas gratis',
+    titulo: 'Herramientas',
     enlaces: [
       ...herramientas.map((h) => ({ texto: h.nombre, frase: h.frase, href: h.href })),
       { texto: 'Blog', frase: 'Guías prácticas de caja, ventas, planilla y SUNAT', href: '/blog/' },

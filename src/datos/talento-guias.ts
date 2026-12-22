@@ -50,6 +50,8 @@ export const rotulos = {
   grado: {
     borrador: 'Borrador. Todavía nadie la contrastó con sus fuentes ni la revisó.',
     sinRevision: 'Sin revisión externa todavía. La leyó el equipo de Coddvisor contra las fuentes de abajo; no la ha firmado un abogado ni un contador.',
+    /** La misma, cuando la pieza no cita fuentes: son consejos y no hay nada «abajo» contra qué leerla. */
+    sinRevisionSinFuentes: 'Sin revisión externa todavía. La leyó el equipo de Coddvisor; son consejos de Coddvisor y no la ha firmado un abogado ni un contador.',
     revisionLegal: 'Revisión legal de',
     revisionLegalYContable: 'Revisión legal y contable de',
   },

@@ -1,0 +1,332 @@
+---
+// Herramienta: «Practique su entrevista», para quien busca trabajo. La herramienta arriba y su guía debajo.
+// Promesa: la persona elige su puesto y si ya hizo ese trabajo, y practica las preguntas una por una: piensa o
+// anota, y después ve una pista y un ejemplo. «Hábleme de usted» se arma con tres elecciones. Al final, qué
+// llevar y qué puede preguntar. No da puntajes, no califica a nadie y no usa cámara ni micrófono. Lo que
+// escribe no sale de su teléfono y nada se guarda si no lo pide.
+//
+// Todo lo que pregunta y aconseja vive en src/datos/entrevista.ts (sale de las guías de Talento); de ahí lo toma
+// esta página para escribir su guía y para pasárselo al programa. La cuenta es
+// public/herramientas/entrevista-cuenta.js y la pantalla public/herramientas/entrevista.js.
+// Como «Aviso a un familiar», no lleva «Preguntas de otros dueños» ni el cierre de Coddvisor: la única
+// invitación es la de Talento, apagada con su bandera (src/datos/talento.ts).
+// Pruebas: pruebas/entrevista.test.mjs y pruebas/entrevista-pagina.test.mjs.
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
+import { entrevista } from '../../datos/entrevista';
+import { conVersion } from '../../layouts/version';
+
+const h = herramientas.find((x) => x.href === '/herramientas/prepare-su-entrevista/')!;
+const { campos, textos, hoja } = entrevista;
+const ELECCIONES = ['como', 'hice', 'busco'] as const;
+
+// El «hábleme de usted» de la guía: el de quien busca su primer trabajo en ventas, armado con las opciones de la herramienta.
+const ventas = entrevista.oficios.find((o) => o.id === 'ventas')!;
+const ejemploArmado = [
+  entrevista.hableme.apertura,
+  entrevista.como.find((x) => x.id === 'trato')!.texto,
+  ventas.hice.sin[0],
+  entrevista.busco.find((x) => x.id === 'primero')!.texto,
+];
+---
+<Base
+  titulo="Preguntas de entrevista de trabajo: practique sus respuestas | Coddvisor"
+  descripcion="Practique las preguntas de su puesto una por una, con pista y ejemplo, y arme su «hábleme de usted». No le cuesta nada y no hace falta registrarse.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
+
+<EncabezadoInterior rotulo="Herramienta para quien busca trabajo" titulo="Practique su entrevista" id="en-t">
+  <p class="bajada">Elija el puesto y practique las preguntas una por una. Piense o anote su respuesta, y después vea una pista y un ejemplo. Al final, qué llevar y qué puede preguntar usted.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le cuesta nada</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin registrarse, sin cámara y sin micrófono</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su teléfono</li>
+  </ul>
+</EncabezadoInterior>
+
+<section class="her-sec en" aria-label="Practique su entrevista">
+  <div class="col">
+    <div class="lienzo">
+      <!-- method="dialog" y sin «action»: aunque no cargue el programa, Enter no manda lo escrito a ninguna dirección. -->
+      <form class="en-form" id="entrevista" method="dialog" autocomplete="off" novalidate data-calculadora>
+        <noscript><p class="en-aviso">Para practicar aquí, active JavaScript en su navegador. La guía de abajo se puede leer sin él.</p></noscript>
+
+        <div data-r="inicio">
+          <fieldset class="paso" role="radiogroup" data-r="g-oficio" aria-describedby="en-error">
+            <legend><i>1</i>{campos.oficio}</legend>
+            <div class="en-opciones">
+              {entrevista.oficios.map((o) => (
+                <label class="en-op"><input type="radio" name="oficio" value={o.id}><span>{o.nombre}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset class="paso" role="radiogroup" data-r="g-experiencia" aria-describedby="en-error">
+            <legend><i>2</i>{campos.experiencia}</legend>
+            <div class="en-opciones">
+              {entrevista.experiencias.map((x) => (
+                <label class="en-op"><input type="radio" name="experiencia" value={x.id}><span>{x.texto}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <p class="en-aviso" id="en-error" data-r="error" role="alert" hidden></p>
+          <button type="button" class="btn-2 en-principal" data-accion="empezar">Empezar a practicar</button>
+        </div>
+
+        <div class="paso" data-r="practica" hidden>
+          <p class="igv-et"><span data-r="progreso"></span></p>
+          <p class="en-puesto" data-r="puesto"></p>
+          <h2 class="en-pregunta" data-r="pregunta" tabindex="-1"></h2>
+
+          <div class="en-elecciones" data-r="elecciones" hidden>
+            {ELECCIONES.map((g) => (
+              <div class="campo">
+                <label for={`en-${g}`}>{campos[g]}</label>
+                <select id={`en-${g}`} name={g} autocomplete="off"></select>
+              </div>
+            ))}
+            <p class="campo-nota">Elija solo lo que sea verdad en su caso. Su nombre y su distrito se dicen en voz alta: no hace falta escribirlos.</p>
+            <p class="en-armada" data-r="presentacion" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="campo">
+            <label for="en-nota">{campos.nota}</label>
+            <textarea id="en-nota" name="nota" rows="4" maxlength={entrevista.topes.nota} autocomplete="off" aria-describedby="en-nota-n"></textarea>
+            <small class="campo-nota" id="en-nota-n">Piense un momento antes de ver la pista. No escriba su DNI, sus claves ni datos de su salud o de su familia.</small>
+          </div>
+
+          <button type="button" class="boton-claro en-ver" data-accion="pista">Ver una pista y un ejemplo</button>
+          <div class="en-ayuda" data-r="ayuda" tabindex="-1" hidden>
+            <p class="igv-et">Pista</p>
+            <p data-r="pista"></p>
+            <p class="igv-et">Un ejemplo, inventado</p>
+            <p data-r="ejemplo"></p>
+            <p class="campo-nota">No lo aprenda de memoria: cuéntelo con sus palabras y con lo que sea verdad.</p>
+          </div>
+
+          <div class="en-nav">
+            <button type="button" class="boton-claro" data-accion="anterior">Anterior</button>
+            <button type="button" class="btn-2" data-accion="siguiente">{textos.siguiente}</button>
+          </div>
+          <button type="button" class="enlace-boton" data-accion="hoja">Ir a qué llevar y qué preguntar</button>
+        </div>
+
+        <div class="paso" data-r="hoja" hidden>
+          <h2 class="en-pregunta" data-r="hoja-titulo" tabindex="-1">{hoja.titulo}</h2>
+          <p class="en-puesto" data-r="hoja-puesto"></p>
+
+          <h3 class="en-sub">{hoja.presentacion}</h3>
+          <p class="en-armada" data-r="hoja-presentacion"></p>
+
+          <div data-r="hoja-notas-caja" hidden>
+            <h3 class="en-sub">{hoja.notas}</h3>
+            <p class="en-notas" data-r="hoja-notas"></p>
+          </div>
+
+          <h3 class="en-sub">{hoja.llevar}</h3>
+          <ul class="en-lista">{entrevista.llevar.map((t) => <li>{t}</li>)}</ul>
+
+          <h3 class="en-sub">{hoja.ropa}</h3>
+          <p class="en-texto" data-r="hoja-ropa"></p>
+          <p class="en-texto">Llegue 10 a 15 minutos antes. Si se atrasa, avise. Es un consejo nuestro.</p>
+
+          <h3 class="en-sub">{hoja.preguntar}</h3>
+          <ul class="en-lista">
+            {entrevista.preguntar.map((t) => <li>{t}</li>)}
+            <li data-r="hoja-propia"></li>
+          </ul>
+          <p class="campo-nota">Elija las dos o tres que de verdad quiera saber.</p>
+
+          <div class="en-nav">
+            <button type="button" class="boton-claro" data-accion="volver">Volver a las preguntas</button>
+            <button type="button" class="btn-2" data-copiar>Copiar mi hoja</button>
+          </div>
+          <p class="en-estado" data-r="copiado" role="status" aria-live="polite"></p>
+          <button type="button" class="enlace-boton" data-accion="cambiar">Practicar otro puesto</button>
+        </div>
+
+        <div class="en-acciones">
+          <button type="button" class="boton-claro" data-accion="guardar">Guardar en este teléfono</button>
+          <button type="button" class="boton-claro" data-accion="borrar">Borrar</button>
+          <p class="en-estado" data-r="guardado" role="status"></p>
+          <p class="ver-nota">Lo que escribe no sale de su teléfono ni se guarda si usted no toca «Guardar en este teléfono». Si el teléfono no es suyo, no lo guarde. No damos puntajes: es solo para practicar.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<article class="guia guia-nueva" aria-labelledby="guia-t">
+  <div class="col">
+    <header class="guia-cab guia-in">
+      <p class="rotulo">Guía: {h.categoria}</p>
+      <h2 class="titular guia-t" id="guia-t">{h.guia}</h2>
+      <p class="guia-meta">{autor}, <time datetime={h.publicada}>{fechaLarga(h.publicada)}</time>, {h.lectura} min de lectura</p>
+    </header>
+
+    <nav class="guia-indice" aria-label="En esta guía">
+      <a href="#g-resumen" data-ind="g-resumen">En 30 segundos</a>
+      <a href="#g-hableme" data-ind="g-hableme">Hábleme de usted</a>
+      <a href="#g-puesto" data-ind="g-puesto">Por puesto</a>
+      <a href="#g-dificiles" data-ind="g-dificiles">Las difíciles</a>
+      <a href="#g-practica" data-ind="g-practica">Cómo practicar</a>
+      <a href="#g-llevar" data-ind="g-llevar">Qué llevar</a>
+      <a href="#g-preguntar" data-ind="g-preguntar">Qué preguntar</a>
+      <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
+    </nav>
+
+    <div class="resumen30 guia-sec" id="g-resumen">
+      <b class="r">EN 30 SEGUNDOS</b>
+      <p>Le preguntarán qué ha hecho, qué horario puede cumplir y cómo resolvería un problema del puesto. Prepare un ejemplo corto para cada pregunta. Si no ha tenido un trabajo pagado, sirve lo que hizo en su casa, estudiando o en su barrio.</p>
+    </div>
+
+    <section class="guia-sec" id="g-hableme" aria-labelledby="g-hableme-t">
+      <h3 class="guia-sec-t" id="g-hableme-t">¿Cómo respondo «hábleme de usted»?</h3>
+      <div class="guia-pro">
+        <ol class="pasos-pro" data-pasos>
+          <li data-paso="0"><span class="n">PASO 1</span><h4>Diga quién es.</h4><p>Su nombre, el distrito donde vive y una sola frase que le describa.</p></li>
+          <li data-paso="1"><span class="n">PASO 2</span><h4>Diga qué sabe hacer.</h4><p>Algo concreto que ya hizo y que se parezca al puesto, con o sin pago.</p></li>
+          <li data-paso="2"><span class="n">PASO 3</span><h4>Diga qué busca.</h4><p>El trabajo que quiere. Termine con esto, y que todo dure menos de un minuto.</p></li>
+        </ol>
+        <div class="escena" aria-hidden="true">
+          <p class="igv-et">Ventas, para un primer trabajo</p>
+          <div class="ecu">
+            <p class="ecu-l" data-l="0">{ejemploArmado[0]} {ejemploArmado[1]}</p>
+            <p class="ecu-l" data-l="1">{ejemploArmado[2]}</p>
+            <p class="ecu-l" data-l="2">{ejemploArmado[3]}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-puesto" aria-labelledby="g-puesto-t">
+      <h3 class="guia-sec-t" id="g-puesto-t">¿Qué preguntan según el puesto?</h3>
+      <div class="guia-texto">
+        <p>Estas son preguntas que le pueden hacer. No sabemos cuáles usará cada negocio: léalas en voz alta una vez y prepare un ejemplo para cada una.</p>
+      </div>
+      <div class="faq guia-faq">
+        {entrevista.oficios.map((o) => (
+          <details>
+            <summary>Preguntas para {o.nombre.toLowerCase()}<span class="mas" aria-hidden="true">+</span></summary>
+            <ol class="guia-lista en-preguntas">{o.preguntas.map((p) => <li>{p.pregunta}</li>)}</ol>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-dificiles" aria-labelledby="g-dificiles-t">
+      <h3 class="guia-sec-t" id="g-dificiles-t">¿Cómo contesto las preguntas difíciles?</h3>
+      <div class="guia-texto">
+        <p>Conteste con algo que usted ya hizo y únalo con el puesto. Estas salen en casi todos:</p>
+        <ul class="guia-lista">
+          {entrevista.comunes.map((p) => <li><b>{p.pregunta}</b> {p.pista}</li>)}
+        </ul>
+        <p><b>Si le preguntan por sus hijos, su estado civil, su salud o su religión.</b> Son temas de su vida privada. Nuestro consejo: cuente solo lo que usted quiera contar. Puede responder: «Prefiero no entrar en eso. Sí le aseguro que puedo cumplir el horario del aviso.» Diga lo del horario solo si es cierto.</p>
+        <p><b>Si se queda en blanco.</b> Pida un momento: «Déjeme pensarlo un segundo.» Y después cuente su ejemplo.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-practica" aria-labelledby="g-practica-t">
+      <h3 class="guia-sec-t" id="g-practica-t">¿Cómo practico en 10 minutos?</h3>
+      <div class="guia-texto">
+        <ol class="guia-lista">
+          <li><b>Dos minutos.</b> Anote tres cosas que ya hizo: en casa, estudiando o ayudando a alguien.</li>
+          <li><b>Dos minutos.</b> Complete con ellas las preguntas que más le preocupan.</li>
+          <li><b>Cuatro minutos.</b> Pida a alguien de confianza que le pregunte en desorden, y conteste en voz alta. A solas, dígalo frente a un espejo.</li>
+          <li><b>Dos minutos.</b> Revise: ¿se entendió?, ¿puso un ejemplo?, ¿habló mal de alguien? Repita la respuesta que menos le gustó.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-llevar" aria-labelledby="g-llevar-t">
+      <h3 class="guia-sec-t" id="g-llevar-t">¿Qué llevo y qué me pongo?</h3>
+      <div class="guia-texto">
+        <ul class="guia-lista">{entrevista.llevar.map((t) => <li>{t}</li>)}</ul>
+        <p>Póngase ropa limpia que ya tiene y que le permita moverse. No hace falta comprar nada. La herramienta le dice qué conviene según el puesto.</p>
+        <p><b>Antes de salir, avise a alguien a dónde va.</b> Si el negocio no lo conoce, arme el mensaje con <a href="/herramientas/aviso-a-un-familiar/">Aviso a un familiar antes de ir</a>.</p>
+        <p><b>No pague por una entrevista.</b> Si le piden dinero antes de darle el puesto, no pague y cuénteselo a alguien de su confianza.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-preguntar" aria-labelledby="g-preguntar-t">
+      <h3 class="guia-sec-t" id="g-preguntar-t">¿Qué puedo preguntar yo?</h3>
+      <div class="guia-texto">
+        <p>Cuando le digan «¿tiene alguna pregunta?», tenga dos anotadas:</p>
+        <ul class="guia-lista">{entrevista.preguntar.map((t) => <li>{t}</li>)}</ul>
+        <p>Si ya le dieron el sueldo y el horario, y quiere comparar con otra oferta, haga la cuenta en <a href="/herramientas/compare-dos-ofertas/">Compare dos ofertas de trabajo</a>.</p>
+      </div>
+      <InvitacionTalento />
+    </section>
+
+    <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
+      <h3 class="guia-sec-t" id="g-preguntas-t">Preguntas frecuentes</h3>
+      <div class="faq guia-faq">
+        <details>
+          <summary>¿Me ponen una nota por mis respuestas?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. La herramienta no lee ni juzga lo que escribe. Solo le muestra preguntas, una pista y un ejemplo.</p>
+        </details>
+        <details>
+          <summary>¿Puedo usar los ejemplos tal cual?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. Son inventados. Cambie todo por lo que sea verdad en su caso.</p>
+        </details>
+        <details>
+          <summary>¿Y si nunca he tenido un trabajo?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Elija «Todavía no». Los ejemplos usan lo que se hace en casa, estudiando o en el barrio.</p>
+        </details>
+        <details>
+          <summary>¿Alguien ve lo que escribo?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. Lo que escribe se queda en su teléfono o en su computadora, y solo se guarda si usted toca «Guardar en este teléfono». Nosotros solo contamos cuántas personas abren la página, cuánto tiempo la usan y si tocaron o escribieron algo en la herramienta. Nunca recibimos lo que escribió ni el puesto que eligió.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</article>
+
+<script is:inline define:vars={{ datos: entrevista }}>window.CODDVISOR_ENTREVISTA = datos;</script>
+<script is:inline src={conVersion('/herramientas/entrevista-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/entrevista.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/guia.js')} defer></script>
+</Base>
+
+<style>
+  /* Una sola columna, de lectura: una pregunta a la vez. Los colores salen de colores.css. */
+  .en-form { max-width:760px; margin:0 auto; display:grid; gap:18px; min-width:0; }
+  .en-form [hidden] { display:none !important; }
+  .en-form [data-r="inicio"] { display:grid; gap:18px; }
+  /* El aire va por dentro: junto a la leyenda flotante, un margen de arriba se pierde. */
+  .en-opciones { padding-top:14px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:8px; }
+  .en-op { display:flex; align-items:center; gap:12px; min-height:52px; padding:8px 14px; border-radius:14px; border:2px solid var(--borde-fuerte); background:var(--tarjeta); color:var(--cobalto); font-weight:600; cursor:pointer; }
+  .en-op input { flex:none; width:22px; height:22px; margin:0; accent-color:var(--azul-real); }
+  .en-op:has(input:checked) { border-color:var(--azul-real); background:var(--hielo); }
+  .en-op:has(input:focus-visible) { outline:3px solid var(--azul-real); outline-offset:2px; }
+  .en-principal, .en-form .btn-2 { cursor:pointer; }
+  .en-puesto { margin-top:4px; font-size:14px; color:var(--texto-2); }
+  .en-pregunta { margin-top:14px; font-size:var(--letra-titulo-3); line-height:1.3; letter-spacing:-.01em; font-weight:500; color:var(--tinta); }
+  .en-pregunta:focus, .en-ayuda:focus { outline:none; }
+  .en-pregunta:focus-visible, .en-ayuda:focus-visible { outline:3px solid var(--azul-real); outline-offset:4px; border-radius:8px; }
+  .en-elecciones { display:grid; gap:14px; }
+  .en-form .campo { margin-top:16px; }
+  .en-elecciones .campo { margin-top:16px; }
+  .en-elecciones .campo + .campo { margin-top:0; }
+  .en-form textarea { width:100%; border:2px solid var(--borde-fuerte); border-bottom-color:var(--texto-3); border-radius:14px; padding:12px 14px; font:inherit; font-size:16px; line-height:1.5; background:var(--tarjeta); color:var(--cobalto); resize:vertical; }
+  .en-armada, .en-notas, .en-ayuda { padding:14px 16px; border-radius:16px; background:var(--superficie); border:1px solid var(--borde); color:var(--tinta); line-height:1.55; overflow-wrap:anywhere; }
+  .en-armada { margin-top:10px; user-select:text; }
+  .en-notas { margin-top:10px; white-space:pre-line; user-select:text; }
+  .en-ver { margin-top:14px; width:100%; }
+  .en-ayuda { margin-top:14px; display:grid; gap:6px; }
+  .en-ayuda .igv-et { margin-top:6px; }
+  .en-nav { margin-top:18px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:10px; }
+  .en-nav button:disabled { opacity:.55; cursor:not-allowed; }
+  .en-form .enlace-boton { margin-top:8px; width:100%; }
+  .en-sub { margin-top:24px; font-size:18px; font-weight:700; color:var(--tinta); }
+  .en-lista { margin:10px 0 0; padding-left:1.2em; display:grid; gap:8px; line-height:1.5; color:var(--tinta); }
+  .en-texto { margin-top:8px; line-height:1.55; color:var(--tinta); }
+  .en-acciones { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:10px; }
+  .en-acciones > p { grid-column:1 / -1; }
+  .en-estado { font-size:14px; color:var(--texto-2); text-align:center; }
+  .en-estado:empty { display:none; }
+  .en-aviso { padding:12px 14px; border-radius:12px; background:var(--aviso-fondo); color:var(--aviso); font-size:15px; line-height:1.45; }
+  .en-lista + .campo-nota { margin-top:14px; }
+  .en-preguntas { margin-bottom:22px; }
+  .guia-texto a { color:var(--enlace); }
+</style>

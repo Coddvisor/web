@@ -1,0 +1,237 @@
+---
+// Herramienta: «Revise una oferta antes de responder». La herramienta arriba y su guía debajo.
+// Promete: quien busca trabajo contesta siete preguntas de sí o no y, si quiere, pega el mensaje que recibió
+// para que se busquen en él las palabras de las señales. Nunca dice que una oferta es buena. Se usa sin
+// registrarse; lo escrito no sale de su teléfono y no se guarda.
+//
+// Todo lo que dice vive en src/datos/revise-oferta.ts: aquí solo se pinta. La cuenta está en
+// public/herramientas/revise-oferta-cuenta.js y la pantalla en public/herramientas/revise-oferta.js.
+// Como «Aviso a un familiar», no lleva «Preguntas de otros dueños» (guardan lo que la persona escribe) ni el
+// cierre de Coddvisor: la única invitación es la de Talento, apagada con su bandera hasta que abra.
+// Pruebas: pruebas/revise-oferta.test.mjs.
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
+import { conVersion } from '../../layouts/version';
+import { fuentes, lista } from '../../datos/aviso-familiar';
+import { paraElNavegador, preguntas, limites, fuenteDe, queHacer, estados, enlaceParaPasar } from '../../datos/revise-oferta';
+
+const h = herramientas.find((x) => x.href === '/herramientas/revise-una-oferta/')!;
+const pasar = enlaceParaPasar(new URL(h.href, Astro.site).href);
+const lectura = fechaLarga(fuentes[0].lectura);
+---
+<Base
+  titulo="Revise una oferta de trabajo antes de responder | Coddvisor"
+  descripcion="Siete preguntas de sí o no y una búsqueda de palabras de alerta en el mensaje que recibió, con las alertas oficiales. No le cuesta nada y no hace falta registrarse.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
+
+<EncabezadoInterior rotulo="Herramienta para quien busca trabajo" titulo="Revise una oferta antes de responder" id="ro-t">
+  <p class="bajada">Le escribieron por WhatsApp o vio un aviso y algo no le cuadra. Conteste siete preguntas y, si quiere, pegue el mensaje para buscar señales de alerta.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le cuesta nada</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le pedimos su nombre, su correo ni su número</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que pega no sale de su teléfono ni se guarda</li>
+  </ul>
+</EncabezadoInterior>
+
+<section class="her-sec ro" aria-label="Revise una oferta antes de responder">
+  <div class="col col--ancho">
+    <div class="lienzo">
+      <!-- method="dialog" y sin «action»: aunque no cargue el programa, Enter no manda lo escrito a ninguna dirección. -->
+      <form class="cierre" id="revise" method="dialog" autocomplete="off" novalidate data-calculadora>
+        <div class="hoja">
+          <fieldset class="paso">
+            <legend><i>1</i>El mensaje <small>(si quiere)</small></legend>
+            <div class="campo ro-campo">
+              <label for="ro-mensaje">Pegue aquí el mensaje o el aviso que recibió</label>
+              <textarea id="ro-mensaje" name="mensaje" rows="5" maxlength={limites.mensaje} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="ro-mensaje-n"></textarea>
+              <small class="campo-nota" id="ro-mensaje-n">Se lee en su teléfono. No se envía ni se guarda, aunque traiga nombres o números de otras personas.</small>
+            </div>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend><i>2</i>Las siete preguntas</legend>
+            <div class="ro-lista">
+              {preguntas.map((p, i) => (
+                <fieldset class="ro-preg">
+                  <legend><span>{i + 1}.</span> {p.texto}</legend>
+                  <p class="ro-d" id={`ro-d-${p.id}`}>{p.detalle}</p>
+                  <div class="fichas ro-fichas">
+                    <label class="ficha"><input type="radio" name={`p-${p.id}`} value="si" aria-describedby={`ro-d-${p.id}`}><span>Sí</span></label>
+                    <label class="ficha"><input type="radio" name={`p-${p.id}`} value="no" aria-describedby={`ro-d-${p.id}`}><span>No</span></label>
+                  </div>
+                  <p class="ro-f">{fuenteDe(p)}</p>
+                </fieldset>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="veredicto" aria-labelledby="ro-res-t">
+          <p class="igv-et" id="ro-res-t">Resultado</p>
+          <div class="ver-estado" data-e="vacio" role="status" aria-live="polite">
+            <p class="ver-v" data-r="veredicto">{estados.vacio.v}</p>
+            <p class="ver-l" data-r="linea">{estados.vacio.l}</p>
+          </div>
+          <p class="ro-marcadas" data-r="marcadas" hidden></p>
+          <p class="ro-hallazgos" data-r="hallazgos" role="status" hidden></p>
+          <p class="paso-ayuda" data-r="nota" hidden></p>
+          <div class="ro-que" data-r="quehacer" hidden>
+            <p class="ro-que-t">Qué hacer ahora</p>
+            <ol>
+              {queHacer.map((q) => <li><b>{q.titulo}</b> {q.texto}</li>)}
+            </ol>
+            <p><a href="/herramientas/aviso-a-un-familiar/">Si decide ir, avise a un familiar</a></p>
+          </div>
+          <div class="ver-acc">
+            <a class="boton-claro ro-pasar" data-pasar data-sin-contacto href={pasar} target="_blank" rel="noopener noreferrer">Pasar esta herramienta a alguien</a>
+            <button type="button" class="enlace-boton" data-accion="borrar">Empezar de nuevo</button>
+          </div>
+          <p class="ver-nota">Esta lista no dice si una oferta es buena o mala: solo le ayuda a ver las señales que las autoridades ya advirtieron.</p>
+        </aside>
+
+        <a class="barra-movil" data-barra href="#ro-res-t"><b data-r="barra"></b><span>Ver resultado</span></a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<article class="guia guia-nueva" aria-labelledby="guia-t">
+  <div class="col">
+    <header class="guia-cab guia-in">
+      <p class="rotulo">Guía: {h.categoria}</p>
+      <h2 class="titular guia-t" id="guia-t">{h.guia}</h2>
+      <p class="guia-meta">{autor}, <time datetime={h.publicada}>{fechaLarga(h.publicada)}</time>, {h.lectura} min de lectura</p>
+    </header>
+
+    <nav class="guia-indice" aria-label="En esta guía">
+      <a href="#g-resumen" data-ind="g-resumen">En 30 segundos</a>
+      <a href="#g-alertas" data-ind="g-alertas">Qué advierten</a>
+      <a href="#g-comprobar" data-ind="g-comprobar">Cómo comprobar</a>
+      <a href="#g-errores" data-ind="g-errores">Errores comunes</a>
+      <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
+      <a href="#g-fuentes" data-ind="g-fuentes">Fuentes</a>
+    </nav>
+
+    <div class="resumen30 guia-sec" id="g-resumen">
+      <b class="r">EN 30 SEGUNDOS</b>
+      <p>Si le piden dinero para darle el puesto, la oferta puede ser falsa. Lo mismo si no dice qué negocio es ni qué hará usted, o si le pide sus datos por un enlace que no conoce. No pague ni envíe nada hasta comprobarla.</p>
+    </div>
+
+    <section class="guia-sec" id="g-alertas" aria-labelledby="g-alertas-t">
+      <h3 class="guia-sec-t" id="g-alertas-t">¿Cómo sé si una oferta de trabajo puede ser falsa?</h3>
+      <div class="guia-texto">
+        <p>Ninguna lista lo decide por usted, pero las autoridades ya advirtieron señales:</p>
+        <ul class="guia-lista">
+          <li><b>Ministerio de Trabajo (10 y 11 de diciembre de 2026).</b> Una de las principales señales es que pidan depósitos de dinero para darle el puesto. También avisa de convocatorias que no explican qué hará la persona y de pedidos de datos por enlaces sospechosos.</li>
+          <li><b>Autoridad Nacional de Protección de Datos Personales (28 de mayo de 2025).</b> Advierte de quienes se hacen pasar por una institución o un negocio conocido y piden dinero por un «curso obligatorio» antes de contratar.</li>
+          <li><b>SUNAFIL (25 de septiembre de 2026).</b> Avisa que un sueldo atractivo para quien no tiene experiencia puede ser el primer paso de una red de trabajo forzoso.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-comprobar" aria-labelledby="g-comprobar-t">
+      <h3 class="guia-sec-t" id="g-comprobar-t">¿Qué hago si una respuesta fue «sí»?</h3>
+      <div class="guia-texto">
+        <ol class="guia-lista">
+          {queHacer.map((q) => <li><b>{q.titulo}</b> {q.texto}{q.propio && ' Es criterio de Coddvisor.'}</li>)}
+        </ol>
+        <p>Si cree que corre peligro ahora, no espere: vaya a la comisaría más cercana.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-errores" aria-labelledby="g-errores-t">
+      <h3 class="guia-sec-t" id="g-errores-t">Errores comunes</h3>
+      <div class="guia-texto">
+        <ul class="guia-lista">
+          <li><b>Creer en el logo.</b> Cualquiera puede copiar un logo o un nombre conocido.</li>
+          <li><b>Responder por privado</b> a un comentario en una red social. Pida el aviso completo.</li>
+          <li><b>Callarse por vergüenza.</b> Le puede pasar a cualquiera.</li>
+        </ul>
+        <p>Cuando ya decidió escribir a un negocio, mande solo lo justo: arme su <a href="/herramientas/mensaje-para-pedir-trabajo/">mensaje para pedir trabajo</a>.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
+      <h3 class="guia-sec-t" id="g-preguntas-t">Preguntas frecuentes</h3>
+      <div class="faq guia-faq">
+        <details>
+          <summary>¿Una oferta sin ninguna señal es buena?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No lo sabemos. Ninguna lista lo puede decir. Si algo le incomoda, pare y pregunte a alguien de confianza.</p>
+        </details>
+        <details>
+          <summary>¿Es normal que me pidan una foto de mi DNI?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No mande fotos de su DNI por chat ni por enlaces. Muéstrelo en persona, en el local, cuando ya haya una oferta. Es un criterio de prudencia, no una norma.</p>
+        </details>
+        <details>
+          <summary>¿Qué hago si ya pagué o di mis datos?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Guarde las capturas y denuncie ante la policía. Avise a su banco o billetera digital, y cambie sus contraseñas si las compartió.</p>
+        </details>
+        <details>
+          <summary>¿Me escribieron por WhatsApp desde un número que no conozco?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No envíe dinero ni datos. Pida el aviso completo y busque usted al negocio por otro camino.</p>
+        </details>
+        <details>
+          <summary>¿Alguien ve lo que pego o respondo?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. La revisión se hace en su teléfono y no se guarda. Nosotros solo contamos cuántas personas abren la página, cuánto tiempo la usan y si escribieron algo en el formulario. Nunca recibimos lo que usted escribió ni lo que respondió.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-fuentes" aria-labelledby="g-fuentes-t">
+      <h3 class="guia-sec-t" id="g-fuentes-t">{lista.pie}</h3>
+      <div class="guia-texto">
+        <p>Las alertas se leyeron el {lectura}. La pregunta sobre el nombre del negocio es de Coddvisor.</p>
+        <ul class="guia-lista">
+          {fuentes.map((f) => (
+            <li><a href={f.url} target="_blank" rel="noopener noreferrer">{f.autoridad}, {fechaLarga(f.fecha)}<span class="oculto"> (se abre en otra pestaña)</span></a>: {f.titulo}.</li>
+          ))}
+        </ul>
+      </div>
+      <InvitacionTalento />
+    </section>
+  </div>
+</article>
+
+<script is:inline define:vars={{ datos: paraElNavegador }}>window.CODDVISOR_REVISE = datos;</script>
+<script is:inline src={conVersion('/herramientas/revise-oferta-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/revise-oferta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/guia.js')} defer></script>
+</Base>
+
+<style>
+  /* La hoja: el mensaje, las siete preguntas y, al lado, el resultado. Los colores salen de colores.css. */
+  .ro-campo { margin-top:14px; }
+  .ro textarea { width:100%; min-height:120px; border:2px solid var(--borde-fuerte); border-radius:14px; padding:12px 14px; font:400 16px/1.5 var(--sans); background:var(--tarjeta); color:var(--cobalto); resize:vertical; }
+  .ro-lista { clear:both; padding-top:4px; }
+  .ro-preg { margin:0; padding:18px 0; border:0; border-bottom:1px solid var(--borde); min-width:0; }
+  .ro-preg:last-child { border-bottom:0; padding-bottom:0; }
+  .ro .ro-preg > legend { float:left; width:100%; display:block; padding:0; font-size:17px; font-weight:600; line-height:1.4; color:var(--tinta); }
+  .ro-preg > legend span { font:700 15px var(--mono); color:var(--azul-real); }
+  .ro-d { clear:both; padding-top:6px; font-size:14px; line-height:1.5; color:var(--texto-2); }
+  .ro-fichas { margin-top:10px; grid-template-columns:repeat(2, minmax(0, 1fr)); max-width:280px; }
+  .ro-f { margin-top:8px; font:500 12px/1.5 var(--mono); color:var(--texto-2); }
+  /* Alerta en rojo, palabras por mirar en ámbar. «No vimos estas señales» va neutro: nunca en verde. */
+  .ro .ver-estado[data-e="alerta"] { background:var(--error-fondo); }
+  .ro .ver-estado[data-e="alerta"] .ver-v { color:var(--error); }
+  .ro .ver-estado[data-e="mirar"], .ro .ver-estado[data-e="faltan"] { background:var(--aviso-fondo); }
+  .ro .ver-estado[data-e="mirar"] .ver-v, .ro .ver-estado[data-e="faltan"] .ver-v { color:var(--aviso); }
+  .ro .ver-v { font-size:24px; }
+  .ro-marcadas, .ro-hallazgos { margin-top:12px; padding:12px 14px; border-radius:12px; border:1px solid var(--borde); font-size:14px; line-height:1.6; color:var(--tinta); white-space:pre-line; }
+  .ro-marcadas { font-weight:600; }
+  .ro-que { margin-top:16px; font-size:14px; line-height:1.5; color:var(--texto-2); }
+  .ro-que-t { font-weight:700; font-size:16px; color:var(--tinta); }
+  .ro-que ol { margin:8px 0; padding-left:1.2em; display:grid; gap:8px; }
+  .ro-que b { color:var(--tinta); }
+  .ro-que a { display:inline-flex; align-items:center; min-height:44px; color:var(--enlace); text-underline-offset:3px; }
+  .ro [hidden] { display:none !important; }
+  .ro-pasar { display:inline-flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; }
+  @media (max-width:1100px) {
+    .ro .barra-movil[data-e="alerta"] { background:var(--error-fondo); color:var(--error); }
+    .ro .barra-movil[data-e="alerta"] b { color:var(--error); }
+    .ro .barra-movil[data-e="mirar"], .ro .barra-movil[data-e="faltan"] { background:var(--aviso-fondo); color:var(--aviso); }
+    .ro .barra-movil[data-e="mirar"] b, .ro .barra-movil[data-e="faltan"] b { color:var(--aviso); }
+    .ro #ro-res-t { scroll-margin-top:calc(var(--cab-h) + 16px); }
+  }
+</style>

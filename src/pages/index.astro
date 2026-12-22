@@ -295,16 +295,16 @@ const herramientasDePortada = herramientas.slice(0, 3);
 <section class="seccion seccion--alterna" id="herramientas" aria-labelledby="herr-t">
   <div class="col">
     <div class="seccion-cab">
-      <p class="rotulo">Herramientas gratis</p>
+      <p class="rotulo">Herramientas</p>
       <h2 class="titular titular--ancho" id="herr-t">Empiece hoy, sin registrarse.</h2>
-      <p class="bajada">Se usan aquí mismo, en el navegador. Lo que escribe no sale de su computadora.</p>
+      <p class="bajada">Se usan aquí mismo, en el navegador. Lo que escribe no sale de su teléfono o computadora.</p>
     </div>
     <ul class="lecturas">
       {herramientasDePortada.map((h) => (
         <TarjetaLectura href={h.href} titulo={h.nombre} tema={h.categoria} resumen={`${h.frase}.`} publicada={h.publicada} lectura={h.lectura} />
       ))}
     </ul>
-    <a class="ver-todas" href={caminos.herramienta.href}>Las {herramientas.length} herramientas gratis <span aria-hidden="true">→</span></a>
+    <a class="ver-todas" href={caminos.herramienta.href}>Ver las {herramientas.length} herramientas <span aria-hidden="true">→</span></a>
   </div>
 </section>
 

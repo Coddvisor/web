@@ -35,7 +35,7 @@ Lea [la guía vecina](../vecina/) y [el artículo del blog](https://www.coddviso
 
 ## Qué sigue
 
-- [Una herramienta que aún no existe](/talento/herramientas/revise-una-oferta/)
+- [Una herramienta que aún no existe](/talento/herramientas/pida-su-certificado-de-trabajo/)
 
 <!-- invitacion:talento (apagada hasta que Talento abra del todo) -->
 <!-- Cuando Talento abra: texto que no se publica. -->

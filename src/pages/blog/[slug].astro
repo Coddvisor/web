@@ -3,8 +3,8 @@
 // Cada uno es un archivo de texto en src/articulos/<nombre>.md y se publica en /blog/<nombre>/.
 // Las guías de las herramientas NO van aquí: viven debajo de su herramienta.
 //
-// Encabezado de cada archivo: titulo, resumen, categoria y subtema (los de src/datos/temas.ts), lectura (min), publicada, verificada,
-// cierre (la única mención de Coddvisor), enlaces [{ texto, href }] a herramientas, fuentes
+// Encabezado de cada archivo: titulo, resumen, categoria y subtema (los de src/datos/temas.ts), lectura (min), publicada,
+// verificada (solo si se comparó con una norma; va junto con sus fuentes), cierre (la única mención de Coddvisor), enlaces [{ texto, href }] a herramientas, fuentes
 // [{ norma, enlace }] y, si el tema tiene fecha de fin, vence (AAAA-MM-DD) y vencido (el aviso).
 //
 // Cómo se ve (guía de marca, versión 6, sección 11):
@@ -106,14 +106,17 @@ const siga = [
         <Contenido />
       </div>
 
-      <div class="verificada">
-        <p><b>Verificada contra la norma el {fechaLarga(a.verificada)}.</b> Revísela con su contador.</p>
-        <ul>
-          {(a.fuentes || []).map((f: { norma: string; enlace: string }) => (
-            <li><a href={f.enlace} rel="noopener" target="_blank">{f.norma}</a></li>
-          ))}
-        </ul>
-      </div>
+      {/* Solo el artículo que se comparó con una norma lo dice; uno de puro consejo no trae fecha ni fuentes. */}
+      {a.verificada && (
+        <div class="verificada">
+          <p><b>Verificada contra la norma el {fechaLarga(a.verificada)}.</b> Revísela con su contador.</p>
+          <ul>
+            {(a.fuentes || []).map((f: { norma: string; enlace: string }) => (
+              <li><a href={f.enlace} rel="noopener" target="_blank">{f.norma}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </div>
 </article>

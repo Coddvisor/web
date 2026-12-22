@@ -69,13 +69,13 @@ const fondo = (i: number) => (i % 2 === 0 ? 'seccion' : 'seccion seccion--altern
 ---
 <Base
   titulo="Blog: guías prácticas para llevar su negocio | Coddvisor"
-  descripcion="Guías cortas y prácticas sobre caja, ventas, planilla y SUNAT para micro y pequeñas empresas del Perú, con herramientas gratis para hacerlo ahí mismo.">
+  descripcion="Guías cortas y prácticas sobre caja, ventas, planilla y SUNAT para micro y pequeñas empresas del Perú, con herramientas para hacerlo ahí mismo.">
 
 <section class="seccion seccion--alterna blog-portada" aria-labelledby="blog-t">
   <div class="col">
     <p class="blog-rotulo">Blog</p>
     <h1 class="titular titular--l blog-t" id="blog-t">Guías prácticas para llevar su negocio.</h1>
-    <p class="bajada">Caja, ventas, planilla y SUNAT, explicados con ejemplos. La mayoría viene con una herramienta gratis para hacerlo ahí mismo.</p>
+    <p class="bajada">Caja, ventas, planilla y SUNAT, explicados con ejemplos. La mayoría viene con una herramienta para hacerlo ahí mismo.</p>
     <nav class="blog-temas" aria-label="Temas del blog">
       <ul>
         {secciones.map((s) => <li><a href={'#' + s.id}>{s.titulo} <span class="blog-temas-n">{s.items.length}</span></a></li>)}
@@ -119,13 +119,6 @@ const fondo = (i: number) => (i % 2 === 0 ? 'seccion' : 'seccion seccion--altern
 <style>
   .blog-rotulo { font:500 14px/1.4 var(--sans); color:var(--texto-2); }
   .blog-t { max-width:20ch; }
-  /* Los temas: píldoras con enlace, con borde de control (3 a 1) y texto en la tinta. */
-  .blog-temas { margin-top:var(--espacio-encabezado); }
-  .blog-temas ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
-  .blog-temas a { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:1px solid var(--borde-control); border-radius:999px; color:var(--tinta); font:500 15px/1.2 var(--sans); text-decoration:none; }
-  .blog-temas a:hover { text-decoration:underline; text-underline-offset:4px; }
-  .blog-temas a:focus-visible { outline:3px solid var(--enlace); outline-offset:3px; }
-  .blog-temas-n { font-size:13px; color:var(--texto-3); }
   .blog-fin { max-width:720px; }
   .blog-fin .titular { margin-top:0; }
   .blog-fin-tx { margin-top:16px; max-width:56ch; font-size:var(--letra-bajada); line-height:1.5; color:var(--texto-2); }

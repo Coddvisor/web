@@ -5,10 +5,7 @@
 export const destinosPendientes: string[] = [
   '/talento/',
   '/talento/herramientas/',
-  '/talento/herramientas/revise-una-oferta/',
-  '/talento/herramientas/cv-sin-cuenta/',
   '/talento/herramientas/pida-su-certificado-de-trabajo/',
   '/blog/su-primer-trabajador/',
   '/blog/sueldo-de-su-aviso/',
-  '/herramientas/arme-su-aviso/',
 ];
