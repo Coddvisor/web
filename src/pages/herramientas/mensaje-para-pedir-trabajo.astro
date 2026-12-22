@@ -1,0 +1,229 @@
+---
+// Herramienta: «Mensaje para pedir trabajo». La herramienta arriba y su guía debajo.
+// Promete: la persona escribe el puesto, el turno y el distrito (y, si quiere, su nombre) y sale un mensaje
+// corto para copiar o abrir en WhatsApp, sin número: ella elige el chat. No se le pide DNI, edad, foto ni
+// dirección. Lo escrito no sale de su teléfono y no se guarda.
+//
+// Todo lo que dice vive en src/datos/pedir-trabajo.ts: aquí solo se pinta. El mensaje lo arma
+// public/herramientas/pedir-trabajo-cuenta.js y la pantalla es public/herramientas/pedir-trabajo.js.
+// Como «Aviso a un familiar», no lleva «Preguntas de otros dueños» (guardan lo que la persona escribe) ni el
+// cierre de Coddvisor: la única invitación es la de Talento, apagada con su bandera hasta que abra.
+// Pruebas: pruebas/pedir-trabajo.test.mjs.
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
+import { conVersion } from '../../layouts/version';
+import { paraElNavegador, limites, oficios, turnos, cuandos, estados } from '../../datos/pedir-trabajo';
+
+const h = herramientas.find((x) => x.href === '/herramientas/mensaje-para-pedir-trabajo/')!;
+---
+<Base
+  titulo="Mensaje para pedir trabajo por WhatsApp, listo para copiar | Coddvisor"
+  descripcion="Escriba el puesto, el turno y su distrito y salga con un mensaje corto para pedir trabajo por WhatsApp. No le cuesta nada y no hace falta registrarse.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
+
+<EncabezadoInterior rotulo="Herramienta para quien busca trabajo" titulo="Mensaje para pedir trabajo" id="pt-t">
+  <p class="bajada">Escriba a qué puesto va, en qué turno puede y dónde vive. Sale un mensaje corto y claro para copiar o abrir en WhatsApp.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le cuesta nada</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin registrarse, sin DNI y sin foto</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no se guarda ni lo recibimos</li>
+  </ul>
+</EncabezadoInterior>
+
+<section class="her-sec pt" aria-label="Mensaje para pedir trabajo">
+  <div class="col col--ancho">
+    <div class="lienzo">
+      <!-- method="dialog" y sin «action»: aunque no cargue el programa, Enter no manda lo escrito a ninguna dirección. -->
+      <form class="cierre" id="pedir" method="dialog" autocomplete="off" novalidate data-calculadora>
+        <div class="hoja">
+          <fieldset class="paso">
+            <legend><i>1</i>El puesto</legend>
+            <div class="paso-campos paso-campos--2">
+              <div class="campo">
+                <label for="pt-oficio">Puesto que pide</label>
+                <input id="pt-oficio" name="oficio" type="text" list="pt-oficios" maxlength={limites.oficio} autocomplete="off" spellcheck="false" aria-describedby="pt-oficio-n">
+                <datalist id="pt-oficios">{oficios.map((o) => <option value={o}></option>)}</datalist>
+                <small class="campo-nota" id="pt-oficio-n">Por ejemplo: «ayudante de cocina», «ventas» o «limpieza».</small>
+              </div>
+              <div class="campo">
+                <label for="pt-turno">Turno en que puede trabajar</label>
+                <select id="pt-turno" name="turno" autocomplete="off">
+                  <option value="">Elija un turno</option>
+                  {turnos.map((t) => <option value={t.id}>{t.etiqueta}</option>)}
+                </select>
+              </div>
+              <div class="campo">
+                <label for="pt-distrito">Distrito donde vive</label>
+                <input id="pt-distrito" name="distrito" type="text" maxlength={limites.distrito} autocomplete="off" spellcheck="false" aria-describedby="pt-distrito-n">
+                <small class="campo-nota" id="pt-distrito-n">Solo el distrito, sin la dirección de su casa.</small>
+              </div>
+              <fieldset class="campo campo--fichas">
+                <legend>¿Vio un aviso de ese puesto?</legend>
+                <div class="fichas pt-fichas">
+                  <label class="ficha"><input type="radio" name="aviso" value="si" checked><span>Sí</span></label>
+                  <label class="ficha"><input type="radio" name="aviso" value="no"><span>No</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend><i>2</i>Sobre usted <small>(si quiere)</small></legend>
+            <div class="paso-campos paso-campos--2">
+              <div class="campo">
+                <label for="pt-nombre">Su nombre</label>
+                <input id="pt-nombre" name="nombre" type="text" maxlength={limites.nombre} autocomplete="off" spellcheck="false">
+              </div>
+              <div class="campo">
+                <label for="pt-cuando">Desde cuándo puede empezar</label>
+                <select id="pt-cuando" name="cuando" autocomplete="off">
+                  <option value="">No ponerlo</option>
+                  {cuandos.map((c) => <option value={c.id}>{c.etiqueta}</option>)}
+                </select>
+              </div>
+              <fieldset class="campo campo--fichas">
+                <legend>¿Es su primer trabajo?</legend>
+                <div class="fichas pt-fichas">
+                  <label class="ficha"><input type="radio" name="primero" value="si"><span>Sí</span></label>
+                  <label class="ficha"><input type="radio" name="primero" value="no" checked><span>No</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="veredicto" aria-labelledby="pt-res-t">
+          <p class="igv-et" id="pt-res-t">Su mensaje</p>
+          <div class="ver-estado" data-e="vacio" role="status" aria-live="polite">
+            <p class="ver-v" data-r="veredicto">{estados.vacio.v}</p>
+            <p class="ver-l" data-r="linea">{estados.vacio.l}</p>
+          </div>
+          <p class="pt-mensaje" data-r="mensaje" hidden></p>
+          <p class="pt-avisos" data-r="avisos" role="status" hidden></p>
+          <p class="paso-ayuda" data-r="consejo" hidden></p>
+          <div class="ver-acc">
+            <a class="btn-2 pt-enviar" data-enviar data-sin-contacto href="#pt-res-t" target="_blank" rel="noopener noreferrer" hidden>Abrir en WhatsApp</a>
+            <button type="button" class="boton-claro" data-copiar disabled>Copiar el mensaje</button>
+            <p class="pt-copiado" data-r="copiado" role="status" aria-live="polite"></p>
+            <button type="button" class="enlace-boton" data-accion="borrar">Empezar de nuevo</button>
+          </div>
+          <p class="ver-nota">WhatsApp le pide elegir el chat. Si el número del aviso no está en sus contactos, copie el mensaje y péguelo en la conversación.</p>
+        </aside>
+      </form>
+    </div>
+  </div>
+</section>
+
+<article class="guia guia-nueva" aria-labelledby="guia-t">
+  <div class="col">
+    <header class="guia-cab guia-in">
+      <p class="rotulo">Guía: {h.categoria}</p>
+      <h2 class="titular guia-t" id="guia-t">{h.guia}</h2>
+      <p class="guia-meta">{autor}, <time datetime={h.publicada}>{fechaLarga(h.publicada)}</time>, {h.lectura} min de lectura</p>
+    </header>
+
+    <nav class="guia-indice" aria-label="En esta guía">
+      <a href="#g-resumen" data-ind="g-resumen">En 30 segundos</a>
+      <a href="#g-mensaje" data-ind="g-mensaje">Qué escribir</a>
+      <a href="#g-despues" data-ind="g-despues">Si le responden</a>
+      <a href="#g-nomandar" data-ind="g-nomandar">Qué no mandar</a>
+      <a href="#g-cuidado" data-ind="g-cuidado">Si le piden dinero</a>
+      <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
+    </nav>
+
+    <div class="resumen30 guia-sec" id="g-resumen">
+      <b class="r">EN 30 SEGUNDOS</b>
+      <p>Escriba cuatro cosas: su nombre, el puesto que pide, su distrito y cuándo puede trabajar. No mande su DNI ni la dirección de su casa. Y si le piden dinero, no pague.</p>
+    </div>
+
+    <section class="guia-sec" id="g-mensaje" aria-labelledby="g-mensaje-t">
+      <h3 class="guia-sec-t" id="g-mensaje-t">¿Qué escribo para pedir trabajo por WhatsApp?</h3>
+      <div class="guia-texto">
+        <p>Un mensaje corto. Quien contrata puede recibir muchos mensajes: uno corto y claro se entiende de una mirada. No escriba solo «hola, ¿hay trabajo?»: quien lee no sabe qué puesto pide.</p>
+        <ul class="guia-lista">
+          <li><b>Escriba solo lo que sea cierto.</b> Si no tiene experiencia, dígalo con confianza.</li>
+          <li><b>Escriba de día</b>, cuando el negocio está abierto. Si el aviso dice a qué hora escribir, haga lo que dice el aviso. Es consejo nuestro.</li>
+          <li><b>Cambie el puesto en cada mensaje.</b> Uno igual para todos se nota.</li>
+          <li><b>Si no le responden</b>, espere dos o tres días y escriba una sola vez más, con una frase corta.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-despues" aria-labelledby="g-despues-t">
+      <h3 class="guia-sec-t" id="g-despues-t">¿Y si me responden?</h3>
+      <div class="guia-texto">
+        <p>Antes de ir, averigüe lo que el aviso no dice. Puede copiar este mensaje y borrar lo que ya sepa:</p>
+        <p class="pt-copia">Gracias por responder. ¿Me indica la dirección del local y a qué hora voy? ¿Me podría contar el horario, los días y el pago?</p>
+        <p>Pregunte también el nombre del negocio y quién lo va a atender. Si le ofrecen el puesto, pida el contrato por escrito, léalo antes de firmar y no firme hojas en blanco.</p>
+        <p>Con los días, las horas y el pasaje, <a href="/herramientas/compare-dos-ofertas/">compare cuánto le queda</a>. Antes de salir, <a href="/herramientas/aviso-a-un-familiar/">avise a un familiar</a>.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-nomandar" aria-labelledby="g-nomandar-t">
+      <h3 class="guia-sec-t" id="g-nomandar-t">¿Qué no debo mandar?</h3>
+      <div class="guia-texto">
+        <ul class="guia-lista">
+          <li><b>Foto de su DNI.</b> Para postular basta su nombre. Muéstrelo en persona, en el local, cuando ya haya una oferta.</li>
+          <li><b>La dirección de su casa.</b> Mande solo el distrito.</li>
+          <li><b>Fotos de sus recibos, tarjeta o cuenta.</b> Nadie las necesita para postular.</li>
+          <li><b>Datos de su familia o de otras personas.</b></li>
+          <li><b>Un código que le llegó al celular.</b> Es la llave de su cuenta.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-cuidado" aria-labelledby="g-cuidado-t">
+      <h3 class="guia-sec-t" id="g-cuidado-t">¿Y si me piden dinero?</h3>
+      <div class="guia-texto">
+        <p>No pague. El Ministerio de Trabajo advierte que una oferta de verdad no exige pagos para darle el puesto, y la Autoridad de Protección de Datos alerta de cobros por «cursos obligatorios». <a href="/herramientas/revise-una-oferta/">Revise la oferta antes de responder</a>.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
+      <h3 class="guia-sec-t" id="g-preguntas-t">Preguntas frecuentes</h3>
+      <div class="faq guia-faq">
+        <details>
+          <summary>¿Puedo escribir a varios negocios?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Sí. Cambie el puesto en cada uno y escriba el nombre del negocio si lo sabe.</p>
+        </details>
+        <details>
+          <summary>¿Puedo mandar mi hoja de vida por WhatsApp?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Sí, en PDF, con su nombre, teléfono y distrito. No ponga su número de DNI, su dirección exacta, su fecha de nacimiento ni su edad.</p>
+        </details>
+        <details>
+          <summary>¿Alguien ve lo que escribo?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. El mensaje se arma en su teléfono y no se guarda. Solo sale cuando usted toca «Abrir en WhatsApp» o lo pega en un chat. Nosotros solo contamos cuántas personas abren la página, cuánto tiempo la usan y si escribieron algo en el formulario. Nunca recibimos lo que usted escribió, ni a quién se lo manda.</p>
+        </details>
+      </div>
+    </section>
+    <InvitacionTalento />
+  </div>
+</article>
+
+<script is:inline define:vars={{ datos: paraElNavegador }}>window.CODDVISOR_PEDIR = datos;</script>
+<script is:inline src={conVersion('/herramientas/pedir-trabajo-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/pedir-trabajo.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/guia.js')} defer></script>
+</Base>
+
+<style>
+  /* La hoja: dos pasos y, al lado, el mensaje. Los colores salen de colores.css; nada va a mano. */
+  /* La pregunta de sí o no se lee como una etiqueta más, no como el título del paso (.paso legend). */
+  .pt .campo--fichas > legend { float:none; display:block; font-size:14px; font-weight:600; letter-spacing:0; }
+  .pt-fichas { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  /* El mensaje es lo que se manda: se lee tal cual, con sus saltos de línea, y se puede seleccionar. */
+  .pt-mensaje, .pt-copia { padding:14px 16px; border-radius:16px; background:var(--superficie); border:1px solid var(--borde); color:var(--tinta); white-space:pre-line; overflow-wrap:anywhere; user-select:text; }
+  .pt-mensaje { margin-top:14px; font:400 15px/1.55 var(--sans); }
+  .pt-avisos { margin-top:10px; padding:10px 12px; border-radius:12px; background:var(--aviso-fondo); color:var(--aviso); font-size:14px; font-weight:500; line-height:1.45; white-space:pre-line; }
+  .pt [hidden] { display:none !important; }
+  .pt-enviar { width:100%; }
+  .pt-copiado { font-size:14px; color:var(--texto-2); text-align:center; }
+  .pt-copiado:empty { display:none; }
+  .pt .ver-estado[data-e="falta"] { background:var(--aviso-fondo); }
+  .pt .ver-estado[data-e="falta"] .ver-v { color:var(--aviso); }
+  .pt .ver-estado[data-e="listo"] { background:var(--correcto-fondo); }
+  .pt .ver-estado[data-e="listo"] .ver-v { color:var(--correcto); }
+  .pt .ver-v { font-size:24px; }
+</style>

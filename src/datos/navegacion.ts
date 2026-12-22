@@ -62,7 +62,7 @@ export const menu: Grupo[] = [
       ...herramientas.map((h) => ({ texto: h.nombre, frase: h.frase, href: h.href })),
       { texto: 'Blog', frase: 'Guías prácticas de caja, ventas, planilla y SUNAT', href: '/blog/' },
     ],
-    recorrido: { texto: 'Todas las herramientas gratis', href: caminos.herramienta.href },
+    recorrido: { texto: 'Todas las herramientas', href: caminos.herramienta.href },
   },
   { texto: 'Nosotros', href: '/nosotros/' },
 ];
@@ -88,7 +88,7 @@ export const pie: { titulo: string; enlaces: EntradaPie[]; conLibro?: boolean }[
     ],
   },
   {
-    titulo: 'Herramientas gratis',
+    titulo: 'Herramientas',
     enlaces: [
       ...herramientas.map((h) => ({ texto: h.nombre, href: h.href })),
       { texto: 'Todas las herramientas', href: caminos.herramienta.href },

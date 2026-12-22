@@ -38,6 +38,22 @@ export function solesCortos(c: number): string {
   return 'S/ ' + s;
 }
 
+// ---------- La jornada ----------
+// Lo que se le avisa a quien publica un puesto («Arme su aviso»). Son las mismas reglas que explican
+// src/articulos/horas-extra.md y medio-tiempo.md, con sus fuentes. La mínima del turno de noche no se
+// escribe: se calcula con la remuneración mínima vigente y la sobretasa.
+export const jornadaLegal = {
+  /** Jornada máxima a la semana, sin contar el refrigerio. */
+  maximo: { horasSemana: 48, norma: 'D.S. 007-2002-TR, art. 1' },
+  /** Turno de noche (vigente desde el 4 de julio de 2002): el mínimo es la remuneración mínima más la
+      sobretasa. Si solo una parte cae de noche, en proporción (D.S. 008-2002-TR, art. 17). La micro y la
+      pequeña empresa con local habitualmente nocturno no la aplican (D.S. 013-2013-PRODUCE, arts. 53 y 62). */
+  noche: { desde: '22:00', hasta: '06:00', sobretasa: 35, dicho: 'entre las 10 de la noche y las 6 de la mañana', norma: 'D.S. 007-2002-TR, art. 8' },
+  /** Desde estas horas al día en promedio corresponde la remuneración mínima completa. La cuenta del
+      promedio es la de L.jornada (public/herramientas/laboral.js). */
+  medioTiempo: { horasDia: 4, norma: 'R.M. 091-92-TR, art. 3' },
+};
+
 // ---------- El período de cada calculadora ----------
 // Cada calculadora laboral cuenta un período, y sus fechas viven aquí, no en su programa. La página
 // las usa en su texto y se las pasa al programa con define:vars (window.CODDVISOR_PERIODO). Cambian

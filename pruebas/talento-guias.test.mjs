@@ -147,6 +147,15 @@ test('ejemplo: la plantilla dice el grado de revisión que de verdad tiene la pi
   }
 });
 
+test('una pieza sin fuentes no dice que alguien la leyó «contra las fuentes de abajo»: no hay ninguna', () => {
+  const sin = grado({ estado: 'verificado', revision: 'ninguna', fuentes: [] });
+  assert.match(sin.texto, /Sin revisión externa todavía/);
+  assert.doesNotMatch(sin.texto, /fuentes/);
+  assert.equal(sin.externa, false);
+  const conFuentes = grado({ estado: 'verificado', revision: 'ninguna', fuentes: [{ titulo: 'x', url: 'https://www.gob.pe/x' }] });
+  assert.match(conFuentes.texto, /contra las fuentes de abajo/);
+});
+
 test('la plantilla de la guía no dice «Verificada contra la norma» ni inventa un sello', () => {
   for (const ruta of ['src/pages/talento/guias/[slug].astro', 'src/pages/talento/guias/[...indice].astro', 'src/components/InvitacionTalento.astro']) {
     assert.doesNotMatch(leer(ruta), /Verificada contra la norma/, ruta);
@@ -235,7 +244,7 @@ test('el plugin del cuerpo no toca los artículos del blog ni el markdown sin en
 test('un enlace a un destino que todavía no existe sale como texto, sin enlace', async () => {
   const html = limpia.html;
   assert.match(html, /Una herramienta que aún no existe/);
-  assert.doesNotMatch(html, /href="\/talento\/herramientas\/revise-una-oferta\/"/);
+  assert.doesNotMatch(html, /href="\/talento\/herramientas\/pida-su-certificado-de-trabajo\/"/);
   assert.match(html, /href="\.\.\/vecina\/"/, 'un enlace a una pieza queda como está');
 });
 

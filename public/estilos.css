@@ -154,6 +154,14 @@ a { color:var(--enlace); }
 .tarjeta-lectura-resumen { font-size:16px; line-height:1.5; color:var(--texto-2); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; }
 .tarjeta-lectura-fecha { font-size:14px; color:var(--texto-3); }
 
+/* Los temas del blog y los grupos de /herramientas/: píldoras con enlace, con borde de control (3 a 1) y texto en la tinta. */
+.blog-temas { margin-top:var(--espacio-encabezado); }
+.blog-temas ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.blog-temas a { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:1px solid var(--borde-control); border-radius:999px; color:var(--tinta); font:500 15px/1.2 var(--sans); text-decoration:none; }
+.blog-temas a:hover { text-decoration:underline; text-underline-offset:4px; }
+.blog-temas a:focus-visible { outline:3px solid var(--enlace); outline-offset:3px; }
+.blog-temas-n { font-size:13px; color:var(--texto-3); }
+
 /* Botón primario: ámbar con borde inferior grueso tostado. Al presionar baja 2 px; con «reducir
    movimiento», en vez de bajar se oscurece. */
 .btn {
@@ -242,6 +250,8 @@ sup.ref a { color:var(--azul-real); text-underline-offset:2px; display:inline-bl
   position:absolute; left:-24px; top:calc(100% + 12px); z-index:31; width:min(440px, 90vw);
   padding:10px; border-radius:20px; background:var(--fondo); color:var(--cobalto);
   border:1px solid var(--borde); box-shadow:var(--sombra-menu);
+  /* La cabecera va pegada arriba: un panel más alto que la pantalla dejaría enlaces que no se alcanzan. */
+  max-height:calc(100vh - var(--cab-h) - 72px); overflow-y:auto; overscroll-behavior:contain;
 }
 .menu-panel :focus-visible { outline-color:var(--azul-real); }
 .menu-lista { list-style:none; margin:0; padding:0; display:grid; }
@@ -644,7 +654,7 @@ html:not(.js) form[data-form] { display:none; }
   .menu { flex-direction:column; align-items:stretch; gap:0; }
   .menu > li { border-bottom:1px solid var(--borde); }
   .menu-a, .menu-b { width:100%; min-height:60px; justify-content:space-between; color:var(--tinta); font-weight:500; }
-  .menu-panel { position:static; width:auto; margin:0 0 16px; box-shadow:none; background:var(--seccion-alterna); border-color:transparent; }
+  .menu-panel { position:static; width:auto; margin:0 0 16px; box-shadow:none; background:var(--seccion-alterna); border-color:transparent; max-height:none; overflow:visible; }
   .menu-llamado { display:inline-flex; width:100%; margin-top:auto; }
   .menu-abierto, .menu-abierto body { overflow:hidden; }
 }

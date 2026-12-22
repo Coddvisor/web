@@ -90,7 +90,8 @@ export function grado(e: Encabezado): { texto: string; externa: boolean } {
     const quien = e.revision === 'abogado y contador' ? rotulos.grado.revisionLegalYContable : rotulos.grado.revisionLegal;
     return { texto: `${quien} ${e.revisor}, el ${fechaLarga(fechaIso(e.revisado)!)}.`, externa: true };
   }
-  return { texto: rotulos.grado.sinRevision, externa: false };
+  const conFuentes = Array.isArray(e.fuentes) && e.fuentes.length > 0;
+  return { texto: conFuentes ? rotulos.grado.sinRevision : rotulos.grado.sinRevisionSinFuentes, externa: false };
 }
 
 // ---------- Rutas y encabezado ----------

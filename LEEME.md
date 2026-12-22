@@ -112,6 +112,9 @@ Para que una página aparezca en los tres, se agrega **una línea** ahí.
   `src/datos/caminos.ts`. Antes había cuatro nombres para lo mismo («Quiero
   probarlo», «Probar», «Quiero ser de los primeros», «Únase»).
 
+En computadora, el panel de un grupo no pasa del alto de la pantalla: «Recursos» lista todas las
+herramientas y se desliza por dentro (`pruebas/menu.test.mjs`).
+
 En celular (820 px o menos), el botón con tres rayas abre el menú a pantalla
 completa. Por debajo de 440 px se esconde el botón de la cabecera, que ya está en la barra de
 arriba y en el menú: así caben el logotipo y el menú sin acortar su nombre.
@@ -137,7 +140,7 @@ La portada es clara y alterna dos fondos planos, blanco (`.seccion`) y gris azul
 4. **El 76.5 %** (gris): la cifra, quieta y en un solo color; en celular, sin las líneas que se juntan.
 5. **Por rubro** (blanca): una fila por rubro de `src/datos/rubros.ts` y «Otro rubro», que lleva a
    Contacto.
-6. **Herramientas gratis** (gris): las tres primeras de `src/datos/herramientas.ts`, en tarjetas de
+6. **Herramientas** (gris): las tres primeras de `src/datos/herramientas.ts`, en tarjetas de
    lectura, y el enlace a todas.
 7. **Etapa** (blanca): dónde estamos, en palabras. Sin barra de avance: ningún porcentaje sale de un
    dato.
@@ -219,7 +222,9 @@ Se pensaron y se dejaron: **fotos de fondo** (no hay fotos propias de negocios y
 Cada herramienta vive en **una sola página**: la herramienta arriba y su guía
 (el artículo del blog) debajo. Una página fuerte posiciona mejor en Google que
 dos débiles. La lista está en `src/datos/herramientas.ts`, y de ella salen el
-menú «Recursos», el pie, `/herramientas/` y `/blog/`.
+menú «Recursos», el pie, `/herramientas/` y `/blog/`. `/herramientas/` las agrupa en «Para su negocio»,
+«Para contratar y pagar» y «Para buscar trabajo» (`herramientasPorGrupo`, por su tema); ni su título
+ni el menú o el pie dicen «gratis», porque la misma lista la ve quien busca trabajo.
 
 Reglas de toda herramienta:
 
@@ -307,6 +312,8 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   cliente, con las palabras del cuaderno del fiado de `anotar-ventas.md` (Fecha, Fió, Pagó, Debe) más lo
   que se llevó y la firma. No hace cuentas ni guarda nada: por eso no está en `src/datos/herramientas.ts`
   ni en el menú. La lleva la guía `src/articulos/fiado.md`. Sus columnas viven en la lista de la página;
+  el botón de imprimir lo prende `public/herramientas/imprimir.js`, que sirve para cualquier hoja con un
+  botón `data-imprimir`. `pruebas/fiado.test.mjs` revisa las columnas y los enlaces.
 - **¿Cuánto debo vender?** (`/herramientas/cuanto-debo-vender/`, 20-dic-2026, fichas C13 y C14): gastos fijos
   del mes (o solo el alquiler que le piden) ÷ el margen sobre el precio, por mes, por día y en ventas del
   tamaño promedio. Todo para arriba y desde la fracción exacta, con enteros (BigInt): la cuenta, con sus topes
@@ -319,9 +326,6 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   navegador** (a diferencia de las otras, que lo guardan para no perderlo): nada se guarda sin que la persona lo
   pida. Pruebas: `pruebas/cuanto-debo-vender.test.mjs`, con los casos de la ficha comprobados aparte con
   fracciones exactas. Sin datos de ley: no tiene fecha de revisión.
-  el botón de imprimir lo prende `public/herramientas/imprimir.js`, que sirve para cualquier hoja con un
-  botón `data-imprimir`. `pruebas/fiado.test.mjs` revisa las columnas y los enlaces.
-<<<<<<< ours
 - **Compare dos ofertas de trabajo** (`/herramientas/compare-dos-ofertas/`, 20-dic-2026; ficha 5, A10, de
   `arquitectura/talento/contenidos/herramientas-gratuitas.md` de Coddvisor/coddvisor): es para quien busca
   trabajo, y por eso no dice «gratis» sino «no le cuesta nada». De hasta tres ofertas, calcula con
@@ -338,12 +342,11 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   **La invitación a Talento** («Ver avisos de mi ciudad», con `?de=herramienta`) sale solo si
   `talento.abierto` de `src/datos/talento.ts` es verdadero; con Talento cerrado no hay invitación ni
   enlace (decisión 5 de la fundadora). No lleva la caja cobalto ni el botón ámbar. La página no enlaza a
-  `/talento/...` mientras las guías de Talento no existan. Su guía está en el tema «Planilla y beneficios»
-  por no haber uno para quien busca trabajo: un tema nuevo pide una migración en el sistema (los espacios
-  de la comunidad son uno por tema). Pruebas: `pruebas/compare-dos-ofertas.test.mjs` (la cuenta y sus
+  `/talento/...` mientras las guías de Talento no existan. Su guía está en el tema «Buscar trabajo» (un
+  tema nuevo pide una migración en el sistema: los espacios de la comunidad son uno por tema; un subtema
+  nuevo no la pide). Pruebas: `pruebas/compare-dos-ofertas.test.mjs` (la cuenta y sus
   casos) y `pruebas/compare-dos-ofertas-pantalla.test.mjs` (la pantalla y la página; cruza las cifras del ejemplo de la guía con la cuenta
   corrida sobre `ofertas.ejemplo`, y revisa que todo lo que la página importa esté subido a Git).
-=======
 - **Aviso a un familiar antes de ir** (`/herramientas/aviso-a-un-familiar/`, 20-dic-2026, ficha 11,
   A14): es para quien va a una entrevista o a una cita con un negocio que no conoce. Escribe el negocio,
   la dirección, el día y la hora (y, si quiere, con quién se ve y el enlace del aviso) y arma un mensaje
@@ -388,11 +391,44 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
     alerta y no más: la pregunta del sueldo no habla de «un lugar lejos de su casa» porque SUNAFIL no lo
     dice.
   - **Su tema del blog** es nuevo: «Buscar trabajo» (`src/datos/temas.ts`), el primero que no es para
-    quien lleva un negocio. Mientras tenga menos de tres guías, la suya sale en «Más guías».
+    quien lleva un negocio. Desde el 21-dic-2026 tiene guías de sobra para mostrarse como tema propio.
   - Pruebas: `pruebas/aviso-familiar.test.mjs` (la cuenta, los casos de la ficha, el largo del enlace,
     la pantalla y el silencio) y `pruebas/aviso-familiar-pagina.test.mjs` (la página armada, la bandera
     y las fuentes).
->>>>>>> theirs
+- **Arme su CV sin cuenta** (`/herramientas/cv-sin-cuenta/`, 21-dic-2026): un PDF de una hoja armado
+  en el teléfono, también sin experiencia, sin librerías. No envía nada y guarda solo si la persona toca
+  «Guardar en este teléfono». Textos y topes en `src/datos/cv.ts`, la cuenta en `cv-cuenta.js` y la
+  pantalla en `cv.js`. **Repite los oficios, las tareas y los rótulos del CV de Talento** (repositorio del
+  sistema, RF-TAL-29): si cambian allá, se cambian aquí. Pruebas: `pruebas/cv.test.mjs` y
+  `pruebas/cv-pagina.test.mjs`.
+- **Mensaje para pedir trabajo** (`/herramientas/mensaje-para-pedir-trabajo/`, 21-dic-2026): puesto,
+  turno, distrito y, si quiere, nombre y desde cuándo; sale un mensaje para copiar o abrir en WhatsApp
+  sin número. No pide DNI, edad, foto ni dirección, y no guarda nada. Datos en
+  `src/datos/pedir-trabajo.ts`, cuenta en `pedir-trabajo-cuenta.js`, pantalla en `pedir-trabajo.js`.
+  Prueba: `pruebas/pedir-trabajo.test.mjs`.
+- **Revise una oferta antes de responder** (`/herramientas/revise-una-oferta/`, 21-dic-2026): siete
+  preguntas de sí o no y la opción de pegar el mensaje para buscar sus palabras de alerta. Nunca dice que
+  una oferta es buena. Lo pegado no se guarda, no se envía y no se repite en la pantalla. Lo que dice y
+  las palabras viven en `src/datos/revise-oferta.ts` (las fuentes se toman de `aviso-familiar.ts`), la
+  cuenta en `revise-oferta-cuenta.js` y la pantalla en `revise-oferta.js`. Prueba:
+  `pruebas/revise-oferta.test.mjs`.
+- **Practique su entrevista** (`/herramientas/prepare-su-entrevista/`, 21-dic-2026): elige puesto, sale
+  una pregunta a la vez con espacio para anotar y, al pedirlo, una pista y un ejemplo inventado; el
+  «hábleme de usted» se arma con tres elecciones. Sin puntajes, cámara ni micrófono. Solo guarda con
+  «Guardar en este teléfono». Lo que dice vive en `src/datos/entrevista.ts` (sin datos de ley), la cuenta
+  en `entrevista-cuenta.js` y la pantalla en `entrevista.js`. Pruebas: `pruebas/entrevista.test.mjs` y
+  `pruebas/entrevista-pagina.test.mjs`.
+- **Arme su aviso** (`/herramientas/arme-su-aviso/`, 21-dic-2026): para el dueño. Sale el texto del aviso
+  para WhatsApp y el cartel «Se necesita personal»; al imprimir sale solo el cartel. El sueldo mínimo
+  sale de `src/datos/laboral.ts`, nunca se escribe a mano. Avisa sin impedir si el texto pide sexo, edad,
+  apariencia o estado civil. Textos y topes en `src/datos/arme-su-aviso.ts`, la cuenta en
+  `arme-su-aviso-cuenta.js` y la pantalla en `arme-su-aviso.js`. Guarda en el teléfono solo con el botón.
+  También avisa del mínimo de noche, desde 4 horas al día con medio tiempo y de más de 48 horas a la
+  semana, con las cifras y normas de `jornadaLegal` (`src/datos/laboral.ts`).
+  Prueba: `pruebas/arme-su-aviso.test.mjs`.
+
+Las cuatro primeras son para quien busca trabajo: no dicen «gratis», no llevan `PreguntasGuia` ni el
+cierre de Coddvisor, y la única invitación es `InvitacionTalento.astro` (hoy apagada).
 - **La guía conserva todo su texto** (es lo que posiciona en Google). Arriba, «En 30 segundos» y
   un índice que marca la parte que se lee. El paso a paso muestra la cuenta entera desde el principio,
   en la tarjeta de al lado (`data-paso` y `data-l`): no se arma al bajar.
@@ -407,8 +443,11 @@ en `/blog/<nombre>/`, con el mismo molde (`src/pages/blog/[slug].astro`). El
 
 Para agregar uno: copie el borrador aprobado a `src/articulos/`, sin las notas
 internas, y complete su encabezado: `titulo`, `resumen`, `categoria`,
-`lectura`, `publicada`, `verificada`, `cierre` (la única mención de Coddvisor),
-`enlaces` (una lista de herramientas a las que lleva) y `fuentes` (vea «Las fuentes de una guía», más abajo). Si el tema tiene fecha de fin, sume
+`lectura`, `publicada`, `cierre` (la única mención de Coddvisor) y
+`enlaces` (una lista de herramientas a las que lleva). El artículo que se comparó con una norma suma
+`verificada` y `fuentes` (vea «Las fuentes de una guía», más abajo), las dos o ninguna: solo entonces la
+página dice «Verificada contra la norma». Uno de puro consejo no las lleva
+(`pruebas/articulos-sin-norma.test.mjs`). Si el tema tiene fecha de fin, sume
 `vence` y `vencido`: desde el día siguiente el artículo muestra ese aviso
 arriba y el blog lo marca «Terminó», aunque nadie vuelva a publicar el sitio.
 Lo hace `public/vence.js`, la misma pieza para todo lo que cambia con una
@@ -452,6 +491,8 @@ Fechas en que algo del sitio queda viejo si nadie lo revisa:
 | Cuándo | Qué revisar |
 |---|---|
 | 30 de junio de 2027 (las alertas se leyeron el 15 de diciembre de 2026; se revisan cada seis meses) y antes, si una autoridad publica una alerta nueva | `src/datos/aviso-familiar.ts`: volver a leer las cuatro alertas de El Peruano de `fuentes` (que sigan en pie, con su fecha y su enlace), y poner la fecha de lectura nueva. Si una autoridad publica una alerta nueva sobre ofertas de trabajo falsas, agregarla a una comprobación con su `fuentes`; una comprobación sin alerta se queda como «Pregunta de Coddvisor» |
+| Antes del 31 de marzo de 2027, y antes si una autoridad publica una alerta nueva | Las señales, las palabras de alerta y las fuentes de «Revise una oferta» (`src/datos/revise-oferta.ts`; las fuentes, en `src/datos/aviso-familiar.ts`) |
+| 31 de diciembre de 2027, o antes si WhatsApp cambia lo que mencionan | Los cinco artículos de consejo para contratar (cartel, cómo responder, entrevista, primer día y primer mes): releerlos |
 | 23 de diciembre de 2026 (desde esa fecha se dispone del subsidio) | `src/articulos/subsidio-microempresas.md`: ver en la página del Ministerio de Trabajo si cambió algo del pago y actualizar `verificada`. La lista salió el 29 de noviembre (R.M. 381-2026-TR) y el artículo se corrigió el 13 de diciembre |
 | Cuando se publique la ley que pasa feriados al lunes (el Gobierno la anunció para 2027; al 13-dic-2026 no existe) | De inmediato: la tabla y el aviso de `src/articulos/feriado-trabajado.md`, y una migración que mueva esas fechas en `sitio.feriados`, porque el libro de reclamaciones cuenta su plazo con ellas |
 | Noviembre de cada año | `src/articulos/feriado-trabajado.md`: poner la lista **completa** de feriados del año que viene (así la página no queda vieja después de cada uno) y, antes de ella, los que todavía falten del año en curso; con Jueves y Viernes Santo de ese año, las mismas fechas que `sitio.feriados`, y mover `vence` al 1 de enero posterior. Si el Gobierno declara no laborables el 24 o el 31 de diciembre, decir que obligan al sector privado solo si se acuerda |
@@ -1321,7 +1362,7 @@ cobalto (sobre claro el gato nunca va en ámbar). La cabeza es el isotipo de la 
 cuando el puntero pasa por encima, como el de la cabecera, y no con «menos movimiento». El recuadro
 es un dibujo, no una sección: la página no lleva bloque fuerte.
 
-Debajo, sobre el gris azulado, los caminos en tres grupos (Producto, Herramientas gratis y
+Debajo, sobre el gris azulado, los caminos en tres grupos (Producto, Herramientas y
 Coddvisor), que salen de `navegacion.ts` y `herramientas.ts`. Al final, «Quiero probarlo»: el único
 botón lleno.
 
@@ -1356,7 +1397,9 @@ sección es solo la infraestructura: ninguna pieza se publica hasta que su estad
 (lista en `src/datos/talento-guias.ts`, `estadosPublicables`). Una pieza con `revision` distinta de
 `ninguna` pide además `revisor` y `revisado` (AAAA-MM-DD) en su encabezado. Si ninguna se puede
 publicar, no se arma ni el índice ni nada bajo `/talento/` y nada de eso entra al mapa del sitio.
-Hoy las cuatro copiadas están en `borrador`: no se publica ninguna.
+Hoy las nueve copiadas están en `borrador`: no se publica ninguna. Pasarlas a `verificado` lo decide una
+persona después de leerlas, porque la plantilla afirma que el equipo las leyó. Se publican juntas las que
+se enlazan entre sí: el armado falla si una publicable enlaza a una que no se publica.
 
 **Verlas antes (vista previa).** `TALENTO_VER_BORRADORES=1 npx astro build --outDir <carpeta>` arma
 también los borradores, con la franja «Borrador: no publicar» y `noindex`. Es solo para mirar: no
@@ -1370,7 +1413,8 @@ armado si una copia nueva trae una fecha sin ellas; además, el sitio normaliza 
 Al copiar una pieza de Talento, ponga las comillas en la copia (y, si puede, también en el original).
 
 **La plantilla no inventa un sello.** Dice el grado de revisión real (borrador, sin revisión
-externa, revisada por abogado, por abogado y contador), «Cierto hasta» con su fecha y las fuentes con
+externa, revisada por abogado, por abogado y contador; una pieza sin fuentes no dice que se leyó contra
+ellas), «Cierto hasta» con su fecha y las fuentes con
 su fecha de lectura. «Verificada contra la norma» es del blog y no se usa aquí.
 
 **Datos y enlaces.** `[texto]{dato=clave}` se vuelve el texto con la marca `data-dato`; la clave debe

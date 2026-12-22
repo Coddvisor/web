@@ -1,0 +1,265 @@
+---
+// Herramienta: «Arme su CV sin cuenta. No le cuesta nada» (la pieza principal para quien busca trabajo;
+// «El CV sin cuenta» de arquitectura/talento/propuestas/talento-alcance.md en Coddvisor/coddvisor). La
+// herramienta arriba y su guía debajo.
+// Promete: la persona arma su CV a toques en su teléfono, también si no tiene experiencia, y lo baja en un
+// PDF de una hoja o lo envía ella misma. No se piden DNI, foto, fecha de nacimiento, estado civil ni sexo.
+// Nada de lo que escribe se envía; nada se guarda si no toca «Guardar en este teléfono».
+//
+// Todo lo que dice, ofrece y limita vive en src/datos/cv.ts, con los mismos topes, frases y forma del PDF
+// que el CV de Coddvisor Talento (RF-TAL-29). La cuenta y el PDF están en public/herramientas/cv-cuenta.js
+// y la pantalla en public/herramientas/cv.js. La invitación a Talento es la de todo el sitio y sale solo
+// con su bandera (src/datos/talento.ts). Pruebas: pruebas/cv.test.mjs y pruebas/cv-pagina.test.mjs.
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
+import { conVersion } from '../../layouts/version';
+import { paraElNavegador, topes, oficios, horarios, caminos, casilleros, textos } from '../../datos/cv';
+
+const h = herramientas.find((x) => x.href === '/herramientas/cv-sin-cuenta/')!;
+---
+<Base
+  titulo="Arme su CV en el celular, sin cuenta y en PDF | Coddvisor"
+  descripcion="Arme su CV tocando, también sin experiencia, y bájelo en PDF para enviarlo por WhatsApp. Sin cuenta y sin correo. No le cuesta nada.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
+
+<EncabezadoInterior rotulo="Herramienta para quien busca trabajo" titulo="Arme su CV sin cuenta. No le cuesta nada" id="cv-t">
+  <p class="bajada">Toque lo que sabe hacer y baje una hoja en PDF para enviar por WhatsApp. Sirve también si nunca ha trabajado.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin cuenta y sin correo</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su teléfono</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Una hoja, poco peso</li>
+  </ul>
+</EncabezadoInterior>
+
+<section class="her-sec cv" aria-label="Arme su CV">
+  <div class="col col--ancho">
+    <div class="lienzo">
+      <noscript><p class="cv-aviso">Para armar su CV, el navegador necesita tener JavaScript prendido.</p></noscript>
+      <!-- method="dialog" y sin «action»: aunque no cargue el programa, Enter no manda lo escrito a ninguna dirección. -->
+      <form class="cierre" id="cv" method="dialog" autocomplete="off" novalidate data-calculadora>
+        <div class="hoja">
+          <fieldset class="paso">
+            <legend><i>1</i>Sus datos</legend>
+            <div class="paso-campos paso-campos--2">
+              <div class="campo">
+                <label for="cv-nombre">{casilleros.nombre.etiqueta}</label>
+                <input id="cv-nombre" name="nombre" type="text" maxlength={topes.letrasDelNombre} autocomplete="off" aria-describedby="cv-nombre-n cv-nombre-e">
+                <small class="campo-nota" id="cv-nombre-n">{casilleros.nombre.nota}</small>
+                <p class="cv-error" id="cv-nombre-e" data-r="e-nombre" hidden></p>
+              </div>
+              <div class="campo">
+                <label for="cv-distrito">{casilleros.distrito.etiqueta}</label>
+                <input id="cv-distrito" name="distrito" type="text" maxlength={topes.letrasDelDistrito} autocomplete="off" aria-describedby="cv-distrito-n cv-distrito-e">
+                <small class="campo-nota" id="cv-distrito-n">{casilleros.distrito.nota}</small>
+                <p class="cv-error" id="cv-distrito-e" data-r="e-distrito" hidden></p>
+              </div>
+              <div class="campo">
+                <label for="cv-celular">{casilleros.celular.etiqueta} <small>(si quiere)</small></label>
+                <input id="cv-celular" name="celular" type="tel" inputmode="tel" maxlength={topes.letrasDelDistrito} autocomplete="off" aria-describedby="cv-celular-n cv-celular-e">
+                <small class="campo-nota" id="cv-celular-n">{casilleros.celular.nota}</small>
+                <p class="cv-error" id="cv-celular-e" data-r="e-celular" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend><i>2</i>Qué trabajo busca <small>(toque uno o varios)</small></legend>
+            <div class="cv-fichas">
+              {oficios.map((o) => (
+                <label class="casilla cv-ficha"><input type="checkbox" name="oficio" value={o.codigo}><span>{o.nombre}</span></label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend><i>3</i>Cuándo puede trabajar</legend>
+            <div class="cv-fichas">
+              {horarios.map((x) => (
+                <label class="casilla cv-ficha"><input type="checkbox" name="horario" value={x.codigo}><span>{x.texto}</span></label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend><i>4</i>Su experiencia <small>(si quiere)</small></legend>
+            <div class="cv-fichas cv-camino">
+              <label class="casilla cv-ficha"><input type="radio" name="respuesta" value="si"><span>{caminos.si}</span></label>
+              <label class="casilla cv-ficha"><input type="radio" name="respuesta" value="todavia"><span>{caminos.todavia}</span></label>
+            </div>
+            <div class="cv-experiencia" data-r="experiencia"></div>
+          </fieldset>
+        </div>
+
+        <aside class="veredicto" id="cv-res" aria-labelledby="cv-res-t">
+          <p class="igv-et" id="cv-res-t">Su CV</p>
+          <div class="ver-estado" data-r="estado" data-e="vacio" role="status" aria-live="polite">
+            <p class="ver-v" data-r="veredicto">{textos.estados.vacio.v}</p>
+            <p class="ver-l" data-r="linea">{textos.estados.vacio.l}</p>
+          </div>
+          <p class="cv-aviso cv-avisos" data-r="avisos" hidden></p>
+          <div class="cv-hoja" data-r="hoja" role="region" aria-label="Así saldrá su CV" hidden></div>
+          <div class="ver-acc">
+            <button type="button" class="btn-2 cv-bajar" data-accion="bajar">Bajar mi CV en PDF</button>
+            <button type="button" class="boton-claro" data-accion="compartir" hidden>Enviar el PDF</button>
+            <p class="cv-mensaje" data-r="mensaje" role="status" aria-live="polite"></p>
+            <button type="button" class="boton-claro" data-accion="guardar">Guardar en este teléfono</button>
+            <button type="button" class="boton-claro" data-accion="borrar">Borrar</button>
+            <p class="cv-mensaje" data-r="guardado" role="status"></p>
+            <button type="button" class="enlace-boton" data-accion="ejemplo">Probar con un ejemplo</button>
+          </div>
+          <p class="ver-nota">Lo que escribe no sale de su teléfono ni se guarda si usted no toca «Guardar en este teléfono». Si el teléfono no es suyo, no lo guarde y borre el PDF después de enviarlo.</p>
+        </aside>
+
+        <a class="barra-movil cv-barra" data-r="barra" href="#cv-res"><b data-r="barra-t"></b><span>Ver mi CV</span></a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Guía: la herramienta, explicada. Las guías de Talento todavía no están publicadas: esta página no enlaza
+     a ninguna. -->
+<article class="guia guia-nueva" aria-labelledby="guia-t">
+  <div class="col">
+    <header class="guia-cab guia-in">
+      <p class="rotulo">Guía: {h.categoria}</p>
+      <h2 class="titular guia-t" id="guia-t">{h.guia}</h2>
+      <p class="guia-meta">{autor}, <time datetime={h.publicada}>{fechaLarga(h.publicada)}</time>, {h.lectura} min de lectura</p>
+    </header>
+
+    <nav class="guia-indice" aria-label="En esta guía">
+      <a href="#g-resumen" data-ind="g-resumen">En 30 segundos</a>
+      <a href="#g-poner" data-ind="g-poner">Qué poner</a>
+      <a href="#g-sin" data-ind="g-sin">Sin experiencia</a>
+      <a href="#g-no" data-ind="g-no">Qué no poner</a>
+      <a href="#g-enviar" data-ind="g-enviar">Cómo enviarlo</a>
+      <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
+    </nav>
+
+    <div class="resumen30 guia-sec" id="g-resumen">
+      <b class="r">EN 30 SEGUNDOS</b>
+      <p>Un CV es una hoja que dice quién es usted y qué sabe hacer. Ponga su nombre, su distrito y su celular, toque el trabajo que busca, sus horarios y lo que ya ha hecho, y baje el PDF. Una hoja basta.</p>
+    </div>
+
+    <section class="guia-sec" id="g-poner" aria-labelledby="g-poner-t">
+      <h3 class="guia-sec-t" id="g-poner-t">¿Qué pongo en mi CV?</h3>
+      <div class="guia-texto">
+        <ul class="guia-lista">
+          <li><b>Sus datos:</b> nombre y apellidos, el distrito donde vive y un celular con WhatsApp. Con eso el negocio ya puede escribirle.</li>
+          <li><b>El trabajo que busca.</b> Quien lee muchos CV mira rápido: esto le dice si usted encaja.</li>
+          <li><b>Sus horarios.</b> Si puede en las tardes o los fines de semana, dígalo.</li>
+          <li><b>Lo que ha hecho,</b> con las tareas de verdad. No ponga algo que no hizo: en la entrevista le piden detalles.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-sin" aria-labelledby="g-sin-t">
+      <h3 class="guia-sec-t" id="g-sin-t">¿Qué pongo si no tengo experiencia?</h3>
+      <div class="guia-texto">
+        <p>Toque «{caminos.todavia}». Le hacemos cuatro preguntas sobre cosas que quizá ya hizo: vender, atender, ordenar o llevar cuentas, y preparar, limpiar o reparar. Cuenta lo que hizo en su casa, en un negocio de la familia, en un curso o por su cuenta.</p>
+        <p>En su CV sale la tarea, por ejemplo «Vendí comida o postres», sin decir para quién la hizo.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-no" aria-labelledby="g-no-t">
+      <h3 class="guia-sec-t" id="g-no-t">¿Qué no debe ir en el CV?</h3>
+      <div class="guia-texto">
+        <p>Esta herramienta no le pide, y no conviene poner: el número de DNI, una foto, la fecha de nacimiento o la edad, el estado civil, el sexo, los hijos, la religión ni la dirección exacta. Nada de eso dice cómo trabaja usted. Este es un consejo de Coddvisor.</p>
+        <p>Si le piden un pago para darle el puesto, no pague. No mande fotos de su DNI por chat ni por enlaces: muéstrelo en persona, en el local, cuando ya haya una oferta.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-enviar" aria-labelledby="g-enviar-t">
+      <h3 class="guia-sec-t" id="g-enviar-t">¿Cómo envío el PDF por WhatsApp?</h3>
+      <div class="guia-texto">
+        <ol class="guia-lista">
+          <li>Si ve el botón «Enviar el PDF», tóquelo, elija WhatsApp y a quién se lo manda.</li>
+          <li>Si no lo ve, toque «Bajar mi CV en PDF». Abra el chat en WhatsApp, toque el clip o el signo «+», según su celular, elija «Documento» y busque el archivo que empieza por «CV».</li>
+          <li>Escriba un mensaje corto: «Buenas tardes, soy [su nombre]. Postulo al puesto de [puesto]. Le envío mi CV.»</li>
+        </ol>
+        <p>Envíelo cuando sepa qué negocio es: lo vio en un cartel del local, en un aviso que dice quién contrata o se lo dio alguien de confianza. Un aviso publicado también puede ser falso. Si duda, pase por el local. Si le piden un pago, no envíe nada.</p>
+        <p>Si llegó aquí desde Facebook, TikTok o Instagram y el PDF no baja, abra la página en Chrome o en Safari.</p>
+      </div>
+      <InvitacionTalento />
+    </section>
+
+    <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
+      <h3 class="guia-sec-t" id="g-preguntas-t">Preguntas frecuentes</h3>
+      <div class="faq guia-faq">
+        <details>
+          <summary>¿Alguien ve lo que escribo?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. El CV se arma en su teléfono y no lo recibimos. Nosotros solo contamos cuántas personas abren la página, cuánto tiempo la usan y si escribieron o tocaron algo en el formulario. Nunca recibimos lo que usted escribió, ni el PDF, ni a quién se lo manda.</p>
+        </details>
+        <details>
+          <summary>¿Dónde queda mi CV?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>El PDF queda en las descargas de su teléfono. Si quiere seguir cambiándolo otro día, toque «Guardar en este teléfono»: queda en este navegador hasta que toque «Borrar». En un teléfono prestado o de una cabina, no lo guarde.</p>
+        </details>
+        <details>
+          <summary>¿Necesito un CV para cualquier trabajo?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No siempre. Muchos negocios aceptan un mensaje con su nombre, el trabajo que busca y su horario. Tener el CV listo le ahorra tiempo.</p>
+        </details>
+        <details>
+          <summary>¿Pongo referencias?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Esta hoja no las lleva, porque son datos de otra persona. Si el negocio se las pide, pida primero permiso a quien va a nombrar.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</article>
+
+<script is:inline define:vars={{ cvDatos: paraElNavegador }}>window.CODDVISOR_CV = cvDatos;</script>
+<script is:inline src={conVersion('/herramientas/cv-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/cv.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/guia.js')} defer></script>
+</Base>
+
+<style is:global>
+  /* Global: casi toda la experiencia y la vista del CV las crea el programa, y un estilo de página no las
+     alcanza. Todo va dentro de .cv. Los colores salen de colores.css; nada va a mano. */
+  .cv .hoja, .cv .paso, .cv .cv-experiencia, .cv .cv-trabajo, .cv .cv-grupo { min-width:0; }
+  .cv .cv-experiencia { display:grid; gap:18px; margin-top:16px; }
+  .cv .cv-experiencia:empty { display:none; }
+  .cv fieldset.cv-grupo, .cv fieldset.cv-trabajo { margin:0; padding:0; border:0; }
+  .cv .cv-grupo > legend { padding:0; margin-bottom:8px; font-size:15px; font-weight:600; color:var(--tinta); }
+  .cv .paso legend { flex-wrap:wrap; row-gap:4px; margin-bottom:14px; }
+  .cv .cv-trabajo { display:grid; gap:16px; padding:16px 0 0; border-top:1px solid var(--borde); }
+  .cv .cv-trabajo > legend { padding:0; font-size:17px; font-weight:700; color:var(--tinta); }
+  .cv .cv-fichas { clear:both; display:flex; flex-wrap:wrap; gap:8px; }
+  .cv .cv-fichas--tareas, .cv .cv-grupo--tareas .cv-fichas { display:grid; }
+  .cv .casilla.cv-ficha { clear:none; margin:0; min-height:46px; align-items:center; padding:8px 14px 8px 12px; border-radius:14px; border:1px solid var(--borde-control); background:var(--tarjeta); color:var(--tinta); }
+  .cv .cv-ficha input { flex:none; width:20px; height:20px; margin:0; accent-color:var(--tinta); }
+  .cv .cv-ficha:has(input:checked) { background:var(--hielo); border-color:var(--enlace); box-shadow:inset 0 0 0 1px var(--enlace); }
+  .cv .cv-ficha:focus-within { outline:3px solid var(--azul-real); outline-offset:2px; }
+  .cv .cv-intro { font-size:15px; line-height:1.5; color:var(--texto-2); }
+  .cv .cv-propias-caja { display:grid; gap:10px; justify-items:start; }
+  .cv .cv-propia { width:100%; }
+  .cv .cv-propias { width:100%; margin:0; padding:0; list-style:none; display:grid; gap:6px; }
+  .cv .cv-propias li { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:4px 12px; border-radius:12px; background:var(--superficie); overflow-wrap:anywhere; }
+  .cv .cv-propias li > span { min-width:0; }
+  .cv .cv-propias .enlace-boton { flex:none; white-space:nowrap; min-width:44px; }
+  .cv .cv-trabajo > .enlace-boton, .cv .cv-experiencia > .boton-claro { justify-self:start; }
+  .cv .cv-error { font-size:14px; font-weight:600; line-height:1.4; color:var(--error); }
+  .cv .campo input[aria-invalid="true"] { border-color:var(--error); }
+  .cv .cv-aviso { margin:0; padding:10px 12px; border-radius:12px; background:var(--aviso-fondo); color:var(--aviso); font-size:14px; line-height:1.45; white-space:pre-line; }
+  .cv .cv-avisos { margin-top:10px; }
+  .cv .cv-error[hidden], .cv .cv-aviso[hidden], .cv .cv-hoja[hidden], .cv .ver-acc [hidden], .cv .cv-barra[hidden] { display:none !important; }
+  .cv .ver-estado[data-e="falta"] { background:var(--aviso-fondo); }
+  .cv .ver-estado[data-e="falta"] .ver-v { color:var(--aviso); }
+  .cv .ver-estado[data-e="listo"] { background:var(--correcto-fondo); }
+  .cv .ver-estado[data-e="listo"] .ver-v { color:var(--correcto); }
+  .cv .ver-v { font-size:22px; }
+  /* El resultado no se queda fijo: la hoja puede ser más alta que la pantalla y sus botones deben alcanzarse. */
+  .cv .veredicto { position:static; min-width:0; scroll-margin-top:calc(var(--cab-h) + 12px); }
+  /* La vista de la hoja: como sale en el PDF, en una columna. */
+  .cv .cv-hoja { margin-top:14px; padding:18px 16px; border:1px solid var(--borde-fuerte); border-radius:6px; background:var(--tarjeta); color:var(--tinta); font-size:14px; line-height:1.45; overflow-wrap:anywhere; user-select:text; }
+  .cv .cv-l--nombre { font-size:20px; font-weight:700; line-height:1.2; margin-bottom:6px; }
+  .cv .cv-l--titulo { margin-top:14px; font-size:15px; font-weight:700; }
+  .cv .cv-l--subtitulo { margin-top:8px; font-weight:700; }
+  .cv .cv-l-puntos { margin:4px 0 0; padding-left:1.2em; list-style:disc; }
+  .cv .cv-bajar { width:100%; }
+  .cv .cv-mensaje { font-size:14px; line-height:1.45; color:var(--tinta); text-align:center; overflow-wrap:anywhere; }
+  .cv .cv-mensaje:empty { display:none; }
+  /* La invitación a Talento, cuando esté prendida, va con el texto de la guía. */
+  .cv ~ .guia .talento-invitacion { max-width:760px; }
+</style>

@@ -1,35 +1,49 @@
 ---
-// Índice de herramientas gratis. Sale de src/datos/herramientas.ts.
-// Cómo se ve (guía de marca, versión 6, sección 11): una portada clara y corta, y las herramientas en
-// tarjetas de lectura sin caja, como las del blog: el dibujo de su tema, la etiqueta, el nombre y lo
-// que resuelve. Un solo enlace, el del nombre, cubre la tarjeta entera.
+// Índice de herramientas. Sale de src/datos/herramientas.ts.
+// Cómo se ve (guía de marca, versión 6, sección 11): una portada clara y corta con un botón por grupo
+// (para su negocio, para contratar y pagar, para buscar trabajo), y en cada grupo tarjetas de lectura sin
+// caja, como las del blog: el dibujo de su tema, la etiqueta, el nombre y lo que resuelve. En el teléfono
+// van sin el dibujo, para que la lista no mida varias pantallas. Un solo enlace, el del nombre, cubre la
+// tarjeta entera.
 import Base from '../../layouts/Base.astro';
 import TarjetaLectura from '../../components/TarjetaLectura.astro';
-import { herramientas } from '../../datos/herramientas';
+import { herramientasPorGrupo } from '../../datos/herramientas';
+
+const grupos = herramientasPorGrupo();
 ---
 <Base
-  titulo="Herramientas gratis para micro y pequeñas empresas | Coddvisor"
-  descripcion="Herramientas gratis para llevar su negocio: cierre de caja y más. Se usan en el navegador, sin registrarse y sin dejar su correo.">
+  titulo="Herramientas para su negocio y para buscar trabajo | Coddvisor"
+  descripcion="Herramientas para llevar su negocio, contratar personal y buscar trabajo. Se usan en el navegador, sin registrarse y sin dejar su correo.">
 
 <section class="seccion seccion--alterna" aria-labelledby="hs-t">
   <div class="col">
     <p class="hs-rotulo">Recursos</p>
-    <h1 class="titular titular--l hs-t" id="hs-t">Herramientas gratis para el día a día.</h1>
-    <p class="bajada">Se usan aquí mismo, en el navegador. Sin registrarse, sin dejar su correo, y lo que escribe no sale de su computadora.</p>
+    <h1 class="titular titular--l hs-t" id="hs-t">Herramientas para el día a día.</h1>
+    <p class="bajada">Se usan aquí mismo, en el navegador. Sin registrarse, sin dejar su correo, y lo que escribe no sale de su teléfono o computadora.</p>
+    <nav class="blog-temas" aria-label="Grupos de herramientas">
+      <ul>
+        {grupos.map((g) => <li><a href={'#' + g.id}>{g.titulo} <span class="blog-temas-n">{g.herramientas.length}</span></a></li>)}
+      </ul>
+    </nav>
   </div>
 </section>
 
-<section class="seccion" aria-labelledby="hs-lista-t">
-  <div class="col">
-    <h2 class="oculto" id="hs-lista-t">Las herramientas</h2>
-    <ul class="lecturas">
-      {herramientas.map((h) => (
-        <TarjetaLectura href={h.href} titulo={h.nombre} tema={h.categoria} resumen={`${h.frase}.`} />
-      ))}
-    </ul>
-    <p class="hs-pie">Estamos preparando la calculadora de la liquidación de beneficios. Cada herramienta sale cuando está revisada.</p>
-  </div>
-</section>
+{grupos.map((g, i) => (
+  <section class={i % 2 === 0 ? 'seccion hs-grupo' : 'seccion seccion--alterna hs-grupo'} id={g.id} aria-labelledby={g.id + '-t'}>
+    <div class="col">
+      <div class="seccion-cab">
+        <h2 class="titular" id={g.id + '-t'}>{g.titulo}</h2>
+        <p class="bajada">{g.bajada}</p>
+      </div>
+      <ul class="lecturas">
+        {g.herramientas.map((h) => (
+          <TarjetaLectura href={h.href} titulo={h.nombre} tema={h.categoria} resumen={`${h.frase}.`} />
+        ))}
+      </ul>
+      {i === grupos.length - 1 && <p class="hs-pie">Estamos preparando la calculadora de la liquidación de beneficios. Cada herramienta sale cuando está revisada.</p>}
+    </div>
+  </section>
+))}
 
 </Base>
 
@@ -37,4 +51,10 @@ import { herramientas } from '../../datos/herramientas';
   .hs-rotulo { font:500 14px/1.4 var(--sans); color:var(--texto-2); }
   .hs-t { max-width:20ch; }
   .hs-pie { margin-top:var(--espacio-encabezado); font-size:15px; color:var(--texto-2); }
+  /* En el teléfono, la tarjeta sin dibujo: la etiqueta, el nombre y lo que resuelve. */
+  @media (max-width:620px) {
+    .hs-grupo :global(.lecturas) { gap:28px; }
+    .hs-grupo :global(.tarjeta-lectura) { gap:8px; }
+    .hs-grupo :global(.tarjeta-lectura-dibujo) { display:none; }
+  }
 </style>

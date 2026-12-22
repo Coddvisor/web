@@ -1,0 +1,391 @@
+---
+// Herramienta: «Arme su aviso», para quien contrata. La herramienta arriba y su guía debajo.
+// Promesa: el dueño de un negocio escribe el puesto, el distrito, la jornada, los días, el sueldo, las
+// tareas y cómo responder, y se lleva el texto para compartir por WhatsApp y un cartel «Se necesita
+// personal» para imprimir. Si el sueldo del mes de una jornada completa queda bajo el mínimo, se le dice;
+// si pide sexo, edad, apariencia o estado civil, también, sin impedirle seguir. Se usa sin registrarse,
+// lo escrito no sale de su teléfono y nada se guarda si no lo pide.
+//
+// La cuenta vive en public/herramientas/arme-su-aviso-cuenta.js y la pantalla en arme-su-aviso.js. Lo que
+// puede variar y lo que dicen está en src/datos/arme-su-aviso.ts. El sueldo mínimo, con su fecha y su
+// norma, es el de src/datos/laboral.ts: aquí no se escribe ninguna cifra suya.
+// La invitación a Talento es la de todo el sitio (InvitacionTalento): con Talento cerrado no pinta nada.
+// Pruebas: pruebas/arme-su-aviso.test.mjs.
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import { herramientas, autor, fechaLarga, DIAS } from '../../datos/herramientas';
+import { minimas, minimaVigente, solesCortos, jornadaLegal } from '../../datos/laboral';
+import {
+  href, limites, jornadas, unidades, ordenDias, puestos, cartel, ejemplo, fuentes, revisePalabras,
+  paraElNavegador, enlaceCompartido,
+} from '../../datos/arme-su-aviso';
+import { conVersion } from '../../layouts/version';
+
+const h = herramientas.find((x) => x.href === href);
+if (!h) throw new Error(`Falta registrar ${href} en src/datos/herramientas.ts`);
+
+const minima = minimaVigente();
+const { noche, medioTiempo } = jornadaLegal;
+const minimaDeNoche = Math.round(minima.rmv * (100 + noche.sobretasa) / 100);
+const datos = {
+  ...paraElNavegador,
+  enlace: enlaceCompartido(Astro.site!),
+  sitio: new URL(href, Astro.site).href.replace(/^https?:\/\//, '').replace(/\/$/, ''),
+};
+const mayuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const tareasDelEjemplo = ejemplo.tareas.split('\n');
+---
+<Base
+  titulo="Arme su aviso de trabajo: texto para WhatsApp y cartel | Coddvisor"
+  descripcion="Escriba el puesto, el horario y el sueldo, y lleve su aviso para WhatsApp y el cartel «Se necesita personal». No hace falta registrarse.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
+
+<EncabezadoInterior rotulo="Herramienta para quien contrata" titulo="Arme su aviso" id="av-t">
+  <p class="bajada">Escriba el puesto, el horario y el sueldo. Se lleva el texto listo para compartir por WhatsApp y un cartel «{cartel.titulo}» para pegar en su puerta.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le cuesta nada</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le pedimos su correo ni que se registre</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su teléfono</li>
+  </ul>
+</EncabezadoInterior>
+
+<section class="her-sec" aria-label="Arme su aviso">
+  <div class="col col--ancho">
+    <div class="lienzo">
+      <form class="av-form" id="aviso-trabajo" method="dialog" autocomplete="off" novalidate data-calculadora>
+        <div class="av-cols">
+          <div class="hoja">
+            <fieldset class="paso">
+              <legend><i>1</i>El puesto</legend>
+              <div class="av-campos">
+                <div class="campo">
+                  <label for="av-puesto">Puesto u oficio</label>
+                  <input id="av-puesto" name="puesto" type="text" list="av-puestos" maxlength={limites.puesto} autocomplete="off" aria-describedby="av-puesto-n">
+                  <datalist id="av-puestos">{puestos.map((p) => <option value={p}></option>)}</datalist>
+                  <small class="campo-nota" id="av-puesto-n">Escríbalo para cualquier persona: «Personal de ventas».</small>
+                  <p class="av-nota-sexo" data-r="sugerencia" role="status" hidden></p>
+                </div>
+                <div class="campo">
+                  <label for="av-distrito">Distrito</label>
+                  <input id="av-distrito" name="distrito" type="text" maxlength={limites.distrito} autocomplete="off" aria-describedby="av-distrito-n">
+                  <small class="campo-nota" id="av-distrito-n">Solo el distrito. No escriba la dirección.</small>
+                </div>
+                <div class="campo">
+                  <label for="av-negocio">Nombre de su negocio <small>(si quiere)</small></label>
+                  <input id="av-negocio" name="negocio" type="text" maxlength={limites.negocio} autocomplete="off">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="paso">
+              <legend><i>2</i>Jornada y días</legend>
+              <p class="av-rotulo" id="av-jornada-t">Jornada</p>
+              <div class="seg seg--2 av-seg" role="radiogroup" aria-labelledby="av-jornada-t">
+                <span class="seg-ficha" aria-hidden="true"></span>
+                {jornadas.map((j, i) => (
+                  <Fragment>
+                    <input type="radio" name="jornada" id={`av-j-${j.id}`} value={j.id} checked={i === 0}>
+                    <label for={`av-j-${j.id}`}>{j.etiqueta}</label>
+                  </Fragment>
+                ))}
+              </div>
+              <p class="av-rotulo" id="av-dias-t">Días de trabajo</p>
+              <div class="av-dias" role="group" aria-labelledby="av-dias-t">
+                {ordenDias.map((n) => (
+                  <label class="av-dia"><input type="checkbox" name={`d${n}`}><span>{mayuscula(DIAS[n])}</span></label>
+                ))}
+              </div>
+              <div class="av-campos av-campos--2">
+                <div class="campo">
+                  <label for="av-entrada">Entra a las <small>(si quiere)</small></label>
+                  <input id="av-entrada" name="entrada" type="time" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="av-salida">Sale a las <small>(si quiere)</small></label>
+                  <input id="av-salida" name="salida" type="time" autocomplete="off">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="paso">
+              <legend><i>3</i>El sueldo</legend>
+              <div class="av-campos av-campos--2">
+                <div class="campo">
+                  <label for="av-sueldo">Sueldo que ofrece</label>
+                  <div class="monto"><span>S/</span><input id="av-sueldo" name="sueldo" type="text" inputmode="decimal" autocomplete="off"></div>
+                </div>
+                <div class="campo">
+                  <label for="av-unidad">Cada cuánto</label>
+                  <select id="av-unidad" name="unidad" autocomplete="off">
+                    {unidades.map((u) => <option value={u.id}>{u.etiqueta}</option>)}
+                  </select>
+                </div>
+              </div>
+              <div class="av-campos">
+                <div class="campo">
+                  <label for="av-extra">Además del sueldo <small>(si quiere)</small></label>
+                  <input id="av-extra" name="extra" type="text" maxlength={limites.extra} autocomplete="off" aria-describedby="av-extra-n">
+                  <small class="campo-nota" id="av-extra-n">Por ejemplo: comisión por venta o almuerzo.</small>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="paso">
+              <legend><i>4</i>Lo que hará y cómo postular</legend>
+              <div class="av-campos">
+                <div class="campo">
+                  <label for="av-tareas">Tareas <small>(si quiere)</small></label>
+                  <textarea id="av-tareas" name="tareas" rows={limites.tareas} maxlength={limites.textoTareas} autocomplete="off" aria-describedby="av-tareas-n"></textarea>
+                  <small class="campo-nota" id="av-tareas-n">Una por línea, hasta {limites.tareas}.</small>
+                </div>
+                <div class="campo">
+                  <label for="av-telefono">Número de WhatsApp para postular</label>
+                  <input id="av-telefono" name="telefono" type="tel" inputmode="tel" maxlength={limites.telefono} autocomplete="off" aria-describedby="av-telefono-n">
+                  <small class="campo-nota" id="av-telefono-n">Mejor un número del negocio. Con este o con el casillero de abajo basta.</small>
+                </div>
+                <div class="campo">
+                  <label for="av-venir">Cuándo pueden preguntar en persona <small>(si quiere)</small></label>
+                  <input id="av-venir" name="venir" type="text" maxlength={limites.venir} autocomplete="off" aria-describedby="av-venir-n">
+                  <small class="campo-nota" id="av-venir-n">Por ejemplo: de lunes a viernes, de 3 a 5 p. m.</small>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="veredicto av-res" id="su-aviso" aria-labelledby="av-res-t">
+            <p class="igv-et" id="av-res-t">Su aviso</p>
+            <div class="ver-estado" data-e="vacio" role="status" aria-live="polite">
+              <p class="ver-v" data-r="veredicto">Escriba su aviso</p>
+              <p class="ver-l" data-r="linea">Con el puesto, el distrito, los días, el sueldo y cómo responder, aquí aparecen el texto para WhatsApp y el cartel.</p>
+            </div>
+
+            <div class="av-aviso" data-r="aviso-sueldo" role="status" hidden>
+              <p data-r="aviso-sueldo-t"></p>
+              <p data-r="enlace-guia" hidden><a href="/blog/sueldo-minimo/">Ver la guía del sueldo mínimo</a></p>
+            </div>
+            <div class="av-aviso" data-r="alertas" role="status" hidden>
+              <p><b>{revisePalabras}</b></p>
+              <p class="av-lineas" data-r="alertas-t"></p>
+            </div>
+            <p class="paso-ayuda av-lineas" data-r="notas" role="status" hidden></p>
+
+            <p class="av-mensaje" data-r="mensaje" hidden></p>
+
+            <div class="ver-acc">
+              <a class="boton-claro av-wa" data-enviar data-sin-contacto href="#" target="_blank" rel="noopener noreferrer" hidden>Compartir por WhatsApp</a>
+              <button type="button" class="boton-claro" data-copiar disabled>Copiar el texto</button>
+              <button type="button" class="boton-claro" data-accion="imprimir" disabled>Imprimir el cartel</button>
+              <button type="button" class="boton-claro" data-accion="ejemplo">Probar con un ejemplo</button>
+              <button type="button" class="boton-claro" data-accion="guardar">Guardar en este teléfono</button>
+              <button type="button" class="enlace-boton" data-accion="borrar">Borrar</button>
+              <p class="ver-guardado" data-r="copiado" role="status"></p>
+              <p class="ver-guardado" data-r="guardado" role="status"></p>
+            </div>
+            <p class="ver-nota">Coddvisor no publica ni recibe su aviso: usted decide dónde compartirlo. Lo que escribe no se guarda si no toca «Guardar en este teléfono».</p>
+          </aside>
+        </div>
+
+        <div class="av-cartel-caja" data-r="cartel" hidden>
+          <p class="igv-et av-cartel-et">Así sale su cartel. Al imprimir sale solo esta hoja.</p>
+          <div class="av-cartel">
+            <p class="avc-titulo">{cartel.titulo}</p>
+            <p class="avc-negocio" data-r="c-negocio" hidden></p>
+            <p class="avc-puesto" data-r="c-puesto" hidden></p>
+            <p class="avc-horario" data-r="c-horario" hidden></p>
+            <p class="avc-sueldo" data-r="c-sueldo" hidden></p>
+            <p class="avc-tareas" data-r="c-tareas" hidden></p>
+            <p class="avc-postular" data-r="c-postular" hidden></p>
+            <p class="avc-pie" data-r="c-pie" hidden></p>
+          </div>
+        </div>
+      </form>
+      <a class="barra-movil" data-barra href="#su-aviso"><span data-barra-n>Escriba su aviso</span><span>Ver</span></a>
+    </div>
+  </div>
+</section>
+
+<article class="guia guia-nueva" aria-labelledby="guia-t">
+  <div class="col">
+    <header class="guia-cab guia-in">
+      <p class="rotulo">Guía: {h.categoria}</p>
+      <h2 class="titular guia-t" id="guia-t">{h.guia}</h2>
+      <p class="guia-meta">{autor}, <time datetime={h.publicada}>{fechaLarga(h.publicada)}</time>, {h.lectura} min de lectura</p>
+    </header>
+
+    <nav class="guia-indice" aria-label="En esta guía">
+      <a href="#g-resumen" data-ind="g-resumen">En 30 segundos</a>
+      <a href="#g-pasos" data-ind="g-pasos">Paso a paso</a>
+      <a href="#g-sueldo" data-ind="g-sueldo">El sueldo</a>
+      <a href="#g-no" data-ind="g-no">Lo que no va</a>
+      <a href="#g-cartel" data-ind="g-cartel">El cartel</a>
+      <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
+    </nav>
+
+    <div class="resumen30 guia-sec" id="g-resumen">
+      <b class="r">EN 30 SEGUNDOS</b>
+      <p>Un aviso claro dice el puesto, lo que se hace, los días, el horario, el sueldo en soles, el distrito y cómo postular. No pida sexo, edad, apariencia ni estado civil. Escriba sus datos arriba y el texto y el cartel salen solos.</p>
+    </div>
+
+    <section class="guia-sec" id="g-pasos" aria-labelledby="g-pasos-t">
+      <h3 class="guia-sec-t" id="g-pasos-t">¿Cómo escribo un aviso de trabajo?</h3>
+      <div class="guia-pro">
+        <ol class="pasos-pro" data-pasos>
+          <li data-paso="0"><span class="n">PASO 1</span><h4>Nombre el puesto.</h4><p>«Ayudante de cocina» dice más que «personal». Escríbalo de forma que sirva para cualquier persona que sepa hacerlo.</p></li>
+          <li data-paso="1"><span class="n">PASO 2</span><h4>Diga los días y el horario.</h4><p>Con a. m. o p. m., para que nadie confunda las 6 de la mañana con las 6 de la tarde. Si hay turnos, haga un aviso por turno.</p></li>
+          <li data-paso="2"><span class="n">PASO 3</span><h4>Ponga el sueldo.</h4><p>Un monto en soles, no «a convenir». Si además hay comisión, separe lo fijo de lo que cambia.</p></li>
+          <li data-paso="3"><span class="n">PASO 4</span><h4>Cuente lo que se hace.</h4><p>Tres o cuatro tareas de un día normal. Así pregunta quien sí puede hacerlas.</p></li>
+          <li data-paso="4"><span class="n">PASO 5</span><h4>Diga cómo postular.</h4><p>Un número de WhatsApp del negocio, o a qué hora preguntar en persona. Para preguntar basta el nombre y la experiencia.</p></li>
+        </ol>
+        <div class="escena" aria-hidden="true">
+          <p class="igv-et">Un aviso de ejemplo, con datos inventados</p>
+          <div class="ecu">
+            <p class="ecu-l ecu-fila" data-l="0"><span>Puesto</span><span>{ejemplo.puesto}</span></p>
+            <p class="ecu-l ecu-fila" data-l="1"><span>Días</span><span>{mayuscula(DIAS[ejemplo.dias[0]])} a {DIAS[ejemplo.dias[ejemplo.dias.length - 1]]}</span></p>
+            <p class="ecu-l ecu-fila" data-l="2"><span>Sueldo</span><span>S/ {ejemplo.sueldo} al mes</span></p>
+            <p class="ecu-l ecu-fila" data-l="3"><span>Tareas</span><span>{tareasDelEjemplo.length} de un día normal</span></p>
+            <p class="ecu-l ecu-fila tot" data-l="4"><span>Postular</span><span class="ok">WhatsApp ✓</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-sueldo" aria-labelledby="g-sueldo-t">
+      <h3 class="guia-sec-t" id="g-sueldo-t">¿Cuál es el sueldo más bajo que puedo ofrecer?</h3>
+      <div class="guia-texto">
+        <p>Para una jornada completa, el sueldo mínimo es <b>{solesCortos(minima.rmv)}</b> al mes desde el {fechaLarga(minima.desde)}, según el {minima.norma}. La micro y la pequeña empresa también pagan al menos ese monto. Si escribe arriba un sueldo al mes menor, con tiempo completo, la herramienta le avisa.</p>
+        <p>Si toda la jornada es de noche, {noche.dicho}, el mínimo sube {noche.sobretasa} %: <b>{solesCortos(minimaDeNoche)}</b> al mes ({noche.norma}). Si solo una parte cae en ese horario, sube en proporción. En la micro y la pequeña empresa con local que funciona habitualmente de noche, no se aplica. Está explicado en la guía de <a href="/blog/horas-extra/">horas extra</a>.</p>
+        <p>Con medio tiempo, desde {medioTiempo.horasDia} horas al día en promedio corresponde el mínimo completo; con menos, una parte en proporción. Antes de publicar, revise la <a href="/blog/sueldo-minimo/">guía del sueldo mínimo</a> y la de <a href="/blog/medio-tiempo/">medio tiempo o tiempo completo</a>. Y si quiere saber cuánto le cuesta al mes la persona en planilla, use la <a href="/herramientas/costo-real-de-un-integrante/">calculadora del costo real</a>.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-no" aria-labelledby="g-no-t">
+      <h3 class="guia-sec-t" id="g-no-t">¿Qué no debe ir en el aviso?</h3>
+      <div class="guia-texto">
+        <p>SUNAFIL es la entidad del Estado que revisa que los negocios cumplan las normas del trabajo. Sobre los avisos dice que anunciar por sexo («se busca varón», «solo mujeres») es discriminatorio si el puesto no lo necesita, y que lo que se pida tiene que ver con lo esencial del puesto. En la entrevista recomienda no preguntar la edad ni el estado civil. Nuestro consejo es no ponerlos tampoco en el aviso:</p>
+        <ul class="guia-lista">
+          <li><b>Sexo.</b> Escriba «Personal de ventas», no «vendedora».</li>
+          <li><b>Edad.</b> Pida lo que la persona sabe hacer, no cuántos años tiene.</li>
+          <li><b>Apariencia.</b> En vez de «buena presencia», escriba lo que sí importa: «trato amable con clientes».</li>
+          <li><b>Estado civil e hijos.</b> No dicen si alguien sabe hacer el trabajo.</li>
+          <li><b>DNI, foto o fecha de nacimiento.</b> Para preguntar por un puesto no hacen falta.</li>
+          <li><b>Pagos.</b> No pida dinero por inscripción ni por uniforme.</li>
+        </ul>
+        <p>La herramienta le avisa cuando ve palabras como estas, pero no revisa todo ni reemplaza a un abogado. Si cree que su puesto sí necesita pedir un sexo, consulte antes de publicar.</p>
+        <p class="av-fuentes">Fuentes que leímos:</p>
+        <ul class="guia-lista av-fuentes">
+          {fuentes.map((f) => <li><a href={f.url} target="_blank" rel="noopener noreferrer">{f.titulo}</a>, {fechaLarga(f.fecha)}; leída el {fechaLarga(f.lectura)}.</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-cartel" aria-labelledby="g-cartel-t">
+      <h3 class="guia-sec-t" id="g-cartel-t">¿Cómo hago que lean el cartel?</h3>
+      <div class="guia-texto">
+        <p>No escriba solo «{cartel.titulo}»: quien pasa decide en pocos segundos si pregunta. El cartel de la herramienta ya lleva el puesto en grande, el horario, los días, el sueldo y cómo preguntar. Estos son consejos nuestros, no normas:</p>
+        <ul class="guia-lista">
+          <li>Péguelo a la altura de los ojos, cerca de la puerta y sin tapar la entrada.</li>
+          <li>Dé tres pasos atrás. Si no lee el puesto, imprímalo más grande.</li>
+          <li>Copie el mismo texto en su estado de WhatsApp o en su página de Facebook.</li>
+          <li>Avise a quien atiende qué responder cuando alguien entre a preguntar.</li>
+          <li>Cuando cubra el puesto, retire el cartel y borre sus publicaciones.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
+      <h3 class="guia-sec-t" id="g-preguntas-t">Preguntas frecuentes</h3>
+      <div class="faq guia-faq">
+        <details>
+          <summary>¿Coddvisor publica mi aviso?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. La herramienta escribe el texto y el cartel. Usted decide dónde compartirlo y dónde pegarlo.</p>
+        </details>
+        <details>
+          <summary>¿Pongo la dirección del negocio?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>En el texto, solo el distrito. La dirección désela a la persona cuando la cite. En el cartel no hace falta: ya está en su puerta.</p>
+        </details>
+        <details>
+          <summary>¿Puedo cambiar el texto después?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Sí. Puede corregir los casilleros y el texto cambia solo, o copiarlo y editarlo donde lo pegue.</p>
+        </details>
+        <details>
+          <summary>¿Alguien ve lo que escribo?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Lo que escribe no sale de su teléfono y solo se guarda si toca «Guardar en este teléfono». Contamos cuántas personas abren la página, cuánto tiempo la tienen a la vista y que escribieron algo. Nunca recibimos lo que usted escribió.</p>
+        </details>
+      </div>
+    </section>
+
+    <InvitacionTalento />
+  </div>
+</article>
+
+<script is:inline define:vars={{ minimas }}>window.CODDVISOR_MINIMAS = minimas;</script>
+<script is:inline define:vars={{ datos }}>window.CODDVISOR_AVISO_TRABAJO = datos;</script>
+<script is:inline src={conVersion('/herramientas/montos.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/laboral.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/arme-su-aviso-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/arme-su-aviso.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/guia.js')} defer></script>
+</Base>
+
+<style>
+  .av-cols { display:grid; grid-template-columns:minmax(0, 1fr); gap:clamp(20px, 3vw, 36px); align-items:start; }
+  @media (min-width:64rem) { .av-cols { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); } }
+  .av-form [hidden] { display:none !important; }
+  .av-campos { margin-top:14px; display:grid; gap:14px; grid-template-columns:minmax(0, 1fr); }
+  .av-campos--2 { grid-template-columns:repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .paso .av-campos .campo textarea { width:100%; border:2px solid var(--borde-fuerte); border-bottom-color:var(--texto-3); border-radius:14px; padding:12px 14px; font:inherit; font-size:16px; line-height:1.5; background:var(--tarjeta); color:var(--cobalto); resize:vertical; }
+  .av-campos input[aria-invalid="true"] { border-color:var(--error); }
+  .av-rotulo { clear:both; padding-top:14px; font-size:14px; font-weight:600; }
+  .av-seg { margin-top:6px; width:100%; }
+  .av-dias { margin-top:8px; display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:8px; }
+  .av-dia { display:flex; align-items:center; gap:8px; min-height:44px; padding:0 12px; border-radius:12px; border:1px solid var(--borde-control); background:var(--tarjeta); font-size:15px; font-weight:600; cursor:pointer; }
+  .av-dia:has(input:checked) { border-color:var(--azul-real); background:var(--hielo); }
+  .av-nota-sexo { font-size:14px; line-height:1.45; padding:8px 12px; border-radius:12px; background:var(--aviso-fondo); color:var(--aviso); }
+
+  .av-res { position:static; min-width:0; scroll-margin-top:96px; }
+  .av-aviso { margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--aviso-fondo); color:var(--aviso); font-size:15px; line-height:1.5; }
+  .av-aviso p + p { margin-top:8px; }
+  .av-aviso a { display:inline-flex; align-items:center; min-height:44px; color:inherit; text-decoration:underline; text-underline-offset:3px; }
+  .av-lineas { white-space:pre-line; overflow-wrap:anywhere; }
+  .av-mensaje { margin-top:14px; padding:14px 16px; border-radius:14px; border:1px solid var(--borde); background:var(--superficie); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.55; }
+  .av-wa { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
+  .av-res .boton-claro:disabled { opacity:.55; cursor:not-allowed; }
+  .av-res .boton-claro:disabled:hover { box-shadow:none; }
+  .av-res .ver-acc { grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); align-items:center; }
+  .av-res .ver-acc > p, .av-res .ver-acc > .enlace-boton { grid-column:1 / -1; }
+  .ver-guardado { font-size:14px; color:var(--texto-2); }
+  .ver-guardado:empty { display:none; }
+  .av-fuentes { font-size:14px; }
+
+  /* El cartel. Todas sus medidas van en em sobre la letra base: en la pantalla es pequeño y en el papel
+     grande, con las mismas proporciones. Letra oscura sobre fondo claro. */
+  .av-cartel-caja { margin-top:clamp(24px, 3vw, 36px); }
+  .av-cartel { margin:10px auto 0; max-width:30em; padding:1.4em 1em; border:2px solid var(--cobalto); border-radius:12px; background:var(--tarjeta); color:var(--cobalto); text-align:center; font-size:14px; line-height:1.3; overflow-wrap:anywhere; }
+  .av-cartel p { white-space:pre-line; }
+  .av-cartel p + p { margin-top:.7em; }
+  .avc-titulo { font-size:2.3em; font-weight:700; line-height:1.05; text-transform:uppercase; letter-spacing:-.01em; text-wrap:balance; }
+  .avc-negocio { font-size:1.1em; }
+  .avc-puesto { font-size:1.9em; font-weight:700; line-height:1.1; border-block:2px solid var(--cobalto); padding-block:.3em; }
+  .avc-horario { font-size:1.1em; }
+  .avc-sueldo { font-size:1.6em; font-weight:700; }
+  .avc-tareas { font-size:1em; }
+  .avc-postular { font-size:1.25em; font-weight:700; }
+  .avc-pie { font-size:.7em; }
+</style>
+
+<style is:global>
+  /* Al imprimir con el aviso completo, sale solo el cartel, en una hoja. */
+  /* Una hoja, también con lo más largo que cabe en cada casillero, en A4 y en carta. */
+  @page { margin:10mm; }
+  @media print {
+    body:has(#aviso-trabajo[data-listo]) > :not(main) { display:none !important; }
+    body:has(#aviso-trabajo[data-listo]) main > :not(.her-sec) { display:none !important; }
+    body:has(#aviso-trabajo[data-listo]) .her-sec { padding:0; background:none; }
+    body:has(#aviso-trabajo[data-listo]) .her-sec .col { max-width:none; padding:0; }
+    body:has(#aviso-trabajo[data-listo]) .lienzo { margin:0; padding:0; border:0; overflow:visible; }
+    #aviso-trabajo[data-listo] > .av-cols, #aviso-trabajo[data-listo] .av-cartel-et { display:none !important; }
+    #aviso-trabajo[data-listo] .av-cartel-caja { margin:0; }
+    #aviso-trabajo[data-listo] .av-cartel { max-width:none; min-height:235mm; margin:0; display:flex; flex-direction:column; justify-content:center; font-size:15.5pt; break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>

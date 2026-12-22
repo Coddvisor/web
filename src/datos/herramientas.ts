@@ -140,7 +140,7 @@ export const herramientas: Herramienta[] = [
   },
   {
     nombre: 'Aviso a un familiar antes de ir',
-    frase: 'Arme el mensaje con el lugar y la hora de su cita de trabajo, y revise seis comprobaciones',
+    frase: 'El lugar y la hora de su cita de trabajo, para un familiar',
     href: '/herramientas/aviso-a-un-familiar/',
     guia: 'Cómo avisar a un familiar antes de ir a una cita de trabajo',
     resumen: 'Qué decirle a alguien de confianza antes de ir a una entrevista con un negocio que no conoce, y seis comprobaciones antes de salir.',
@@ -160,7 +160,80 @@ export const herramientas: Herramienta[] = [
     publicada: '2026-12-20',
     lectura: 4,
   },
+  {
+    nombre: 'Arme su CV sin cuenta',
+    frase: 'Su CV en PDF desde el celular, también sin experiencia. No le cuesta nada',
+    href: '/herramientas/cv-sin-cuenta/',
+    guia: 'Cómo armar su CV en el celular, también si no tiene experiencia',
+    resumen: 'Qué poner, qué no, qué escribir si nunca ha trabajado y cómo enviar el PDF por WhatsApp. Se arma tocando, sin cuenta.',
+    categoria: 'Buscar trabajo',
+    subtema: 'Su CV',
+    publicada: '2026-12-21',
+    lectura: 3,
+  },
+  {
+    nombre: 'Mensaje para pedir trabajo',
+    frase: 'Con el puesto, el turno y su distrito, un mensaje corto para WhatsApp',
+    href: '/herramientas/mensaje-para-pedir-trabajo/',
+    guia: 'Qué escribir para pedir un puesto por WhatsApp',
+    resumen: 'Qué poner y qué no mandar al pedir trabajo, y qué preguntar cuando le responden. Con su mensaje listo para copiar.',
+    categoria: 'Buscar trabajo',
+    subtema: 'Pedir trabajo',
+    publicada: '2026-12-21',
+    lectura: 3,
+  },
+  {
+    nombre: 'Revise una oferta antes de responder',
+    frase: 'Siete preguntas y una búsqueda de señales de alerta',
+    href: '/herramientas/revise-una-oferta/',
+    guia: 'Cómo revisar una oferta de trabajo antes de responder',
+    resumen: 'Las señales de alerta que ya advirtieron las autoridades, qué hacer si ve una y qué no mandar. Con siete preguntas en su teléfono.',
+    categoria: 'Buscar trabajo',
+    subtema: 'Antes de una cita de trabajo',
+    publicada: '2026-12-21',
+    lectura: 3,
+  },
+  {
+    nombre: 'Practique su entrevista',
+    frase: 'Las preguntas de su puesto, una por una, y su «hábleme de usted» armado',
+    href: '/herramientas/prepare-su-entrevista/',
+    guia: 'Preguntas de entrevista de trabajo: cómo practicar sus respuestas',
+    resumen: 'Cómo armar su «hábleme de usted», qué preguntan según el puesto, qué llevar y qué preguntar usted, para practicar antes de ir.',
+    categoria: 'Buscar trabajo',
+    subtema: 'Antes de una cita de trabajo',
+    publicada: '2026-12-21',
+    lectura: 5,
+  },
+  {
+    nombre: 'Arme su aviso',
+    frase: 'Su aviso para WhatsApp y el cartel «Se necesita personal»',
+    href: '/herramientas/arme-su-aviso/',
+    guia: 'Cómo escribir un aviso de trabajo claro para su negocio',
+    resumen: 'Qué poner en el aviso, desde qué sueldo mínimo partir y qué no pedir. Con el texto para WhatsApp y un cartel para imprimir.',
+    categoria: 'Su equipo',
+    subtema: 'Elegir a quién contratar',
+    publicada: '2026-12-21',
+    lectura: 3,
+  },
 ];
+
+/** Los grupos de /herramientas/: a quién le sirve cada una. Sale del tema de la herramienta, en el orden
+    de `temas`; la que no sea de otro grupo va en el primero, el del negocio. */
+const grupos = [
+  { id: 'su-negocio', titulo: 'Para su negocio', bajada: 'La caja, el IGV, sus precios y sus ganancias.', temas: [] as NombreTema[] },
+  { id: 'su-equipo', titulo: 'Para contratar y pagar', bajada: 'Busque personal y calcule lo que corresponde.', temas: ['Su equipo', 'Planilla y beneficios'] as NombreTema[] },
+  { id: 'buscar-trabajo', titulo: 'Para buscar trabajo', bajada: 'No le cuesta nada.', temas: ['Buscar trabajo'] as NombreTema[] },
+];
+
+export function herramientasPorGrupo(lista: Herramienta[] = herramientas) {
+  const deOtro = grupos.flatMap((g) => g.temas);
+  return grupos.map(({ temas, ...g }) => ({
+    ...g,
+    herramientas: temas.length
+      ? temas.flatMap((t) => lista.filter((h) => h.categoria === t))
+      : lista.filter((h) => !deOtro.includes(h.categoria)),
+  }));
+}
 
 export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
