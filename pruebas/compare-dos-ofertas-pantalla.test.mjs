@@ -345,14 +345,14 @@ test('el estilo de la página no escribe colores a mano ni mueve nada solo', () 
   assert.doesNotMatch(css, /\banimation\b|\btransition\b/, 'nada se mueve solo');
 });
 
-test('la página pinta la invitación solo desde la bandera de src/datos/talento.ts, y una sola vez', () => {
+test('la página usa la invitación de todo el sitio, una sola vez, justo debajo del resultado y antes de la guía', () => {
   const pagina = leer(PAGINA);
-  assert.match(pagina, /import \{ talento \} from '\.\.\/\.\.\/datos\/talento'/);
-  assert.match(pagina, /invitacionTalento\(talento\)/);
-  assert.equal((pagina.match(/invitacion\.href/g) ?? []).length, 1, 'el enlace sale una vez');
-  assert.equal((pagina.match(/\{invitacion && /g) ?? []).length, 1, 'y solo dentro de la condición');
+  assert.equal((pagina.match(/<InvitacionTalento\b/g) ?? []).length, 1, 'una sola invitación');
+  assert.match(pagina, /<InvitacionTalento\s*\/>/, 'sin propiedades: el componente lee su bandera y su texto');
+  assert.match(pagina, /<SigaCon href=\{h\.href\}>\s*<InvitacionTalento \/>\s*<\/SigaCon>/, 'va con «Siga con», debajo de la herramienta');
+  assert.ok(pagina.indexOf('<SigaCon') < pagina.indexOf('<article class="guia'), 'antes de la guía');
   const sinComentarios = pagina.replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, '');
-  assert.doesNotMatch(sinComentarios, /talento\.coddvisor\.com/, 'la dirección vive en src/datos/talento.ts');
+  assert.doesNotMatch(sinComentarios, /talento\.coddvisor\.com|datos\/talento'|invitacionTalento|Ver avisos de mi ciudad/, 'ni la dirección, ni la bandera, ni un texto propio');
   assert.doesNotMatch(sinComentarios, /<CierreFuerte\b/, 'la invitación no es una caja cobalto ni lleva el botón ámbar de Coddvisor');
   for (const a of ['public/herramientas/ofertas-cuenta.js', 'public/herramientas/ofertas.js']) {
     assert.doesNotMatch(leer(a).replace(/\/\*[\s\S]*?\*\//g, ''), /talento/i, `${a}: el programa no sabe de Talento`);
@@ -366,10 +366,10 @@ test('la página armada: con la bandera como esté, la invitación aparece solo 
   const enlaces = [...html.matchAll(/href="([^"]*talento\.coddvisor\.com[^"]*)"/g)].map((m) => m[1]);
   if (talento.abierto) {
     assert.deepEqual(enlaces, [`${talento.href}?de=herramienta`.replace(/&amp;/g, '&')], 'abierto: un solo enlace, con ?de=herramienta');
-    assert.equal((html.match(/Ver avisos de mi ciudad/g) ?? []).length, 1);
+    assert.equal((html.match(/Ver los avisos en Coddvisor Talento/g) ?? []).length, 1);
   } else {
     assert.deepEqual(enlaces, [], 'cerrado: ningún enlace a Talento');
-    assert.doesNotMatch(html, /Ver avisos de mi ciudad|avisos de su ciudad|talento\.coddvisor/i, 'cerrado: ni la invitación ni su dirección');
+    assert.doesNotMatch(html, /Ver avisos de mi ciudad|avisos de su ciudad|Ver los avisos en Coddvisor Talento|talento\.coddvisor/i, 'cerrado: ni la invitación ni su dirección');
   }
 });
 

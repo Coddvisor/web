@@ -217,22 +217,64 @@ export const herramientas: Herramienta[] = [
   },
 ];
 
+/** Un paso del camino de quien busca trabajo: su herramienta y a cuál seguir después. */
+export type PasoDeLaBusqueda = {
+  href: string;
+  /** La herramienta que sigue, en el bloque «Siga con» (src/components/SigaCon.astro). */
+  siga: string;
+  /** Por qué seguir con esa: una línea, en el momento de la búsqueda en que está la persona. */
+  porque: string;
+};
+
+/** El camino de quien busca trabajo, en el orden del momento de la búsqueda: el CV, el mensaje, revisar la
+    oferta, la entrevista, el aviso a un familiar antes de ir y comparar ofertas. Es el orden del grupo «Para
+    buscar trabajo» en /herramientas/ y en /talento/, y cada paso dice a cuál seguir. Ninguna página lo escribe:
+    lo leen SigaCon.astro, /herramientas/ y /talento/. pruebas/siga-con.test.mjs exige que cada herramienta del
+    grupo esté aquí y enlace al menos a otra. */
+export const caminoDeLaBusqueda: PasoDeLaBusqueda[] = [
+  { href: '/herramientas/cv-sin-cuenta/', siga: '/herramientas/mensaje-para-pedir-trabajo/', porque: 'Con su CV listo, arme el mensaje para pedir el puesto.' },
+  { href: '/herramientas/mensaje-para-pedir-trabajo/', siga: '/herramientas/revise-una-oferta/', porque: 'Cuando le respondan, revise la oferta antes de contestar.' },
+  { href: '/herramientas/revise-una-oferta/', siga: '/herramientas/prepare-su-entrevista/', porque: 'Si la oferta pasa la revisión, practique su entrevista.' },
+  { href: '/herramientas/prepare-su-entrevista/', siga: '/herramientas/aviso-a-un-familiar/', porque: 'Antes de salir a la cita, avise a alguien a dónde va.' },
+  { href: '/herramientas/aviso-a-un-familiar/', siga: '/herramientas/compare-dos-ofertas/', porque: 'Si le ofrecen el puesto, vea cuánto le queda al mes.' },
+  { href: '/herramientas/compare-dos-ofertas/', siga: '/herramientas/revise-una-oferta/', porque: 'Antes de decir que sí, revise la oferta que eligió.' },
+];
+
+/** Lo que dice el bloque «Siga con» de las herramientas de quien busca trabajo. */
+export const sigaConTextos = {
+  titulo: 'Siga con',
+  /** El enlace al centro del tema en el sitio (/talento/). */
+  todo: 'Todo para buscar trabajo',
+} as const;
+
+/** El id del grupo de quien busca trabajo: el ancla /herramientas/#buscar-trabajo. */
+export const grupoBuscarTrabajo = 'buscar-trabajo';
+
 /** Los grupos de /herramientas/: a quién le sirve cada una. Sale del tema de la herramienta, en el orden
-    de `temas`; la que no sea de otro grupo va en el primero, el del negocio. */
+    de `temas`; la que no sea de otro grupo va en el primero, el del negocio. `primero`: las que van
+    delante dentro del grupo, en ese orden; las demás siguen en el orden de la lista. */
 const grupos = [
-  { id: 'su-negocio', titulo: 'Para su negocio', bajada: 'La caja, el IGV, sus precios y sus ganancias.', temas: [] as NombreTema[] },
-  { id: 'su-equipo', titulo: 'Para contratar y pagar', bajada: 'Busque personal y calcule lo que corresponde.', temas: ['Su equipo', 'Planilla y beneficios'] as NombreTema[] },
-  { id: 'buscar-trabajo', titulo: 'Para buscar trabajo', bajada: 'No le cuesta nada.', temas: ['Buscar trabajo'] as NombreTema[] },
+  { id: 'su-negocio', titulo: 'Para su negocio', bajada: 'La caja, el IGV, sus precios y sus ganancias.', temas: [] as NombreTema[], primero: [] as string[] },
+  { id: 'su-equipo', titulo: 'Para contratar y pagar', bajada: 'Busque personal y calcule lo que corresponde.', temas: ['Su equipo', 'Planilla y beneficios'] as NombreTema[], primero: ['/herramientas/arme-su-aviso/'] },
+  { id: grupoBuscarTrabajo, titulo: 'Para buscar trabajo', bajada: 'No le cuesta nada.', temas: ['Buscar trabajo'] as NombreTema[], primero: caminoDeLaBusqueda.map((p) => p.href) },
 ];
 
 export function herramientasPorGrupo(lista: Herramienta[] = herramientas) {
   const deOtro = grupos.flatMap((g) => g.temas);
-  return grupos.map(({ temas, ...g }) => ({
-    ...g,
-    herramientas: temas.length
+  return grupos.map(({ temas, primero, ...g }) => {
+    const suyas = temas.length
       ? temas.flatMap((t) => lista.filter((h) => h.categoria === t))
-      : lista.filter((h) => !deOtro.includes(h.categoria)),
-  }));
+      : lista.filter((h) => !deOtro.includes(h.categoria));
+    const lugar = (h: Herramienta) => (primero.includes(h.href) ? primero.indexOf(h.href) : primero.length);
+    return { ...g, herramientas: suyas.map((h, i) => ({ h, i })).sort((a, b) => lugar(a.h) - lugar(b.h) || a.i - b.i).map((x) => x.h) };
+  });
+}
+
+/** El paso que sigue a una herramienta de quien busca trabajo, con su herramienta; null si no es del camino. */
+export function sigaCon(href: string, lista: Herramienta[] = herramientas) {
+  const paso = caminoDeLaBusqueda.find((p) => p.href === href);
+  const siguiente = paso && lista.find((h) => h.href === paso.siga);
+  return paso && siguiente ? { herramienta: siguiente, porque: paso.porque } : null;
 }
 
 export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];

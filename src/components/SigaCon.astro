@@ -1,0 +1,43 @@
+---
+// «Siga con»: debajo de una herramienta de quien busca trabajo, el paso que sigue en la búsqueda y el enlace
+// al centro del tema (/talento/). El orden y el porqué viven en src/datos/herramientas.ts (caminoDeLaBusqueda),
+// nunca en la página. Lo que va en su ranura (hoy, la invitación a Talento, apagada con su bandera) queda
+// justo debajo del resultado, antes del paso que sigue.
+// Pruebas: pruebas/siga-con.test.mjs.
+import TarjetaLectura from './TarjetaLectura.astro';
+import { sigaCon, sigaConTextos } from '../datos/herramientas';
+import { centro } from '../datos/buscar-trabajo';
+
+interface Props {
+  /** La dirección de la herramienta de esta página. */
+  href: string;
+}
+const { href } = Astro.props;
+const paso = sigaCon(href);
+if (!paso) throw new Error(`${href} no está en caminoDeLaBusqueda (src/datos/herramientas.ts): no tiene un paso que siga.`);
+const { herramienta, porque } = paso;
+---
+<section class="siga-con" aria-labelledby="siga-con-t">
+  <div class="col">
+    <slot />
+    <h2 class="siga-con-t" id="siga-con-t">{sigaConTextos.titulo}</h2>
+    <ul class="lecturas siga-con-lista">
+      <TarjetaLectura href={herramienta.href} titulo={herramienta.nombre} tema={herramienta.categoria} etiqueta={herramienta.subtema} resumen={porque} />
+    </ul>
+    <p class="siga-con-todo"><a href={centro.ruta}>{sigaConTextos.todo}</a></p>
+  </div>
+</section>
+
+<style>
+  .siga-con { padding:clamp(32px, 4vw, 56px) 0; border-bottom:1px solid var(--borde); }
+  .siga-con-t { margin:0; font-size:15px; font-weight:500; line-height:1.4; color:var(--texto-2); }
+  .siga-con :global(.talento-invitacion) { margin:0 0 32px; max-width:760px; }
+  .siga-con-lista { margin-top:16px; }
+  .siga-con-todo { margin-top:20px; }
+  .siga-con-todo a { display:inline-flex; align-items:center; min-height:44px; color:var(--enlace); text-decoration:underline; text-underline-offset:4px; font-weight:500; }
+  .siga-con-todo a:focus-visible { outline:3px solid var(--enlace); outline-offset:3px; border-radius:4px; }
+  /* En el teléfono, la tarjeta sin dibujo, como en /herramientas/. */
+  @media (max-width:620px) {
+    .siga-con :global(.tarjeta-lectura-dibujo) { display:none; }
+  }
+</style>

@@ -14,6 +14,7 @@
 import Base from '../../layouts/Base.astro';
 import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
 import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import SigaCon from '../../components/SigaCon.astro';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { entrevista } from '../../datos/entrevista';
 import { conVersion } from '../../layouts/version';
@@ -156,6 +157,10 @@ const ejemploArmado = [
   </div>
 </section>
 
+<SigaCon href={h.href}>
+  <InvitacionTalento />
+</SigaCon>
+
 <article class="guia guia-nueva" aria-labelledby="guia-t">
   <div class="col">
     <header class="guia-cab guia-in">
@@ -255,7 +260,6 @@ const ejemploArmado = [
         <ul class="guia-lista">{entrevista.preguntar.map((t) => <li>{t}</li>)}</ul>
         <p>Si ya le dieron el sueldo y el horario, y quiere comparar con otra oferta, haga la cuenta en <a href="/herramientas/compare-dos-ofertas/">Compare dos ofertas de trabajo</a>.</p>
       </div>
-      <InvitacionTalento />
     </section>
 
     <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
