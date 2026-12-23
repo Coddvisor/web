@@ -32,6 +32,16 @@ export const camposDelEncabezado = [
   'codigo', 'titulo', 'descripcion', 'busca', 'publico', 'ruta', 'estado', 'revision', 'redactado', 'cierto_hasta', 'datos', 'fuentes',
 ] as const;
 
+/** De dónde viene la visita que llega a Talento (?de=), para contarla sin saber quién es. Una marca por lugar
+    del sitio: las herramientas, las guías y los artículos, y el pie, el menú y la portada (una sola, `sitio`).
+    Talento solo reconoce las que su catálogo empleo.origen_de_visita ya tiene: sumar una pide allá su migración
+    antes de prender la bandera. */
+export const marcas = {
+  herramienta: 'herramienta',
+  articulo: 'articulo',
+  sitio: 'sitio',
+} as const;
+
 /** Lo que lee la persona en la plantilla y en las franjas. */
 export const rotulos = {
   /** La línea del cuerpo que el plugin vuelve un aviso (src/talento/cuerpo.ts). Debe ser igual a la de las piezas. */
@@ -62,7 +72,17 @@ export const rotulos = {
     /** Cómo la nombra un lector de pantalla. */
     nombre: 'Invitación a Coddvisor Talento',
     /** De dónde viene la visita que llega a Talento, para medirla. */
-    de: 'herramienta',
+    de: marcas.herramienta,
+  },
+  /** El cierre de «Arme su aviso», que le habla al dueño: publicar su aviso en Talento. Se pinta solo con la
+      bandera prendida (src/components/InvitacionPublicar.astro); antes, la herramienta no promete Talento. */
+  publicar: {
+    texto: 'Publique este aviso en Coddvisor Talento, donde lo ve quien busca trabajo. Publicar no le cuesta nada.',
+    enlace: 'Publicar mi aviso en Coddvisor Talento',
+    nombre: 'Publicar su aviso en Coddvisor Talento',
+    /** La página de Talento donde se publica un aviso (ya existe allá). */
+    ruta: 'avisos/nuevo',
+    de: marcas.herramienta,
   },
   /** La entrada del pie. Con la bandera apagada es texto «En desarrollo»; prendida, un enlace. */
   pie: { apagada: 'Talento', prendida: 'Coddvisor Talento' },

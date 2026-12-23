@@ -9,11 +9,12 @@
 // La cuenta vive en public/herramientas/arme-su-aviso-cuenta.js y la pantalla en arme-su-aviso.js. Lo que
 // puede variar y lo que dicen está en src/datos/arme-su-aviso.ts. El sueldo mínimo, con su fecha y su
 // norma, es el de src/datos/laboral.ts: aquí no se escribe ninguna cifra suya.
-// La invitación a Talento es la de todo el sitio (InvitacionTalento): con Talento cerrado no pinta nada.
+// El cierre le habla al dueño (InvitacionPublicar: publicar su aviso en Coddvisor Talento), no a quien busca
+// trabajo: con Talento cerrado no pinta nada.
 // Pruebas: pruebas/arme-su-aviso.test.mjs.
 import Base from '../../layouts/Base.astro';
 import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
-import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import InvitacionPublicar from '../../components/InvitacionPublicar.astro';
 import { herramientas, autor, fechaLarga, DIAS } from '../../datos/herramientas';
 import { minimas, minimaVigente, solesCortos, jornadaLegal } from '../../datos/laboral';
 import {
@@ -315,7 +316,7 @@ const tareasDelEjemplo = ejemplo.tareas.split('\n');
       </div>
     </section>
 
-    <InvitacionTalento />
+    <InvitacionPublicar />
   </div>
 </article>
 

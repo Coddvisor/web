@@ -57,6 +57,10 @@ estas piezas, primero se une el lado que acepta la forma vieja y la nueva, y des
 | `src/components/PreguntasGuia.astro`, `public/preguntas.js` | «¿Le sirvió?» y las preguntas al final de cada guía; `src/pages/pregunta.astro` es `/pregunta/`, donde cada persona ve su respuesta |
 | `src/datos/aviso-familiar.ts`, `public/herramientas/aviso-familiar-cuenta.js`, `public/herramientas/aviso-familiar.js` | «Aviso a un familiar antes de ir»: todo lo que dice (el mensaje, las seis comprobaciones, sus fuentes, «Lo que no es» y la invitación a Talento), el armado del mensaje y la pantalla (ver «Aviso a un familiar antes de ir») |
 | `src/components/InvitacionTalento.astro`, `src/datos/talento.ts` | La invitación a Talento, una sola por página, y la bandera que la prende (hoy apagada) |
+| `src/components/InvitacionPublicar.astro` | El cierre de «Arme su aviso», que le habla al dueño: publicar su aviso en Coddvisor Talento. Apagado con la misma bandera |
+| `src/components/SigaCon.astro` | «Siga con»: debajo de cada herramienta de quien busca trabajo, el paso que sigue (orden en `caminoDeLaBusqueda`, `src/datos/herramientas.ts`), con la invitación a Talento dentro |
+| `src/datos/buscar-trabajo.ts`, `src/pages/talento/index.astro` | La página `/talento/` del sitio («Guías para buscar trabajo» en el pie), la franja «¿Busca trabajo?» de la portada y el enlace del blog. Ver «Guías para buscar trabajo» |
+| `src/datos/estructurados.ts` | Los datos estructurados (JSON-LD) que Base escribe en `<head>`: Organization y WebSite en la portada, migas y Article en artículos y guías. Nunca JobPosting |
 | `public/contador.js`     | El contador de puerta: suma cada página abierta (ver «Visitas y panel del equipo») |
 | `src/pages/equipo/`, `public/equipo/` | El panel `/equipo/` y su página de entrada. No salen en el menú ni en Google |
 | `servidor/supabase.js`   | Dónde está la base del sitio (Supabase) y su llave pública, en un solo lugar |
@@ -510,13 +514,14 @@ Fechas en que algo del sitio queda viejo si nadie lo revisa:
 | Antes del 31 de marzo de 2027, y antes si una autoridad publica una alerta nueva | Las señales, las palabras de alerta y las fuentes de «Revise una oferta» (`src/datos/revise-oferta.ts`; las fuentes, en `src/datos/aviso-familiar.ts`), y los canales de denuncia (`denuncias` y `leidasLasDenuncias`, en el mismo archivo), que se revisan antes si cambia un número o un canal |
 | 31 de diciembre de 2027, o antes si WhatsApp Business cambia sus menús | La guía de «Mensajes de WhatsApp para su negocio»: que «Herramientas para la empresa», la bienvenida, el mensaje de ausencia y las respuestas rápidas con «/» sigan llamándose y funcionando así, y que `https://wa.me/` siga abriendo el chat con `?text=`. Las normas que cita (Ley 29571, arts. 5, 6, 7 y 58.1 e)), si se modifican antes |
 | 31 de diciembre de 2027, o antes si WhatsApp cambia lo que mencionan | Los cinco artículos de consejo para contratar (cartel, cómo responder, entrevista, primer día y primer mes): releerlos |
-| 23 de diciembre de 2026 (desde esa fecha se dispone del subsidio) | `src/articulos/subsidio-microempresas.md`: ver en la página del Ministerio de Trabajo si cambió algo del pago y actualizar `verificada`. La lista salió el 29 de noviembre (R.M. 381-2026-TR) y el artículo se corrigió el 13 de diciembre |
+| Antes del 31 de diciembre de 2026 (el subsidio se revisó el 22 de diciembre) | `src/articulos/subsidio-microempresas.md`: ver en la página del Ministerio de Trabajo si hubo otro grupo de pago o cambió algo, y actualizar `verificada`. La lista salió el 29 de noviembre (R.M. 381-2026-TR); el segundo pago se anunció el 21 de diciembre |
 | Cuando se publique la ley que pasa feriados al lunes (el Gobierno la anunció para 2027; al 13-dic-2026 no existe) | De inmediato: la tabla y el aviso de `src/articulos/feriado-trabajado.md`, y una migración que mueva esas fechas en `sitio.feriados`, porque el libro de reclamaciones cuenta su plazo con ellas |
 | Noviembre de cada año | `src/articulos/feriado-trabajado.md`: poner la lista **completa** de feriados del año que viene (así la página no queda vieja después de cada uno) y, antes de ella, los que todavía falten del año en curso; con Jueves y Viernes Santo de ese año, las mismas fechas que `sitio.feriados`, y mover `vence` al 1 de enero posterior. Si el Gobierno declara no laborables el 24 o el 31 de diciembre, decir que obligan al sector privado solo si se acuerda |
 | Noviembre de cada año | `src/articulos/calendario-de-ventas-2027.md`: armar el del año que viene en un archivo nuevo (2028, 2029…), con sus fechas y días de la semana, y su prueba (`pruebas/calendario-2027.test.mjs`, con otro `AÑO`). El de 2027 se queda: desde el 2 de enero de 2028 muestra su aviso de vencido. Si el Gobierno traslada un feriado o cambia la lista del D. Leg. 713, corregir la tabla |
 | 31 de diciembre de 2026 | El subsidio termina. El aviso sale solo; decidir si se retira el artículo |
-| Cuando el Minedu publique la norma del año escolar 2027 | `src/articulos/campana-escolar.md`: el 14 de diciembre de 2026 no estaba publicada, y la guía cita la de 2026 (R.M. 501-2025-MINEDU, clases desde el 16 de marzo de 2026). Escribir la fecha de 2027 con su norma y su enlace en `fuentes`, y aflojar la prueba «no inventa la fecha» de `pruebas/campana-escolar.test.mjs`, que hoy prohíbe ponerle fecha. Desde el 1 de mayo de 2027 la guía muestra su aviso de vencida: en noviembre de 2027, armar la de 2028 |
+| Enero y febrero de 2027 (la fecha de clases de 2027 ya está escrita desde el 22 de diciembre de 2026) | `src/articulos/campana-escolar.md`: ver si una región cambió su fecha o si salió el nuevo reglamento de colegios privados. Las fechas vienen de la R.M. 751-2026-MINEDU, y `pruebas/campana-escolar.test.mjs` solo acepta las de esa norma. Desde el 1 de mayo de 2027 la guía muestra su aviso de vencida: en noviembre de 2027, armar la de 2028 |
 | Enero de 2027 (cuando salga el D.S. de la UIT de 2027) | `src/articulos/boleta-con-dni.md`: decidir si el tope de 8 UIT se escribe en soles con la UIT de 2027 y su D.S. Si se escribe, ajustar en `pruebas/boleta-con-dni.test.mjs` la prueba que hoy prohíbe todo monto en soles junto a la UIT. La escena del 2 de enero queda en pasado: ver si se cambia |
+| Enero de 2027 (cuando salga el D.S. de la UIT de 2027) | Los montos en soles que dicen «2026» o «con la UIT de 2026»: `declarar-en-cero.md`, `yape-plin.md`, `lista-clientes.md`, `inventario-talla-color.md` y las demás guías y calculadoras que usan la UIT. Siguen siendo ciertos, pero quedan viejos |
 | Enero de 2027 | `src/articulos/declarar-en-cero.md`: cambiar el enlace al cronograma de SUNAT de 2027 |
 | Enero de 2027 | IGV: ya no hay que cambiar sus tasas. La calculadora elige la del año de la venta, y la guía escribe cada tasa con su año («en 2026 …; desde el 1 de enero de 2027 …»), desde `src/datos/igv.ts` (resuelto el 13-dic-2026). Falta: volver a publicar el sitio en enero, para que la guía deje de nombrar 2026, y antes del 1 de enero de 2028 confirmar en SUNAT que la tasa especial terminó y que no hay una ley que la alargue. Las cifras que la calculadora trae escritas para quien todavía no carga su programa siguen siendo las de 2026 (el programa las cambia al abrir, con el año de la persona): pasarlas a 2027 junto con su prueba «al abrir» de `pruebas/igv.test.mjs`. CTS: revisar si se aprobó el proyecto de ley que amplía el retiro total |
 | Enero de 2027 | `src/articulos/ventas-cliente.md`: la UIT del año nuevo y las multas en soles; el párrafo de diciembre, con los feriados, la gratificación y sus días de la semana. El reparto del 18 % del IGV en sus fuentes ya dice 2026 y 2027, y `pruebas/igv.test.mjs` lo compara con la cuenta (resuelto el 13-dic-2026) |
@@ -1249,6 +1254,9 @@ cookies, ni lo que alguien escribe.
   - *Tocaron WhatsApp:* cada clic en un enlace a WhatsApp, salvo los marcados con `data-sin-contacto`
     (el botón de enviar de «Aviso a un familiar»: ese mensaje no es para Coddvisor).
   - *Usaron la calculadora:* escribió o eligió algo en un formulario con `data-calculadora`.
+  - *Tocaron la invitación a Talento* (`toque_talento`, migración `20261222120000`): cada toque en un
+    enlace con `data-toque-talento` (las dos invitaciones a Talento). Hoy no suma nada: las invitaciones
+    solo se pintan con la bandera de Talento prendida.
   - *Qué tan rápido se vio:* cuánto tardó en verse lo principal de la página.
   - *Dirección que no existe:* la página de error ya no se suma como visita: anota la dirección
     pedida (`noEncontrada` en `Base.astro`).
@@ -1413,7 +1421,7 @@ sección es solo la infraestructura: ninguna pieza se publica hasta que su estad
 **Qué se publica.** Solo las piezas con estado `verificado`, `con revisor` o `publicado en www`
 (lista en `src/datos/talento-guias.ts`, `estadosPublicables`). Una pieza con `revision` distinta de
 `ninguna` pide además `revisor` y `revisado` (AAAA-MM-DD) en su encabezado. Si ninguna se puede
-publicar, no se arma ni el índice ni nada bajo `/talento/` y nada de eso entra al mapa del sitio.
+publicar, no se arma ni el índice ni nada bajo `/talento/guias/` y nada de eso entra al mapa del sitio.
 Hoy las nueve copiadas están en `borrador`: no se publica ninguna. Pasarlas a `verificado` lo decide una
 persona después de leerlas, porque la plantilla afirma que el equipo las leyó. Se publican juntas las que
 se enlazan entre sí: el armado falla si una publicable enlaza a una que no se publica.
@@ -1441,13 +1449,21 @@ muestra solo su texto, sin enlace. Cuando la página exista, se quita de esa lis
 
 **La puerta.** `src/datos/talento.ts` (`abierto` y `href`) es el único lugar que dice si Talento ya
 abrió. Apagada, el pie dice «Talento» en gris con «En desarrollo» y no se pinta ninguna invitación.
-Prendida, el pie enlaza y cada guía invita una sola vez, con `?de=herramienta`. Los textos están en
+Prendida, el pie enlaza con `?de=sitio`, cada herramienta invita con `?de=herramienta` y cada guía, una sola vez, con `?de=articulo` (las marcas, en `marcas` de `src/datos/talento-guias.ts`); el cierre de «Arme su aviso» lleva a `/avisos/nuevo?de=herramienta`. Antes de prenderla, el catálogo `empleo.origen_de_visita` del sistema tiene que conocer esas marcas. Los textos están en
 `src/datos/talento-guias.ts`.
 
 **Pruebas.** `pruebas/talento-guias.test.mjs` (con `pruebas/talento-apoyo.mjs` y los ejemplos de
 `pruebas/talento-guias/`). La página usa `src/components/LecturaLarga.astro`, una copia hecha a
 propósito del molde del blog: tres pruebas (`lectura`, `calma`, `tablas`) leen el código de
 `blog/[slug].astro`, y unir los dos moldes pide cambiarlas en otra solicitud.
+
+**La página `/talento/` del sitio (fase 0 del plan de tráfico, 22-dic-2026).** `src/pages/talento/index.astro`,
+con sus textos en `src/datos/buscar-trabajo.ts`: las seis herramientas de quien busca trabajo, en el orden de la
+búsqueda, y las guías que se publican (o una línea, si todavía no hay ninguna); «Arme su aviso» y los cinco
+artículos de contratación. Dice que Coddvisor Talento está en preparación, con la marca «En desarrollo», sin
+formulario, sin lista de espera y sin enlace a talento.coddvisor.com. El pie la nombra «Guías para buscar
+trabajo», el tema «Buscar trabajo» del blog la enlaza y la portada lleva la franja «¿Busca trabajo?» hacia
+`/herramientas/#buscar-trabajo`. Pruebas: `pruebas/talento-centro.test.mjs` y `pruebas/siga-con.test.mjs`.
 
 ## El logotipo
 

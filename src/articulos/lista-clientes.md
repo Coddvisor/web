@@ -198,9 +198,9 @@ Use esos números solo para lo que el cliente le pidió, como un aviso pendiente
 
 ## Cuánto le puede costar
 
-Por un mismo mensaje pueden multarlo dos autoridades. La de Protección de Datos multa desde S/ 2,750 hasta S/ 550,000, sin pasar del 10 % de lo que facturó el año anterior; Indecopi, por mandar ofertas a quien no las pidió o después de la baja, hasta 450 UIT (S/ 2,475,000).
+Por un mismo mensaje pueden multarlo dos autoridades. La de Protección de Datos multa desde S/ 2,750 hasta S/ 550,000, sin pasar del 10 % de lo que facturó el año anterior; Indecopi, por mandar ofertas a quien no las pidió o después de la baja, hasta 450 UIT (S/ 2,475,000). Los montos en soles son con la UIT de 2026.
 
-Si su negocio es microempresa, la multa de Indecopi no pasa del 10 % de lo que vendió en el año anterior al de la resolución, siempre que pruebe esas ventas (por ejemplo, con lo que declaró a SUNAT) y no lo hayan sancionado antes por la misma falta. Una tienda que vendió S/ 300,000 tiene un tope de S/ 30,000; si vende más de S/ 825,000 al año, ya es pequeña empresa y el tope sube al 20 %.
+Si su negocio es microempresa, la multa de Indecopi no pasa del 10 % de lo que vendió en el año anterior al de la resolución, siempre que pruebe esas ventas (por ejemplo, con lo que declaró a SUNAT) y no lo hayan sancionado antes por la misma falta. Una tienda que vendió S/ 300,000 tiene un tope de S/ 30,000; si vende más de S/ 825,000 al año (con la UIT de 2026), ya es pequeña empresa y el tope sube al 20 %.
 
 ## Qué hacer esta semana
 

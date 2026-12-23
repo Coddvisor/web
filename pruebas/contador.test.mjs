@@ -62,7 +62,7 @@ test('dispositivo, dominio y campaña', () => {
 });
 
 // Fase 2: las señales de cada página (migración 20261128234500).
-const { seMide, esWhatsApp, esContacto, cronometro, QUIETO_MS } = espacio.CoddvisorContador;
+const { seMide, esWhatsApp, esContacto, esToqueTalento, cronometro, QUIETO_MS } = espacio.CoddvisorContador;
 
 test('la página de error no se cuenta como visita, pero sí se mide (la dirección que no existe)', () => {
   assert.equal(visita(base({ noEncontrada: true })), null);
@@ -96,6 +96,20 @@ test('un enlace a WhatsApp es contacto, salvo el marcado con data-sin-contacto',
   assert.equal(esContacto(enlace('https://wa.me/?text=Hola', true)), false, 'el aviso a un familiar no es un contacto con Coddvisor');
   assert.equal(esContacto(enlace('/contacto/')), false);
   assert.equal(esContacto(null), false);
+});
+
+// «Tocó la invitación a Talento» (fase 0 del plan de tráfico, 22-dic-2026): solo el enlace marcado con
+// data-toque-talento, que pintan InvitacionTalento e InvitacionPublicar con la bandera prendida.
+const marcado = (atributos) => ({ hasAttribute: (n) => atributos.includes(n), getAttribute: () => null, closest: () => null });
+test('tocar la invitación a Talento es la señal toque_talento; otro enlace no', () => {
+  assert.equal(esToqueTalento(marcado(['data-toque-talento'])), true);
+  assert.equal(esToqueTalento(marcado([])), false);
+  assert.equal(esToqueTalento(null), false);
+  const fuente = readFileSync(new URL('../public/contador.js', import.meta.url), 'utf8');
+  assert.match(fuente, /if \(esToqueTalento\(a\)\) senal\('toque_talento', null, false\);/);
+  for (const c of ['src/components/InvitacionTalento.astro', 'src/components/InvitacionPublicar.astro']) {
+    assert.match(readFileSync(new URL(`../${c}`, import.meta.url), 'utf8'), /<a href=\{inv\.href\} data-toque-talento>/, c);
+  }
 });
 
 test('tiempo a la vista: corre mientras la persona se mueve, y cada pausa cuenta hasta el tope', () => {

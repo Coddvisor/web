@@ -15,6 +15,7 @@
 import Base from '../../layouts/Base.astro';
 import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
 import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import SigaCon from '../../components/SigaCon.astro';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { conVersion } from '../../layouts/version';
 import { paraElNavegador, comprobaciones, fuentes, lista, loQueNoEs, fuenteDe } from '../../datos/aviso-familiar';
@@ -120,7 +121,6 @@ const lectura = fechaLarga(fuentes[0].lectura);
       ))}
     </ol>
     <p class="af-no">{loQueNoEs}</p>
-    <InvitacionTalento />
 
     <div class="af-fuentes">
       <h3 class="af-fuentes-t" id="af-fuentes-t">{lista.pie}</h3>
@@ -133,6 +133,10 @@ const lectura = fechaLarga(fuentes[0].lectura);
     </div>
   </div>
 </section>
+
+<SigaCon href={h.href}>
+  <InvitacionTalento />
+</SigaCon>
 
 <!-- Guía: la herramienta, explicada. Es corta y propia: no copia la guía «Señales de una oferta falsa» de
      Talento, que todavía no está en el sitio y por eso no se enlaza. -->

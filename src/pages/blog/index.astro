@@ -20,6 +20,7 @@ import { temas, minimoPublicados, ubicar } from '../../datos/temas';
 import { llamado } from '../../datos/navegacion';
 import { yaVencio } from '../../datos/vence';
 import { conVersion } from '../../layouts/version';
+import { centro, enlaceDelBlog } from '../../datos/buscar-trabajo';
 
 type Item = {
   titulo: string; resumen: string; categoria: string; subtema: string;
@@ -96,6 +97,7 @@ const fondo = (i: number) => (i % 2 === 0 ? 'seccion' : 'seccion seccion--altern
           <TarjetaLectura href={x.href} titulo={x.titulo} tema={x.categoria} etiqueta={s.etiqueta(x)} publicada={x.publicada} lectura={x.lectura} vence={x.vence} vencida={yaVencio(x.vence)} />
         ))}
       </ul>
+      {s.titulo === enlaceDelBlog.tema && <a class="blog-todo" href={centro.ruta}>{enlaceDelBlog.texto} <span aria-hidden="true">→</span></a>}
     </div>
   </section>
 ))}
@@ -123,5 +125,6 @@ const fondo = (i: number) => (i % 2 === 0 ? 'seccion' : 'seccion seccion--altern
   .blog-fin .titular { margin-top:0; }
   .blog-fin-tx { margin-top:16px; max-width:56ch; font-size:var(--letra-bajada); line-height:1.5; color:var(--texto-2); }
   .blog-fin-acc { margin-top:32px; }
+  .blog-todo { margin-top:var(--espacio-encabezado); display:inline-flex; align-items:center; gap:8px; min-height:44px; font-weight:600; color:var(--enlace); text-decoration:underline; text-underline-offset:4px; }
 </style>
 </Base>

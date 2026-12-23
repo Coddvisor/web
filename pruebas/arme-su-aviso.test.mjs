@@ -519,10 +519,13 @@ test('cada casillero tiene su etiqueta y su tope sale de los datos', () => {
   }
 });
 
-test('ni la invitación ni Talento van escritos: los pone el componente, que hoy no pinta nada', () => {
+// El cierre le habla al dueño (InvitacionPublicar), no a quien busca trabajo: InvitacionTalento dice
+// «Postule a avisos…», y quien arma un aviso no busca trabajo (fase 0 del plan de tráfico, 22-dic-2026).
+test('ni el cierre del dueño ni Talento van escritos: los pone el componente, que hoy no pinta nada', () => {
   const fuente = leer(PAGINA);
-  assert.equal((fuente.match(/<InvitacionTalento\s*\/>/g) ?? []).length, 1);
-  assert.doesNotMatch(fuente, /talento\.coddvisor\.com|Postule|datos\/talento'/);
+  assert.equal((fuente.match(/<InvitacionPublicar\s*\/>/g) ?? []).length, 1, 'un solo cierre, el del dueño');
+  assert.equal((fuente.match(/<InvitacionTalento\b/g) ?? []).length, 0, 'no la invitación de quien busca trabajo');
+  assert.doesNotMatch(fuente, /talento\.coddvisor\.com|Postule|Publique este aviso|avisos\/nuevo|datos\/talento'/);
   assert.equal((fuente.match(/<CierreFuerte\b/g) ?? []).length, 0);
   assert.equal((fuente.match(/<PreguntasGuia\b/g) ?? []).length, 0);
 });
