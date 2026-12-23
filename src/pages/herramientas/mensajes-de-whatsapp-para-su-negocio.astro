@@ -1,0 +1,426 @@
+---
+// Herramienta: «Mensajes de WhatsApp para su negocio». La herramienta arriba y su guía debajo.
+// Promete: el dueño escribe el nombre del negocio, el rubro, su horario por días, cómo cobra, si hace
+// delivery, su política de cambios y su celular, y se lleva, listos para copiar con un botón cada uno, el
+// mensaje de bienvenida, el de fuera de horario, hasta diez respuestas rápidas, el mensaje para pedir su
+// opinión y el enlace wa.me con su primer mensaje, más su código QR para imprimir. Se usa sin registrarse,
+// lo escrito no sale de su computadora y nada se guarda.
+//
+// Cada texto sale de las plantillas de src/datos/mensajes-whatsapp.ts, por su clave: esta página no escribe
+// ninguno. La cuenta vive en public/herramientas/mensajes-whatsapp-cuenta.js, el QR en qr.js (sin servicios
+// de afuera) y la pantalla en mensajes-whatsapp.js.
+// Norma: precios en soles (Ley 29571, arts. 5, 6 y 7) y mensajes masivos (art. 58.1 e)), leídas el
+// 23-dic-2026. Pruebas: pruebas/mensajes-whatsapp.test.mjs.
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import CierreFuerte from '../../components/CierreFuerte.astro';
+import PreguntasGuia from '../../components/PreguntasGuia.astro';
+import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
+import { conVersion } from '../../layouts/version';
+import {
+  href, limites, rubros, dias, medios, plantillas, titulos, sinEnlace, estados, norma, variables, paraElNavegador,
+} from '../../datos/mensajes-whatsapp';
+
+const h = herramientas.find((x) => x.href === href);
+if (!h) throw new Error(`Falta registrar ${href} en src/datos/herramientas.ts`);
+
+/** Una plantilla partida en texto y {variables}, para dibujarla en la guía con cada variable resaltada. */
+const trozos = (t: string) => t.split(/(\{\w+\})/).filter(Boolean).map((x) => {
+  const m = /^\{(\w+)\}$/.exec(x);
+  return m ? { variable: variables[m[1]] ?? m[1] } : { texto: x };
+});
+const fijos = [
+  { id: 'bienvenida', titulo: titulos.bienvenida },
+  { id: 'ausencia', titulo: titulos.ausencia },
+];
+---
+<Base
+  titulo="Mensajes de WhatsApp para su negocio: bienvenida, respuestas rápidas y QR | Coddvisor"
+  descripcion="Escriba su horario, cómo cobra y si hace delivery, y llévese su mensaje de bienvenida, el de fuera de horario, diez respuestas rápidas, su enlace de WhatsApp y su código QR para la vitrina.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
+
+<EncabezadoInterior rotulo="Herramienta para su negocio" titulo="Mensajes de WhatsApp para su negocio" id="mw-t">
+  <p class="bajada">Escriba una vez su horario, cómo cobra y cómo entrega. Salen los mensajes que más repite cada día, listos para copiar, y un código QR para que sus clientes le escriban.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin registrarse</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>El QR se arma en su navegador</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no se guarda ni lo recibimos</li>
+  </ul>
+</EncabezadoInterior>
+
+<section class="her-sec mw" aria-label="Mensajes de WhatsApp para su negocio">
+  <div class="col col--ancho">
+    <div class="lienzo">
+      <!-- method="dialog" y sin «action»: aunque no cargue el programa, Enter no manda lo escrito a ninguna dirección. -->
+      <form id="mensajes" method="dialog" autocomplete="off" novalidate data-calculadora>
+        <div class="cierre">
+          <div class="hoja">
+            <fieldset class="paso">
+              <legend><i>1</i>Su negocio</legend>
+              <div class="paso-campos paso-campos--2">
+                <div class="campo campo--ancho">
+                  <label for="mw-negocio">Nombre del negocio</label>
+                  <input id="mw-negocio" name="negocio" type="text" maxlength={limites.negocio} autocomplete="off" spellcheck="false">
+                </div>
+                <fieldset class="campo campo--fichas campo--ancho">
+                  <legend>Rubro</legend>
+                  <div class="fichas mw-rubros">
+                    {rubros.map((r) => <label class="ficha"><input type="radio" name="rubro" value={r.id}><span>{r.etiqueta}</span></label>)}
+                  </div>
+                </fieldset>
+                <div class="campo campo--ancho">
+                  <label for="mw-direccion">Dirección y una referencia <small>(si atiende en un local)</small></label>
+                  <input id="mw-direccion" name="direccion" type="text" maxlength={limites.direccion} autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="paso">
+              <legend><i>2</i>Su horario</legend>
+              <div class="mw-semana">
+                {dias.map((d) => (
+                  <div class="mw-dia">
+                    <label class="casilla mw-abre"><input type="checkbox" name={`abre-${d.id}`} checked={d.abre}><span>{d.nombre.charAt(0).toUpperCase() + d.nombre.slice(1)}</span></label>
+                    <label class="mw-hora"><span class="sr">Abre el {d.nombre}</span><input type="time" name={`desde-${d.id}`} value={d.desde} step="900"></label>
+                    <span class="mw-a" aria-hidden="true">a</span>
+                    <label class="mw-hora"><span class="sr">Cierra el {d.nombre}</span><input type="time" name={`hasta-${d.id}`} value={d.hasta} step="900"></label>
+                  </div>
+                ))}
+              </div>
+              <p class="campo-nota">Desmarque los días que no abre.</p>
+            </fieldset>
+
+            <fieldset class="paso">
+              <legend><i>3</i>Cómo cobra y cómo entrega</legend>
+              <fieldset class="campo campo--fichas">
+                <legend>Medios de pago que acepta</legend>
+                <div class="mw-medios">
+                  {medios.map((m) => <label class="casilla mw-medio"><input type="checkbox" name={`medio-${m.id}`}><span>{m.etiqueta}</span></label>)}
+                </div>
+              </fieldset>
+              <div class="paso-campos paso-campos--2">
+                <fieldset class="campo campo--fichas">
+                  <legend>¿Hace delivery?</legend>
+                  <div class="fichas mw-sino">
+                    <label class="ficha"><input type="radio" name="delivery" value="si"><span>Sí</span></label>
+                    <label class="ficha"><input type="radio" name="delivery" value="no" checked><span>No</span></label>
+                  </div>
+                </fieldset>
+                <div class="campo" data-si-delivery hidden>
+                  <label for="mw-zona">¿En qué zona?</label>
+                  <input id="mw-zona" name="zona" type="text" maxlength={limites.zona} autocomplete="off" spellcheck="false" aria-describedby="mw-zona-n">
+                  <small class="campo-nota" id="mw-zona-n">Por ejemplo: «Comas y Carabayllo».</small>
+                </div>
+                <div class="campo campo--ancho">
+                  <label for="mw-politica">Su política de cambios, en una línea</label>
+                  <input id="mw-politica" name="politica" type="text" maxlength={limites.politica} autocomplete="off" aria-describedby="mw-politica-n">
+                  <small class="campo-nota" id="mw-politica-n">Por ejemplo: «puede cambiar un producto cerrado hasta 7 días después, con su boleta».</small>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="paso">
+              <legend><i>4</i>Su WhatsApp</legend>
+              <div class="paso-campos paso-campos--2">
+                <div class="campo">
+                  <label for="mw-celular">Celular con el código del país</label>
+                  <input id="mw-celular" name="celular" type="tel" inputmode="tel" maxlength={limites.celular} autocomplete="off" aria-describedby="mw-celular-n">
+                  <small class="campo-nota" id="mw-celular-n">Por ejemplo: «+51 987 654 321». Puede escribirlo con espacios o guiones.</small>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="veredicto mw-res" aria-labelledby="mw-res-t">
+            <p class="igv-et" id="mw-res-t">Sus mensajes</p>
+            <div class="ver-estado" data-e="vacio" role="status" aria-live="polite">
+              <p class="ver-v" data-r="veredicto">{estados.vacio.v}</p>
+              <p class="ver-l" data-r="linea">{estados.vacio.l}</p>
+            </div>
+            <p class="mw-avisos" data-r="avisos" role="status" hidden></p>
+
+            <p class="paso-ayuda" data-r="sin-enlace">{sinEnlace}</p>
+            <div class="mw-qr-caja" data-qr-caja hidden>
+              <div class="mw-cartel">
+                <p class="mw-cartel-t">{titulos.cartel}</p>
+                <p class="mw-cartel-n" data-r="cartel-negocio"></p>
+                <img class="mw-qr" data-qr alt="Código QR que abre su chat de WhatsApp" width="240" height="240">
+                <p class="mw-cartel-num" data-r="cartel-numero"></p>
+              </div>
+              <div class="ver-acc">
+                <button type="button" class="btn-2" data-accion="imprimir">Imprimir el cartel con el QR</button>
+                <button type="button" class="boton-claro" data-accion="descargar">Descargar el QR en imagen</button>
+              </div>
+              <div class="mw-tarjeta mw-tarjeta--enlace">
+                <p class="mw-tarjeta-t">Su enlace</p>
+                <a class="mw-enlace" data-enlace data-sin-contacto target="_blank" rel="noopener noreferrer"></a>
+                <button type="button" class="boton-claro" data-copiar="enlace">Copiar el enlace</button>
+                <p class="mw-tarjeta-t">{titulos.primerMensaje}</p>
+                <p class="mw-texto" data-texto="primerMensaje"></p>
+                <button type="button" class="enlace-boton" data-copiar="primerMensaje">Copiar el primer mensaje</button>
+              </div>
+            </div>
+            <div class="ver-acc">
+              <button type="button" class="boton-claro" data-accion="ejemplo">Probar con un ejemplo</button>
+              <button type="button" class="enlace-boton" data-accion="borrar">Empezar de nuevo</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="mw-salida" data-salida hidden>
+          <section class="mw-grupo" aria-labelledby="mw-auto-t">
+            <h3 class="mw-grupo-t" id="mw-auto-t">Mensajes que salen solos</h3>
+            <div class="mw-tarjetas">
+              {fijos.map((f) => (
+                <article class="mw-tarjeta">
+                  <p class="mw-tarjeta-t">{f.titulo}</p>
+                  <p class="mw-texto" data-texto={f.id}></p>
+                  <button type="button" class="boton-claro" data-copiar={f.id}>Copiar</button>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section class="mw-grupo" aria-labelledby="mw-resp-t">
+            <h3 class="mw-grupo-t" id="mw-resp-t">{titulos.respuestas}</h3>
+            <p class="mw-norma">{norma.texto} <a href={norma.enlace} target="_blank" rel="noopener noreferrer">{norma.cita}</a>. Leída el {fechaLarga(norma.leida)}. Revísela con su contador.</p>
+            <div class="mw-tarjetas">
+              {plantillas.respuestas.map((r) => (
+                <article class="mw-tarjeta" data-caja={r.id}>
+                  <p class="mw-tarjeta-t">{r.titulo}</p>
+                  <p class="mw-texto" data-texto={r.id}></p>
+                  <button type="button" class="boton-claro" data-copiar={r.id}>Copiar</button>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section class="mw-grupo" aria-labelledby="mw-resena-t">
+            <h3 class="mw-grupo-t" id="mw-resena-t">Después de la compra</h3>
+            <div class="mw-tarjetas">
+              <article class="mw-tarjeta">
+                <p class="mw-tarjeta-t">{titulos.resena}</p>
+                <p class="mw-texto" data-texto="resena"></p>
+                <button type="button" class="boton-claro" data-copiar="resena">Copiar</button>
+              </article>
+            </div>
+          </section>
+          <p class="mw-copiado" data-r="copiado" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<article class="guia guia-nueva" aria-labelledby="guia-t">
+  <div class="col">
+    <header class="guia-cab guia-in">
+      <p class="rotulo">Guía: {h.categoria}</p>
+      <h2 class="titular guia-t" id="guia-t">{h.guia}</h2>
+      <p class="guia-meta">{autor}, <time datetime={h.publicada}>{fechaLarga(h.publicada)}</time>, {h.lectura} min de lectura</p>
+    </header>
+
+    <nav class="guia-indice" aria-label="En esta guía">
+      <a href="#g-resumen" data-ind="g-resumen">En 30 segundos</a>
+      <a href="#g-pasos" data-ind="g-pasos">Paso a paso</a>
+      <a href="#g-qr" data-ind="g-qr">El QR</a>
+      <a href="#g-precios" data-ind="g-precios">Los precios</a>
+      <a href="#g-no" data-ind="g-no">Lo que no conviene</a>
+      <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
+    </nav>
+
+    <div class="resumen30 guia-sec" id="g-resumen">
+      <b class="r">EN 30 SEGUNDOS</b>
+      <p>Casi todos los chats de un negocio preguntan lo mismo: el precio, el horario, dónde queda, si hay delivery y cómo pagar. Escriba esas respuestas una vez, guárdelas como respuestas rápidas y deje que la bienvenida y el mensaje de fuera de horario salgan solos. Ponga el QR en su vitrina para que le escriban sin buscar su número.</p>
+    </div>
+
+    <section class="guia-sec" id="g-pasos" aria-labelledby="g-pasos-t">
+      <h3 class="guia-sec-t" id="g-pasos-t">¿Cómo dejo listos mis mensajes en WhatsApp?</h3>
+      <div class="guia-pro">
+        <ol class="pasos-pro" data-pasos>
+          <li data-paso="0"><span class="n">PASO 1</span><h4>Escriba sus datos arriba.</h4><p>El nombre como lo conocen sus clientes, el horario de cada día y cómo cobra. Los mensajes se arman solos y cambian si corrige algo.</p></li>
+          <li data-paso="1"><span class="n">PASO 2</span><h4>Use WhatsApp Business.</h4><p>La bienvenida, el mensaje de fuera de horario y las respuestas rápidas se guardan en la aplicación WhatsApp Business, en «Herramientas para la empresa». Con WhatsApp normal puede copiarlos y pegarlos cuando haga falta.</p></li>
+          <li data-paso="2"><span class="n">PASO 3</span><h4>Pegue la bienvenida y el de fuera de horario.</h4><p>La bienvenida le llega al cliente que le escribe por primera vez o después de un tiempo sin escribir. El de fuera de horario, cuando escribe con el negocio cerrado: elija ese horario al activarlo.</p></li>
+          <li data-paso="3"><span class="n">PASO 4</span><h4>Guarde cada respuesta con un atajo.</h4><p>Por ejemplo, «/horario» o «/yape». En el chat, escriba la barra «/» y elija la respuesta. Lo que está entre corchetes, como [producto] o [monto], lo cambia antes de enviar.</p></li>
+          <li data-paso="4"><span class="n">PASO 5</span><h4>Pruebe su enlace y su QR.</h4><p>Ábralos desde el celular de un familiar antes de imprimir: tiene que abrirse su chat con el primer mensaje ya escrito.</p></li>
+        </ol>
+        <div class="escena" aria-hidden="true">
+          <p class="igv-et">Así se arma cada mensaje</p>
+          <div class="mw-chat">
+            <p class="mw-globo" data-l="0">{trozos(plantillas.bienvenida).map((t) => ('variable' in t ? <span class="mw-var">{t.variable}</span> : t.texto))}</p>
+            <p class="mw-globo mw-globo--cliente" data-l="1">/horario</p>
+            <p class="mw-globo" data-l="2">{trozos(plantillas.respuestas.find((r) => r.id === 'horario')!.texto).map((t) => ('variable' in t ? <span class="mw-var">{t.variable}</span> : t.texto))}</p>
+          </div>
+          <p class="mw-chat-nota" data-l="3">Lo resaltado sale de lo que usted escribe arriba.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-qr" aria-labelledby="g-qr-t">
+      <h3 class="guia-sec-t" id="g-qr-t">¿Dónde pongo el QR y el enlace?</h3>
+      <div class="guia-texto">
+        <p>El enlace abre un chat con su número sin que el cliente tenga que guardarlo como contacto. El QR es ese mismo enlace en dibujo: el cliente lo apunta con la cámara de su celular y le escribe. No vence y no depende de nosotros: funciona mientras su número tenga WhatsApp.</p>
+        <ul class="guia-lista">
+          <li><b>En la vitrina o junto a la caja</b>, a la altura de los ojos, con «Escríbanos por WhatsApp» encima.</li>
+          <li><b>En sus volantes, bolsas y stickers.</b> Imprímalo de al menos 3 cm por lado, sobre fondo claro y sin doblarlo. Es consejo nuestro, para que la cámara lo lea de un vistazo.</li>
+          <li><b>En sus redes y en su perfil de Google Maps</b>, pegue el enlace: ahí el cliente ya está en el celular y solo lo toca.</li>
+          <li><b>Si cambia de número</b>, vuelva a armar el QR y cambie los impresos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-precios" aria-labelledby="g-precios-t">
+      <h3 class="guia-sec-t" id="g-precios-t">¿Cómo doy precios por WhatsApp?</h3>
+      <div class="guia-texto">
+        <p>En soles y con el total, para que el cliente sepa cuánto va a pagar. La respuesta de precio ya trae el «S/». Si además da el precio en dólares, el Código de Protección y Defensa del Consumidor pide escribirlo también en soles, con letra igual, y decir el tipo de cambio que acepta; el cliente elige en qué moneda pagar. Y si cobra distinto con tarjeta, tiene que avisarlo antes, de forma visible: si no, no puede cobrar la diferencia.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-no" aria-labelledby="g-no-t">
+      <h3 class="guia-sec-t" id="g-no-t">¿Qué no conviene hacer?</h3>
+      <div class="guia-texto">
+        <ul class="guia-lista">
+          <li><b>Mandar promociones a quien no se las pidió.</b> La ley prohíbe enviar mensajes masivos para promocionar, salvo a la persona que se contactó con usted por su cuenta y aceptó recibirlos. Y puede dejar de aceptarlos cuando quiera.</li>
+          <li><b>Pedir opiniones solo a quien quedó contento</b>, o dar un descuento a cambio. Pida la opinión a todos, con el mismo mensaje.</li>
+          <li><b>Pedir datos que no necesita.</b> Para un delivery bastan la dirección, una referencia y un nombre para entregar.</li>
+          <li><b>Dejar un chat sin respuesta.</b> Si el de fuera de horario dice que responde al abrir, responda al abrir.</li>
+        </ul>
+      </div>
+      <div class="verificada">
+        <p><b>Verificada contra la norma el {fechaLarga(h.verificada!)}.</b> Revísela con su contador.</p>
+        <ul>
+          <li>Precios a la vista, en soles y en dólares, y el precio según el medio de pago: <a href={norma.enlace} rel="noopener" target="_blank">{norma.cita}</a></li>
+          <li>Mensajes masivos solo con el consentimiento de quien se contactó: <a href={norma.enlace} rel="noopener" target="_blank">Ley 29571, art. 58.1 e)</a>, texto de la Ley 32323 (9 de mayo de 2025)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
+      <h3 class="guia-sec-t" id="g-preguntas-t">Preguntas frecuentes</h3>
+      <div class="faq guia-faq">
+        <details>
+          <summary>¿Necesito WhatsApp Business?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Para que la bienvenida y el mensaje de fuera de horario salgan solos, y para guardar respuestas rápidas, sí. El enlace y el QR funcionan con cualquiera de los dos.</p>
+        </details>
+        <details>
+          <summary>¿Puedo cambiar los textos?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Sí. Corrija los casilleros y los mensajes cambian solos, o cópielos y edítelos en WhatsApp antes de guardarlos.</p>
+        </details>
+        <details>
+          <summary>¿Por qué el enlace lleva letras raras como «%20»?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Así viajan los espacios, las tildes y la «ñ» dentro de un enlace. Al abrirlo, el cliente ve su primer mensaje escrito normal.</p>
+        </details>
+        <details>
+          <summary>¿Alguien ve lo que escribo?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. Los mensajes, el enlace y el QR se arman en su navegador y no se guardan. Contamos cuántas personas abren la página, cuánto tiempo la tienen a la vista y si escribieron algo. Nunca recibimos lo que usted escribió.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-siga" aria-labelledby="g-siga-t">
+      <h3 class="guia-sec-t" id="g-siga-t">Para seguir</h3>
+      <div class="guia-texto">
+        <ul class="guia-lista">
+          <li><a href="/blog/vender-mas-cliente/">Cómo vender más en su tienda</a>: precios, ofertas y que el cliente vuelva.</li>
+          <li><a href="/herramientas/precio-y-margen/">Precio de venta y margen</a>: a cuánto vender antes de dar un precio por WhatsApp.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</article>
+
+<!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
+<PreguntasGuia variante="herramienta" />
+
+<CierreFuerte
+  id="mw-cta-t"
+  titulo="Que cada pedido de WhatsApp entre a su caja y a su stock."
+  texto="Pruebe Coddvisor."
+  secundario={{ texto: 'Ver más herramientas', href: '/herramientas/' }}
+/>
+
+<script is:inline define:vars={{ datos: paraElNavegador }}>window.CODDVISOR_MENSAJES = datos;</script>
+<script is:inline src={conVersion('/herramientas/qr.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/mensajes-whatsapp-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/mensajes-whatsapp.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/guia.js')} defer></script>
+</Base>
+
+<style>
+  /* La hoja: cuatro pasos y, al lado, el estado y el QR; debajo, cada mensaje en su tarjeta. Los colores
+     salen de colores.css; nada va a mano. */
+  .mw [hidden] { display:none !important; }
+  .mw .campo--fichas > legend { float:none; display:block; font-size:14px; font-weight:600; letter-spacing:0; margin-bottom:6px; }
+  .mw-rubros { grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); }
+  .mw-sino { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .mw .campo input[aria-invalid="true"] { border-color:var(--error); }
+
+  .mw-semana { margin-top:14px; display:grid; gap:8px; }
+  .mw-dia { display:grid; grid-template-columns:minmax(120px, 1fr) minmax(0, 1fr) auto minmax(0, 1fr); align-items:center; gap:8px; }
+  .mw-abre, .mw-medio { display:flex; align-items:center; gap:10px; min-height:44px; font-size:15px; font-weight:600; cursor:pointer; }
+  .mw-hora input { width:100%; min-height:44px; border:2px solid var(--borde-fuerte); border-radius:12px; padding:0 10px; font:inherit; font-size:16px; background:var(--tarjeta); color:var(--cobalto); }
+  .mw-hora input:disabled { opacity:.45; }
+  .mw-a { color:var(--texto-2); font-size:14px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .mw-medios { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px 14px; margin-bottom:14px; }
+
+  .mw-avisos { margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--aviso-fondo); color:var(--aviso); font-size:14px; font-weight:500; line-height:1.45; white-space:pre-line; }
+  .mw .ver-estado[data-e="falta"] { background:var(--aviso-fondo); }
+  .mw .ver-estado[data-e="falta"] .ver-v { color:var(--aviso); }
+  .mw .ver-estado[data-e="listo"] { background:var(--correcto-fondo); }
+  .mw .ver-estado[data-e="listo"] .ver-v { color:var(--correcto); }
+  .mw .ver-v { font-size:22px; }
+
+  .mw-qr-caja { margin-top:16px; }
+  .mw-cartel { padding:18px; border-radius:18px; border:1px solid var(--borde); background:var(--qr-fondo); color:var(--cobalto); text-align:center; }
+  .mw-cartel-t { font-size:17px; font-weight:700; }
+  .mw-cartel-n { margin-top:2px; font-size:14px; overflow-wrap:anywhere; }
+  .mw-qr { display:block; width:100%; max-width:240px; height:auto; aspect-ratio:1; margin:12px auto 8px; image-rendering:pixelated; }
+  .mw-cartel-num { font:500 15px var(--mono); }
+  .mw-enlace { display:block; font:400 13px/1.45 var(--mono); color:var(--enlace); overflow-wrap:anywhere; }
+
+  .mw-salida { margin-top:clamp(24px, 3vw, 36px); display:grid; gap:clamp(20px, 3vw, 32px); }
+  .mw-grupo-t { font-size:19px; font-weight:700; letter-spacing:-.01em; }
+  .mw-norma { margin-top:8px; padding:10px 12px; border-radius:12px; background:var(--hielo); color:var(--cobalto); font-size:14px; line-height:1.5; }
+  .mw-tarjetas { margin-top:12px; display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .mw-tarjeta { display:grid; gap:10px; align-content:start; padding:16px; border-radius:18px; border:1px solid var(--borde); background:var(--fondo); }
+  .mw-tarjeta--enlace { margin-top:14px; }
+  .mw-tarjeta-t { font-size:13px; font-weight:600; letter-spacing:.02em; color:var(--texto-2); }
+  .mw-texto { padding:12px 14px; border-radius:14px 14px 14px 4px; background:var(--tarjeta); border:1px solid var(--borde); color:var(--tinta); font-size:15px; line-height:1.55; white-space:pre-line; overflow-wrap:anywhere; user-select:text; }
+  .mw-tarjeta .boton-claro { justify-self:start; }
+  .mw-copiado { position:sticky; bottom:16px; justify-self:center; padding:10px 16px; border-radius:12px; background:var(--correcto-fondo); color:var(--correcto); font-size:14px; font-weight:600; }
+  .mw-copiado:empty { display:none; }
+
+  /* El dibujo de la guía: un chat con cada {variable} resaltada. */
+  .mw-chat { display:grid; gap:10px; margin-top:12px; }
+  .mw-globo { max-width:92%; padding:10px 12px; border-radius:14px 14px 14px 4px; background:var(--tarjeta); border:1px solid var(--borde); font-size:14px; line-height:1.5; }
+  .mw-globo--cliente { justify-self:end; border-radius:14px 14px 4px 14px; background:var(--hielo); font-family:var(--mono); }
+  .mw-var { padding:1px 6px; border-radius:6px; background:var(--hielo); color:var(--azul-real); font-weight:600; white-space:nowrap; }
+  .mw-chat-nota { margin-top:10px; font-size:13px; color:var(--texto-2); }
+
+  @media (max-width:560px) {
+    .mw-dia { grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); }
+    .mw-abre { grid-column:1 / -1; min-height:36px; }
+  }
+</style>
+
+<style is:global>
+  /* Al imprimir con el QR listo, sale solo el cartel, centrado en una hoja. */
+  @media print {
+    body:has(#mensajes [data-qr-caja]:not([hidden])) > :not(main) { display:none !important; }
+    body:has(#mensajes [data-qr-caja]:not([hidden])) main > :not(.her-sec) { display:none !important; }
+    body:has(#mensajes [data-qr-caja]:not([hidden])) .her-sec { padding:0; background:none; }
+    body:has(#mensajes [data-qr-caja]:not([hidden])) .lienzo { margin:0; padding:0; border:0; }
+    #mensajes:has([data-qr-caja]:not([hidden])) .hoja,
+    #mensajes:has([data-qr-caja]:not([hidden])) .mw-salida,
+    #mensajes:has([data-qr-caja]:not([hidden])) .mw-res > :not(.mw-qr-caja),
+    #mensajes:has([data-qr-caja]:not([hidden])) .mw-qr-caja > :not(.mw-cartel) { display:none !important; }
+    #mensajes .cierre { display:block; }
+    #mensajes .mw-res { position:static; border:0; padding:0; }
+    #mensajes .mw-cartel { border:2px solid var(--qr); max-width:120mm; margin:20mm auto 0; padding:12mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    #mensajes .mw-cartel-t { font-size:26pt; }
+    #mensajes .mw-cartel-n { font-size:16pt; }
+    #mensajes .mw-qr { max-width:80mm; }
+    #mensajes .mw-cartel-num { font-size:16pt; }
+  }
+</style>

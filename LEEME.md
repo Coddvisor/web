@@ -426,6 +426,22 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   También avisa del mínimo de noche, desde 4 horas al día con medio tiempo y de más de 48 horas a la
   semana, con las cifras y normas de `jornadaLegal` (`src/datos/laboral.ts`).
   Prueba: `pruebas/arme-su-aviso.test.mjs`.
+- **Mensajes de WhatsApp para su negocio** (`/herramientas/mensajes-de-whatsapp-para-su-negocio/`, 23-dic-2026):
+  para el dueño. Escribe el nombre, el rubro, el horario de cada día, los medios de pago, si hace delivery y en
+  qué zona, su política de cambios y su celular. Salen, cada uno con su botón de copiar, la bienvenida, el
+  mensaje de fuera de horario, hasta diez respuestas rápidas (sin delivery no salen las de delivery, entrega y
+  pedido en camino; sin Yape, no sale la de cómo pagar con Yape), el mensaje para pedir su opinión y el enlace
+  `https://wa.me/` + el número solo con dígitos + `?text=` + el primer mensaje codificado, con su código QR
+  para imprimir (al imprimir sale solo el cartel) o descargar en PNG. Con menos de 9 dígitos no hay enlace.
+  **Cada texto sale de `plantillas`, por su clave, en `src/datos/mensajes-whatsapp.ts`**: la página no escribe
+  ninguno. La cuenta está en `mensajes-whatsapp-cuenta.js` y la pantalla en `mensajes-whatsapp.js`. **El QR
+  se arma en el navegador** con `public/herramientas/qr.js` (norma ISO/IEC 18004, modo de bytes, nivel M, sin
+  librerías ni servicios de afuera), con los colores `--qr` y `--qr-fondo` de `colores.css`; sirve para
+  cualquier otra herramienta. Su prueba lo lee de vuelta con un lector escrito aparte y compara la huella del
+  QR del ejemplo, que el 23-dic-2026 leyó el lector de QR de macOS (CoreImage): si el dibujo cambia, hay que
+  volver a leerlo con un lector de verdad antes de cambiar la huella. Cita los precios en soles (Ley 29571,
+  arts. 5, 6 y 7) y los mensajes masivos (art. 58.1 e), texto de la Ley 32323), leídos el 23-dic-2026, con
+  «Revísela con su contador». No guarda ni envía nada. Prueba: `pruebas/mensajes-whatsapp.test.mjs`.
 
 Las cuatro primeras son para quien busca trabajo: no dicen «gratis», no llevan `PreguntasGuia` ni el
 cierre de Coddvisor, y la única invitación es `InvitacionTalento.astro` (hoy apagada).
@@ -492,6 +508,7 @@ Fechas en que algo del sitio queda viejo si nadie lo revisa:
 |---|---|
 | 30 de junio de 2027 (las alertas se leyeron el 15 de diciembre de 2026; se revisan cada seis meses) y antes, si una autoridad publica una alerta nueva | `src/datos/aviso-familiar.ts`: volver a leer las cuatro alertas de El Peruano de `fuentes` (que sigan en pie, con su fecha y su enlace), y poner la fecha de lectura nueva. Si una autoridad publica una alerta nueva sobre ofertas de trabajo falsas, agregarla a una comprobación con su `fuentes`; una comprobación sin alerta se queda como «Pregunta de Coddvisor» |
 | Antes del 31 de marzo de 2027, y antes si una autoridad publica una alerta nueva | Las señales, las palabras de alerta y las fuentes de «Revise una oferta» (`src/datos/revise-oferta.ts`; las fuentes, en `src/datos/aviso-familiar.ts`), y los canales de denuncia (`denuncias` y `leidasLasDenuncias`, en el mismo archivo), que se revisan antes si cambia un número o un canal |
+| 31 de diciembre de 2027, o antes si WhatsApp Business cambia sus menús | La guía de «Mensajes de WhatsApp para su negocio»: que «Herramientas para la empresa», la bienvenida, el mensaje de ausencia y las respuestas rápidas con «/» sigan llamándose y funcionando así, y que `https://wa.me/` siga abriendo el chat con `?text=`. Las normas que cita (Ley 29571, arts. 5, 6, 7 y 58.1 e)), si se modifican antes |
 | 31 de diciembre de 2027, o antes si WhatsApp cambia lo que mencionan | Los cinco artículos de consejo para contratar (cartel, cómo responder, entrevista, primer día y primer mes): releerlos |
 | 23 de diciembre de 2026 (desde esa fecha se dispone del subsidio) | `src/articulos/subsidio-microempresas.md`: ver en la página del Ministerio de Trabajo si cambió algo del pago y actualizar `verificada`. La lista salió el 29 de noviembre (R.M. 381-2026-TR) y el artículo se corrigió el 13 de diciembre |
 | Cuando se publique la ley que pasa feriados al lunes (el Gobierno la anunció para 2027; al 13-dic-2026 no existe) | De inmediato: la tabla y el aviso de `src/articulos/feriado-trabajado.md`, y una migración que mueva esas fechas en `sitio.feriados`, porque el libro de reclamaciones cuenta su plazo con ellas |

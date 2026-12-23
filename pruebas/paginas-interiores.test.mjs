@@ -23,6 +23,7 @@ const INTERIORES = [
   'src/pages/herramientas/arme-su-aviso.astro',
   'src/pages/herramientas/cv-sin-cuenta.astro',
   'src/pages/herramientas/mensaje-para-pedir-trabajo.astro',
+  'src/pages/herramientas/mensajes-de-whatsapp-para-su-negocio.astro',
   'src/pages/herramientas/prepare-su-entrevista.astro',
   'src/pages/herramientas/revise-una-oferta.astro',
   'src/pages/herramientas/cierre-de-caja.astro',

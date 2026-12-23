@@ -215,6 +215,18 @@ export const herramientas: Herramienta[] = [
     publicada: '2026-12-21',
     lectura: 3,
   },
+  {
+    nombre: 'Mensajes de WhatsApp para su negocio',
+    frase: 'Su bienvenida, su mensaje fuera de horario, respuestas rápidas y un QR para su vitrina',
+    href: '/herramientas/mensajes-de-whatsapp-para-su-negocio/',
+    guia: 'Mensajes de WhatsApp para su negocio: bienvenida, respuestas rápidas y QR',
+    resumen: 'Qué escribir para que su cliente sepa su horario, cómo pagarle y cuándo llega su pedido, sin escribirlo cada vez. Con su enlace y su QR listos.',
+    categoria: 'Marketing y clientes',
+    subtema: 'WhatsApp y redes',
+    publicada: '2026-12-23',
+    lectura: 5,
+    verificada: '2026-12-23',
+  },
 ];
 
 /** Los grupos de /herramientas/: a quién le sirve cada una. Sale del tema de la herramienta, en el orden
