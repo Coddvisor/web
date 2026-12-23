@@ -116,3 +116,4 @@ Por cada «no», elija qué hará esta semana. Después pregunte a la persona c�
 - [El primer día de su nuevo integrante](/blog/primer-dia-de-su-nuevo-integrante/)
 - [Cómo hacer una entrevista de trabajo corta y justa](/blog/entrevista-corta-y-justa/)
 - [El cartel «Se necesita personal» que sí trae gente](/blog/cartel-se-necesita-personal/)
+- [Arme su aviso](/herramientas/arme-su-aviso/)

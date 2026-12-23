@@ -13,6 +13,7 @@
 import Base from '../../layouts/Base.astro';
 import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
 import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import SigaCon from '../../components/SigaCon.astro';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { conVersion } from '../../layouts/version';
 import { paraElNavegador, topes, oficios, horarios, caminos, casilleros, textos } from '../../datos/cv';
@@ -118,6 +119,10 @@ const h = herramientas.find((x) => x.href === '/herramientas/cv-sin-cuenta/')!;
   </div>
 </section>
 
+<SigaCon href={h.href}>
+  <InvitacionTalento />
+</SigaCon>
+
 <!-- Guía: la herramienta, explicada. Las guías de Talento todavía no están publicadas: esta página no enlaza
      a ninguna. -->
 <article class="guia guia-nueva" aria-labelledby="guia-t">
@@ -181,7 +186,6 @@ const h = herramientas.find((x) => x.href === '/herramientas/cv-sin-cuenta/')!;
         <p>Envíelo cuando sepa qué negocio es: lo vio en un cartel del local, en un aviso que dice quién contrata o se lo dio alguien de confianza. Un aviso publicado también puede ser falso. Si duda, pase por el local. Si le piden un pago, no envíe nada.</p>
         <p>Si llegó aquí desde Facebook, TikTok o Instagram y el PDF no baja, abra la página en Chrome o en Safari.</p>
       </div>
-      <InvitacionTalento />
     </section>
 
     <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
@@ -261,5 +265,4 @@ const h = herramientas.find((x) => x.href === '/herramientas/cv-sin-cuenta/')!;
   .cv .cv-mensaje { font-size:14px; line-height:1.45; color:var(--tinta); text-align:center; overflow-wrap:anywhere; }
   .cv .cv-mensaje:empty { display:none; }
   /* La invitación a Talento, cuando esté prendida, va con el texto de la guía. */
-  .cv ~ .guia .talento-invitacion { max-width:760px; }
 </style>

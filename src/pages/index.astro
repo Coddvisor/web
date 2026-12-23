@@ -17,7 +17,9 @@ import TarjetaLectura from '../components/TarjetaLectura.astro';
 import { caminos } from '../datos/caminos';
 import { productos, llamado } from '../datos/navegacion';
 import { rubros, hrefDeRubro } from '../datos/rubros';
-import { herramientas } from '../datos/herramientas';
+import { herramientas, grupoBuscarTrabajo } from '../datos/herramientas';
+import { franjaPortada } from '../datos/buscar-trabajo';
+import { estructurados, organizacion, sitioWeb } from '../datos/estructurados';
 // Las maquetas de la portada toman sus datos de un solo lugar (src/datos/dia-de-ejemplo.ts) y se
 // muestran quietas, en el estado que dicen esos datos.
 import {
@@ -39,10 +41,15 @@ const problemas = [
 ];
 // Tres herramientas gratis en la portada, como tarjetas de lectura; las demás, en /herramientas/.
 const herramientasDePortada = herramientas.slice(0, 3);
+// «¿Busca trabajo?»: la portada sigue siendo del dueño; quien busca trabajo encuentra abajo su grupo de herramientas.
+const haciaBuscarTrabajo = `${caminos.herramienta.href}#${grupoBuscarTrabajo}`;
+// Quién es Coddvisor y el sitio, para los buscadores (src/datos/estructurados.ts).
+const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro.site!)]);
 ---
 <Base
   titulo="Coddvisor: software de gestión para micro y pequeñas empresas del Perú"
-  descripcion="Coddvisor reúne la venta, la caja, el inventario y la planilla en un solo lugar. Estamos empezando y buscamos los primeros negocios que quieran probarlo.">
+  descripcion="Coddvisor reúne la venta, la caja, el inventario y la planilla en un solo lugar. Estamos empezando y buscamos los primeros negocios que quieran probarlo."
+  estructurados={ld}>
 <!-- 1. Portada partida en dos: a un lado el mensaje y los tres caminos; al otro, la maqueta del
      producto en su marco. Clara, sin franja sobre el título y sin nada que entre animado. -->
 <section class="seccion portada-partida" id="inicio" aria-labelledby="portada-t">
@@ -305,6 +312,12 @@ const herramientasDePortada = herramientas.slice(0, 3);
       ))}
     </ul>
     <a class="ver-todas" href={caminos.herramienta.href}>Ver las {herramientas.length} herramientas <span aria-hidden="true">→</span></a>
+    <!-- «¿Busca trabajo?»: una franja corta, sin enlace a Talento mientras no abra (src/datos/buscar-trabajo.ts). -->
+    <div class="busca-trabajo" role="group" aria-labelledby="busca-trabajo-t">
+      <h3 class="busca-trabajo-t" id="busca-trabajo-t">{franjaPortada.titulo}</h3>
+      <p class="busca-trabajo-tx">{franjaPortada.texto}</p>
+      <a class="ver-todas busca-trabajo-a" href={haciaBuscarTrabajo}>{franjaPortada.enlace} <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 
@@ -503,6 +516,11 @@ const herramientasDePortada = herramientas.slice(0, 3);
   /* ---------- 6. Herramientas gratis ---------- */
   .ver-todas { margin-top:var(--espacio-encabezado); display:inline-flex; align-items:center; gap:8px; min-height:44px; font-weight:600; color:var(--enlace); text-decoration:underline; text-underline-offset:4px; }
   .ver-todas:hover { text-decoration-thickness:2px; }
+  /* «¿Busca trabajo?»: una línea aparte, separada por un borde, sin caja de color. */
+  .busca-trabajo { margin-top:var(--espacio-encabezado); padding-top:24px; border-top:1px solid var(--borde); display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; }
+  .busca-trabajo-t { margin:0; font-size:20px; font-weight:500; line-height:1.3; color:var(--tinta); }
+  .busca-trabajo-tx { margin:0; font-size:17px; line-height:1.5; color:var(--texto-2); }
+  .busca-trabajo .busca-trabajo-a { margin-top:0; flex-basis:100%; }
 
   /* ---------- 7. Etapa ----------
      Tres pasos. «Hoy» en ámbar tostado (el ámbar que se lee sobre claro) y «Ahora» en el color del

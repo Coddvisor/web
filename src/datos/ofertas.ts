@@ -21,7 +21,7 @@ export const ofertas = {
    */
   maximo: { dineroMes: 1_000_000, dineroDia: 1_000, diasSemana: 7, horasSemana: 168, minutosDia: 1_440, cifras: 12, decimales: 2 },
   /** Cómo se comparte: nada pasa por nuestro servidor, la persona elige el contacto en WhatsApp. */
-  compartir: { abre: 'https://wa.me/?text=', parametro: 'de', alCompartir: 'compartido', alTalento: 'herramienta' },
+  compartir: { abre: 'https://wa.me/?text=', parametro: 'de', alCompartir: 'compartido' },
   /** «Probar con un ejemplo»: las ofertas A y B de la guía de la página. */
   ejemplo: [
     { sueldo: '1500', dias: '6', horas: '48', pasaje: '6', viaje: '90', comida: '8', otros: '' },
@@ -36,17 +36,6 @@ export function conOrigen(direccion: string, origen: string): string {
   return url.href;
 }
 
-/**
- * La invitación a Talento al final de la página. Con Talento cerrado (`abierto: false`, la decisión 5 de
- * la fundadora) no hay invitación: ni texto, ni enlace. Con Talento abierto, una sola, con `?de=herramienta`.
- * La bandera y la dirección viven en src/datos/talento.ts; aquí solo se leen.
- */
-export function invitacionTalento(talento: { abierto: boolean; href: string }) {
-  if (!talento.abierto) return null;
-  return {
-    titulo: 'Busque avisos de su ciudad en Talento.',
-    texto: 'No le cuesta nada.',
-    enlace: 'Ver avisos de mi ciudad',
-    href: conOrigen(talento.href, ofertas.compartir.alTalento),
-  };
-}
+// La invitación a Talento no vive aquí: es la de todo el sitio (src/components/InvitacionTalento.astro, con
+// su texto en src/datos/talento-guias.ts y su bandera en src/datos/talento.ts). Antes esta herramienta tenía
+// la suya, con otro texto; con la bandera prendida habría dicho dos cosas distintas.

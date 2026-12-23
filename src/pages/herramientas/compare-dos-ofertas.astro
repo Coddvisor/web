@@ -9,13 +9,15 @@
 // La cuenta vive en public/herramientas/ofertas-cuenta.js y la pantalla en public/herramientas/ofertas.js. Lo que
 // puede variar (las semanas del mes, los topes, el enlace de WhatsApp, el ejemplo) está en src/datos/ofertas.ts y
 // de ahí lo toma esta página para escribirlo y para pasárselo al programa. Aquí no se escribe ninguna cifra de esas.
-// La invitación a Talento sale solo si Talento está abierto (src/datos/talento.ts): cerrado, no hay invitación.
+// La invitación a Talento es la de todo el sitio (InvitacionTalento), justo debajo del resultado: con Talento
+// cerrado (src/datos/talento.ts) no pinta nada. Debajo, «Siga con» (SigaCon) lleva al paso que sigue.
 // Pruebas: pruebas/compare-dos-ofertas.test.mjs (la cuenta) y pruebas/compare-dos-ofertas-pantalla.test.mjs.
 import Base from '../../layouts/Base.astro';
 import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import SigaCon from '../../components/SigaCon.astro';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
-import { ofertas, conOrigen, invitacionTalento } from '../../datos/ofertas';
-import { talento } from '../../datos/talento';
+import { ofertas, conOrigen } from '../../datos/ofertas';
 import { conVersion } from '../../layouts/version';
 
 const h = herramientas.find((x) => x.href === '/herramientas/compare-dos-ofertas/')!;
@@ -28,7 +30,6 @@ const diasAlMes = (dias: number) => (dias * semanas) / meses;
 
 // Lo que el programa recibe: el dato entero y el enlace que se comparte, con ?de=compartido.
 const datos = { ...ofertas, enlace: conOrigen(new URL(h.href, Astro.site).href, ofertas.compartir.alCompartir) };
-const invitacion = invitacionTalento(talento);
 
 const LETRAS = ['a', 'b', 'c'];
 const TITULOS: Record<string, string> = { a: 'Primera oferta', b: 'Segunda oferta', c: 'Tercera oferta (si quiere)' };
@@ -137,6 +138,10 @@ const FILAS = [
     </div>
   </div>
 </section>
+
+<SigaCon href={h.href}>
+  <InvitacionTalento />
+</SigaCon>
 
 <!-- Guía: cómo contar el pasaje y el tiempo de viaje, y qué preguntar antes de aceptar. Las guías de Talento no existen
      todavía: esta página no enlaza a ninguna. -->
@@ -251,15 +256,6 @@ const FILAS = [
   </div>
 </article>
 
-{invitacion && (
-  <section class="seccion seccion--alterna of-invita" aria-labelledby="of-talento-t">
-    <div class="col">
-      <h2 class="titular guia-t" id="of-talento-t">{invitacion.titulo}</h2>
-      <p class="bajada">{invitacion.texto}</p>
-      <p><a class="btn-2" href={invitacion.href}>{invitacion.enlace}</a></p>
-    </div>
-  </section>
-)}
 
 <script is:inline define:vars={{ datos }}>window.CODDVISOR_OFERTAS = datos;</script>
 <script is:inline src={conVersion('/herramientas/montos.js')} defer></script>
@@ -297,9 +293,6 @@ const FILAS = [
   .of-wa[hidden] { display:none; }
   .of-res .ver-acc { grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items:center; }
   .of-res .ver-acc > p, .of-res .ver-acc > .enlace-boton { grid-column:1 / -1; }
-  /* La invitación a Talento, si Talento está abierto: un título, una frase y un enlace, sin caja de color. */
-  .of-invita .bajada { margin-top:12px; }
-  .of-invita p:last-child { margin-top:24px; }
   .ver-guardado { font-size:14px; color:var(--texto-2); }
   .ver-guardado:empty { display:none; }
 

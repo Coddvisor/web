@@ -1,0 +1,29 @@
+---
+// El cierre de «Arme su aviso», que le habla al dueño: publicar el aviso que acaba de armar en Coddvisor
+// Talento. No pinta nada mientras la bandera esté apagada (src/datos/talento.ts, `abierto: false`): antes de
+// abrir, la herramienta no promete Talento, no junta contactos y no tiene lista de espera (decisión 5). Con la
+// bandera prendida lleva a talento.coddvisor.com/avisos/nuevo?de=herramienta. El texto armado no viaja en la
+// dirección: ningún dato del aviso va en la URL.
+// No es InvitacionTalento: esa le habla a quien busca trabajo («Postule a avisos…»). El texto y la dirección
+// viven en src/datos/talento-guias.ts (rotulos.publicar) y la decisión, en src/talento/enlaces.ts.
+// data-toque-talento: el contador cuenta el toque por página, sin persona (public/contador.js).
+import { talento } from '../datos/talento';
+import { rotulos } from '../datos/talento-guias';
+import { invitacionPublicar } from '../talento/enlaces';
+
+const inv = invitacionPublicar(talento);
+---
+{inv && (
+  <aside class="talento-publicar" aria-label={rotulos.publicar.nombre}>
+    <p>{inv.texto}</p>
+    <p><a href={inv.href} data-toque-talento>{inv.enlace}</a></p>
+  </aside>
+)}
+
+<style>
+  .talento-publicar { margin-top:32px; padding:18px 20px; border-radius:16px; background:var(--superficie); border:1px solid var(--borde); }
+  .talento-publicar p { margin:0; color:var(--tinta); font-size:17px; line-height:1.5; }
+  .talento-publicar p + p { margin-top:10px; }
+  .talento-publicar a { display:inline-flex; align-items:center; min-height:44px; color:var(--enlace); text-decoration:underline; text-underline-offset:4px; font-weight:500; }
+  .talento-publicar a:focus-visible { outline:3px solid var(--enlace); outline-offset:3px; border-radius:4px; }
+</style>

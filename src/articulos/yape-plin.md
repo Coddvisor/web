@@ -114,9 +114,9 @@ Tres reglas de la boleta que conviene tener a la mano:
 | Venta de más de S/ 700, o si el cliente lo pide | La boleta lleva su nombre y su documento de identidad. |
 | Régimen MYPE Tributario, Especial o General | Sus boletas y facturas son electrónicas. Desde el 1 de junio de 2026, quien se inscribe en el RUC en uno de estos regímenes lo es desde el día de su inscripción, y quien todavía esperaba su fecha pasó a serlo ese mismo 1 de junio: ya no puede usar boletas de talonario. |
 
-No emitir comprobante se sanciona con el **cierre del local**: 3 días la primera vez, 6 la segunda y 10 desde la tercera. Si la falta no ocurre en un local, por ejemplo en una venta por redes con delivery, la sanción es una multa: en el Régimen MYPE Tributario y en el General es de 1 UIT (S/ 5,500), que la primera vez baja a S/ 3,575. Desde abril de 2026, SUNAT puede comprarle por internet o redes, pagando como cualquier cliente, para comprobar si emite la boleta.
+No emitir comprobante se sanciona con el **cierre del local**: 3 días la primera vez, 6 la segunda y 10 desde la tercera. Si la falta no ocurre en un local, por ejemplo en una venta por redes con delivery, la sanción es una multa: en el Régimen MYPE Tributario y en el General es de 1 UIT (S/ 5,500 en 2026), que la primera vez baja a S/ 3,575. Desde abril de 2026, SUNAT puede comprarle por internet o redes, pagando como cualquier cliente, para comprobar si emite la boleta.
 
-Si su negocio es una microempresa con ventas de hasta 150 UIT al año (S/ 825,000), la primera vez que no emita comprobante SUNAT le pedirá primero un curso virtual en vez de sancionarla. Vale una sola vez por cada tipo de falta: si no hace el curso, o si vuelve a pasar, se aplica la sanción. Entregar la captura del yapeo en vez de la boleta es no emitir comprobante.
+Si su negocio es una microempresa con ventas de hasta 150 UIT al año (S/ 825,000 en 2026), la primera vez que no emita comprobante SUNAT le pedirá primero un curso virtual en vez de sancionarla. Vale una sola vez por cada tipo de falta: si no hace el curso, o si vuelve a pasar, se aplica la sanción. Entregar la captura del yapeo en vez de la boleta es no emitir comprobante.
 
 ## Separe el dinero del negocio del suyo
 
@@ -145,7 +145,7 @@ Desde **S/ 2,000 o US$ 500**, sus pagos a proveedores deben hacerse por una de l
 
 El pago tiene que ir a la cuenta del proveedor, la persona o la empresa que le da la factura. Si deposita en la cuenta o el Yape del dueño, de un familiar o de alguien del equipo del proveedor, el pago no cuenta, salvo que el proveedor haya comunicado antes a SUNAT que esa persona puede recibirlo. Ninguna norma dice todavía que un pago por billetera sirva para la bancarización: pague esos montos con depósito o transferencia directa a la cuenta del proveedor.
 
-Si está en el Nuevo RUS, esta regla casi no le afecta en sus compras, porque en ese régimen no se descuentan gastos ni IGV. Pero si recibe o devuelve un préstamo, hágalo por depósito o transferencia, sea cual sea el monto. Y si compra un vehículo o un inmueble desde 1 UIT (S/ 5,500), solo puede pagarlo por estas vías.
+Si está en el Nuevo RUS, esta regla casi no le afecta en sus compras, porque en ese régimen no se descuentan gastos ni IGV. Pero si recibe o devuelve un préstamo, hágalo por depósito o transferencia, sea cual sea el monto. Y si compra un vehículo o un inmueble desde 1 UIT (S/ 5,500 en 2026), solo puede pagarlo por estas vías.
 
 ### El ITF
 
@@ -213,7 +213,7 @@ No. Los impuestos se pagan sobre lo que usted vende, no por recibir un yapeo; lo
 Recibir muchos cobros no es una infracción. Lo que se sanciona es vender sin comprobante o no declarar sus ventas, y si en una fiscalización lo que entró a sus cuentas no cuadra con lo que declaró, SUNAT puede presumir que la diferencia son ventas no declaradas. Si está en el Nuevo RUS, esos cobros se suman a sus ventas del mes para su categoría.
 
 **Mis familiares me yapean dinero que no es del negocio. ¿Qué hago?**
-Recíbalo en su número personal, para que no se mezcle con las ventas, y guarde la prueba de lo que le dieron. Si es una donación de más de S/ 1,375, debe constar en un documento de fecha cierta, por ejemplo con las firmas legalizadas ante notario el mismo día en que recibe el dinero. Si es un préstamo, sea del monto que sea, recíbalo y devuélvalo por depósito o transferencia bancaria, y déjelo en un contrato; antes de recibir un préstamo grande, consulte a su contador.
+Recíbalo en su número personal, para que no se mezcle con las ventas, y guarde la prueba de lo que le dieron. Si es una donación de más del 25 % de la UIT (S/ 1,375 en 2026), debe constar en un documento de fecha cierta, por ejemplo con las firmas legalizadas ante notario el mismo día en que recibe el dinero. Si es un préstamo, sea del monto que sea, recíbalo y devuélvalo por depósito o transferencia bancaria, y déjelo en un contrato; antes de recibir un préstamo grande, consulte a su contador.
 
 **¿El cobro por Yape cuenta para la bancarización?**
 Ninguna norma lo dice todavía. Para pagos de S/ 2,000 o más a sus proveedores, use depósito o transferencia a la cuenta del proveedor.
