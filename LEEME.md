@@ -326,6 +326,17 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   navegador** (a diferencia de las otras, que lo guardan para no perderlo): nada se guarda sin que la persona lo
   pida. Pruebas: `pruebas/cuanto-debo-vender.test.mjs`, con los casos de la ficha comprobados aparte con
   fracciones exactas. Sin datos de ley: no tiene fecha de revisión.
+- **Costo de un plato** (`/herramientas/costo-de-un-plato/`, 23-dic-2026): para quien vende comida. Por cada
+  ingrediente (filas que se agregan y se quitan, hasta el tope): cuánto compró y en qué unidad, cuánto pagó,
+  cuánto usa y su merma (0 a 90 %). Sale el costo de cada ingrediente, el de la receta, el costo por porción
+  con los otros gastos, qué parte del precio de venta se va en costo y cuánto le queda por plato, con una
+  barra del reparto. La cuenta (`costo-de-un-plato-cuenta.js`) lee lo escrito como fracción exacta (BigInt),
+  pasa g a kg y ml a l, y redondea una sola vez, al mostrar; lo que le queda se saca del costo por porción
+  que se muestra, para que los dos sumen el precio. Las unidades, los topes, los enlaces y el ejemplo viven
+  en `src/datos/costo-de-un-plato.ts` y llegan al programa en `window.CODDVISOR_PLATO`. Al imprimir sale
+  solo la ficha de receta (el botón lo prende `imprimir.js`). Si el precio incluye IGV, el aviso lleva a la
+  calculadora del IGV. Guarda lo escrito en el navegador, como las demás de negocio. Sin datos de ley ni de
+  mercado (la merma la mide cada uno): no tiene fecha de revisión. Prueba: `pruebas/costo-de-un-plato.test.mjs`.
 - **Compare dos ofertas de trabajo** (`/herramientas/compare-dos-ofertas/`, 20-dic-2026; ficha 5, A10, de
   `arquitectura/talento/contenidos/herramientas-gratuitas.md` de Coddvisor/coddvisor): es para quien busca
   trabajo, y por eso no dice «gratis» sino «no le cuesta nada». De hasta tres ofertas, calcula con
