@@ -24,7 +24,8 @@ import { llamado } from '../../datos/navegacion';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { ubicar } from '../../datos/temas';
 import { conVersion } from '../../layouts/version';
-import { yaVencio } from '../../datos/vence';
+import { yaVencio, ultimoCambio } from '../../datos/vence';
+import { estructurados, migas, articulo } from '../../datos/estructurados';
 
 const nombreDe = (ruta: string) => ruta.split('/').pop()!.replace(/\.md$/, '');
 
@@ -63,8 +64,15 @@ const siga = [
   ...lecturas.filter((x) => x.categoria === a.categoria).sort(masNuevo),
   ...lecturas.filter((x) => x.categoria !== a.categoria).sort(masNuevo),
 ].slice(0, 3);
+
+// Para los buscadores: las migas (portada, blog, el artículo) y el artículo, con su mismo título, resumen y fechas.
+const ruta = Astro.url.pathname.replace(/\/?$/, '/');
+const ld = estructurados(Astro.site!, [
+  migas(Astro.site!, [{ nombre: 'Blog', ruta: '/blog/' }, { nombre: a.titulo, ruta }]),
+  articulo(Astro.site!, { titulo: a.titulo, descripcion: a.resumen, ruta, publicada: a.publicada, modificada: ultimoCambio(a) }),
+]);
 ---
-<Base titulo={a.titulo + ' | Coddvisor'} descripcion={a.resumen}>
+<Base titulo={a.titulo + ' | Coddvisor'} descripcion={a.resumen} estructurados={ld}>
 
 <section class="seccion seccion--alterna art-portada" aria-labelledby="art-t">
   <div class="col art-portada-in">
