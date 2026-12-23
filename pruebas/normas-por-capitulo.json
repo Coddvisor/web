@@ -13,7 +13,7 @@
         "capituloV.pdf": ["17", "18", "19", "20", "21", "22", "23"]
       },
       "fuente": "https://www.sunat.gob.pe/legislacion/comprob/regla/",
-      "comprobado": "2026-12-14",
+      "comprobado": "2026-12-23",
       "como_se_comprobo": "Se bajó cada PDF de la carpeta con curl y se leyeron sus títulos «Artículo N.-» con pdftotext -layout. El índice de SUNAT enlaza solo los capítulos I a III, pero el IV y el V existen con el mismo nombre; capituloVI.pdf no existe. El índice nombra también las Disposiciones Finales y Transitorias, sin enlace, y no están en estos PDF."
     },
     {
@@ -38,7 +38,7 @@
         "capxv.pdf": ["117", "118", "119", "120", "121", "122", "123", "124", "124-A"]
       },
       "fuente": "https://www.sunat.gob.pe/legislacion/renta/ley/",
-      "comprobado": "2026-11-28",
+      "comprobado": "2026-12-23",
       "como_se_comprobo": "El índice (findice.html) enlaza capi.htm a capxvii.htm, y cada uno lleva a su PDF del mismo nombre. Se bajó cada PDF con curl y se leyeron sus títulos «Artículo N.-» con pdftotext -layout. El art. 52 cierra capvi.pdf y el 52-A abre capvii.pdf. capxvi.pdf (Del Anticipo Adicional, sin efecto) y capxvii.pdf (Disposiciones Transitorias y Finales) no traen artículos. capxiv.htm nombra también capixv.pdf, que no existe. fdetalle.pdf trae los arts. 1 a 3 del D.S. 179-2004-EF, que aprueba el TUO: no son suyos."
     },
     {
