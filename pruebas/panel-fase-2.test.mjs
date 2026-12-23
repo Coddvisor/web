@@ -56,6 +56,20 @@ test('cada señal guarda su tramo, nunca el valor, y respeta el mínimo', async 
   assert.equal((await db.query('SELECT count(*)::int AS n FROM sitio.senales_dia')).rows[0].n, 7);
 });
 
+// Migración 20261222120000: la señal «Tocaron la invitación a Talento». Sin valor y sin tramos, como WhatsApp.
+test('la invitación a Talento se cuenta por página, sin valor ni persona', async () => {
+  const db = await baseNueva();
+  await senal(db, '/herramientas/cv-sin-cuenta/', 'toque_talento', null);
+  await senal(db, '/herramientas/cv-sin-cuenta/', 'toque_talento', null);
+  await senal(db, '/herramientas/arme-su-aviso/', 'toque_talento', null, 'computadora');
+  assert.deepEqual(await filas(db, 'toque_talento'), [
+    { ruta: '/herramientas/arme-su-aviso/', tramo: 0, dispositivo: 'computadora', veces: 1 },
+    { ruta: '/herramientas/cv-sin-cuenta/', tramo: 0, dispositivo: 'celular', veces: 2 },
+  ]);
+  const { rows } = await db.query(`SELECT unidad, de_una_pagina, activa FROM sitio.senales WHERE codigo = 'toque_talento'`);
+  assert.deepEqual(rows, [{ unidad: '', de_una_pagina: true, activa: true }]);
+});
+
 test('los topes protegen la base: veces por día y direcciones que no existen', async () => {
   const db = await baseNueva();
   await db.exec(`UPDATE sitio.ajustes SET valor = '10' WHERE clave = 'tope_direcciones_dia';

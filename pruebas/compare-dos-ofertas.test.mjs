@@ -17,7 +17,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cargar } from './pagina-falsa.mjs';
-import { ofertas, invitacionTalento, conOrigen } from '../src/datos/ofertas.ts';
+import * as propia from '../src/datos/ofertas.ts';
+import { invitacion as invitacionDeTalento } from '../src/talento/enlaces.ts';
+import { rotulos } from '../src/datos/talento-guias.ts';
+
+const { ofertas, conOrigen } = propia;
 
 const ARCHIVOS = ['montos.js', 'ofertas-cuenta.js'];
 const ENLACE = 'https://www.coddvisor.com/herramientas/compare-dos-ofertas/?de=compartido';
@@ -388,17 +392,23 @@ test('el enlace de WhatsApp: https://wa.me/?text= más el resumen codificado, si
 
 const TALENTO = 'https://talento.coddvisor.com/';
 
+// La invitación es la de todo el sitio (src/components/InvitacionTalento.astro, src/talento/enlaces.ts):
+// antes esta herramienta tenía la suya, con otro texto («Ver avisos de mi ciudad»), y al prender la bandera
+// habría dicho dos cosas distintas. Lo mismo se corrigió en «Aviso a un familiar antes de ir».
 test('con Talento cerrado no hay invitación', () => {
-  assert.equal(invitacionTalento({ abierto: false, href: TALENTO }), null);
+  assert.equal(invitacionDeTalento({ abierto: false, href: TALENTO }), null);
 });
 
-test('con Talento abierto hay una sola, con el enlace ?de=herramienta', () => {
-  const i = invitacionTalento({ abierto: true, href: TALENTO });
+test('con Talento abierto hay una sola, la de todo el sitio, con el enlace ?de=herramienta', () => {
+  assert.equal(propia.invitacionTalento, undefined, 'ofertas.ts ya no trae su propia invitación');
+  assert.equal(ofertas.compartir.alTalento, undefined, 'ni su propia marca para Talento');
+  const i = invitacionDeTalento({ abierto: true, href: TALENTO });
   assert.equal(i.href, `${TALENTO}?de=herramienta`);
-  assert.equal(i.enlace, 'Ver avisos de mi ciudad');
-  assert.match(`${i.titulo} ${i.texto}`, /avisos de su ciudad/);
-  assert.match(i.texto, /No le cuesta nada/);
+  assert.equal(i.texto, rotulos.invitacion.texto);
+  assert.match(i.texto, /no le cuesta nada/i);
   assert.equal(conOrigen('https://talento.coddvisor.com/avisos/?x=1', 'herramienta'), 'https://talento.coddvisor.com/avisos/?x=1&de=herramienta');
   assert.equal(conOrigen(TALENTO, 'herramienta'), conOrigen(`${TALENTO}?de=otra`, 'herramienta'), 'si ya trae «de», lo cambia, no lo repite');
+  // Lo que se comparte por WhatsApp sigue marcado ?de=compartido.
+  assert.equal(ofertas.compartir.alCompartir, 'compartido');
 });
 

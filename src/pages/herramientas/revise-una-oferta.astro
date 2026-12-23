@@ -12,6 +12,7 @@
 import Base from '../../layouts/Base.astro';
 import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
 import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import SigaCon from '../../components/SigaCon.astro';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { conVersion } from '../../layouts/version';
 import { fuentes, lista } from '../../datos/aviso-familiar';
@@ -98,6 +99,10 @@ const lectura = fechaLarga(fuentes[0].lectura);
     </div>
   </div>
 </section>
+
+<SigaCon href={h.href}>
+  <InvitacionTalento />
+</SigaCon>
 
 <article class="guia guia-nueva" aria-labelledby="guia-t">
   <div class="col">
@@ -210,7 +215,6 @@ const lectura = fechaLarga(fuentes[0].lectura);
           ))}
         </ul>
       </div>
-      <InvitacionTalento />
     </section>
   </div>
 </article>

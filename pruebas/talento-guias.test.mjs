@@ -3,7 +3,7 @@
 // una pieza es copiar el archivo, sin convertir. El sitio solo arma lo que su estado deja publicar.
 //
 // Lo que esta prueba cuida, de lo que no se puede dejar a la memoria de nadie:
-// - un borrador no sale: sin pieza publicable no hay /talento/ ni mapa de /talento/. Con
+// - un borrador no sale: sin pieza publicable no hay /talento/guias/ ni mapa de /talento/guias/. Con
 //   TALENTO_VER_BORRADORES=1 se arman también, con «noindex» y su franja, para ver cómo quedan;
 // - el cuerpo sale limpio: sin «# título», sin «Para quien revisa», sin comentarios, sin «[POR CONFIRMAR]»
 //   ni «{dato=» sin resolver;
@@ -28,10 +28,10 @@ import {
   enlacesInternos, enlacesDelMarkdown, clavesUsadas, textosPorClave, problemasDeCuerpo, minutosDeLectura, frase, choquesDeConsulta,
   destinoConocido,
 } from '../src/talento/reglas.ts';
-import { entradaDelPie, invitacion } from '../src/talento/enlaces.ts';
+import { entradaDelPie, invitacion, invitacionPublicar } from '../src/talento/enlaces.ts';
 import { destinosPendientes } from '../src/datos/talento-pendientes.ts';
 import { talento } from '../src/datos/talento.ts';
-import { rotulos } from '../src/datos/talento-guias.ts';
+import { rotulos, marcas } from '../src/datos/talento-guias.ts';
 import { articulos, armar, leerEncabezado, piezasDe, CARPETA_PIEZAS, CARPETA_FIXTURES, separar } from './talento-apoyo.mjs';
 
 const SITIO = fileURLToPath(new URL('../', import.meta.url));
@@ -393,12 +393,13 @@ test('src/datos/talento.ts es solo la bandera, y está apagada', () => {
   assert.equal(leer('src/datos/talento.ts').trim(), "export const talento = { abierto: false, href: 'https://talento.coddvisor.com/' }");
 });
 
-test('el pie dice «En desarrollo» con la bandera apagada y es un enlace con la bandera prendida', () => {
+test('el pie dice «En desarrollo» con la bandera apagada y es un enlace con ?de=sitio con la bandera prendida', () => {
   const apagada = entradaDelPie({ abierto: false, href: 'https://talento.coddvisor.com/' });
   assert.deepEqual(apagada, { texto: 'Talento', enDesarrollo: true });
   assert.ok(!('href' in apagada));
   const prendida = entradaDelPie({ abierto: true, href: 'https://talento.coddvisor.com/' });
-  assert.deepEqual(prendida, { texto: 'Coddvisor Talento', href: 'https://talento.coddvisor.com/' });
+  // Con la marca del pie, el menú y la portada: una sola, `sitio` (sin ella, la visita se contaría como otro sitio).
+  assert.deepEqual(prendida, { texto: 'Coddvisor Talento', href: 'https://talento.coddvisor.com/?de=sitio' });
   // El pie de verdad usa esa función con la bandera de verdad.
   const nav = leer('src/datos/navegacion.ts');
   assert.match(nav, /entradaDelPie\(talento\)/);
@@ -419,18 +420,48 @@ test('la invitación no se pinta con la bandera apagada y aparece una vez, con ?
   assert.ok(rotulos.invitacion.texto.length > 0);
 });
 
+test('las marcas ?de= del sitio son tres, una por lugar, y la guía nunca sale con la de las herramientas', () => {
+  assert.deepEqual(marcas, { herramienta: 'herramienta', articulo: 'articulo', sitio: 'sitio' });
+  assert.equal(rotulos.invitacion.de, marcas.herramienta, 'la invitación sin marca es la de las herramientas');
+  const pagina = leer('src/pages/talento/guias/[slug].astro');
+  const usos = [...pagina.matchAll(/<InvitacionTalento\b[^>]*\/>/g)].map((m) => m[0]);
+  assert.ok(usos.length > 0, 'la guía usa la invitación');
+  for (const u of usos) assert.match(u, /de=\{marcas\.articulo\}/, `la guía pasa ?de=articulo: ${u}`);
+  assert.doesNotMatch(pagina, /de=["']herramienta|marcas\.herramienta/, 'la guía nunca dice herramienta');
+  const prendida = { abierto: true, href: 'https://talento.coddvisor.com/' };
+  assert.equal(invitacion(prendida, marcas.articulo).href, 'https://talento.coddvisor.com/?de=articulo');
+  assert.doesNotMatch(invitacion(prendida, marcas.articulo).href, /herramienta/);
+});
+
+test('el cierre del dueño no se pinta con la bandera apagada; prendida, lleva a /avisos/nuevo?de=herramienta', () => {
+  assert.equal(invitacionPublicar({ abierto: false, href: 'https://talento.coddvisor.com/' }), null);
+  const p = invitacionPublicar({ abierto: true, href: 'https://talento.coddvisor.com/' });
+  assert.equal(p.href, 'https://talento.coddvisor.com/avisos/nuevo?de=herramienta');
+  assert.match(p.texto, /Coddvisor Talento/);
+  assert.match(p.texto, /no le cuesta nada/i);
+  assert.doesNotMatch(`${p.texto} ${p.enlace}`, /gratis|Postule/i, 'le habla al dueño, sin «gratis»');
+  const componente = leer('src/components/InvitacionPublicar.astro');
+  assert.match(componente, /invitacionPublicar\(talento\)/);
+  assert.doesNotMatch(componente.replace(/^\/\/.*$/gm, ''), /Coddvisor Talento|talento\.coddvisor\.com|avisos\/nuevo/, 'el texto y la dirección viven en un solo lugar');
+  assert.match(componente, /\{inv && /, 'sin bandera no pinta nada');
+});
+
 // ---------- La página armada ----------
 
 const sinDist = !existsSync(join(DIST, 'sitemap.xml')) && 'sin dist/: corra npm run build';
 const paginasHtml = (carpeta, base = '') => (existsSync(carpeta) ? readdirSync(carpeta, { withFileTypes: true }) : []).flatMap((e) =>
   e.isDirectory() ? paginasHtml(join(carpeta, e.name), base + e.name + '/') : e.name.endsWith('.html') ? [base + e.name] : []);
 
-test('el armado normal (producción) no trae nada de /talento/ si ninguna pieza se puede publicar', { skip: sinDist }, () => {
+// /talento/ (la página del sitio con las herramientas y las guías, src/pages/talento/index.astro) sí existe desde la
+// fase 0 del plan de tráfico (22-dic-2026): lo que no puede salir con puros borradores es /talento/guias/.
+test('el armado normal (producción) no trae nada de /talento/guias/ si ninguna pieza se puede publicar', { skip: sinDist }, () => {
   const hayPublicables = reales.some((p) => esPublicable(normalizarEncabezado(p.encabezado)));
   if (hayPublicables) return; // con piezas publicables sí habrá páginas: lo prueba la vista previa y elegir()
-  assert.equal(existsSync(join(DIST, 'talento')), false, 'dist/talento/ existe con puros borradores');
+  assert.equal(existsSync(join(DIST, 'talento', 'guias')), false, 'dist/talento/guias/ existe con puros borradores');
+  assert.deepEqual(paginasHtml(join(DIST, 'talento')), ['index.html'], 'bajo /talento/ solo está su página');
   const mapa = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
-  assert.doesNotMatch(mapa, /\/talento\//);
+  assert.doesNotMatch(mapa, /\/talento\/guias\//);
+  assert.match(mapa, /<loc>https:\/\/www\.coddvisor\.com\/talento\/<\/loc>/, '/talento/ entra al mapa');
   for (const p of reales) assert.doesNotMatch(mapa, new RegExp(p.archivo.replace(/\.md$/, '')));
 });
 
@@ -476,7 +507,10 @@ test('con TALENTO_VER_BORRADORES=1 se arman las guías, con su franja y «noinde
     assert.equal((indice.match(/<h1[\s>]/g) ?? []).length, 1);
     for (const p of reales) assert.match(indice, new RegExp(`href="${p.encabezado.ruta}"`));
     const mapa = readFileSync(join(salida, 'sitemap.xml'), 'utf8');
-    assert.doesNotMatch(mapa, /\/talento\//, 'un borrador no entra al mapa del sitio');
+    assert.doesNotMatch(mapa, /\/talento\/guias\//, 'un borrador no entra al mapa del sitio');
+    // /talento/ las lista marcadas «Borrador» en la vista previa.
+    const centro = readFileSync(join(salida, 'talento', 'index.html'), 'utf8');
+    for (const p of reales) assert.match(centro, new RegExp(`href="${p.encabezado.ruta}"`));
   } finally {
     rmSync(salida, { recursive: true, force: true });
   }

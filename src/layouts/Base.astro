@@ -8,6 +8,7 @@ import Pie from '../components/Pie.astro';
 import { SUPABASE_URL, SUPABASE_LLAVE_PUBLICA } from '../../servidor/supabase.js';
 import { conVersion } from './version';
 import { llamado } from '../datos/navegacion';
+import { comoTexto, marca } from '../datos/estructurados';
 
 interface Props {
   /** Lo que se ve en la pestaña del navegador y en Google. */
@@ -20,8 +21,11 @@ interface Props {
    *  Además los buscadores no la guardan y no lleva dirección oficial (canonical): Cloudflare la muestra
    *  en cualquier dirección que no existe, y ninguna de esas direcciones es «la» de esta página. */
   noEncontrada?: boolean;
+  /** Los datos estructurados de la página (JSON-LD), armados con src/datos/estructurados.ts desde los mismos
+   *  datos que la pintan. Una página que no se guarda en los buscadores no los lleva. */
+  estructurados?: Record<string, unknown>;
 }
-const { titulo, descripcion, sinIndice = false, noEncontrada = false } = Astro.props;
+const { titulo, descripcion, sinIndice = false, noEncontrada = false, estructurados } = Astro.props;
 // Una página que no se guarda en los buscadores tampoco va en el mapa del sitio: src/pages/sitemap.xml.ts
 // lee estas mismas dos propiedades en cada página.
 const fueraDeBuscadores = sinIndice || noEncontrada;
@@ -58,7 +62,7 @@ const hostOficial = new URL(Astro.site!).host;
 <meta property="og:description" content={descripcion}>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
-<meta property="og:site_name" content="Coddvisor">
+<meta property="og:site_name" content={marca.nombre}>
 {!noEncontrada && <meta property="og:url" content={url}>}
 <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, Facebook, X). Es la imagen de la marca
      marca/logo/redes/coddvisor-vista-previa-enlace.png de Coddvisor/coddvisor: logotipo completo sobre cobalto, 1200 × 630.
@@ -87,6 +91,8 @@ const hostOficial = new URL(Astro.site!).host;
 <script is:inline src={conVersion('/preguntas.js')} defer></script>
 <!-- El gato del logo parpadea cuando el mouse pasa por encima; nada más. Ver gato-vivo.js. -->
 <script is:inline src={conVersion('/gato-vivo.js')} defer></script>
+<!-- Datos estructurados (schema.org): quién es Coddvisor, el sitio, las migas y el artículo. Nunca JobPosting. -->
+{estructurados && !fueraDeBuscadores && <script is:inline type="application/ld+json" set:html={comoTexto(estructurados)}></script>}
 <!-- Lo que una página agrega a su <head> (por ejemplo, los estilos de las herramientas). -->
 <slot name="cabeza" />
 </head>

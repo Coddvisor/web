@@ -7,7 +7,8 @@
 //
 // La plantilla dice el grado de revisión que de verdad tiene la pieza (grado(): «Sin revisión externa
 // todavía», o quién la revisó y cuándo) y hasta cuándo es cierta. Nunca usa la frase del blog sobre la norma:
-// aquí no hay sello que no sea cierto. La invitación a Talento va donde la pieza la pide y no pinta nada mientras la bandera
+// aquí no hay sello que no sea cierto. La invitación a Talento va donde la pieza la pide, con ?de=articulo (no
+// con la marca de las herramientas), y no pinta nada mientras la bandera
 // esté apagada (src/components/InvitacionTalento.astro). Sin cierre cobalto ni botón ámbar: estas guías
 // no venden el sistema.
 // Con TALENTO_VER_BORRADORES=1 se arman también los borradores, con su franja y «noindex».
@@ -19,6 +20,10 @@ import { fechaLarga } from '../../../datos/herramientas';
 import { rotulos, seccion } from '../../../datos/talento-guias';
 import { cargarPiezas } from '../../../talento/piezas';
 import { ciertoHastaTexto, grado } from '../../../talento/reglas';
+import { marcas } from '../../../datos/talento-guias';
+import { centro } from '../../../datos/buscar-trabajo';
+import { ultimoCambio } from '../../../datos/vence';
+import { estructurados, migas, articulo } from '../../../datos/estructurados';
 
 export async function getStaticPaths() {
   const { armadas } = await cargarPiezas();
@@ -33,8 +38,14 @@ const fuentes: { titulo: string; url: string; fecha_lectura?: string }[] = e.fue
 const { armadas } = await cargarPiezas();
 const i = armadas.findIndex((x) => x.ruta === pieza.ruta);
 const siga = [...armadas.slice(i + 1), ...armadas.slice(0, i)].slice(0, 3);
+// Para los buscadores: las migas (portada, /talento/, las guías, la guía) y el artículo, con su encabezado.
+// Un borrador lleva «noindex» y Base no escribe sus datos estructurados.
+const ld = estructurados(Astro.site!, [
+  migas(Astro.site!, [{ nombre: centro.rotulo, ruta: centro.ruta }, { nombre: seccion.titulo, ruta: seccion.ruta }, { nombre: e.titulo, ruta: pieza.ruta }]),
+  articulo(Astro.site!, { titulo: e.titulo, descripcion: e.descripcion, ruta: pieza.ruta, publicada: e.redactado, modificada: ultimoCambio({ publicada: e.redactado, verificada: e.revisado }) }),
+]);
 ---
-<Base titulo={e.titulo + ' | Coddvisor'} descripcion={e.descripcion} sinIndice={!pieza.publicable}>
+<Base titulo={e.titulo + ' | Coddvisor'} descripcion={e.descripcion} sinIndice={!pieza.publicable} estructurados={ld}>
 
 {!pieza.publicable && (
   <div class="talento-franja" role="note">
@@ -47,7 +58,7 @@ const siga = [...armadas.slice(i + 1), ...armadas.slice(0, i)].slice(0, 3);
 
   <div class="guia-cuerpo art-cuerpo">
     <Fragment set:html={pieza.antes} />
-    {pieza.despues !== null && <InvitacionTalento />}
+    {pieza.despues !== null && <InvitacionTalento de={marcas.articulo} />}
     {pieza.despues !== null && <Fragment set:html={pieza.despues} />}
   </div>
 

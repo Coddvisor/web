@@ -4,6 +4,7 @@
 // guía acaba de ganar. Con la bandera prendida pinta, una vez, su texto y un enlace con ?de= (de dónde viene
 // la visita). El texto y la dirección viven en un solo lugar: src/datos/talento-guias.ts y src/datos/talento.ts.
 // La decide src/talento/enlaces.ts, que las pruebas prenden sin tocar el archivo de datos.
+// data-toque-talento: el contador cuenta el toque por página, sin persona y sin cookies (public/contador.js).
 import { talento } from '../datos/talento';
 import { rotulos } from '../datos/talento-guias';
 import { invitacion } from '../talento/enlaces';
@@ -18,7 +19,7 @@ const inv = invitacion(talento, de);
 {inv && (
   <aside class="talento-invitacion" aria-label={rotulos.invitacion.nombre}>
     <p>{inv.texto}</p>
-    <p><a href={inv.href}>{inv.enlace}</a></p>
+    <p><a href={inv.href} data-toque-talento>{inv.enlace}</a></p>
   </aside>
 )}
 
