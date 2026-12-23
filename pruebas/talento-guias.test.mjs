@@ -520,3 +520,9 @@ test('con TALENTO_VER_BORRADORES=1 se arman todas las guías: un borrador lleva 
     rmSync(salida, { recursive: true, force: true });
   }
 });
+
+test('las tablas de las guías son de frases: ninguna columna sale a la derecha ni en letra de cifras', () => {
+  const plantilla = readFileSync(join(SITIO, 'src/pages/talento/guias/[slug].astro'), 'utf8');
+  assert.match(plantilla, /\.guia-cuerpo\.art-cuerpo th:not\(:first-child\) \{ text-align:left; \}/);
+  assert.match(plantilla, /\.guia-cuerpo\.art-cuerpo td:not\(:first-child\) \{ text-align:left; font-family:inherit; \}/);
+});
