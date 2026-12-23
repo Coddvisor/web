@@ -217,6 +217,29 @@ Se pensaron y se dejaron: **fotos de fondo** (no hay fotos propias de negocios y
   la cabecera se aparta, la barra sube con ella. No hay barra de avance de lectura. Las guías de las herramientas tienen su
   propio índice en `public/herramientas/guia.js`, que marca igual.
 
+## Las figuras de los artículos (23-dic-2026)
+
+Un artículo puede explicar de un vistazo lo que su texto ya dice con seis figuras hechas solo con HTML
+y CSS: la cifra grande (`fig-cifra`), las barras que comparan montos (`fig-barras`), los pasos en línea
+de tiempo (`fig-pasos`), el antes y después (`fig-compara`), la lista para revisar (`fig-lista`) y el
+reparto de un total (`fig-reparto`). Su hoja es `public/figuras.css` y solo la carga el artículo
+(`src/pages/blog/[slug].astro`, en el `slot="cabeza"`, como las herramientas cargan la suya).
+
+- Los colores salen de `colores.css` por su papel; sin sombras, sin degradados, nada se mueve. La
+  figura toma el fondo de la otra sección (`--contrario`) y nunca pinta cobalto: el cierre sigue siendo
+  el único bloque fuerte. `pruebas/calma.test.mjs` revisa la hoja como a las demás.
+- Se escribe en el markdown como un bloque `<figure class="fig-…">` pegado al margen, sin líneas en
+  blanco adentro (una línea en blanco lo corta), sin markdown adentro (`<b>`, `<a href>`) y sin títulos:
+  si hace falta un nombre arriba, va `<p class="fig-rotulo">`.
+- Siempre con su `<figcaption>`: lo que la figura quiere decir y de dónde salen las cifras. Toda cifra
+  de la figura está también en el texto; si es de un ejemplo, el pie lo dice. Nada se dice solo con
+  color. A lo más tres por artículo.
+- Los largos de las barras y las partes los escribe el autor en `style="--fig-ancho:62%"`; la figura no
+  calcula y manda el monto escrito.
+- `pruebas/figuras.test.mjs` revisa que la plantilla cargue la hoja y que cada figura tenga su pie, una
+  sola clase de figura, solo clases `fig-` que la hoja conoce, ninguna línea en blanco ni título, y que
+  no haya más de tres por artículo.
+
 ## Herramientas gratis y blog (un solo lugar)
 
 Cada herramienta vive en **una sola página**: la herramienta arriba y su guía

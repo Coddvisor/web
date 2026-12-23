@@ -65,6 +65,8 @@ const siga = [
 ].slice(0, 3);
 ---
 <Base titulo={a.titulo + ' | Coddvisor'} descripcion={a.resumen}>
+<!-- Las figuras de los artículos (la cifra grande, las barras, los pasos...): public/figuras.css. Solo las carga el artículo. -->
+<link slot="cabeza" rel="stylesheet" href={conVersion('/figuras.css')}>
 
 <section class="seccion seccion--alterna art-portada" aria-labelledby="art-t">
   <div class="col art-portada-in">
