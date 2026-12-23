@@ -494,6 +494,8 @@ Fechas en que algo del sitio queda viejo si nadie lo revisa:
 
 | Cuándo | Qué revisar |
 |---|---|
+| Antes del 30 de junio de 2027 (si vence, el sitio entero deja de armarse) | `src/talento/guias/`: `pedir-trabajo-por-whatsapp.md`, `hableme-de-usted-como-responder.md` y `cv-en-el-celular-sin-experiencia.md`. Releer sus alertas y los pasos del celular, y poner el `cierto_hasta` y las fechas de lectura nuevas, aquí y en su original de Coddvisor/coddvisor |
+| Antes del 31 de diciembre de 2027 (si vence, el sitio entero deja de armarse) | Las otras seis guías de `src/talento/guias/`: releerlas y poner el `cierto_hasta` nuevo, aquí y en su original |
 | 30 de junio de 2027 (las alertas se leyeron el 15 de diciembre de 2026; se revisan cada seis meses) y antes, si una autoridad publica una alerta nueva | `src/datos/aviso-familiar.ts`: volver a leer las cuatro alertas de El Peruano de `fuentes` (que sigan en pie, con su fecha y su enlace), y poner la fecha de lectura nueva. Si una autoridad publica una alerta nueva sobre ofertas de trabajo falsas, agregarla a una comprobación con su `fuentes`; una comprobación sin alerta se queda como «Pregunta de Coddvisor» |
 | Antes del 31 de marzo de 2027, y antes si una autoridad publica una alerta nueva | Las señales, las palabras de alerta y las fuentes de «Revise una oferta» (`src/datos/revise-oferta.ts`; las fuentes, en `src/datos/aviso-familiar.ts`), y los canales de denuncia (`denuncias` y `leidasLasDenuncias`, en el mismo archivo), que se revisan antes si cambia un número o un canal |
 | 31 de diciembre de 2027, o antes si WhatsApp cambia lo que mencionan | Los cinco artículos de consejo para contratar (cartel, cómo responder, entrevista, primer día y primer mes): releerlos |
@@ -1405,9 +1407,10 @@ sección es solo la infraestructura: ninguna pieza se publica hasta que su estad
 (lista en `src/datos/talento-guias.ts`, `estadosPublicables`). Una pieza con `revision` distinta de
 `ninguna` pide además `revisor` y `revisado` (AAAA-MM-DD) en su encabezado. Si ninguna se puede
 publicar, no se arma ni el índice ni nada bajo `/talento/guias/` y nada de eso entra al mapa del sitio.
-Hoy las nueve copiadas están en `borrador`: no se publica ninguna. Pasarlas a `verificado` lo decide una
-persona después de leerlas, porque la plantilla afirma que el equipo las leyó. Se publican juntas las que
-se enlazan entre sí: el armado falla si una publicable enlaza a una que no se publica.
+El 23-dic-2026 la fundadora leyó las nueve y las aprobó: están en `verificado` y se publican.
+Pasar una pieza nueva a `verificado` lo decide una persona después de leerla, porque la plantilla
+afirma que el equipo la leyó. Se publican juntas las que se enlazan entre sí: el armado falla si una
+publicable enlaza a una que no se publica.
 
 **Verlas antes (vista previa).** `TALENTO_VER_BORRADORES=1 npx astro build --outDir <carpeta>` arma
 también los borradores, con la franja «Borrador: no publicar» y `noindex`. Es solo para mirar: no
