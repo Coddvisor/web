@@ -478,7 +478,7 @@ test('con la bandera apagada, ninguna página armada enlaza a Talento ni lo invi
   assert.match(portada, /Talento <span class="menu-etq">En desarrollo<\/span>/);
 });
 
-test('con TALENTO_VER_BORRADORES=1 se arman las guías, con su franja y «noindex», y no entran al mapa', { skip: sinDist, timeout: 240000 }, () => {
+test('con TALENTO_VER_BORRADORES=1 se arman todas las guías: un borrador lleva su franja y «noindex» y no entra al mapa', { skip: sinDist, timeout: 240000 }, () => {
   const salida = mkdtempSync(join(tmpdir(), 'talento-vista-'));
   try {
     const r = spawnSync(process.execPath, [join(SITIO, 'node_modules/astro/bin/astro.mjs'), 'build', '--outDir', salida],
@@ -492,8 +492,10 @@ test('con TALENTO_VER_BORRADORES=1 se arman las guías, con su franja y «noinde
       const html = readFileSync(join(salida, 'talento', 'guias', slug, 'index.html'), 'utf8');
       // «ruta» del encabezado = dirección armada = canonical.
       assert.match(html, new RegExp(`<link rel="canonical" href="https://www\\.coddvisor\\.com${p.encabezado.ruta}">`));
-      assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-      assert.match(html, /Borrador: no publicar/);
+      // Según su estado: lo de un borrador, solo en un borrador.
+      const sale = esPublicable(p.encabezado);
+      assert.equal(/<meta name="robots" content="noindex, nofollow">/.test(html), !sale, `${slug}: «noindex» solo en un borrador`);
+      assert.equal(/Borrador: no publicar/.test(html), !sale, `${slug}: la franja solo en un borrador`);
       assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, `${slug}: un solo h1`);
       assert.doesNotMatch(html, /POR CONFIRMAR|\{dato=|<!--\s*invitacion|Para quien revisa|Verificada contra la norma/, slug);
       assert.doesNotMatch(html, /data-marca-invitacion-talento|talento\.coddvisor\.com/, `${slug}: con la bandera apagada no hay invitación`);
@@ -503,11 +505,14 @@ test('con TALENTO_VER_BORRADORES=1 se arman las guías, con su franja y «noinde
       assert.doesNotMatch(html, /<(script|img|iframe|link|source|video|audio)\b[^>]*\b(src|href)="https?:\/\/(?!www\.coddvisor\.com\/)/, `${slug}: carga algo de otro sitio`);
     }
     const indice = readFileSync(join(salida, 'talento', 'guias', 'index.html'), 'utf8');
-    assert.match(indice, /<meta name="robots" content="noindex, nofollow">/);
+    // El índice se esconde mientras quede un borrador a la vista.
+    const todasSalen = reales.every((p) => esPublicable(p.encabezado));
+    assert.equal(/<meta name="robots" content="noindex, nofollow">/.test(indice), !todasSalen, 'índice');
     assert.equal((indice.match(/<h1[\s>]/g) ?? []).length, 1);
     for (const p of reales) assert.match(indice, new RegExp(`href="${p.encabezado.ruta}"`));
     const mapa = readFileSync(join(salida, 'sitemap.xml'), 'utf8');
-    assert.doesNotMatch(mapa, /\/talento\/guias\//, 'un borrador no entra al mapa del sitio');
+    for (const p of reales) assert.equal(mapa.includes(`${p.encabezado.ruta}<`), esPublicable(p.encabezado), `${p.archivo}: al mapa entra lo publicado y no un borrador`);
+    if (!reales.some((p) => esPublicable(p.encabezado))) assert.doesNotMatch(mapa, /\/talento\/guias\//, 'sin nada publicado, tampoco el índice');
     // /talento/ las lista marcadas «Borrador» en la vista previa.
     const centro = readFileSync(join(salida, 'talento', 'index.html'), 'utf8');
     for (const p of reales) assert.match(centro, new RegExp(`href="${p.encabezado.ruta}"`));
