@@ -13,6 +13,7 @@ import { caminos } from './caminos';
 import { rubros, hrefDeRubro } from './rubros';
 import { talento } from './talento';
 import { entradaDelPie } from '../talento/enlaces';
+import { centro } from './buscar-trabajo';
 
 export type Enlace = {
   texto: string;
@@ -102,6 +103,9 @@ export const pie: { titulo: string; enlaces: EntradaPie[]; conLibro?: boolean }[
       { texto: 'En qué etapa estamos', href: '/#etapa' },
       { texto: 'Preguntas frecuentes', href: '/#preguntas' },
       { texto: 'Nosotros', href: '/nosotros/' },
+      // La página /talento/ del sitio: las herramientas y las guías para buscar trabajo y para contratar. No
+      // lleva a talento.coddvisor.com (decisión de la fundadora del 22-dic-2026).
+      { texto: centro.nombre, href: centro.ruta },
       // Talento: «En desarrollo» mientras la bandera esté apagada; un enlace cuando abra (src/datos/talento.ts).
       entradaDelPie(talento),
       { texto: 'Manifiesto', href: '/manifiesto/' },

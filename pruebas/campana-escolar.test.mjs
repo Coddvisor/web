@@ -6,8 +6,8 @@
 // Por eso cada enlace interno de la guía, en el texto o en su encabezado, tiene que llevar a una
 // página armada en dist/ que se deja guardar.
 //
-// Además, la fecha de inicio de clases de 2027 no estaba publicada cuando se escribió la guía: la
-// prueba exige que la guía no la invente («empiezan el 15 de marzo de 2027»).
+// Además, la guía solo puede poner a las clases las fechas que fija la norma del año escolar 2027
+// (R.M. 751-2026-MINEDU): la prueba exige que no invente otra («empiezan el 15 de marzo de 2027»).
 //
 // Lee lo que dejó `npm run build`: sin dist/, la parte de los enlaces no corre (npm run verificar
 // arma el sitio antes de probar, así que ahí siempre corre).
@@ -57,15 +57,24 @@ test('cada enlace interno lleva a una página armada que se deja guardar', { ski
 
 const MESES = '(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)';
 
+// Las fechas de 2027 que están en la norma: R.M. 751-2026-MINEDU, anexo, num. 5.3.1. Primera semana
+// sin clases desde el 1 de marzo, clases desde el 8, vacaciones del 26 de julio al 6 de agosto y
+// último día el 17 de diciembre.
+const DE_LA_NORMA_2027 = new Set(['1 de marzo', '8 de marzo', '26 de julio', '6 de agosto', '17 de diciembre']);
+
 /**
- * Si una frase sobre las clases o el año escolar pone una fecha que no es de un año ya publicado.
- * Toda fecha «día de mes» cuenta como inventada, salvo que diga su año y ese año no sea 2027: «el 15
- * de marzo» sin año se lee como la fecha de 2027, y un día de la semana (de lunes a domingo) con
- * fecha también.
+ * Si una frase sobre las clases o el año escolar pone una fecha de 2027 que no está en la norma.
+ * Una fecha «día de mes» sin año se lee como de 2027. La que dice otro año no se juzga aquí.
  */
 export function fechaDeClasesInventada(frase) {
   if (!/clases|año escolar/i.test(frase)) return false;
-  return new RegExp(`\\b\\d{1,2} de ${MESES}\\b(?! de (?!2027)\\d{4}\\b)`, 'i').test(frase);
+  // «del 2 al 6 de agosto»: el primer día también se juzga, así que se le pone su mes.
+  const completa = frase.replace(new RegExp(`\\b(\\d{1,2})( (?:al|y|o|y el|o el) )(\\d{1,2} de ${MESES})`, 'gi'), (_, dia, nexo, fecha, mes) => `${dia} de ${mes}${nexo}${fecha}`);
+  // El inicio de clases tiene una sola fecha: el 1 de marzo está en la norma, pero es la semana sin clases.
+  const inicio = completa.match(new RegExp(`(?:clases(?: de 2027)? (?:empiezan|comienzan|inician)|inicio de clases)\\D*?(\\d{1,2} de ${MESES})\\b(?! de (?!2027)\\d{4})`, 'i'));
+  if (inicio && inicio[1].toLowerCase() !== '8 de marzo') return true;
+  const fechas = completa.matchAll(new RegExp(`\\b(\\d{1,2} de ${MESES})\\b(?: de (\\d{4}))?`, 'gi'));
+  return [...fechas].some(([, fecha, , año]) => (!año || año === '2027') && !DE_LA_NORMA_2027.has(fecha.toLowerCase()));
 }
 
 test('ejemplo: así se reconoce una fecha de clases inventada', () => {
@@ -74,17 +83,32 @@ test('ejemplo: así se reconoce una fecha de clases inventada', () => {
     'Las clases empiezan el 15 de marzo.',
     'Las clases empiezan el domingo 14 de marzo.',
     'Las clases empiezan el lunes 15 de marzo de 2027.',
+    'Las clases empiezan el 16 de marzo.',
+    'No hay clases del 26 de julio al 9 de agosto.',
+    'No hay clases del 2 al 6 de agosto.',
+    'No hay clases del 19 al 26 de julio.',
+    'Las clases empiezan el 15 o el 8 de marzo.',
+    'Las clases empiezan el 1 de marzo.',
+    'Las clases empiezan el 17 de diciembre.',
   ];
   const publicadas = [
     'Las clases de 2026 empezaron el lunes 16 de marzo de 2026.',
     'Arme su plan de clases con la fecha de 2026 como referencia.',
+    'Las clases empiezan el lunes 8 de marzo de 2027.',
+    'No hay clases del 26 de julio al 6 de agosto.',
   ];
   assert.deepEqual(inventadas.filter((f) => !fechaDeClasesInventada(f)), []);
   assert.deepEqual(publicadas.filter(fechaDeClasesInventada), []);
 });
 
-test('la guía no inventa la fecha de inicio de clases de 2027', () => {
+test('la guía no inventa fechas de clases de 2027', () => {
   const { content } = parseFrontmatter(readFileSync(ARCHIVO, 'utf8'));
   const frases = content.split(/(?<=[.!?])\s+|\n/);
-  assert.deepEqual(frases.filter(fechaDeClasesInventada), [], 'estas frases ponen fecha al inicio de clases de 2027, que no estaba publicada');
+  assert.deepEqual(frases.filter(fechaDeClasesInventada), [], 'estas frases ponen a las clases de 2027 una fecha que no está en la norma');
+});
+
+test('la guía dice cuándo empiezan las clases de 2027 y cita la norma', () => {
+  const { frontmatter, content } = parseFrontmatter(readFileSync(ARCHIVO, 'utf8'));
+  assert.match(content, /lunes 8 de marzo de 2027/);
+  assert.ok(frontmatter.fuentes.some((f) => f.norma.includes('R.M. 751-2026-MINEDU')), 'falta la norma del año escolar 2027 en fuentes');
 });

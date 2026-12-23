@@ -1,0 +1,110 @@
+---
+// /talento/ del sitio: el centro del tema empleo dentro de www (fase 0 del plan de tráfico, aprobada por la
+// fundadora el 22-dic-2026). Junta lo que el sitio ya tiene para quien busca trabajo (las seis herramientas,
+// en el orden de la búsqueda, y las guías que estén publicadas) y para el negocio que contrata («Arme su aviso»
+// y los cinco artículos de contratación). El pie la nombra «Guías para buscar trabajo».
+//
+// Dice que Coddvisor Talento está en preparación, con la marca «En desarrollo», sin formulario, sin lista de
+// espera y sin enlace a talento.coddvisor.com: eso se prende con la bandera (src/datos/talento.ts) el día que
+// Talento abra del todo, no antes (decisión 5). Todo lo que dice vive en src/datos/buscar-trabajo.ts; el orden
+// de las herramientas, en src/datos/herramientas.ts; las guías, en src/talento/piezas.ts.
+// Sin cierre cobalto ni botón ámbar: esta página no vende el sistema.
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import TarjetaLectura from '../../components/TarjetaLectura.astro';
+import { herramientas, caminoDeLaBusqueda } from '../../datos/herramientas';
+import { centro } from '../../datos/buscar-trabajo';
+import { rotulos, seccion } from '../../datos/talento-guias';
+import { cargarPiezas } from '../../talento/piezas';
+import { migas, estructurados } from '../../datos/estructurados';
+
+const herramienta = (href: string) => {
+  const h = herramientas.find((x) => x.href === href);
+  if (!h) throw new Error(`/talento/: ${href} no está en src/datos/herramientas.ts.`);
+  return h;
+};
+const paraQuienBusca = caminoDeLaBusqueda.map((p) => herramienta(p.href));
+const delNegocio = herramienta(centro.herramientaDelNegocio);
+
+const archivos = import.meta.glob('../../articulos/*.md', { eager: true }) as Record<string, any>;
+const articulos = centro.articulosParaContratar.map((href) => {
+  const md = Object.entries(archivos).find(([ruta]) => href === '/blog/' + ruta.split('/').pop()!.replace(/\.md$/, '') + '/')?.[1];
+  if (!md) throw new Error(`/talento/: ${href} no es un artículo de src/articulos/.`);
+  const a = md.frontmatter;
+  return { href, titulo: a.titulo as string, resumen: a.resumen as string, categoria: a.categoria as string, subtema: a.subtema as string, publicada: a.publicada as string, lectura: a.lectura as number };
+});
+
+// Las guías: en producción, solo las publicadas; en la vista previa (TALENTO_VER_BORRADORES=1), también los borradores, marcados.
+const { armadas } = await cargarPiezas();
+
+const ld = estructurados(Astro.site!, [migas(Astro.site!, [{ nombre: centro.rotulo, ruta: centro.ruta }])]);
+---
+<Base titulo={centro.tituloPestana} descripcion={centro.descripcion} estructurados={ld}>
+
+<EncabezadoInterior rotulo={centro.rotulo} titulo={centro.titulo} id="talento-t" alterna>
+  <p class="bajada">{centro.bajada}</p>
+</EncabezadoInterior>
+
+<section class="seccion" id="busca" aria-labelledby="busca-t">
+  <div class="col">
+    <div class="seccion-cab">
+      <h2 class="titular" id="busca-t">{centro.busca.titulo}</h2>
+      <p class="bajada">{centro.busca.bajada}</p>
+    </div>
+    <ul class="lecturas tal-lista">
+      {paraQuienBusca.map((h) => (
+        <TarjetaLectura href={h.href} titulo={h.nombre} tema={h.categoria} etiqueta={h.subtema} resumen={`${h.frase}.`} />
+      ))}
+    </ul>
+
+    <h3 class="tal-sub" id="guias-t">{centro.busca.guias}</h3>
+    {armadas.length > 0 ? (
+      <ul class="lecturas tal-lista" aria-labelledby="guias-t">
+        {armadas.map((x) => (
+          <TarjetaLectura href={x.ruta} titulo={x.encabezado.titulo} tema={seccion.dibujoDe} etiqueta={x.publicable ? seccion.etiquetaTarjeta : rotulos.borradorEtiqueta} resumen={x.encabezado.descripcion} publicada={x.encabezado.redactado} lectura={x.minutos} />
+        ))}
+      </ul>
+    ) : (
+      <p class="tal-nota">{centro.busca.sinGuias}</p>
+    )}
+  </div>
+</section>
+
+<section class="seccion seccion--alterna" id="negocio" aria-labelledby="negocio-t">
+  <div class="col">
+    <div class="seccion-cab">
+      <h2 class="titular" id="negocio-t">{centro.negocio.titulo}</h2>
+      <p class="bajada">{centro.negocio.bajada}</p>
+    </div>
+    <ul class="lecturas tal-lista">
+      <TarjetaLectura href={delNegocio.href} titulo={delNegocio.nombre} tema={delNegocio.categoria} etiqueta={delNegocio.subtema} resumen={`${delNegocio.frase}.`} />
+      {articulos.map((a) => (
+        <TarjetaLectura href={a.href} titulo={a.titulo} tema={a.categoria} etiqueta={a.subtema} publicada={a.publicada} lectura={a.lectura} />
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="preparacion-t">
+  <div class="col">
+    <h2 class="tal-sub tal-prep-t" id="preparacion-t">{centro.enPreparacion.nombre}</h2>
+    <p class="tal-prep-etq"><span class="menu-etq">En desarrollo</span></p>
+    <p class="tal-nota">{centro.enPreparacion.texto}</p>
+  </div>
+</section>
+
+</Base>
+
+<style>
+  .tal-sub { margin:40px 0 0; font-size:20px; font-weight:500; line-height:1.3; color:var(--tinta); }
+  .tal-prep-t { margin-top:0; }
+  .tal-prep-etq { margin-top:10px; }
+  .tal-nota { margin-top:12px; max-width:62ch; font-size:17px; line-height:1.55; color:var(--texto-2); }
+  .tal-lista { margin-top:var(--espacio-encabezado); }
+  .tal-sub + .tal-lista { margin-top:16px; }
+  /* En el teléfono, las tarjetas sin dibujo, como en /herramientas/: la lista no mide varias pantallas. */
+  @media (max-width:620px) {
+    .tal-lista :global(.lecturas), .tal-lista { gap:28px; }
+    .tal-lista :global(.tarjeta-lectura-dibujo) { display:none; }
+  }
+</style>
