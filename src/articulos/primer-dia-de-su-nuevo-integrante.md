@@ -128,3 +128,4 @@ Después diga algo concreto que hizo bien: «Dejó la mesa ordenada sin que se l
 - [Cómo lograr que se quede pasado el primer mes](/blog/que-se-quede-despues-del-primer-mes/)
 - [Cómo hacer una entrevista de trabajo corta y justa](/blog/entrevista-corta-y-justa/)
 - [Cómo responder a quienes le escriben para postular](/blog/responder-a-quienes-postulan/)
+- [Arme su aviso](/herramientas/arme-su-aviso/)
