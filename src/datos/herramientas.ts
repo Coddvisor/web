@@ -139,6 +139,17 @@ export const herramientas: Herramienta[] = [
     lectura: 4,
   },
   {
+    nombre: '¿Me conviene ir hasta allá?',
+    frase: 'Lo que le queda después del pasaje y lo que gana por cada hora fuera de casa',
+    href: '/herramientas/me-conviene-ir-hasta-alla/',
+    guia: '¿Me conviene un trabajo lejos? Cuánto le queda después del pasaje',
+    resumen: 'Por qué un sueldo más alto lejos de casa puede dejarle menos por hora, cómo medir el pasaje y el viaje, y cómo comparar dos trabajos.',
+    categoria: 'Buscar trabajo',
+    subtema: 'Antes de aceptar un trabajo',
+    publicada: '2026-12-23',
+    lectura: 4,
+  },
+  {
     nombre: 'Aviso a un familiar antes de ir',
     frase: 'El lugar y la hora de su cita de trabajo, para un familiar',
     href: '/herramientas/aviso-a-un-familiar/',
