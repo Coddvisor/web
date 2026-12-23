@@ -42,6 +42,7 @@ test('/herramientas/ ordena el grupo por el momento de la búsqueda y pone «Arm
     '/herramientas/revise-una-oferta/',
     '/herramientas/prepare-su-entrevista/',
     '/herramientas/aviso-a-un-familiar/',
+    '/herramientas/me-conviene-ir-hasta-alla/',
     '/herramientas/compare-dos-ofertas/',
   ]);
   assert.equal(grupos.find((g) => g.id === 'su-equipo').herramientas[0].href, '/herramientas/arme-su-aviso/');

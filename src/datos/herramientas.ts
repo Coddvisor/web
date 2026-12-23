@@ -247,7 +247,8 @@ export const caminoDeLaBusqueda: PasoDeLaBusqueda[] = [
   { href: '/herramientas/mensaje-para-pedir-trabajo/', siga: '/herramientas/revise-una-oferta/', porque: 'Cuando le respondan, revise la oferta antes de contestar.' },
   { href: '/herramientas/revise-una-oferta/', siga: '/herramientas/prepare-su-entrevista/', porque: 'Si la oferta pasa la revisión, practique su entrevista.' },
   { href: '/herramientas/prepare-su-entrevista/', siga: '/herramientas/aviso-a-un-familiar/', porque: 'Antes de salir a la cita, avise a alguien a dónde va.' },
-  { href: '/herramientas/aviso-a-un-familiar/', siga: '/herramientas/compare-dos-ofertas/', porque: 'Si le ofrecen el puesto, vea cuánto le queda al mes.' },
+  { href: '/herramientas/aviso-a-un-familiar/', siga: '/herramientas/me-conviene-ir-hasta-alla/', porque: 'Si le ofrecen el puesto, vea cuánto le queda después del pasaje.' },
+  { href: '/herramientas/me-conviene-ir-hasta-alla/', siga: '/herramientas/compare-dos-ofertas/', porque: 'Si tiene dos ofertas, compárelas lado a lado.' },
   { href: '/herramientas/compare-dos-ofertas/', siga: '/herramientas/revise-una-oferta/', porque: 'Antes de decir que sí, revise la oferta que eligió.' },
 ];
 

@@ -16,6 +16,7 @@
 import Base from '../../layouts/Base.astro';
 import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
 import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import SigaCon from '../../components/SigaCon.astro';
 import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
 import { irHastaAlla, conOrigen } from '../../datos/ir-hasta-alla';
 import { minimaVigente, solesCortos } from '../../datos/laboral';
@@ -127,6 +128,10 @@ const CAMPOS = [
   </div>
 </section>
 
+<SigaCon href={h.href}>
+  <InvitacionTalento />
+</SigaCon>
+
 <article class="guia guia-nueva" aria-labelledby="guia-t">
   <div class="col">
     <header class="guia-cab guia-in">
@@ -220,7 +225,6 @@ const CAMPOS = [
         </details>
       </div>
     </section>
-    <InvitacionTalento />
   </div>
 </article>
 
