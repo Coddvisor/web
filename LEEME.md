@@ -57,6 +57,10 @@ estas piezas, primero se une el lado que acepta la forma vieja y la nueva, y des
 | `src/components/PreguntasGuia.astro`, `public/preguntas.js` | «¿Le sirvió?» y las preguntas al final de cada guía; `src/pages/pregunta.astro` es `/pregunta/`, donde cada persona ve su respuesta |
 | `src/datos/aviso-familiar.ts`, `public/herramientas/aviso-familiar-cuenta.js`, `public/herramientas/aviso-familiar.js` | «Aviso a un familiar antes de ir»: todo lo que dice (el mensaje, las seis comprobaciones, sus fuentes, «Lo que no es» y la invitación a Talento), el armado del mensaje y la pantalla (ver «Aviso a un familiar antes de ir») |
 | `src/components/InvitacionTalento.astro`, `src/datos/talento.ts` | La invitación a Talento, una sola por página, y la bandera que la prende (hoy apagada) |
+| `src/components/InvitacionPublicar.astro` | El cierre de «Arme su aviso», que le habla al dueño: publicar su aviso en Coddvisor Talento. Apagado con la misma bandera |
+| `src/components/SigaCon.astro` | «Siga con»: debajo de cada herramienta de quien busca trabajo, el paso que sigue (orden en `caminoDeLaBusqueda`, `src/datos/herramientas.ts`), con la invitación a Talento dentro |
+| `src/datos/buscar-trabajo.ts`, `src/pages/talento/index.astro` | La página `/talento/` del sitio («Guías para buscar trabajo» en el pie), la franja «¿Busca trabajo?» de la portada y el enlace del blog. Ver «Guías para buscar trabajo» |
+| `src/datos/estructurados.ts` | Los datos estructurados (JSON-LD) que Base escribe en `<head>`: Organization y WebSite en la portada, migas y Article en artículos y guías. Nunca JobPosting |
 | `public/contador.js`     | El contador de puerta: suma cada página abierta (ver «Visitas y panel del equipo») |
 | `src/pages/equipo/`, `public/equipo/` | El panel `/equipo/` y su página de entrada. No salen en el menú ni en Google |
 | `servidor/supabase.js`   | Dónde está la base del sitio (Supabase) y su llave pública, en un solo lugar |
@@ -1232,6 +1236,9 @@ cookies, ni lo que alguien escribe.
   - *Tocaron WhatsApp:* cada clic en un enlace a WhatsApp, salvo los marcados con `data-sin-contacto`
     (el botón de enviar de «Aviso a un familiar»: ese mensaje no es para Coddvisor).
   - *Usaron la calculadora:* escribió o eligió algo en un formulario con `data-calculadora`.
+  - *Tocaron la invitación a Talento* (`toque_talento`, migración `20261222120000`): cada toque en un
+    enlace con `data-toque-talento` (las dos invitaciones a Talento). Hoy no suma nada: las invitaciones
+    solo se pintan con la bandera de Talento prendida.
   - *Qué tan rápido se vio:* cuánto tardó en verse lo principal de la página.
   - *Dirección que no existe:* la página de error ya no se suma como visita: anota la dirección
     pedida (`noEncontrada` en `Base.astro`).
@@ -1396,7 +1403,7 @@ sección es solo la infraestructura: ninguna pieza se publica hasta que su estad
 **Qué se publica.** Solo las piezas con estado `verificado`, `con revisor` o `publicado en www`
 (lista en `src/datos/talento-guias.ts`, `estadosPublicables`). Una pieza con `revision` distinta de
 `ninguna` pide además `revisor` y `revisado` (AAAA-MM-DD) en su encabezado. Si ninguna se puede
-publicar, no se arma ni el índice ni nada bajo `/talento/` y nada de eso entra al mapa del sitio.
+publicar, no se arma ni el índice ni nada bajo `/talento/guias/` y nada de eso entra al mapa del sitio.
 Hoy las nueve copiadas están en `borrador`: no se publica ninguna. Pasarlas a `verificado` lo decide una
 persona después de leerlas, porque la plantilla afirma que el equipo las leyó. Se publican juntas las que
 se enlazan entre sí: el armado falla si una publicable enlaza a una que no se publica.
@@ -1424,13 +1431,21 @@ muestra solo su texto, sin enlace. Cuando la página exista, se quita de esa lis
 
 **La puerta.** `src/datos/talento.ts` (`abierto` y `href`) es el único lugar que dice si Talento ya
 abrió. Apagada, el pie dice «Talento» en gris con «En desarrollo» y no se pinta ninguna invitación.
-Prendida, el pie enlaza y cada guía invita una sola vez, con `?de=herramienta`. Los textos están en
+Prendida, el pie enlaza con `?de=sitio`, cada herramienta invita con `?de=herramienta` y cada guía, una sola vez, con `?de=articulo` (las marcas, en `marcas` de `src/datos/talento-guias.ts`); el cierre de «Arme su aviso» lleva a `/avisos/nuevo?de=herramienta`. Antes de prenderla, el catálogo `empleo.origen_de_visita` del sistema tiene que conocer esas marcas. Los textos están en
 `src/datos/talento-guias.ts`.
 
 **Pruebas.** `pruebas/talento-guias.test.mjs` (con `pruebas/talento-apoyo.mjs` y los ejemplos de
 `pruebas/talento-guias/`). La página usa `src/components/LecturaLarga.astro`, una copia hecha a
 propósito del molde del blog: tres pruebas (`lectura`, `calma`, `tablas`) leen el código de
 `blog/[slug].astro`, y unir los dos moldes pide cambiarlas en otra solicitud.
+
+**La página `/talento/` del sitio (fase 0 del plan de tráfico, 22-dic-2026).** `src/pages/talento/index.astro`,
+con sus textos en `src/datos/buscar-trabajo.ts`: las seis herramientas de quien busca trabajo, en el orden de la
+búsqueda, y las guías que se publican (o una línea, si todavía no hay ninguna); «Arme su aviso» y los cinco
+artículos de contratación. Dice que Coddvisor Talento está en preparación, con la marca «En desarrollo», sin
+formulario, sin lista de espera y sin enlace a talento.coddvisor.com. El pie la nombra «Guías para buscar
+trabajo», el tema «Buscar trabajo» del blog la enlaza y la portada lleva la franja «¿Busca trabajo?» hacia
+`/herramientas/#buscar-trabajo`. Pruebas: `pruebas/talento-centro.test.mjs` y `pruebas/siga-con.test.mjs`.
 
 ## El logotipo
 
