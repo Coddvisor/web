@@ -5,7 +5,7 @@ categoria: "Planilla y beneficios"
 subtema: "Su régimen laboral"
 lectura: 4
 publicada: "2026-11-23"
-verificada: "2026-12-13"
+verificada: "2026-12-22"
 vence: "2026-12-31"
 vencido: "El decreto de este subsidio rigió hasta el 31 de diciembre de 2026. Dejamos el artículo como referencia. Si su negocio estaba en la lista y no ve el dinero, consulte gratis al 0800-16872."
 cierre: "Coddvisor arma la planilla con la asistencia de cada integrante, sede por sede. Así sabe en todo momento quién está en planilla y cuánto gana."
@@ -19,10 +19,12 @@ fuentes:
     enlace: "https://www.gob.pe/institucion/mtpe/normas-legales/8849394-365-2026-tr"
   - norma: "R.M. 000381-2026-TR (29 de noviembre de 2026, edición extraordinaria): aprueba la lista de microempresas beneficiarias"
     enlace: "https://busquedas.elperuano.pe/dispositivo/EX/2579474-1"
-  - norma: "Ministerio de Trabajo, página del subsidio: cronograma, tope de S/ 1,000, cuenta no informada y canales de consulta (leída el 13 de diciembre de 2026)"
+  - norma: "Ministerio de Trabajo, página del subsidio: cronograma, tope de S/ 1,000, cuenta no informada y canales de consulta (leída el 22 de diciembre de 2026)"
     enlace: "https://web.trabajo.gob.pe/bonomype/"
   - norma: "El Peruano, 7 de diciembre de 2026: el Ministerio de Trabajo anuncia el primer pago (noticia, no norma)"
     enlace: "https://elperuano.pe/noticia/310497-gobierno-inicia-el-pago-del-bonomype-a-mas-de-25-mil-microempresas-para-proteger-el-empleo-formal"
+  - norma: "Ministerio de Trabajo, nota del 21 de diciembre de 2026: pago a un segundo grupo de 29,449 microempresas y apertura de cuentas en el Banco de la Nación (noticia, no norma)"
+    enlace: "https://www.gob.pe/institucion/mtpe/noticias/1490536-gobierno-destina-cerca-de-s-13-millones-a-mas-de-54-mil-microempresas-para-proteger-el-empleo-formal"
   - norma: "Directiva 007-2026-MTPE/4: la lista de beneficiarias se aprueba por resolución ministerial (num. 6.3 y 7.2.4); consultas en el Centro «Formalízate Ahora» y la línea gratuita 0800-16872 (num. 8.4)"
     enlace: "https://cdn.www.gob.pe/uploads/document/file/11000042/8849394-directiva-subsidio-19-de-noviembre-de-2026-vf-1-doc-f-f-f-f-f-f-_editado-1.pdf"
   - norma: "MTPE, nota del 18 de noviembre de 2026: hasta S/ 29 millones para más de 288 mil empleos formales"
@@ -62,13 +64,13 @@ La lista la aprobó la R.M. 381-2026-TR, publicada el domingo 29 de noviembre de
 
 ## Cómo se le paga
 
-- **A la cuenta que informó.** Debe estar en soles, activa, a nombre del negocio y poder recibir transferencias del Banco de la Nación. No sirven la cuenta CTS ni la de detracciones. Si ya la había informado a SUNAT antes de que saliera la lista y cumple todo esto, vale: no hacía falta informarla de nuevo. En SUNAT Operaciones en Línea puede ver si fue aceptada.
-- **No todos cobran el mismo día.** El Ministerio anunció que el 7 de diciembre comenzó el pago a un primer grupo de 25,130 microempresas. Las demás cobran conforme se validen sus cuentas o se abran las nuevas, sin una fecha anunciada para cada grupo.
-- **Puede disponer del dinero desde el 23 de diciembre**, según el cronograma del Ministerio. Como anunció un primer pago el día 7, revise su cuenta antes. Si para el 23 no ve el depósito o no sabe en qué cuenta está, llame gratis al 0800-16872.
+- **A la cuenta que informó.** Debe estar en soles, activa, a nombre del negocio y poder recibir transferencias del Banco de la Nación. No sirven la cuenta CTS ni la de detracciones. Si ya la tenía informada en SUNAT y cumple todo esto, vale. En SUNAT Operaciones en Línea puede ver si fue aceptada.
+- **No todos cobran el mismo día.** El Ministerio anunció que el pago comenzó el 7 de diciembre para un primer grupo de 25,130 microempresas y siguió el 21 para otras 29,449: son 54,579 de las 94,035 de la lista. Las demás cobran conforme se validen sus cuentas o se abran las nuevas, sin una fecha anunciada para cada grupo.
+- **El cronograma del Ministerio señala que se puede disponer del dinero desde el 23 de diciembre.** Como ya hubo pagos antes de esa fecha, revise su cuenta. Si su cuenta la abre el Banco de la Nación, el pago depende de que ya esté abierta: vea «Si no informó su cuenta a tiempo». Si para el 23 no ve el depósito o no sabe en qué cuenta está, llame gratis al 0800-16872.
 
 ## Si no informó su cuenta a tiempo
 
-No lo dé por perdido. Según el Ministerio de Trabajo, si su negocio está en la lista y hasta el 4 de diciembre no logró informar la cuenta, o la que informó no fue validada o fue rechazada, el Ministerio pide al Banco de la Nación que abra una a nombre del negocio para depositar el subsidio. El banco la abre sin que usted tenga que aceptarla antes y asume las comisiones y gastos del pago.
+No lo dé por perdido. Según el Ministerio de Trabajo, si su negocio está en la lista y hasta el 4 de diciembre no logró informar la cuenta, o la que informó no fue validada o fue rechazada, el Ministerio pide al Banco de la Nación que abra una a nombre del negocio para depositar el subsidio. El banco la abre sin que usted tenga que aceptarla antes y asume las comisiones y gastos del pago. El 21 de diciembre, el Ministerio anunció que esa semana comenzaba la apertura de estas cuentas.
 
 - La cuenta que abre el banco puede cerrarse si queda sin saldo o pasa 30 días sin movimientos. Si se cierra con dinero, ese dinero sigue siendo suyo.
 - Para saber cómo retirar el dinero, llame gratis al Ministerio: 0800-16872, de lunes a viernes de 6:30 a. m. a 7:00 p. m.

@@ -5,7 +5,7 @@ categoria: "Inventario y compras"
 subtema: "Comprar y reponer"
 lectura: 7
 publicada: "2026-12-14"
-verificada: "2026-12-14"
+verificada: "2026-12-22"
 vence: "2027-04-30"
 vencido: "Esta guía es la de la campaña escolar de 2027. La forma de calcular la compra sigue sirviendo, pero la fecha de inicio de clases de cada año es otra."
 cierre: "En Coddvisor, cada venta descuenta el stock de su talla y color, sede por sede. Al llegar la próxima campaña, sabrá cuánto vendió de cada talla en la anterior y cuánto le sobró."
@@ -13,8 +13,14 @@ enlaces:
   - texto: "Calcule cuánto ganó este mes"
     href: "/herramientas/cuanto-gano-este-mes/"
 fuentes:
-  - norma: "R.M. 501-2025-MINEDU, art. 1: aprueba la Norma Técnica para el Año Escolar 2026 en las instituciones educativas públicas y privadas de la Educación Básica (El Peruano, 8 de noviembre de 2025)"
-    enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2456590-1"
+  - norma: "R.M. 751-2026-MINEDU, art. 1: aprueba la Norma Técnica que regula el Año Escolar 2027 en las instituciones educativas públicas y privadas de la Educación Básica (El Peruano, 16 de diciembre de 2026)"
+    enlace: "https://busquedas.elperuano.pe/dispositivo/EX/2584168-1"
+  - norma: "Anexo de la R.M. 751-2026-MINEDU, num. 5.3: inicio y fin de clases, vacaciones de medio año y cambios por región o por emergencia"
+    enlace: "https://www.gob.pe/institucion/minedu/normas-legales/8947869-751-2026-minedu"
+  - norma: "D.S. 011-2012-ED, Reglamento de la Ley General de Educación, art. 5: cada colegio puede adecuar su calendario en coordinación con la UGEL, sin reducir el tiempo de clases"
+    enlace: "https://www.gob.pe/institucion/minedu/normas-legales/118256-0011-2012-ed"
+  - norma: "Ley 26549, art. 14.1, modificado por la Ley 32562: el colegio privado informa por escrito su calendario antes de la matrícula (El Peruano, 22 de marzo de 2026)"
+    enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2498695-3"
   - norma: "El Peruano, 14 de marzo de 2026: los colegios públicos empezaron el año escolar 2026 el 16 de marzo"
     enlace: "https://elperuano.pe/noticia/291233-retorno-a-clases-62-millones-de-estudiantes-de-colegios-publicos-inician-clases-este-lunes"
 ---
@@ -24,11 +30,17 @@ Doris tiene una tienda de uniformes y zapatos escolares en Chiclayo. El año pas
 
 ## ¿Cuándo empiezan las clases en 2027?
 
-El Ministerio de Educación (Minedu) fija cada año la fecha en una norma. La de 2026 salió en El Peruano el 8 de noviembre de 2025 (R.M. 501-2025-MINEDU), y los colegios públicos empezaron el lunes 16 de marzo de 2026.
+El Ministerio de Educación (Minedu) fijó el inicio de clases el lunes 8 de marzo de 2027 y el último día el viernes 17 de diciembre de 2027 (R.M. 751-2026-MINEDU). La norma vale para los colegios públicos y los privados. A medio año no hay clases del 26 de julio al 6 de agosto. Los colegios públicos empezaron el lunes 16 de marzo de 2026, así que en 2027 las clases empiezan una semana antes.
 
-La de 2027 todavía no estaba publicada cuando revisamos esta guía, el 14 de diciembre de 2026. Mientras tanto, arme su plan con la fecha de 2026 (16 de marzo) como referencia. Cuando salga la nueva, búsquela en la página del Minedu en gob.pe y corra sus fechas si cambia.
+En su zona la fecha de las clases puede ser otra:
 
-Lo que mueve su compra no es solo el primer día de clases. Es cuándo empezaron a comprar sus clientes el año pasado. Búsquelo en su cuaderno: la semana en que la venta subió y la semana en que bajó.
+- **Por su región.** La dirección regional de educación puede cambiar las fechas de inicio y fin, sin acortar el año.
+- **Por el colegio.** Un colegio puede adecuar su calendario en coordinación con la UGEL, sin reducir el tiempo de clases.
+- **Por una emergencia.** Si El Niño u otra emergencia impide empezar, cada colegio ajusta su calendario.
+
+Los colegios privados informan su calendario a las familias por escrito antes de la matrícula. Antes de cerrar su plan, pregunte la fecha en los colegios a los que van los hijos de sus clientes.
+
+Lo que mueve su compra no es solo el primer día de clases. Es cuándo empezaron a comprar sus clientes el año pasado. Búsquelo en su cuaderno: la semana en que la venta subió y la semana en que bajó. Como en 2027 las clases empiezan antes, esté listo por si la venta también se adelanta.
 
 ## ¿Cuánto compro si tengo las ventas del año pasado?
 
@@ -89,7 +101,7 @@ Ejemplo con la talla 12 de Doris: vende 3 por día y le quedan 15. Le alcanzan p
 
 **Cuánto pedir.** Multiplique lo que vende por día por los días de campaña que le quedan. Réstele lo que tiene y lo que ya pidió y no llega. Si le quedan 20 días de campaña: 3 × 20 = 60, menos 15 que tiene, son 45 polos talla 12.
 
-**Cuándo dejar de reponer.** Si el pedido va a llegar cuando las clases ya empezaron y la venta bajó, no lo haga. Lo que llegue tarde será lo que le sobre.
+**Cuándo dejar de reponer.** Si el pedido va a llegar cuando las clases ya empezaron y la venta bajó, no lo haga. Lo que llegue tarde será lo que le sobre. Por ejemplo, las clases empiezan el lunes 8 de marzo: si su proveedor tarda 7 días, lo que pida después del lunes 1 de marzo le llegará con las clases ya empezadas.
 
 Cómo contar por talla y color sin que se le escapen las faltas está en la guía de [inventario de ropa por talla y color](/blog/inventario-talla-color/).
 
@@ -132,8 +144,8 @@ Porque no sabe qué talla saldrá más este año. Si pide todo, la plata queda e
 **¿Por qué el 70 % y no otro número?**
 Es un punto de partida. Si su proveedor repone en pocos días, puede pedir menos de entrada. Si tarda semanas, pida más. Lo que no cambia es dejar plata para la talla que sorprende.
 
-**¿Y si el Minedu publica una fecha de clases distinta a la de 2026?**
-Corra sus fechas: la de pedir, la de reponer y la de dejar de reponer. La cantidad no cambia: sale de lo que vendió.
+**¿Las clases empiezan el 8 de marzo en todos los colegios?**
+No siempre. Es la fecha que fija el Minedu para colegios públicos y privados, pero puede cambiar por decisión de su región, por el calendario de un colegio o por una emergencia. Si los colegios de sus clientes empiezan otro día, corra sus fechas: la de pedir, la de reponer y la de dejar de reponer. La cantidad no cambia: sale de lo que vendió.
 
 **¿Me conviene guardar los uniformes que sobran para el año que viene?**
 Solo si el colegio mantiene el modelo y los puede guardar limpios y secos. Si no está seguro, liquide pronto. Esa plata le sirve más en la próxima compra.

@@ -80,7 +80,7 @@ Si una falta aparece en dos conteos cortos seguidos en el mismo modelo, no la de
 
 ## Lo que le pide SUNAT
 
-Si su tienda tuvo ingresos de menos de S/ 2,750,000 el año pasado, que es el caso de la mayoría de las tiendas pequeñas, SUNAT le pide contar toda su mercadería una vez al año, al cierre, y dejar ese conteo por escrito. Es una lista con la fecha y la cantidad de cada producto; la firma su contador o la persona a cargo del conteo, y la aprueba usted como titular del negocio o su representante legal. Guárdela: es lo que mostrará si SUNAT le pregunta cuánto tenía al 31 de diciembre.
+Si su tienda tuvo ingresos de menos de 500 UIT el año pasado (S/ 2,750,000 con la UIT de 2026), que es el caso de la mayoría de las tiendas pequeñas, SUNAT le pide contar toda su mercadería una vez al año, al cierre, y dejar ese conteo por escrito. Es una lista con la fecha y la cantidad de cada producto; la firma su contador o la persona a cargo del conteo, y la aprueba usted como titular del negocio o su representante legal. Guárdela: es lo que mostrará si SUNAT le pregunta cuánto tenía al 31 de diciembre.
 
 Si sus ingresos son mayores, el registro depende de cuánto ingresó el año anterior. SUNAT lo mide en UIT, un monto que fija cada año (S/ 5,500 en 2026); su contador le confirma el tramo:
 

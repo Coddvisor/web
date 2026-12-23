@@ -111,9 +111,9 @@ Primero, revise en la tabla de arriba si ese mes le tocaba declarar. Si le tocab
 
 - **En el Régimen General, el MYPE Tributario y el Especial**, si sus ingresos del año anterior no pasaron de 150 UIT y presenta la declaración atrasada antes de que SUNAT le notifique la falta, la multa se rebaja al 100 %: no paga. Si espera a que SUNAT le avise, la rebaja es menor.
 - **En el Nuevo RUS**, si paga la cuota atrasada antes de que le notifiquen la resolución de cierre, no le cierran ni le multan. Igual paga intereses por los días de atraso.
-- **Si sus ventas del año no pasan de 150 UIT (S/ 825,000)**, la primera vez que comete este tipo de falta SUNAT le pide primero un curso virtual en vez de multarlo. El aviso llega a su buzón de SUNAT y tiene muy pocos días para hacerlo: revise el buzón seguido.
+- **Si sus ventas del año no pasan de 150 UIT (S/ 825,000 con la UIT de 2026)**, la primera vez que comete este tipo de falta SUNAT le pide primero un curso virtual en vez de multarlo. El aviso llega a su buzón de SUNAT y tiene muy pocos días para hacerlo: revise el buzón seguido.
 
-Si espera a que SUNAT lo detecte, la multa es de 1 UIT (S/ 5,500) en el Régimen General y el MYPE Tributario, y de 50 % de la UIT (S/ 2,750) en el Especial. En el Nuevo RUS es el cierre del local o una multa de al menos 5 % de la UIT (S/ 275).
+Si espera a que SUNAT lo detecte, la multa es de 1 UIT (S/ 5,500) en el Régimen General y el MYPE Tributario, y de 50 % de la UIT (S/ 2,750) en el Especial. En el Nuevo RUS es el cierre del local o una multa de al menos 5 % de la UIT (S/ 275). Los montos en soles son con la UIT de 2026, S/ 5,500.
 
 ## Si va a cerrar unos meses: la suspensión temporal
 
@@ -124,7 +124,7 @@ Si sabe que no va a vender por varios meses, por temporada, una mudanza o una en
 3. **Dura hasta 12 meses seguidos.** En un mismo año la puede comunicar hasta 2 veces, siempre que entre una y otra haya reiniciado actividades.
 4. **Comunique el reinicio a más tardar el día en que vuelve a vender.** Vender durante la suspensión es reiniciar, aunque no lo haya comunicado.
 
-Si pasan los 12 meses sin comunicar el reinicio, SUNAT puede dar de baja su RUC. No comunicar la suspensión o el reinicio también tiene multa: 50 % de la UIT (S/ 2,750) en el Régimen General y el MYPE Tributario, 25 % (S/ 1,375) en el Especial y, en el Nuevo RUS, el cierre del local o una multa de al menos 5 % de la UIT (S/ 275).
+Si pasan los 12 meses sin comunicar el reinicio, SUNAT puede dar de baja su RUC. No comunicar la suspensión o el reinicio también tiene multa: 50 % de la UIT (S/ 2,750) en el Régimen General y el MYPE Tributario, 25 % (S/ 1,375) en el Especial y, en el Nuevo RUS, el cierre del local o una multa de al menos 5 % de la UIT (S/ 275). Estos montos en soles también son con la UIT de 2026.
 
 La suspensión no lo libera de las retenciones ni, en el Régimen General y el MYPE Tributario, de la declaración anual del Impuesto a la Renta. Si va a cerrar para siempre, lo que corresponde es la baja del RUC, no la suspensión; la baja no borra lo que deba ni las declaraciones pendientes, así que póngase al día antes de pedirla.
 
