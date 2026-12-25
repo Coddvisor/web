@@ -21,7 +21,7 @@ export type Unidad = {
 };
 
 export const plato = {
-  href: '/herramientas/costo-de-un-plato/',
+  href: '/herramientas/costo-por-plato/',
 
   unidades: [
     { id: 'kg', nombre: 'kg', tipo: 'peso', base: 1000 },
