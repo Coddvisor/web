@@ -494,6 +494,7 @@ Fechas en que algo del sitio queda viejo si nadie lo revisa:
 
 | Cuándo | Qué revisar |
 |---|---|
+| El día que Coddvisor Talento abra al público | Quitar «todavía no está abierto al público» de `src/talento/guias/pedir-trabajo-por-whatsapp.md` y `que-hacer-si-no-le-contestan.md`, aquí y en su original de Coddvisor/coddvisor |
 | Antes del 30 de junio de 2027 (si vence, el sitio entero deja de armarse) | `src/talento/guias/`: `pedir-trabajo-por-whatsapp.md`, `hableme-de-usted-como-responder.md` y `cv-en-el-celular-sin-experiencia.md`. Releer sus alertas y los pasos del celular, y poner el `cierto_hasta` y las fechas de lectura nuevas, aquí y en su original de Coddvisor/coddvisor |
 | Antes del 31 de diciembre de 2027 (si vence, el sitio entero deja de armarse) | Las otras seis guías de `src/talento/guias/`: releerlas y poner el `cierto_hasta` nuevo, aquí y en su original |
 | 30 de junio de 2027 (las alertas se leyeron el 15 de diciembre de 2026; se revisan cada seis meses) y antes, si una autoridad publica una alerta nueva | `src/datos/aviso-familiar.ts`: volver a leer las cuatro alertas de El Peruano de `fuentes` (que sigan en pie, con su fecha y su enlace), y poner la fecha de lectura nueva. Si una autoridad publica una alerta nueva sobre ofertas de trabajo falsas, agregarla a una comprobación con su `fuentes`; una comprobación sin alerta se queda como «Pregunta de Coddvisor» |
