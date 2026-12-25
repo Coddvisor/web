@@ -353,7 +353,7 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   navegador** (a diferencia de las otras, que lo guardan para no perderlo): nada se guarda sin que la persona lo
   pida. Pruebas: `pruebas/cuanto-debo-vender.test.mjs`, con los casos de la ficha comprobados aparte con
   fracciones exactas. Sin datos de ley: no tiene fecha de revisión.
-- **Costo de un plato** (`/herramientas/costo-de-un-plato/`, 23-dic-2026): para quien vende comida. Por cada
+- **Costo de un plato** (`/herramientas/costo-por-plato/`, 23-dic-2026): para quien vende comida. Por cada
   ingrediente (filas que se agregan y se quitan, hasta el tope): cuánto compró y en qué unidad, cuánto pagó,
   cuánto usa y su merma (0 a 90 %). Sale el costo de cada ingrediente, el de la receta, el costo por porción
   con los otros gastos, qué parte del precio de venta se va en costo y cuánto le queda por plato, con una
