@@ -163,7 +163,7 @@ export const herramientas: Herramienta[] = [
   {
     nombre: 'Costo de un plato',
     frase: 'Cuánto le cuesta cada porción, con la merma, y cuánto le queda de su precio',
-    href: '/herramientas/costo-de-un-plato/',
+    href: '/herramientas/costo-por-plato/',
     guia: 'Cómo calcular el costo de un plato, con la merma, paso a paso',
     resumen: 'Escriba lo que compró, lo que pagó y lo que usa de cada ingrediente, y sepa cuánto le cuesta cada porción y qué parte de su precio se va en costo.',
     categoria: 'Finanzas del negocio',
