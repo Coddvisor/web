@@ -37,9 +37,9 @@ export type Grupo = {
 // Son las mismas tres partes de «Qué hace» en la portada: el menú y la portada cuentan lo mismo.
 // PENDIENTE: cuando cada producto tenga su página (/producto/vender/, etc.), solo cambia su href.
 export const productos: Enlace[] = [
-  { texto: 'Venda y cobre', frase: 'Con boleta o factura electrónica, efectivo, Yape, Plin y tarjeta', href: '/#vender' },
-  { texto: 'Controle el inventario', frase: 'Por talla y color, en el piso y el almacén de cada sede', href: '/#inventario' },
-  { texto: 'Pague la planilla', frase: 'Asistencia con código y planilla de la pequeña empresa', href: '/#planilla' },
+  { texto: 'Venda y cobre', frase: 'En desarrollo: boleta o factura electrónica, efectivo, Yape, Plin y tarjeta', href: '/#vender' },
+  { texto: 'Controle el inventario', frase: 'En desarrollo: stock por talla y color, en el piso y el almacén', href: '/#inventario' },
+  { texto: 'Pague la planilla', frase: 'En desarrollo: asistencia con código y planilla de la pequeña empresa', href: '/#planilla' },
 ];
 
 // La primera puerta es el rubro: la persona se reconoce por lo que vende (decisión del 6-dic-2026).
@@ -80,7 +80,7 @@ export type EntradaPie = Enlace | { texto: string; enDesarrollo: true };
 // `conLibro`: el grupo termina con el enlace al libro de reclamaciones (EnlaceLibro). Uno solo lo lleva.
 export const pie: { titulo: string; enlaces: EntradaPie[]; conLibro?: boolean }[] = [
   {
-    titulo: 'Producto',
+    titulo: 'Producto (en desarrollo)',
     enlaces: [
       ...porRubro.map(({ texto, href }) => ({ texto: `Para ${texto.toLowerCase()}`, href })),
       ...productos,
