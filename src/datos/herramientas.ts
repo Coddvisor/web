@@ -161,6 +161,17 @@ export const herramientas: Herramienta[] = [
     lectura: 4,
   },
   {
+    nombre: 'Costo de un plato',
+    frase: 'Cuánto le cuesta cada porción, con la merma, y cuánto le queda de su precio',
+    href: '/herramientas/costo-de-un-plato/',
+    guia: 'Cómo calcular el costo de un plato, con la merma, paso a paso',
+    resumen: 'Escriba lo que compró, lo que pagó y lo que usa de cada ingrediente, y sepa cuánto le cuesta cada porción y qué parte de su precio se va en costo.',
+    categoria: 'Finanzas del negocio',
+    subtema: 'Precios',
+    publicada: '2026-12-23',
+    lectura: 5,
+  },
+  {
     nombre: 'Arme su CV sin cuenta',
     frase: 'Su CV en PDF desde el celular, también sin experiencia. No le cuesta nada',
     href: '/herramientas/cv-sin-cuenta/',
@@ -214,6 +225,18 @@ export const herramientas: Herramienta[] = [
     subtema: 'Elegir a quién contratar',
     publicada: '2026-12-21',
     lectura: 3,
+  },
+  {
+    nombre: 'Mensajes de WhatsApp para su negocio',
+    frase: 'Su bienvenida, su mensaje fuera de horario, respuestas rápidas y un QR para su vitrina',
+    href: '/herramientas/mensajes-de-whatsapp-para-su-negocio/',
+    guia: 'Mensajes de WhatsApp para su negocio: bienvenida, respuestas rápidas y QR',
+    resumen: 'Qué escribir para que su cliente sepa su horario, cómo pagarle y cuándo llega su pedido, sin escribirlo cada vez. Con su enlace y su QR listos.',
+    categoria: 'Marketing y clientes',
+    subtema: 'WhatsApp y redes',
+    publicada: '2026-12-23',
+    lectura: 5,
+    verificada: '2026-12-23',
   },
 ];
 

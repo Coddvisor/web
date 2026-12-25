@@ -30,14 +30,15 @@ import {
 const mediosDePago = ['Yape', 'Plin', 'Efectivo', 'Tarjeta'];
 const [vender, inventario, planilla] = productos;
 // «Lo que le pasa hoy»: seis problemas del día a día, con las palabras del dueño, y lo que cambia.
-// Cada uno dice solo lo que el sistema ya hace hoy y lleva a la parte que lo resuelve.
+// El sistema está en desarrollo: «cambia» dice lo que hará, en futuro. En esta página nada que todavía
+// no exista se cuenta en presente (LEEME, «Reglas de contenido», 1).
 const problemas = [
-  { dice: 'Sé cuánto vendí recién cuando cierro.', cambia: 'Ve la venta del día sede por sede, mientras vende, y cuánto le falta para la meta.', ir: vender },
-  { dice: 'La caja nunca cuadra y no sé por qué.', cambia: 'Al cierre, la caja sabe cuánto debe haber en efectivo y en cada medio de pago.', ir: vender },
-  { dice: 'Me entero de que algo se acabó cuando el cliente lo pide.', cambia: 'Ve cuánto queda de cada producto, por talla y color, en el piso y en el almacén.', ir: inventario },
-  { dice: 'Anoto en un cuaderno y después lo paso a mano.', cambia: 'La venta se registra una vez: baja el stock, entra a la caja y queda en las cuentas.', ir: { texto: 'Cómo una venta mueve todo', href: '/como-funciona/#recorrido' } },
-  { dice: 'Cada sede lleva sus cuentas y nunca las veo juntas.', cambia: 'Cada sede con su caja y su stock, y un resumen de todas en una sola pantalla.', ir: caminos.funciona },
-  { dice: 'Calculo la planilla a mano y las tardanzas de memoria.', cambia: 'Asistencia con un código en la pantalla de la sede y la planilla de la pequeña empresa.', ir: planilla },
+  { dice: 'Sé cuánto vendí recién cuando cierro.', cambia: 'Verá la venta del día sede por sede, mientras vende, y cuánto le falta para la meta.', ir: vender },
+  { dice: 'La caja nunca cuadra y no sé por qué.', cambia: 'Al cierre, la caja le dirá cuánto debe haber en efectivo y en cada medio de pago.', ir: vender },
+  { dice: 'Me entero de que algo se acabó cuando el cliente lo pide.', cambia: 'Verá cuánto queda de cada producto, por talla y color, en el piso y en el almacén.', ir: inventario },
+  { dice: 'Anoto en un cuaderno y después lo paso a mano.', cambia: 'La venta se registrará una vez: bajará el stock, entrará a la caja y quedará en las cuentas.', ir: { texto: 'Cómo una venta mueve todo', href: '/como-funciona/#recorrido' } },
+  { dice: 'Cada sede lleva sus cuentas y nunca las veo juntas.', cambia: 'Cada sede tendrá su caja y su stock, con un resumen de todas en una sola pantalla.', ir: caminos.funciona },
+  { dice: 'Calculo la planilla a mano y las tardanzas de memoria.', cambia: 'Su equipo marcará asistencia con un código en la pantalla de la sede, y con eso se preparará la planilla.', ir: planilla },
 ];
 // Tres herramientas gratis en la portada, como tarjetas de lectura; las demás, en /herramientas/.
 const herramientasDePortada = herramientas.slice(0, 3);
@@ -48,16 +49,16 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
 ---
 <Base
   titulo="Coddvisor: software de gestión para micro y pequeñas empresas del Perú"
-  descripcion="Coddvisor reúne la venta, la caja, el inventario y la planilla en un solo lugar. Estamos empezando y buscamos los primeros negocios que quieran probarlo."
+  descripcion="Estamos construyendo un sistema para llevar la venta, los gastos, la caja y el inventario. Buscamos los primeros negocios que quieran probarlo."
   estructurados={ld}>
 <!-- 1. Portada partida en dos: a un lado el mensaje y los tres caminos; al otro, la maqueta del
      producto en su marco. Clara, sin franja sobre el título y sin nada que entre animado. -->
 <section class="seccion portada-partida" id="inicio" aria-labelledby="portada-t">
   <div class="col partida">
     <div class="partida-texto">
-      <p class="rotulo">Software de gestión para mypes del Perú</p>
+      <p class="rotulo">Software de gestión en desarrollo para mypes del Perú</p>
       <h1 class="titular titular--xl" id="portada-t">Vea cada día cómo le va a su negocio.</h1>
-      <p class="bajada">Venta, caja, inventario y planilla en un solo lugar. <b>Lo que se vende descuenta el stock, entra a la caja y queda en las cuentas</b>, sede por sede.</p>
+      <p class="bajada">Estamos construyendo un sistema para la venta, los gastos, la caja y el inventario. <b>Cada venta bajará el stock, entrará a la caja y quedará en las cuentas</b>, sede por sede.</p>
       <!-- Los tres caminos (src/datos/caminos.ts): el ámbar es el de más compromiso y el único de la
            página; el de en medio, hielo; el más liviano, una herramienta gratis, como enlace. -->
       <div class="portada-acc">
@@ -66,9 +67,9 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
       </div>
       <a class="portada-otro" href={caminos.herramienta.href}>o <span>{caminos.herramienta.texto.toLowerCase()}</span> <span aria-hidden="true">→</span></a>
       <ul class="confianza">
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Boletas y facturas electrónicas</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Varias sedes y almacén</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Funciona en el navegador</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Todavía en desarrollo</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Buscamos los primeros negocios</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Las herramientas gratis ya se pueden usar</li>
       </ul>
     </div>
 
@@ -149,15 +150,16 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
 </section>
 
 <!-- 2. Lo que le pasa hoy: seis problemas del día a día y lo que cambia, sin caja. -->
-<Problemas id="problemas-t" rotulo="Lo que le pasa hoy" titulo="Seis cosas que se repiten en una tienda. Y lo que cambia." problemas={problemas} alterna />
+<Problemas id="problemas-t" rotulo="Lo que le pasa hoy" titulo="Seis cosas que se repiten en una tienda. Y lo que queremos cambiar." problemas={problemas} alterna />
 
 <!-- 3. Qué hace: las pestañas y sus pantallas de ejemplo. Cambian solo cuando la persona abre otra
      pestaña (sitio.js). Sin botón ámbar aquí: el único de la página es el de la portada. -->
 <section class="seccion" id="producto" aria-labelledby="producto-t">
   <div class="col">
     <div class="seccion-cab">
-      <p class="rotulo">Qué hace</p>
+      <p class="rotulo">En desarrollo</p>
       <h2 class="titular titular--ancho" id="producto-t">Tres partes del negocio, una sola fuente de verdad.</h2>
+      <p class="bajada">Así queremos que funcione. Todavía no está disponible, y la planilla viene después.</p>
     </div>
 
     <div class="producto-cuerpo" id="producto-cuerpo">
@@ -165,7 +167,7 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
         <div class="pestana es-activa" id="vender">
           <h3><button class="pestana-b" type="button" aria-expanded="true" aria-controls="pestana-1"><span class="pestana-n">01</span>Venda y cuadre la caja</button></h3>
           <div class="pestana-det" id="pestana-1">
-            <p>Venta en la tienda con comprobante electrónico, apertura y cierre de caja en cada sede.</p>
+            <p>Tendrá venta en la tienda con comprobante electrónico, y apertura y cierre de caja en cada sede.</p>
             <ul class="checks">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Boleta y factura electrónica</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Efectivo, Yape, Plin y tarjeta</li>
@@ -176,7 +178,7 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
         <div class="pestana" id="inventario">
           <h3><button class="pestana-b" type="button" aria-expanded="false" aria-controls="pestana-2"><span class="pestana-n">02</span>Controle el inventario de cada sede</button></h3>
           <div class="pestana-det" id="pestana-2">
-            <p>Cuánto hay de cada producto, por talla y color, en el piso y en el almacén de cada sede.</p>
+            <p>Mostrará cuánto hay de cada producto, por talla y color, en el piso y en el almacén de cada sede.</p>
             <ul class="checks">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Por talla y color</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Piso y almacén de cada sede</li>
@@ -187,7 +189,7 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
         <div class="pestana" id="planilla">
           <h3><button class="pestana-b" type="button" aria-expanded="false" aria-controls="pestana-3"><span class="pestana-n">03</span>Marque asistencia y pague la planilla</button></h3>
           <div class="pestana-det" id="pestana-3">
-            <p>Marcación con un código que cambia en la pantalla de la sede, sin huellas ni fotos del rostro.</p>
+            <p>Se marcará con un código que cambia en la pantalla de la sede, sin huellas ni fotos del rostro.</p>
             <ul class="checks">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tardanzas según su reglamento interno</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Planilla del régimen de la pequeña empresa</li>
@@ -245,13 +247,13 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
     </div>
 
     <div class="tambien">
-      <p class="tambien-t">También lleva:</p>
+      <p class="tambien-t">También queremos sumar:</p>
       <ul class="tambien-lista">
         <li><span class="ico40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span>Gastos</li>
         <li><span class="ico40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg></span>Cuentas de dinero</li>
         <li><span class="ico40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>Estados financieros por sede</li>
-        <li class="en-des"><span class="ico40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>Compras <span class="etq-des">EN DESARROLLO</span></li>
-        <li class="en-des"><span class="ico40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></span>Producción en taller <span class="etq-des">EN DESARROLLO</span></li>
+        <li><span class="ico40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>Compras</li>
+        <li><span class="ico40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></span>Producción en taller</li>
       </ul>
     </div>
   </div>
@@ -274,7 +276,7 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
     <div class="seccion-cab">
       <p class="rotulo">Por rubro</p>
       <h2 class="titular titular--ancho" id="rubros-t">¿Vende ropa o calzado? Empezamos por su rubro.</h2>
-      <p class="bajada">Tallas y colores, piso y almacén, cambios y devoluciones: lo que pide una tienda de ropa ya está en el sistema.</p>
+      <p class="bajada">Tallas y colores, piso y almacén, cambios y devoluciones: empezamos por lo que pide una tienda de ropa.</p>
     </div>
     <ul class="puertas">
       {rubros.map((r) => (
@@ -332,19 +334,19 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
       <li>
         <span class="etapa-ico etapa-ico--hoy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13v8h14v-8"/></svg></span>
         <p class="etapa-et etapa-et--hoy">HOY</p>
-        <h3>El sistema ya funciona</h3>
-        <p>Venta, caja, inventario, asistencia y planilla, con varias sedes, en uso todos los días.</p>
+        <h3>Estamos construyendo el sistema</h3>
+        <p>Empezamos por la venta, los gastos, la caja y el inventario. Las boletas electrónicas y la planilla vienen después. Todavía no está disponible.</p>
       </li>
       <li>
         <span class="etapa-ico etapa-ico--ahora"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-        <p class="etapa-et etapa-et--ahora">AHORA</p>
-        <h3>Lo preparamos para otros negocios</h3>
-        <p>Para que cada negocio tenga su propio espacio, con sus datos separados y protegidos.</p>
+        <p class="etapa-et etapa-et--ahora">ANTES DE PROBARLO</p>
+        <h3>Cada negocio con su propio espacio</h3>
+        <p>Los datos de cada negocio irán separados y protegidos.</p>
       </li>
       <li>
         <span class="etapa-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
         <p class="etapa-et">DESPUÉS</p>
-        <h3>Lo probamos con un grupo pequeño</h3>
+        <h3>Lo probaremos con un grupo pequeño</h3>
         <p>Pocos negocios, acompañados de cerca. Ajustaremos el producto con lo que aprendamos de ellos.</p>
       </li>
     </ol>
@@ -361,19 +363,19 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
     <div class="faq">
       <details>
         <summary>¿Emite boletas y facturas electrónicas?<span class="mas" aria-hidden="true">+</span></summary>
-        <p>Sí. Emite boletas y facturas electrónicas desde la caja de cada sede, en el momento de la venta.</p>
+        <p>Todavía no. Está previsto para una etapa posterior: emitirlas desde la caja de cada sede, al momento de vender.</p>
       </details>
       <details>
         <summary>¿Sirve si tengo varias sedes?<span class="mas" aria-hidden="true">+</span></summary>
-        <p>Sí. Cada sede lleva su caja y su inventario, con traslados entre sedes y un resumen de todas.</p>
+        <p>Todavía no está disponible. Queremos que cada sede lleve su caja y su inventario, con traslados y un resumen de todas.</p>
       </details>
       <details>
         <summary>¿Tengo que instalar algo?<span class="mas" aria-hidden="true">+</span></summary>
-        <p>No. Funciona en el navegador, en la computadora de la caja.</p>
+        <p>En la computadora no tendrá que instalar nada: se usará en el navegador.</p>
       </details>
       <details>
         <summary>¿Mis datos quedan separados de otros negocios?<span class="mas" aria-hidden="true">+</span></summary>
-        <p>En eso trabajamos ahora: que cada negocio tenga su propio espacio, con sus datos separados y protegidos, antes de abrir la prueba.</p>
+        <p>Así lo estamos construyendo: cada negocio con su propio espacio y sus datos separados, antes de abrir la prueba.</p>
       </details>
       <!-- PENDIENTE: «¿Cuánto cuesta?» se agrega cuando tengamos la respuesta. No publicar un hueco. -->
     </div>
@@ -389,7 +391,7 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
       <div class="contacto-tx" data-tema="oscuro">
         <span class="franja-sello" aria-hidden="true"></span>
         <h2 class="titular titular--contacto" id="contacto-t">¿Quiere que su negocio sea de los primeros?</h2>
-        <p class="bajada">Cuéntenos qué vende, cuántas personas trabajan con usted y cuántas sedes tiene. Le respondemos nosotros.</p>
+        <p class="bajada">El sistema todavía no se puede probar. Cuéntenos qué vende, cuántas personas trabajan con usted y cuántas sedes tiene. Le respondemos nosotros.</p>
         <div class="contacto-vias">
           <a data-wa data-wa-texto hidden href="/#contacto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp</span></a>
           <a href="mailto:equipo@coddvisor.com" data-correo-enlace><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>equipo@coddvisor.com</span></a>
@@ -523,7 +525,7 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
   .busca-trabajo .busca-trabajo-a { margin-top:0; flex-basis:100%; }
 
   /* ---------- 7. Etapa ----------
-     Tres pasos. «Hoy» en ámbar tostado (el ámbar que se lee sobre claro) y «Ahora» en el color del
+     Tres pasos. «Hoy» en ámbar tostado (el ámbar que se lee sobre claro) y «Antes de probarlo» en el color del
      enlace; los dos llevan además su palabra, así que no dependen del color. */
   .etapa-pasos { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0, 1fr); gap:32px; }
   @media (min-width:48rem) { .etapa-pasos { grid-template-columns:repeat(3, minmax(0, 1fr)); } }

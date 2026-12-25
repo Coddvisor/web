@@ -105,5 +105,8 @@ const ld = estructurados(Astro.site!, [
   .talento-franja { padding:12px 0; background:var(--aviso-fondo); color:var(--aviso); font-size:15px; line-height:1.5; }
   .talento-franja p { margin:0; }
   .talento-franja p::before { content:"! "; font-weight:700; }
+  /* Las tablas de las guías son de frases, no de cifras: ninguna columna va a la derecha ni en letra de cifras. */
+  .guia-cuerpo.art-cuerpo th:not(:first-child) { text-align:left; }
+  .guia-cuerpo.art-cuerpo td:not(:first-child) { text-align:left; font-family:inherit; }
 </style>
 </Base>

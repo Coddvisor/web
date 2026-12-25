@@ -16,7 +16,7 @@ export const marca = {
   nombre: 'Coddvisor',
   /** El ícono cuadrado del sitio (public/), que sirve de logotipo. */
   logo: '/apple-touch-icon.png',
-  descripcion: 'Software de gestión para micro y pequeñas empresas del Perú.',
+  descripcion: 'Software de gestión en desarrollo para micro y pequeñas empresas del Perú.',
   idioma: 'es-PE',
   /** Quién firma los artículos y las guías (el mismo autor que muestra la página). */
   autor: 'Equipo Coddvisor',

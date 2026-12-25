@@ -13,6 +13,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { minimas, pensiones, costo, periodos } from '../src/datos/laboral.ts';
 import { tasasIgv } from '../src/datos/igv.ts';
 import { vender } from '../src/datos/vender.ts';
+import { plato } from '../src/datos/costo-de-un-plato.ts';
 import { cargar, paginaFalsa } from './pagina-falsa.mjs';
 
 const CARPETA = new URL('../public/herramientas/', import.meta.url);
@@ -130,6 +131,8 @@ const HERRAMIENTAS = [
   { nombre: 'precio y margen', archivos: ['montos.js', 'cuenta-del-dia.js', 'cuanto-gano-cuenta.js', 'igv-cuenta.js', 'precio-y-margen-cuenta.js', 'precio-y-margen.js'], formulario: 'precio', cuenta: 'CoddvisorPrecio', dice: ['veredicto', 'No cargó la cuenta'] },
   // ¿Cuánto debo vender? toma el lector de la ganancia del mes; la página le deja sus textos en CODDVISOR_VENDER.
   { nombre: 'cuánto debo vender', archivos: ['montos.js', 'cuenta-del-dia.js', 'cuanto-gano-cuenta.js', 'cuanto-debo-vender-cuenta.js', 'cuanto-debo-vender.js'], formulario: 'vender', cuenta: 'CoddvisorVender', dice: ['veredicto', 'No cargó la cuenta'], ventana: { CODDVISOR_VENDER: { enlace: 'https://www.coddvisor.com/herramientas/cuanto-debo-vender/?de=compartido', imagen: vender.imagen, whatsapp: vender.whatsapp } } },
+  // El costo de un plato lee y escribe los montos con montos.js; la página le deja sus unidades y topes en CODDVISOR_PLATO.
+  { nombre: 'costo de un plato', archivos: ['montos.js', 'costo-de-un-plato-cuenta.js', 'costo-de-un-plato.js'], formulario: 'plato', cuenta: 'CoddvisorPlato', dice: ['veredicto', 'No cargó la cuenta'], ventana: { CODDVISOR_PLATO: plato } },
 ];
 const abrir = (h, archivos) => paginaFalsa({ archivos, formulario: h.formulario, hoy: '2026-11-28T10:00:00',
   ventana: { CODDVISOR_MINIMAS: minimas, CODDVISOR_TASAS_IGV: tasasIgv, CODDVISOR_COSTO: { pensiones, costo }, ...(h.periodo ? { CODDVISOR_PERIODO: h.periodo } : {}), ...(h.ventana || {}) } });
