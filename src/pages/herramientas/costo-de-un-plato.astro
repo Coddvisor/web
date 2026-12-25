@@ -1,0 +1,283 @@
+---
+// Herramienta gratis: costo de un plato. La herramienta arriba y su guía debajo.
+// Promesa: la persona escribe su receta (cuántas porciones rinde y, por cada ingrediente, cuánto compró,
+// cuánto pagó, cuánto usa y cuánto se pierde al limpiar o cocinar) y sabe cuánto le cuesta cada porción,
+// qué parte de su precio de venta se va en costo y cuánto le queda por plato. Puede imprimir la ficha de
+// receta. Se usa sin registrarse y nada sale de su computadora.
+//
+// La cuenta vive en public/herramientas/costo-de-un-plato-cuenta.js; la pantalla, en
+// public/herramientas/costo-de-un-plato.js. Las unidades, los topes, los enlaces y el ejemplo, en
+// src/datos/costo-de-un-plato.ts, que esta página le pasa al programa en window.CODDVISOR_PLATO.
+// No usa cifras de ley ni de mercado: no lleva fecha de revisión. Si el precio de venta incluye IGV, el
+// aviso lleva a la calculadora del IGV para sacarlo antes.
+// Pruebas: pruebas/costo-de-un-plato.test.mjs.
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import CierreFuerte from '../../components/CierreFuerte.astro';
+import PreguntasGuia from '../../components/PreguntasGuia.astro';
+import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
+import { conVersion } from '../../layouts/version';
+import { plato } from '../../datos/costo-de-un-plato';
+
+const h = herramientas.find((x) => x.href === plato.href)!;
+const topes = plato.topes;
+---
+<Base
+  titulo="Costo de un plato: calcule su costo por porción, gratis | Coddvisor"
+  descripcion="Calcule cuánto le cuesta cada porción de su receta, con la merma de cada ingrediente, y qué parte de su precio se va en costo. Imprima su ficha de receta. Gratis y sin registrarse.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
+
+<EncabezadoInterior rotulo="Herramienta gratis" titulo="¿Cuánto le cuesta cada plato que vende?" id="cp-t">
+  <p class="bajada">Escriba su receta, ingrediente por ingrediente. Sabrá cuánto le cuesta cada porción, con lo que se pierde al limpiar y cocinar, y cuánto le queda de su precio.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratis y sin registrarse</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le pedimos su correo</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su computadora</li>
+  </ul>
+</EncabezadoInterior>
+
+<section class="her-sec" aria-label="Calculadora del costo de un plato">
+  <div class="col col--ancho">
+    <div class="lienzo">
+      <form class="cierre" id="plato" autocomplete="off" novalidate data-calculadora>
+        <div class="hoja">
+          <fieldset class="paso">
+            <legend><i>1</i>Su plato</legend>
+            <div class="paso-campos paso-campos--2">
+              <div class="campo">
+                <label for="cp-plato">Nombre del plato</label>
+                <input id="cp-plato" name="plato" type="text" maxlength="80" placeholder="Arroz con pollo">
+              </div>
+              <div class="campo">
+                <label for="cp-porciones">Porciones que rinde</label>
+                <input id="cp-porciones" name="porciones" type="text" inputmode="numeric" aria-describedby="cp-porciones-n">
+                <small class="campo-nota" id="cp-porciones-n">Cuántos platos salen de esta receta.</small>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend><i>2</i>Sus ingredientes</legend>
+            <p class="paso-ayuda">Por cada uno: cuánto compró y cuánto pagó por eso, cuánto usa en la receta y qué parte se pierde al limpiarlo o cocinarlo (la merma).</p>
+            <div class="cp-filas" data-filas></div>
+            <button type="button" class="boton-claro cp-agregar" data-accion="agregar">+ Agregar ingrediente</button>
+            <p class="paso-ayuda cp-tope">Hasta {topes.ingredientes} ingredientes. La merma va de 0 a {topes.merma} %.</p>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend><i>3</i>Otros gastos y su precio</legend>
+            <div class="paso-campos paso-campos--2">
+              <div class="campo">
+                <label for="cp-otros">Otros gastos por porción <small>(si quiere)</small></label>
+                <div class="monto"><span>S/</span><input id="cp-otros" name="otros" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="cp-otros-n"></div>
+                <small class="campo-nota" id="cp-otros-n">El gas, el aceite de freír o el táper de cada plato.</small>
+              </div>
+              <div class="campo">
+                <label for="cp-precio">Precio de venta del plato <small>(si quiere)</small></label>
+                <div class="monto"><span>S/</span><input id="cp-precio" name="precio" type="text" inputmode="decimal" aria-describedby="cp-precio-n"></div>
+                <small class="campo-nota" id="cp-precio-n">Si su precio incluye IGV, sáquelo antes con la <a href={plato.enlaces.igv}>calculadora del IGV</a> y escriba el precio sin IGV.</small>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="veredicto" aria-labelledby="res-t">
+          <p class="igv-et" id="res-t">Su plato</p>
+          <div class="ver-estado" data-e="vacio" role="status" aria-live="polite">
+            <p class="ver-v" data-r="veredicto">Agregue un ingrediente</p>
+            <p class="ver-l" data-r="linea">Escriba cuánto compró, cuánto pagó y cuánto usa en la receta. Aquí verá cuánto le cuesta cada plato.</p>
+          </div>
+          <div class="ver-desglose">
+            <p><span>Insumos de la receta</span><b data-r="suma">—</b></p>
+            <p><span>Insumos por porción</span><b data-r="insumos">—</b></p>
+            <p><span>Otros gastos por porción</span><b data-r="otros">—</b></p>
+          </div>
+          <p class="ver-dif"><span>Costo por porción</span><b data-r="porcion">—</b></p>
+          <div class="cp-reparto" aria-hidden="true"><i data-reparto></i></div>
+          <p class="ver-dif ver-total"><span>Parte del precio en costo</span><b data-r="parte">—</b></p>
+          <p class="ver-dif ver-total"><span>Le queda por plato</span><b data-r="queda">—</b></p>
+          <div class="ver-acc">
+            <button type="button" class="boton-claro" data-accion="ejemplo">Probar con un ejemplo</button>
+            <button type="button" class="enlace-boton" data-accion="borrar">Empezar de nuevo</button>
+          </div>
+          <p class="ver-nota">Los montos se redondean al céntimo solo al mostrarlos. Lo que escribe se guarda solo en este navegador. No llega a nosotros.</p>
+        </aside>
+      </form>
+
+      <section class="cp-hoja" aria-label="Ficha de receta">
+        <div class="cp-ficha" id="cp-ficha" data-ficha></div>
+        <p class="cp-imprimir"><button type="button" class="boton-claro" data-imprimir hidden>Imprimir la ficha de receta</button></p>
+      </section>
+    </div>
+  </div>
+  <a class="barra-movil" href="#res-t" data-barra data-e="vacio"><span data-barra-tx>Agregue un ingrediente</span><b data-barra-n></b></a>
+</section>
+
+<!-- Guía: cómo sacar el costo de un plato. Lo largo (a cuánto venderlo) está en la guía del blog «Cómo
+     ponerle precio a lo que vende» y en la calculadora de precio y margen, y aquí se enlaza. -->
+<article class="guia guia-nueva" aria-labelledby="guia-t">
+  <div class="col">
+    <header class="guia-cab guia-in">
+      <p class="rotulo">Guía: {h.categoria}</p>
+      <h2 class="titular guia-t" id="guia-t">{h.guia}</h2>
+      <p class="guia-meta">{autor}, <time datetime={h.publicada}>{fechaLarga(h.publicada)}</time>, {h.lectura} min de lectura</p>
+    </header>
+
+    <nav class="guia-indice" aria-label="En esta guía">
+      <a href="#g-resumen" data-ind="g-resumen">En 30 segundos</a>
+      <a href="#g-cuanto" data-ind="g-cuanto">Cuánto cuesta</a>
+      <a href="#g-pasos" data-ind="g-pasos">Paso a paso</a>
+      <a href="#g-merma" data-ind="g-merma">La merma</a>
+      <a href="#g-precio" data-ind="g-precio">Su precio</a>
+      <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
+    </nav>
+
+    <div class="resumen30 guia-sec" id="g-resumen">
+      <b class="r">EN 30 SEGUNDOS</b>
+      <p>El costo de un plato es lo que pagó por lo que usa de cada ingrediente, más lo que se pierde al limpiarlo y cocinarlo. Sume todo, divida entre las porciones y súmele el gas y el táper. Así sabe qué parte de su precio se va en costo y cuánto le queda para lo demás.</p>
+    </div>
+
+    <section class="guia-sec" id="g-cuanto" aria-labelledby="g-cuanto-t">
+      <h3 class="guia-sec-t" id="g-cuanto-t">¿Cuánto me cuesta un plato?</h3>
+      <div class="guia-texto">
+        <p>Lo que le cuesta lo que pone en la olla, dividido entre los platos que salen. Parece fácil, pero hay una trampa: lo que compra no es lo que usa. Del pollo se van el hueso y el pellejo; de la zanahoria, la cáscara. Esa parte también la pagó.</p>
+        <p><b>Un ejemplo.</b> Rosa tiene un menú en Comas. Su arroz con pollo rinde 4 porciones. Compró 2 kg de pollo a S/ 20: le sale S/ 10.00 el kg. Para la receta necesita 1 kg de pollo limpio, pero al limpiarlo pierde el 25 %. Para tener ese kilo, compra 1.333 kg, y eso le cuesta <b>S/ 13.33</b>, no S/ 10.00.</p>
+        <p>Con el arroz, las arvejas, la zanahoria y el culantro, la receta le cuesta <b>S/ 18.87</b>. Entre 4 porciones, S/ 4.72 por plato. Con S/ 0.50 de gas y táper, cada plato le cuesta <b>S/ 5.22</b>. Lo vende a S/ 12: el 43.5 % de su precio se va en costo y le quedan S/ 6.78 por plato. Es el ejemplo que sale al tocar «Probar con un ejemplo».</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-pasos" aria-labelledby="g-pasos-t">
+      <h3 class="guia-sec-t" id="g-pasos-t">¿Cómo calculo el costo de mi plato?</h3>
+      <div class="guia-pro">
+        <ol class="pasos-pro" data-pasos>
+          <li data-paso="0"><span class="n">PASO 1</span><h4>Saque el precio por kilo, litro o unidad.</h4><p>Lo que pagó entre lo que compró. Si compró en gramos o mililitros, la herramienta lo pasa a kilos o litros sola.</p></li>
+          <li data-paso="1"><span class="n">PASO 2</span><h4>Sume lo que se pierde.</h4><p>Divida lo que usa entre lo que queda después de limpiar: con 25 % de merma, queda 0.75 de cada kilo. Eso es lo que de verdad tiene que comprar.</p></li>
+          <li data-paso="2"><span class="n">PASO 3</span><h4>Multiplique y sume.</h4><p>El precio por kilo por lo que tiene que comprar da el costo de cada ingrediente. Súmelos todos: es el costo de la receta.</p></li>
+          <li data-paso="3"><span class="n">PASO 4</span><h4>Divida entre las porciones.</h4><p>Y súmele lo que gasta en cada plato aparte de los ingredientes: el gas, el aceite de freír, el táper.</p></li>
+        </ol>
+        <div class="escena" aria-hidden="true">
+          <p class="igv-et">El pollo de Rosa</p>
+          <div class="ecu">
+            <p class="ecu-l ecu-fila" data-l="0"><span>Precio por kg</span><span>20 ÷ 2 = 10.00</span></p>
+            <p class="ecu-l ecu-fila" data-l="1"><span>Hay que comprar</span><span>1 ÷ 0.75 = 1.333 kg</span></p>
+            <p class="ecu-l ecu-fila" data-l="2"><span>Costo del pollo</span><span>10 × 1.333 = 13.33</span></p>
+            <p class="ecu-l ecu-fila tot" data-l="3"><span>Costo por plato</span><span class="ok">18.87 ÷ 4 + 0.50 = 5.22 ✓</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-merma" aria-labelledby="g-merma-t">
+      <h3 class="guia-sec-t" id="g-merma-t">¿Qué es la merma y cómo la mido?</h3>
+      <div class="guia-texto">
+        <p>Es la parte de lo que compra que no llega al plato: la cáscara, el hueso, la grasa que se bota, el agua que se va al cocinar. No hay un número que sirva para todos: depende de su proveedor, de su corte y de cómo cocina. Por eso conviene medirla una vez en su cocina.</p>
+        <p><b>Cómo medirla.</b> Pese lo que compró antes de limpiarlo. Límpielo y vuelva a pesarlo. Lo que se fue, dividido entre lo que pesaba al principio, por 100, es su merma. Si 2 kg de pollo quedan en 1.5 kg limpio, se fueron 0.5 kg: 0.5 ÷ 2 × 100 = 25 %.</p>
+        <p>Si un ingrediente no pierde nada, como el arroz que entra entero a la olla, deje la merma vacía.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-precio" aria-labelledby="g-precio-t">
+      <h3 class="guia-sec-t" id="g-precio-t">¿Y qué hago con el resultado?</h3>
+      <div class="guia-texto">
+        <p>Compárelo con su precio. Lo que le queda por plato no es su ganancia: de ahí salen el alquiler, el sueldo de quien le ayuda, la luz y el agua. Lo que sobra después de eso es lo que gana.</p>
+        <p>¿Cuánto debería quedarle? Depende de sus gastos del mes y de cuántos platos vende. Con <a href={plato.enlaces.cuantoDeboVender}>«¿Cuánto debo vender?»</a> ve cuánto tiene que vender para pagarlos, y con la <a href={plato.enlaces.precioYMargen}>calculadora de precio y margen</a>, a cuánto vender para que cada plato le deje lo que necesita.</p>
+        <p>Si su precio incluye IGV, el IGV no es suyo: es de SUNAT. Antes de escribir su precio, sáquele el IGV con la <a href={plato.enlaces.igv}>calculadora del IGV</a>.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
+      <h3 class="guia-sec-t" id="g-preguntas-t">Preguntas frecuentes</h3>
+      <div class="faq guia-faq">
+        <details>
+          <summary>¿Qué pongo en «otros gastos por porción»?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Lo que gasta en cada plato aparte de los ingredientes: el gas, el aceite de freír, la servilleta o el táper si vende para llevar. Si no lo sabe, divida lo que gastó en eso en una semana entre los platos que vendió esa semana.</p>
+        </details>
+        <details>
+          <summary>¿Por qué el costo sale más alto que lo que usé?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Por la merma. Si usa 1 kg de pollo limpio y pierde el 25 % al limpiarlo, tuvo que comprar 1.333 kg. La herramienta cuenta lo que pagó por todo eso, no solo por lo que llegó a la olla.</p>
+        </details>
+        <details>
+          <summary>¿Por qué no puedo poner una merma de 100 %?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Porque con 100 % no quedaría nada para la receta. La herramienta acepta de 0 a {topes.merma} %. Si un ingrediente pierde más que eso, revise cómo lo está pesando.</p>
+        </details>
+        <details>
+          <summary>¿Cada cuánto lo calculo?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Cada vez que suba el precio de un ingrediente que pesa en su receta. Lo que escribe queda guardado en este navegador: cambie el precio que subió y el costo sale solo.</p>
+        </details>
+        <details>
+          <summary>¿Alguien ve mis números?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. La cuenta se hace en su navegador y lo que escribe se guarda solo ahí. No le pedimos registrarse ni su correo.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-siga" aria-labelledby="g-siga-t">
+      <h3 class="guia-sec-t" id="g-siga-t">Para seguir</h3>
+      <div class="guia-texto">
+        <ul class="guia-lista">
+          <li><a href={plato.enlaces.precioYMargen}>Precio de venta y margen</a>: a cuánto vender su plato para que le deje lo que quiere.</li>
+          <li><a href={plato.enlaces.cuantoDeboVender}>¿Cuánto debo vender?</a>: cuántos platos al día pagan sus gastos del mes.</li>
+          <li><a href={plato.enlaces.poner}>Cómo ponerle precio a lo que vende, sin perder plata</a>: cuánto tiene que dejarle cada venta.</li>
+          <li><a href={plato.enlaces.igv}>Calculadora del IGV</a>: separe el IGV de un precio, con boleta o con factura.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</article>
+
+<!-- «¿Le sirvió?» y las preguntas de otros dueños: src/components/PreguntasGuia.astro. -->
+<PreguntasGuia variante="herramienta" />
+
+<CierreFuerte
+  id="cp-cta-t"
+  titulo="Coddvisor guarda el costo y el precio de cada producto."
+  texto="Cada venta descuenta el stock y entra a la caja. Al cerrar el mes, sabe cuánto le dejó cada producto, sede por sede."
+  secundario={{ texto: 'Ver más herramientas gratis', href: '/herramientas/' }}
+/>
+
+<script is:inline define:vars={{ plato }}>window.CODDVISOR_PLATO = plato;</script>
+<script is:inline src={conVersion('/herramientas/montos.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/costo-de-un-plato-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/costo-de-un-plato.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/imprimir.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/guia.js')} defer></script>
+</Base>
+
+<style>
+  .cp-filas { margin-top:14px; display:grid; gap:12px; }
+  .cp-fila { border-radius:18px; background:var(--tarjeta); border:1px solid var(--borde); padding:14px; }
+  .cp-fila-cab { display:flex; align-items:end; gap:12px; }
+  .cp-fila-cab .campo { flex:1; }
+  .cp-quitar { flex:none; min-height:50px; }
+  .cp-fila-campos { margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap:12px; }
+  .cp-cant { display:grid; grid-template-columns:minmax(0, 1fr) 92px; gap:6px; }
+  .cp-fila-res { margin-top:10px; display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:13px; color:var(--texto-2); }
+  .cp-fila-res b { font:700 17px var(--mono); color:var(--cobalto); white-space:nowrap; }
+  .cp-agregar { margin-top:12px; }
+  .cp-tope { font-size:13px; }
+  /* El «%» va después del número. */
+  .monto.cp-pct span { left:auto; right:14px; }
+  .monto.cp-pct input { padding-left:14px !important; padding-right:40px !important; }
+  /* El reparto del precio: lo que se va en costo, sobre todo el precio. */
+  .cp-reparto { margin-top:12px; height:10px; border-radius:10px; background:var(--borde); overflow:hidden; }
+  .cp-reparto i { display:block; height:100%; width:0; border-radius:10px; background:var(--grafico); }
+  /* La ficha de receta: se ve debajo de la herramienta y es lo único que sale al imprimir. */
+  .cp-hoja { margin-top:28px; padding-top:24px; border-top:1px solid var(--borde); }
+  .cp-ficha-t { margin-top:6px; font-size:22px; letter-spacing:-.01em; }
+  .cp-ficha-s { margin-top:4px; font-size:14px; color:var(--texto-2); }
+  .cp-tabla { width:100%; margin-top:14px; border-collapse:collapse; font-size:14px; }
+  .cp-tabla th, .cp-tabla td { padding:8px 6px; border-bottom:1px solid var(--borde); text-align:left; }
+  .cp-tabla th { font-weight:700; }
+  .cp-tabla .cp-n { text-align:right; font-family:var(--mono); white-space:nowrap; }
+  .cp-totales { margin-top:12px; display:grid; gap:4px; max-width:420px; margin-left:auto; }
+  .cp-totales p { display:flex; justify-content:space-between; gap:12px; font-size:14px; }
+  .cp-totales b { font-family:var(--mono); white-space:nowrap; }
+  .cp-imprimir { margin-top:16px; }
+  @media print {
+    body:has(#plato) .aviso, body:has(#plato) .cab, body:has(#plato) .pie, body:has(#plato) main > :not(.her-sec) { display:none !important; }
+    body:has(#plato) .her-sec { padding:0; background:none; }
+    body:has(#plato) .lienzo { border:0; padding:0; margin:0; }
+    #plato, .cp-imprimir { display:none !important; }
+    .cp-hoja { margin:0; padding:0; border:0; }
+  }
+</style>
