@@ -8,7 +8,7 @@ busca:
   - que escribir para pedir trabajo por whatsapp
 publico: persona
 ruta: /talento/guias/pedir-trabajo-por-whatsapp/
-estado: borrador
+estado: verificado
 revision: ninguna
 redactado: "2026-12-15"
 cierto_hasta: 2027-06-30, o antes si salen nuevas alertas oficiales sobre cobros a quien postula
@@ -140,13 +140,13 @@ No la mande. Para postular, basta su nombre completo. Pregunte quién la pide y 
 No. La Autoridad de Protección de Datos, la entidad del Estado que cuida sus datos personales, alerta de cobros por «cursos obligatorios». El Ministerio de Trabajo advierte que una oferta legítima no exige pagos. Deje de responder.
 
 **¿Qué hago si no me responden?**
-Espere dos o tres días. Escriba una sola vez más, con una frase corta. Si sigue sin respuesta, siga con otro aviso.
+Nuestro consejo: espere dos o tres días y escriba una sola vez más, con una frase corta. Si sigue sin respuesta, siga con otro aviso.
 
 **¿Puedo mandar mi CV por WhatsApp?**
 Sí, en PDF, con su nombre, teléfono y distrito. No ponga su número de DNI, su dirección exacta, su fecha de nacimiento ni su edad.
 
 **¿Coddvisor Talento me va a escribir por WhatsApp para pedirme dinero?**
-No. Coddvisor Talento es un servicio privado, no del Estado. Nunca le pediremos dinero para postular.
+No. Coddvisor Talento es un servicio privado, no del Estado, y todavía no está abierto al público. Nunca le pediremos dinero para postular.
 
 ## Qué sigue
 

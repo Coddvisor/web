@@ -221,6 +221,29 @@ Se pensaron y se dejaron: **fotos de fondo** (no hay fotos propias de negocios y
   la cabecera se aparta, la barra sube con ella. No hay barra de avance de lectura. Las guías de las herramientas tienen su
   propio índice en `public/herramientas/guia.js`, que marca igual.
 
+## Las figuras de los artículos (23-dic-2026)
+
+Un artículo puede explicar de un vistazo lo que su texto ya dice con seis figuras hechas solo con HTML
+y CSS: la cifra grande (`fig-cifra`), las barras que comparan montos (`fig-barras`), los pasos en línea
+de tiempo (`fig-pasos`), el antes y después (`fig-compara`), la lista para revisar (`fig-lista`) y el
+reparto de un total (`fig-reparto`). Su hoja es `public/figuras.css` y solo la carga el artículo
+(`src/pages/blog/[slug].astro`, en el `slot="cabeza"`, como las herramientas cargan la suya).
+
+- Los colores salen de `colores.css` por su papel; sin sombras, sin degradados, nada se mueve. La
+  figura toma el fondo de la otra sección (`--contrario`) y nunca pinta cobalto: el cierre sigue siendo
+  el único bloque fuerte. `pruebas/calma.test.mjs` revisa la hoja como a las demás.
+- Se escribe en el markdown como un bloque `<figure class="fig-…">` pegado al margen, sin líneas en
+  blanco adentro (una línea en blanco lo corta), sin markdown adentro (`<b>`, `<a href>`) y sin títulos:
+  si hace falta un nombre arriba, va `<p class="fig-rotulo">`.
+- Siempre con su `<figcaption>`: lo que la figura quiere decir y de dónde salen las cifras. Toda cifra
+  de la figura está también en el texto; si es de un ejemplo, el pie lo dice. Nada se dice solo con
+  color. A lo más tres por artículo.
+- Los largos de las barras y las partes los escribe el autor en `style="--fig-ancho:62%"`; la figura no
+  calcula y manda el monto escrito.
+- `pruebas/figuras.test.mjs` revisa que la plantilla cargue la hoja y que cada figura tenga su pie, una
+  sola clase de figura, solo clases `fig-` que la hoja conoce, ninguna línea en blanco ni título, y que
+  no haya más de tres por artículo.
+
 ## Herramientas gratis y blog (un solo lugar)
 
 Cada herramienta vive en **una sola página**: la herramienta arriba y su guía
@@ -330,6 +353,17 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   navegador** (a diferencia de las otras, que lo guardan para no perderlo): nada se guarda sin que la persona lo
   pida. Pruebas: `pruebas/cuanto-debo-vender.test.mjs`, con los casos de la ficha comprobados aparte con
   fracciones exactas. Sin datos de ley: no tiene fecha de revisión.
+- **Costo de un plato** (`/herramientas/costo-por-plato/`, 23-dic-2026): para quien vende comida. Por cada
+  ingrediente (filas que se agregan y se quitan, hasta el tope): cuánto compró y en qué unidad, cuánto pagó,
+  cuánto usa y su merma (0 a 90 %). Sale el costo de cada ingrediente, el de la receta, el costo por porción
+  con los otros gastos, qué parte del precio de venta se va en costo y cuánto le queda por plato, con una
+  barra del reparto. La cuenta (`costo-de-un-plato-cuenta.js`) lee lo escrito como fracción exacta (BigInt),
+  pasa g a kg y ml a l, y redondea una sola vez, al mostrar; lo que le queda se saca del costo por porción
+  que se muestra, para que los dos sumen el precio. Las unidades, los topes, los enlaces y el ejemplo viven
+  en `src/datos/costo-de-un-plato.ts` y llegan al programa en `window.CODDVISOR_PLATO`. Al imprimir sale
+  solo la ficha de receta (el botón lo prende `imprimir.js`). Si el precio incluye IGV, el aviso lleva a la
+  calculadora del IGV. Guarda lo escrito en el navegador, como las demás de negocio. Sin datos de ley ni de
+  mercado (la merma la mide cada uno): no tiene fecha de revisión. Prueba: `pruebas/costo-de-un-plato.test.mjs`.
 - **Compare dos ofertas de trabajo** (`/herramientas/compare-dos-ofertas/`, 20-dic-2026; ficha 5, A10, de
   `arquitectura/talento/contenidos/herramientas-gratuitas.md` de Coddvisor/coddvisor): es para quien busca
   trabajo, y por eso no dice «gratis» sino «no le cuesta nada». De hasta tres ofertas, calcula con
@@ -442,6 +476,22 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   (`src/datos/laboral.ts`), con su norma y su fecha; la cuenta no lo usa. Se comparte por WhatsApp sin número
   o se imprime (`imprimir.js`; al imprimir sale solo el resultado). Prueba: `pruebas/ir-hasta-alla.test.mjs`
   (los seis casos de la ficha, y las cifras de la guía cruzadas con la cuenta).
+- **Mensajes de WhatsApp para su negocio** (`/herramientas/mensajes-de-whatsapp-para-su-negocio/`, 23-dic-2026):
+  para el dueño. Escribe el nombre, el rubro, el horario de cada día, los medios de pago, si hace delivery y en
+  qué zona, su política de cambios y su celular. Salen, cada uno con su botón de copiar, la bienvenida, el
+  mensaje de fuera de horario, hasta diez respuestas rápidas (sin delivery no salen las de delivery, entrega y
+  pedido en camino; sin Yape, no sale la de cómo pagar con Yape), el mensaje para pedir su opinión y el enlace
+  `https://wa.me/` + el número solo con dígitos + `?text=` + el primer mensaje codificado, con su código QR
+  para imprimir (al imprimir sale solo el cartel) o descargar en PNG. Con menos de 9 dígitos no hay enlace.
+  **Cada texto sale de `plantillas`, por su clave, en `src/datos/mensajes-whatsapp.ts`**: la página no escribe
+  ninguno. La cuenta está en `mensajes-whatsapp-cuenta.js` y la pantalla en `mensajes-whatsapp.js`. **El QR
+  se arma en el navegador** con `public/herramientas/qr.js` (norma ISO/IEC 18004, modo de bytes, nivel M, sin
+  librerías ni servicios de afuera), con los colores `--qr` y `--qr-fondo` de `colores.css`; sirve para
+  cualquier otra herramienta. Su prueba lo lee de vuelta con un lector escrito aparte y compara la huella del
+  QR del ejemplo, que el 23-dic-2026 leyó el lector de QR de macOS (CoreImage): si el dibujo cambia, hay que
+  volver a leerlo con un lector de verdad antes de cambiar la huella. Cita los precios en soles (Ley 29571,
+  arts. 5, 6 y 7) y los mensajes masivos (art. 58.1 e), texto de la Ley 32323), leídos el 23-dic-2026, con
+  «Revísela con su contador». No guarda ni envía nada. Prueba: `pruebas/mensajes-whatsapp.test.mjs`.
 
 Las cuatro primeras son para quien busca trabajo: no dicen «gratis», no llevan `PreguntasGuia` ni el
 cierre de Coddvisor, y la única invitación es `InvitacionTalento.astro` (hoy apagada).
@@ -506,8 +556,12 @@ Fechas en que algo del sitio queda viejo si nadie lo revisa:
 
 | Cuándo | Qué revisar |
 |---|---|
+| El día que Coddvisor Talento abra al público | Quitar «todavía no está abierto al público» de `src/talento/guias/pedir-trabajo-por-whatsapp.md` y `que-hacer-si-no-le-contestan.md`, aquí y en su original de Coddvisor/coddvisor |
+| Antes del 30 de junio de 2027 (si vence, el sitio entero deja de armarse) | `src/talento/guias/`: `pedir-trabajo-por-whatsapp.md`, `hableme-de-usted-como-responder.md` y `cv-en-el-celular-sin-experiencia.md`. Releer sus alertas y los pasos del celular, y poner el `cierto_hasta` y las fechas de lectura nuevas, aquí y en su original de Coddvisor/coddvisor |
+| Antes del 31 de diciembre de 2027 (si vence, el sitio entero deja de armarse) | Las otras seis guías de `src/talento/guias/`: releerlas y poner el `cierto_hasta` nuevo, aquí y en su original |
 | 30 de junio de 2027 (las alertas se leyeron el 15 de diciembre de 2026; se revisan cada seis meses) y antes, si una autoridad publica una alerta nueva | `src/datos/aviso-familiar.ts`: volver a leer las cuatro alertas de El Peruano de `fuentes` (que sigan en pie, con su fecha y su enlace), y poner la fecha de lectura nueva. Si una autoridad publica una alerta nueva sobre ofertas de trabajo falsas, agregarla a una comprobación con su `fuentes`; una comprobación sin alerta se queda como «Pregunta de Coddvisor» |
 | Antes del 31 de marzo de 2027, y antes si una autoridad publica una alerta nueva | Las señales, las palabras de alerta y las fuentes de «Revise una oferta» (`src/datos/revise-oferta.ts`; las fuentes, en `src/datos/aviso-familiar.ts`), y los canales de denuncia (`denuncias` y `leidasLasDenuncias`, en el mismo archivo), que se revisan antes si cambia un número o un canal |
+| 31 de diciembre de 2027, o antes si WhatsApp Business cambia sus menús | La guía de «Mensajes de WhatsApp para su negocio»: que «Herramientas para la empresa», la bienvenida, el mensaje de ausencia y las respuestas rápidas con «/» sigan llamándose y funcionando así, y que `https://wa.me/` siga abriendo el chat con `?text=`. Las normas que cita (Ley 29571, arts. 5, 6, 7 y 58.1 e)), si se modifican antes |
 | 31 de diciembre de 2027, o antes si WhatsApp cambia lo que mencionan | Los cinco artículos de consejo para contratar (cartel, cómo responder, entrevista, primer día y primer mes): releerlos |
 | Antes del 31 de diciembre de 2026 (el subsidio se revisó el 22 de diciembre) | `src/articulos/subsidio-microempresas.md`: ver en la página del Ministerio de Trabajo si hubo otro grupo de pago o cambió algo, y actualizar `verificada`. La lista salió el 29 de noviembre (R.M. 381-2026-TR); el segundo pago se anunció el 21 de diciembre |
 | Cuando se publique la ley que pasa feriados al lunes (el Gobierno la anunció para 2027; al 13-dic-2026 no existe) | De inmediato: la tabla y el aviso de `src/articulos/feriado-trabajado.md`, y una migración que mueva esas fechas en `sitio.feriados`, porque el libro de reclamaciones cuenta su plazo con ellas |
@@ -1417,9 +1471,10 @@ sección es solo la infraestructura: ninguna pieza se publica hasta que su estad
 (lista en `src/datos/talento-guias.ts`, `estadosPublicables`). Una pieza con `revision` distinta de
 `ninguna` pide además `revisor` y `revisado` (AAAA-MM-DD) en su encabezado. Si ninguna se puede
 publicar, no se arma ni el índice ni nada bajo `/talento/guias/` y nada de eso entra al mapa del sitio.
-Hoy las nueve copiadas están en `borrador`: no se publica ninguna. Pasarlas a `verificado` lo decide una
-persona después de leerlas, porque la plantilla afirma que el equipo las leyó. Se publican juntas las que
-se enlazan entre sí: el armado falla si una publicable enlaza a una que no se publica.
+El 23-dic-2026 la fundadora leyó las nueve y las aprobó: están en `verificado` y se publican.
+Pasar una pieza nueva a `verificado` lo decide una persona después de leerla, porque la plantilla
+afirma que el equipo la leyó. Se publican juntas las que se enlazan entre sí: el armado falla si una
+publicable enlaza a una que no se publica.
 
 **Verlas antes (vista previa).** `TALENTO_VER_BORRADORES=1 npx astro build --outDir <carpeta>` arma
 también los borradores, con la franja «Borrador: no publicar» y `noindex`. Es solo para mirar: no

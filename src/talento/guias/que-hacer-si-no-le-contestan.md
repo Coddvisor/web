@@ -8,7 +8,7 @@ busca:
   - qué hacer si no me llaman después de la entrevista
 publico: persona
 ruta: /talento/guias/que-hacer-si-no-le-contestan/
-estado: borrador
+estado: verificado
 revision: ninguna
 redactado: "2026-12-21"
 cierto_hasta: "2027-12-31, o antes si cambia alguna de las guías o herramientas que enlaza"
@@ -68,7 +68,7 @@ Hágase estas preguntas:
 
 Si falla una, corríjala. Puede armar una versión nueva en [el CV sin cuenta](/herramientas/cv-sin-cuenta/).
 
-Haga un CV un poco distinto para cada oficio. Para reparto, ponga primero las zonas que conoce. Para atención de mesas, su trato con la gente y los turnos que puede.
+Haga un CV un poco distinto para cada oficio. Para reparto, agregue las zonas que conoce; en esa herramienta puede escribirlas en «Otra tarea, con sus palabras». Para atención de mesas, haga notar su trato con la gente y los turnos que puede.
 
 ## Paso 5. Si fue a una entrevista y no le llaman
 
@@ -99,7 +99,7 @@ Anote qué probó y qué pasó. La guía [organizar su búsqueda en una semana](
 
 Cuando una persona lleva tiempo esperando, es más fácil que acepte cualquier respuesta. Si le piden un depósito, un pago por un «curso» de ingreso, un código que le llegó al celular o la foto de su documento de identidad, no los dé. Deje de responder. Antes de seguir con una oferta que le deja dudas, [revise la oferta](/herramientas/revise-una-oferta/).
 
-Coddvisor Talento es un servicio privado y nunca le pedirá dinero para postular.
+Coddvisor Talento es un servicio privado que todavía no está abierto al público, y nunca le pedirá dinero para postular.
 
 ## Errores comunes
 
