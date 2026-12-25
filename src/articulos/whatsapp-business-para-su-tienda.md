@@ -8,6 +8,8 @@ verificada: "2026-12-23"
 publicada: "2026-12-23"
 cierre: "Estos mensajes sirven con el WhatsApp que ya usa. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo: si es su caso, cuéntenos."
 enlaces:
+  - texto: "Mensajes de WhatsApp para su negocio"
+    href: "/herramientas/mensajes-de-whatsapp-para-su-negocio/"
   - texto: "Su lista de clientes en Excel, con el permiso de la ley"
     href: "/blog/lista-clientes/"
   - texto: "Cómo vender más: empiece por su cliente"
@@ -206,3 +208,5 @@ No suba todo de una vez. Empiece con los diez o veinte productos que más le pre
 3. Guarde las tres respuestas que más usa: /precio, /delivery y /yape. Las demás, esta semana.
 4. Cree las listas «Nuevo», «Pagado» y «Entregado».
 5. Suba al catálogo sus diez productos más pedidos, con foto y precio en soles.
+
+Si quiere los mensajes listos para llenar con los datos de su tienda, use la herramienta gratis [Mensajes de WhatsApp para su negocio](/herramientas/mensajes-de-whatsapp-para-su-negocio/).
