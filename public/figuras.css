@@ -1,0 +1,178 @@
+/* Coddvisor, sitio público: las figuras de los artículos del blog (propuesta, 23-dic-2026).
+   Seis figuras hechas solo con HTML y CSS, para explicar de un vistazo lo que el texto ya dice:
+   la cifra grande, las barras que comparan montos, los pasos en línea de tiempo, el antes y después,
+   la lista para revisar y el reparto de un total. Cómo se escribe cada una en el markdown, cuándo se usa
+   y cuándo no: catalogo.md.
+
+   Las reglas que cumplen (LEEME.md):
+   - Los colores salen de colores.css por su papel (--tinta, --texto-2, --grafico, --grafico-hoy,
+     --borde...), nunca escritos aquí. Como son papeles, en un bloque con data-tema="oscuro" toman solos
+     los valores del oscuro. La página es clara, pero la figura se lee igual en los dos temas.
+   - La calma: sin sombras, sin degradados, sin brillo, nada se mueve y nada cambia al pasar el puntero.
+     La figura no lleva caja ni borde: toma el fondo de la otra sección (--contrario), como la tarjeta
+     de lectura, y lo que va encima de ella toma el blanco de la tarjeta (--tarjeta).
+   - Nada pinta cobalto de fondo: el único bloque cobalto de la página sigue siendo el cierre.
+   - Ningún color de estado (--correcto, --aviso, --error) rellena una barra.
+   - Las letras crecen por escalones (48rem), nunca con el ancho de la ventana.
+   - Toda cifra es texto que se lee; el dibujo (barras, pistas, líneas, casillas) es aria-hidden o un
+     ::before, y nunca dice algo que el texto no diga.
+
+   Cada clase empieza con «fig-». La figura lleva una sola clase (fig-cifra, fig-barras, fig-pasos,
+   fig-compara, fig-lista o fig-reparto) y sus piezas, la suya con un nombre más largo. Las piezas se
+   escriben con la clase de la figura delante (.fig-pasos .fig-pasos-lista): así pesan más que las reglas
+   de .art-cuerpo y .guia-cuerpo para las listas y los párrafos (ul, ol, p), sin !important. */
+
+/* ---------- Lo que comparten las seis ---------- */
+:is(.fig-cifra, .fig-barras, .fig-pasos, .fig-compara, .fig-lista, .fig-reparto) {
+  margin:28px 0 0; padding:20px; border-radius:16px;
+  background:var(--contrario, var(--superficie)); color:var(--tinta);
+  font-size:16px; line-height:1.5; font-variant-numeric:tabular-nums;
+  /* El ancho de la figura, no el de la ventana, decide si el antes y después va en dos columnas. */
+  container-type:inline-size;
+}
+/* Una figura seguida de un párrafo: aire de sobra para que no se lea pegada al texto. */
+figure:is(.fig-cifra, .fig-barras, .fig-pasos, .fig-compara, .fig-lista, .fig-reparto) + p { margin-top:28px; }
+@media (min-width:48rem) {
+  :is(.fig-cifra, .fig-barras, .fig-pasos, .fig-compara, .fig-lista, .fig-reparto) { padding:24px 28px; }
+}
+
+/* El rótulo de arriba: qué se mide, en la letra de los rótulos del sitio. Es opcional. */
+:is(.fig-cifra, .fig-barras, .fig-pasos, .fig-compara, .fig-lista, .fig-reparto) .fig-rotulo {
+  margin:0 0 14px; font:700 12px/1.4 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--texto-2);
+}
+
+/* El pie: lo que la figura quiere decir, en una frase, y de dónde salen las cifras. Va siempre. */
+:is(.fig-cifra, .fig-barras, .fig-pasos, .fig-compara, .fig-lista, .fig-reparto) > figcaption {
+  margin-top:16px; padding-top:12px; border-top:1px solid var(--borde);
+  font-size:14px; line-height:1.5; color:var(--texto-2);
+}
+
+/* Una lista dentro de una figura no es la lista del artículo: sin punto, sin sangría, sin la rejilla.
+   «figure:» delante para pesar más que .art-cuerpo ul y .guia-cuerpo p, cargue esta hoja antes o después. */
+figure:is(.fig-barras, .fig-pasos, .fig-compara, .fig-lista, .fig-reparto) :is(ul, ol) {
+  margin:0; padding:0; list-style:none; display:block; color:inherit;
+}
+figure:is(.fig-barras, .fig-pasos, .fig-compara, .fig-lista, .fig-reparto) p { margin:0; color:inherit; }
+
+/* ---------- 1. La cifra grande ----------
+   Un número que se queda en la cabeza y la frase que lo explica. */
+.fig-cifra .fig-cifra-numero {
+  margin:0; font:500 44px/1.05 var(--sans); letter-spacing:-.02em; color:var(--tinta);
+  overflow-wrap:anywhere;
+}
+.fig-cifra .fig-cifra-frase { margin:10px 0 0; max-width:36ch; font-size:18px; line-height:1.45; color:var(--tinta); }
+@media (min-width:48rem) {
+  .fig-cifra .fig-cifra-numero { font-size:64px; }
+  .fig-cifra .fig-cifra-frase { font-size:20px; }
+}
+
+/* ---------- 2. Las barras que comparan montos ----------
+   Una fila por monto: el nombre y el monto en texto, y debajo su barra. El largo lo da el autor en
+   style="--fig-ancho:62%" (el monto ÷ el mayor de la figura). La fila que se quiere señalar lleva
+   fig-barras-fila--resalte: ámbar tostado en vez de celeste y el monto en negrita; su nombre también
+   lo dice con palabras, porque el color solo no alcanza. */
+.fig-barras .fig-barras-lista { display:grid; gap:16px; }
+.fig-barras .fig-barras-fila { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:6px 12px; align-items:baseline; }
+.fig-barras .fig-barras-nombre { color:var(--texto-2); }
+.fig-barras .fig-barras-monto { font:700 15px/1.4 var(--mono); color:var(--tinta); white-space:nowrap; }
+.fig-barras .fig-barras-pista { grid-column:1 / -1; display:block; height:12px; border-radius:6px; background:var(--tarjeta); overflow:hidden; }
+.fig-barras .fig-barras-relleno {
+  display:block; height:100%; width:var(--fig-ancho, 0%); min-width:2px; border-radius:6px; background:var(--grafico);
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.fig-barras .fig-barras-fila--resalte .fig-barras-nombre { color:var(--tinta); font-weight:600; }
+.fig-barras .fig-barras-fila--resalte .fig-barras-relleno { background:var(--grafico-hoy); }
+
+/* ---------- 3. Los pasos en línea de tiempo ----------
+   Una lista numerada: el número en su círculo, unido al siguiente por una línea fina. El número lo pone
+   el contador (el lector de pantalla ya dice «1 de 4» por ser una lista ordenada). El cuándo («Día 1»,
+   «Antes del 15») es opcional. */
+.fig-pasos .fig-pasos-lista { counter-reset:fig-paso; display:grid; gap:0; }
+.fig-pasos .fig-pasos-lista > li {
+  counter-increment:fig-paso; position:relative; display:grid; grid-template-columns:32px minmax(0, 1fr); gap:0 14px;
+  padding-bottom:20px;
+}
+.fig-pasos .fig-pasos-lista > li:last-child { padding-bottom:0; }
+.fig-pasos .fig-pasos-lista > li::before {
+  content:counter(fig-paso); grid-row:1 / span 3; width:32px; height:32px; border-radius:50%;
+  display:grid; place-items:center; box-sizing:border-box;
+  border:1px solid var(--borde-control); background:var(--tarjeta); color:var(--tinta); font:700 14px/1 var(--mono);
+}
+/* La línea que une un círculo con el siguiente; el último paso no la lleva. */
+.fig-pasos .fig-pasos-lista > li:not(:last-child)::after {
+  content:""; position:absolute; left:15.5px; top:36px; bottom:4px; width:1px; background:var(--borde-fuerte);
+}
+.fig-pasos .fig-pasos-cuando { grid-column:2; font:700 12px/1.4 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--texto-2); padding-top:2px; }
+.fig-pasos .fig-pasos-titulo { grid-column:2; font-weight:600; color:var(--tinta); padding-top:4px; }
+.fig-pasos .fig-pasos-cuando + .fig-pasos-titulo { padding-top:0; }
+.fig-pasos .fig-pasos-detalle { grid-column:2; margin-top:2px; color:var(--texto-2); }
+
+/* ---------- 4. El antes y después (o dos columnas que comparan) ----------
+   Dos lados, cada uno con su nombre escrito arriba («Antes», «Después»; «Sin anotar», «Anotando»).
+   En el celular van uno debajo del otro; desde 30rem de figura, lado a lado. El segundo lado lleva un
+   borde de color arriba, pero lo que dice cuál es cuál es su nombre. */
+.fig-compara .fig-compara-lados { display:grid; gap:12px; }
+@container (min-width:30rem) {
+  .fig-compara .fig-compara-lados { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+.fig-compara .fig-compara-lado { padding:16px; border-radius:12px; background:var(--tarjeta); border-top:4px solid var(--borde-fuerte); }
+.fig-compara .fig-compara-lado--despues { border-top-color:var(--grafico); }
+.fig-compara .fig-compara-nombre { font:700 12px/1.4 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--texto-2); }
+.fig-compara .fig-compara-cifra { margin-top:6px; font:500 28px/1.15 var(--sans); letter-spacing:-.01em; color:var(--tinta); overflow-wrap:anywhere; }
+.fig-compara .fig-compara-puntos { margin-top:10px; display:grid; gap:8px; color:var(--texto-2); }
+.fig-compara .fig-compara-puntos > li { position:relative; padding-left:16px; }
+.fig-compara .fig-compara-puntos > li::before { content:""; position:absolute; left:0; top:.7em; width:8px; height:2px; background:var(--texto-3); }
+
+/* ---------- 5. La lista para revisar ----------
+   Lo que la persona revisa antes de hacer algo. Cada punto con una casilla vacía dibujada (no es un
+   control: no se marca en la pantalla, se revisa con la cabeza o al imprimir). Para una lista que se
+   marca de verdad, el markdown ya tiene «- [ ]». */
+.fig-lista .fig-lista-puntos { display:grid; gap:10px; }
+.fig-lista .fig-lista-puntos > li {
+  position:relative; padding:12px 14px 12px 46px; border-radius:12px; background:var(--tarjeta); color:var(--tinta);
+}
+.fig-lista .fig-lista-puntos > li::before {
+  content:""; position:absolute; left:14px; top:14px; width:20px; height:20px; box-sizing:border-box;
+  border:2px solid var(--borde-control); border-radius:5px;
+}
+.fig-lista .fig-lista-porque { display:block; margin-top:2px; font-size:14px; color:var(--texto-2); }
+
+/* ---------- 6. El reparto de un total ----------
+   Una sola barra partida en dos a cuatro partes (de un precio: el IGV, el costo, lo que queda) y, debajo,
+   cada parte con su nombre y su monto, en el mismo orden. El largo de cada parte lo da el autor con
+   style="--fig-ancho:…%" (la parte ÷ el total; las partes suman 100 %). Las partes se separan con un
+   hueco del fondo y se nombran en el mismo orden, de izquierda a derecha: el color ayuda, no explica. */
+.fig-reparto .fig-reparto-total { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:12px; }
+.fig-reparto .fig-reparto-total-nombre { color:var(--texto-2); }
+.fig-reparto .fig-reparto-total-monto { font:700 15px/1.4 var(--mono); color:var(--tinta); white-space:nowrap; }
+.fig-reparto .fig-reparto-barra { display:flex; gap:2px; height:16px; }
+.fig-reparto .fig-reparto-parte {
+  display:block; flex:0 1 var(--fig-ancho, 0%); min-width:4px; border-radius:3px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+/* Los cuatro tonos, en orden. Los cuatro pasan 3 a 1 contra el fondo de la figura en claro y en oscuro. */
+.fig-reparto .fig-reparto-parte--1, .fig-reparto .fig-reparto-muestra--1 { background:var(--tinta); }
+.fig-reparto .fig-reparto-parte--2, .fig-reparto .fig-reparto-muestra--2 { background:var(--grafico); }
+.fig-reparto .fig-reparto-parte--3, .fig-reparto .fig-reparto-muestra--3 { background:var(--texto-3); }
+.fig-reparto .fig-reparto-parte--4, .fig-reparto .fig-reparto-muestra--4 { background:var(--grafico-hoy); }
+.fig-reparto .fig-reparto-leyenda { margin-top:14px; display:grid; gap:8px; }
+.fig-reparto .fig-reparto-leyenda > li { display:grid; grid-template-columns:12px minmax(0, 1fr) auto; gap:10px; align-items:baseline; }
+.fig-reparto .fig-reparto-muestra { width:12px; height:12px; border-radius:3px; align-self:center; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.fig-reparto .fig-reparto-nombre { color:var(--texto-2); }
+.fig-reparto .fig-reparto-monto { font:700 15px/1.4 var(--mono); color:var(--tinta); white-space:nowrap; }
+
+/* ---------- Colores forzados (alto contraste de Windows) ----------
+   El navegador quita los fondos: las barras, las partes y las muestras se pintan con el color del texto
+   para que no desaparezcan. Los montos ya estaban escritos. */
+@media (forced-colors: active) {
+  .fig-barras .fig-barras-pista { border:1px solid CanvasText; }
+  .fig-barras .fig-barras-relleno, .fig-reparto .fig-reparto-parte, .fig-reparto .fig-reparto-muestra { forced-color-adjust:none; background:CanvasText; }
+  .fig-compara .fig-compara-lado { border:1px solid CanvasText; }
+  .fig-lista .fig-lista-puntos > li::before { border-color:CanvasText; }
+}
+
+/* ---------- Al imprimir ----------
+   La figura no se parte entre dos hojas. */
+@media print {
+  :is(.fig-cifra, .fig-barras, .fig-pasos, .fig-compara, .fig-lista, .fig-reparto) { break-inside:avoid; }
+}
