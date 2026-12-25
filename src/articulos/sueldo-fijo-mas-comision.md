@@ -23,6 +23,8 @@ fuentes:
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=37"
   - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, art. 50 (la pequeña empresa inscrita paga CTS de 15 remuneraciones diarias por año) y arts. 63 y 64 (la microempresa inscrita afilia a su equipo al SIS, no a EsSalud)"
     enlace: "https://elperuano.pe/NormasElperuano/2013/12/28/1033071-5.html"
+  - norma: "D.S. 005-2002-TR, reglamento de la Ley 27735, arts. 3 y 4 (revisada el 2026-12-25): las remuneraciones variables entran en la gratificación si se percibieron en al menos tres meses del semestre; se suman y se dividen entre seis; las imprecisas se promedian en los últimos seis meses. Texto leído en el Compendio de normas laborales del régimen privado del MTPE"
+    enlace: "https://cdn.www.gob.pe/uploads/document/file/4001522/Compendio%20de%20Normas%20Laborales%20del%20R%C3%A9gimen%20Privado.pdf?v=1672260464"
   - norma: "Ley 26790, art. 6, literal a) (revisada el 2026-12-23): el aporte a EsSalud es el 9 % de la remuneración"
     enlace: "https://cdn.www.gob.pe/uploads/document/file/7393548/4936482-ley-n-26790-ley-de-modernizacion-de-la-seguridad-social-en-salud-1.pdf"
 ---
@@ -30,7 +32,7 @@ S/ 800 fijos más el 3 % de lo que vende. Suena justo y motiva: quien vende más
 
 Esta guía le muestra cómo armar un pago de fijo más comisión que empuje a vender y que, aun en el peor mes, nunca quede por debajo de la ley.
 
-**La respuesta corta.** Sí, es legal pagar un fijo más una comisión. Lo que la ley pide es que lo que la persona cobra en el mes, sumando todo, llegue por lo menos a S/ 1,230 si trabaja 4 horas diarias o más. Si en un mes no llega, usted completa la diferencia. Y si su negocio paga CTS y EsSalud, la comisión también cuenta para los dos.
+**La respuesta corta.** Sí, es legal pagar un fijo más una comisión. Lo que la ley pide es que lo que la persona cobra en el mes, sumando todo, llegue por lo menos a S/ 1,230 si trabaja 4 horas diarias o más. Si en un mes no llega, usted completa la diferencia. Y si su negocio paga CTS, gratificaciones y EsSalud, la comisión también cuenta para los tres.
 
 ## La regla: la suma del mes, no solo el fijo
 
@@ -89,7 +91,7 @@ Antes de decidir, saque el promedio de ventas de sus últimos seis meses y haga 
 
 ## Lo que cuesta de verdad: la comisión también paga EsSalud
 
-La comisión es sueldo. Por eso, si su equipo está en EsSalud, usted aporta el 9 % también sobre ella, igual que sobre el fijo ([Ley 26790, art. 6, literal a)](https://cdn.www.gob.pe/uploads/document/file/7393548/4936482-ley-n-26790-ley-de-modernizacion-de-la-seguridad-social-en-salud-1.pdf)). En el mes bueno de Rosa, sobre S/ 1,400, el aporte es S/ 126. Si su negocio está inscrito en el REMYPE como microempresa, su equipo va al SIS y no paga EsSalud ni CTS: revise su caso en la guía del [REMYPE](/blog/remype/).
+La comisión es sueldo. Por eso, si su equipo está en EsSalud, usted aporta el 9 % también sobre ella, igual que sobre el fijo ([Ley 26790, art. 6, literal a)](https://cdn.www.gob.pe/uploads/document/file/7393548/4936482-ley-n-26790-ley-de-modernizacion-de-la-seguridad-social-en-salud-1.pdf)). En el mes bueno de Rosa, sobre S/ 1,400, el aporte es S/ 126. Si su negocio está inscrito en el REMYPE como microempresa, quienes entraron después de su inscripción van al SIS y por ellos no paga EsSalud ni CTS: revise su caso en la guía del [REMYPE](/blog/remype/).
 
 Para ver el costo completo de una persona en su negocio, con gratificaciones y CTS, use la calculadora del [costo real de un integrante](/herramientas/costo-real-de-un-integrante/).
 
@@ -103,6 +105,10 @@ Esto vale si su negocio paga CTS: el régimen general o la pequeña empresa insc
 A eso se suma un sexto de la gratificación del semestre ([TUO de la Ley de CTS, art. 18](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=37)).
 
 Con números inventados: de noviembre a abril, el vendedor de Rosa cobró en comisiones S/ 450, S/ 600, S/ 450, S/ 500, S/ 600 y S/ 500. Suman S/ 3,100. Divididos entre seis, son **S/ 516.67**. Esa es la parte de la comisión en la base de la CTS de mayo, junto a los S/ 800 del fijo y el sexto de la gratificación. Para la cuenta completa, use la calculadora de la [CTS](/herramientas/cts/).
+
+## Y también para las gratificaciones
+
+Si su negocio paga gratificaciones (el régimen general completas; la pequeña empresa inscrita, la mitad), no las calcule solo sobre el fijo. La comisión entra si la persona la cobró en al menos tres meses del semestre: se suman las comisiones de esos seis meses y se dividen entre seis ([D.S. 005-2002-TR, art. 3](https://cdn.www.gob.pe/uploads/document/file/4001522/Compendio%20de%20Normas%20Laborales%20del%20R%C3%A9gimen%20Privado.pdf?v=1672260464)). Si vive solo de comisiones, se toma el promedio de lo que cobró en el semestre. Esto vale para julio y para diciembre, y el 9 % de bonificación se calcula sobre la gratificación ya con la comisión.
 
 **¿Y el pago de las vacaciones?** Tiene su propia regla para los pagos variables. Si su vendedor gana buena parte de su sueldo en comisiones, pida a su contador esa cuenta antes de pagarlas.
 

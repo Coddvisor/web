@@ -1,6 +1,6 @@
 ---
 titulo: "Feriados 2027: cuáles son, cuáles podrían moverse y cuánto le pagan si le toca trabajar"
-resumen: "Los 16 feriados de 2027 que dice la ley hoy, los siete que el Gobierno propone pasar a lunes y la cuenta de lo que le deben pagar si trabaja uno sin otro día libre a cambio."
+resumen: "Los 16 feriados de 2027 que dice la ley hoy, los que el Gobierno propone mover y la cuenta de lo que le deben pagar si trabaja uno sin otro día libre a cambio."
 categoria: "Buscar trabajo"
 subtema: "Antes de aceptar un trabajo"
 lectura: 8
@@ -8,7 +8,7 @@ verificada: "2026-12-23"
 publicada: "2026-12-23"
 vence: "2028-01-01"
 vencido: "Las fechas de esta guía son las de 2027. La forma de pagar un feriado trabajado sigue igual; para las fechas que vienen, consulte el calendario oficial en gob.pe/feriados."
-cierre: "Antes de decir que sí a un turno de feriado, ponga la oferta por escrito y revísela con calma. Las herramientas de abajo son gratis, no piden cuenta y le dicen qué preguntar."
+cierre: "Antes de decir que sí a un turno de feriado, ponga la oferta por escrito y revísela con calma. Las herramientas de abajo son gratis y no piden cuenta: una ayuda a descartar señales de una oferta falsa y la otra compara dos ofertas."
 enlaces:
   - texto: "Revise una oferta de trabajo"
     href: "/herramientas/revise-una-oferta/"
@@ -31,7 +31,7 @@ fuentes:
 
 Le ofrecen el puesto, y entre las condiciones viene una frase al pasar: «Aquí se trabaja Fiestas Patrias». Antes de decir que sí, sepa cuánto vale ese día. La ley le pone precio, y no es el de un día cualquiera.
 
-**La respuesta corta.** En 2027 hay 16 feriados nacionales. Si trabaja uno y no le dan otro día libre a cambio, le deben pagar dos días más de sueldo, aparte de su sueldo del mes. Siete de esos feriados podrían pasar a un lunes si el Congreso aprueba una propuesta del Gobierno; hoy, 23 de diciembre de 2026, todavía no es ley.
+**La respuesta corta.** En 2027 hay 16 feriados nacionales. Si trabaja uno y no le dan otro día libre a cambio, le deben pagar dos días más de sueldo, aparte de su sueldo del mes. Siete de esos feriados son trasladables según una propuesta del Gobierno; si el Congreso la aprueba, en 2027 cambiaría el descanso de seis. Hoy, 23 de diciembre de 2026, todavía no es ley.
 
 ## Los 16 feriados de 2027, mes por mes
 
@@ -150,6 +150,6 @@ Si le dijeron que le darían otro día libre, la boleta no traerá ese monto. Lo
 
 ## Su siguiente paso
 
-Si tiene una oferta en la mano, pásela por [Revise una oferta de trabajo](/herramientas/revise-una-oferta/): le dice qué falta preguntar, también sobre feriados. Si duda entre dos, [Compare dos ofertas](/herramientas/compare-dos-ofertas/) pone lado a lado el sueldo, el horario y los días libres.
+Si tiene una oferta en la mano y algo no le cuadra, pásela por [Revise una oferta de trabajo](/herramientas/revise-una-oferta/): sirve para descartar señales de una oferta falsa. Si duda entre dos, [Compare dos ofertas](/herramientas/compare-dos-ofertas/) pone lado a lado el sueldo, el horario y los días libres.
 
 Y si ya tiene trabajo y quiere saber cuándo habrá más movimiento en su rubro, el [calendario de ventas de 2027](/blog/calendario-de-ventas-2027/) le muestra las fechas en que los negocios venden más, que suelen ser las de más turnos.

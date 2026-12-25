@@ -61,8 +61,8 @@ Tres cosas que conviene tener claras:
 La norma que el dueño teme sin conocerla es el Decreto Legislativo 689, la ley para contratar trabajadores extranjeros. Dicha en palabras simples, pide esto:
 
 1. **Un contrato por escrito**, con fecha de fin, de hasta tres años, que se puede renovar las veces que haga falta. Lleva el compromiso de enseñar ese mismo oficio a personal peruano (art. 5).
-2. **Registrar el contrato** en el sistema virtual del Ministerio de Trabajo (SIVICE). El contrato se considera aprobado al presentarlo: no hay que esperar una respuesta (art. 7).
-3. **Respetar dos topes:** los extranjeros pueden ser hasta el 20 % del personal, y sus sueldos, hasta el 30 % del total de sueldos del negocio (art. 4).
+2. **Registrar el contrato** en el sistema virtual del Ministerio de Trabajo (SIVICE). El contrato se considera aprobado al presentarlo: no hay que esperar una respuesta (art. 7). Con CPP, confirme antes si este paso se aplica (vea «Lo que no está claro»).
+3. **Respetar dos topes:** los extranjeros pueden ser hasta el 20 % del personal, y sus sueldos, hasta el 30 % del total de sueldos del negocio (art. 4). Con menos de 5 personas en planilla, un solo extranjero ya pasa el 20 %, salvo las excepciones o la exoneración de más abajo. Con CPP, confirme también si estos topes se aplican.
 4. **Ponerlo en planilla desde el primer día**, como a cualquier trabajador. SUNAT pide registrar el alta el mismo día en que la persona empieza. Desde 2022, la planilla electrónica acepta el CPP como documento de identidad.
 
 ### Un ejemplo con números
@@ -127,7 +127,9 @@ La ley sí pide dar preferencia a los trabajadores nacionales (art. 1) y pone to
 > «Mi carné está vigente y Migraciones dice que con él puedo trabajar formalmente. Puede comprobarlo en línea en un minuto, en la página de Migraciones».
 
 **Si teme el papeleo:**
-> «El contrato se registra en línea en el sistema del Ministerio de Trabajo, y se considera aprobado al presentarlo. No hay que esperar una resolución».
+> «El contrato de un extranjero se registra en línea en el sistema del Ministerio de Trabajo, y se considera aprobado al presentarlo. No hay que esperar una resolución».
+
+Diga esa frase si tiene carné de extranjería. Si tiene CPP, no la dé por segura: pida al negocio que lo confirme en la Dirección de Trabajo de su región.
 
 **Si tiene familia peruana:**
 > «Mi hijo es peruano. Por eso la ley me trata como a un trabajador nacional: no cuento para el tope de extranjeros. Le traigo su partida».

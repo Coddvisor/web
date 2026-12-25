@@ -6,7 +6,7 @@ subtema: "Su CV"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Cuando tenga su certificado, súmelo a su CV y a su mensaje el mismo día. Las dos herramientas son gratis, funcionan en el celular y no piden crear cuenta."
+cierre: "Cuando tenga su certificado, súmelo a su CV y a su mensaje el mismo día. En el mensaje, agregue la frase a mano después de copiarlo; la herramienta de CV todavía no tiene una parte para cursos."
 enlaces:
   - texto: "Arme su CV sin cuenta"
     href: "/herramientas/cv-sin-cuenta/"
@@ -120,7 +120,7 @@ Tres cuidados:
 - **Ponga solo los cursos terminados.** Un curso «en proceso» casi no suma, y si le preguntan por él, se nota.
 - **No ponga todos.** Si tiene varios, deje los que calzan con ese puesto. Para otro aviso, cambie la selección.
 
-Si es su primer trabajo y arma su CV con [nuestra herramienta gratuita](/herramientas/cv-sin-cuenta/), cuando le pregunte por lo que ya ha hecho puede contar lo que practicó en el curso. El nombre del curso, con su certificado, lo luce mejor en su mensaje.
+[Nuestra herramienta gratuita de CV](/herramientas/cv-sin-cuenta/) todavía no tiene la parte «Cursos». Para ponerlo con este molde, escriba su CV en un editor de documentos y guárdelo en PDF. Si usa la herramienta, mencione el curso en su mensaje.
 
 ## Cómo mencionarlo en su mensaje para pedir trabajo
 
@@ -169,4 +169,4 @@ Por eso conviene elegirlo con cuidado y terminarlo. Uno es suficiente para empez
 2. Entre a [capacitacionlaboral.trabajo.gob.pe](https://capacitacionlaboral.trabajo.gob.pe/) y busque un curso con esas palabras.
 3. Mire sus horas, divídalas entre las que puede darle a la semana y anote la fecha en que lo termina.
 4. Ponga la alarma para su primer rato de estudio.
-5. Cuando tenga el certificado, súmelo a su CV y a su mensaje el mismo día.
+5. Cuando tenga el certificado, súmelo a su CV y a su mensaje el mismo día. Si usa nuestro [mensaje para pedir trabajo](/herramientas/mensaje-para-pedir-trabajo/), agregue la frase del curso después de copiarlo.

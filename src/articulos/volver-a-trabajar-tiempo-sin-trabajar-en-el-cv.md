@@ -6,7 +6,7 @@ subtema: "Su CV"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Su CV no tiene que ser largo ni perfecto: tiene que decir la verdad con calma. Ármelo hoy en su celular, con su línea para esos años, y ensaye en voz alta su respuesta antes de la primera entrevista."
+cierre: "Su CV no tiene que ser largo ni perfecto: tiene que decir la verdad con calma. Escriba hoy su línea para esos años y ensaye en voz alta su respuesta antes de la primera entrevista."
 enlaces:
   - texto: "Arme su CV sin cuenta"
     href: "/herramientas/cv-sin-cuenta/"
@@ -167,7 +167,7 @@ Un consejo práctico: no se inscriba en cinco cursos a la vez. Elija **uno** que
 
 1. **Escriba su línea.** Copie el molde de arriba que se parezca a su caso y ajústelo con sus fechas.
 2. **Elija dos o tres cosas que aprendió** y prepare un ejemplo con números para cada una.
-3. **Arme su CV en el celular** con la herramienta [Arme su CV sin cuenta](/herramientas/cv-sin-cuenta/). No pide registrarse y le entrega una hoja en PDF.
+3. **Arme su CV en el celular** con la herramienta [Arme su CV sin cuenta](/herramientas/cv-sin-cuenta/). No pide registrarse y le entrega una hoja en PDF. Todavía no tiene casilleros para fechas ni para la línea de esos años: si quiere que salga como en los ejemplos, escriba su CV en un editor de documentos y guárdelo en PDF.
 4. **Ensaye en voz alta** su respuesta de tres frases. Mejor si alguien de confianza le hace la pregunta.
 5. **Saque su CUL** cuando ya vaya a postular, y guarde el PDF en su celular.
 6. **Empiece un curso** de Capacíta-T relacionado con el puesto que busca.

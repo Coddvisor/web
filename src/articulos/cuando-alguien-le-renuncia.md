@@ -6,7 +6,7 @@ subtema: "Cuando alguien se va"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Coddvisor arma la planilla con la asistencia de cada integrante, sede por sede. Cuando alguien se va, sus meses y días ya están contados para la liquidación."
+cierre: "Coddvisor registra la asistencia de cada integrante con un código, sede por sede. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo: si es su caso, cuéntenos."
 enlaces:
   - texto: "Liquidación de beneficios: qué pagar a quien se va"
     href: "/blog/liquidacion/"
@@ -37,6 +37,8 @@ fuentes:
     enlace: "https://busquedas.elperuano.pe/api/visor_html/1033071-5"
   - norma: "D.S. 018-2007-TR, art. 4-A, incorporado por el D.S. 015-2010-TR (revisada el 2026-12-23): la baja en el T-Registro se hace dentro del primer día hábil siguiente al término de la prestación de servicios; la constancia de baja se entrega solo si se pide, dentro de los dos días calendario siguientes al pedido. Texto leído en el mismo compendio del MTPE"
     enlace: "https://cdn.www.gob.pe/uploads/document/file/4001522/Compendio%20de%20Normas%20Laborales%20del%20R%C3%A9gimen%20Privado.pdf?v=1672260464"
+  - norma: "El Peruano, «Sunafil: pequeñas empresas que no estén inscritas en el REMYPE tienen que pagar CTS completa», 13 de mayo de 2026 (revisada el 2026-12-25): en la microempresa no hay CTS, salvo para quienes fueron contratados antes de la inscripción en el REMYPE"
+    enlace: "https://elperuano.pe/noticia/295602"
 ---
 
 *Sin revisión externa todavía.*
@@ -116,6 +118,8 @@ Lo que cambia según su régimen:
 | Pequeña empresa (REMYPE) | La mitad | La mitad | 15 días |
 | Microempresa (REMYPE) | No corresponde | No corresponde | 15 días |
 
+**Las dos filas del REMYPE valen para quien entró después de la inscripción.** Si la persona ya trabajaba con usted antes de que se inscribiera, conserva sus beneficios de antes.
+
 Si no sabe en cuál está, revíselo antes de calcular: es lo que más mueve el total.
 
 ## Un ejemplo con números
@@ -142,7 +146,7 @@ Un ejemplo con cifras inventadas. Carmen tiene una ferretería en Villa El Salva
 <figcaption>Casi la mitad de lo que se lleva Pedro son vacaciones que no llegó a tomar. Ejemplo con cifras inventadas.</figcaption>
 </figure>
 
-**Si la ferretería fuera una microempresa inscrita en el REMYPE**, Pedro no tendría gratificación ni CTS, y sus vacaciones serían de 15 días por año: S/ 750 ÷ 12 × 11 = S/ 687.50, más S/ 750 ÷ 360 × 15 = S/ 31.25. Su liquidación sería S/ 750 + S/ 718.75 = **S/ 1,468.75**.
+**Si la ferretería fuera una microempresa inscrita en el REMYPE antes de que Pedro entrara**, él no tendría gratificación ni CTS, y sus vacaciones serían de 15 días por año: S/ 750 ÷ 12 × 11 = S/ 687.50, más S/ 750 ÷ 360 × 15 = S/ 31.25. Su liquidación sería S/ 750 + S/ 718.75 = **S/ 1,468.75**.
 
 Para su caso, use las calculadoras gratis de [vacaciones](/herramientas/vacaciones/), [CTS](/herramientas/cts/) y [gratificación](/herramientas/gratificacion/). La guía completa, con los descuentos, está en [Liquidación de beneficios](/blog/liquidacion/).
 

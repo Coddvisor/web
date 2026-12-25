@@ -83,7 +83,7 @@ A lo que le toca, Rosa le resta sus S/ 8.50 de costos:
 | Insumos, gas y gastos | S/ 8.50 | S/ 8.50 |
 | **Le queda** | **S/ 2.36** | **S/ 1.93** |
 
-Son S/ 0.43 menos por menú. Parece poco, pero es casi una de cada cinco monedas de su ganancia. En el mes, con 1,560 menús, son **S/ 670.80 menos**: de S/ 3,681.60 a S/ 3,010.80.
+Son S/ 0.43 menos por menú. Parece poco, pero es casi una de cada cinco monedas de su ganancia. En el mes, con 1,560 menús, son **unos S/ 663 menos**: de unos S/ 3,681 a unos S/ 3,018.
 
 <figure class="fig-reparto">
 <p class="fig-rotulo">Adónde va un menú de S/ 12 en 2027</p>
@@ -110,7 +110,7 @@ No hay una respuesta única. Depende de su clientela, de lo que cobran cerca y d
 
 Para que a Rosa le quede lo mismo que hoy, lo que es suyo tiene que seguir en S/ 10.86. Con la tasa de 2027, el precio sería S/ 10.86 × 1.15 = S/ 12.49.
 
-Redondeado a **S/ 12.50**, le toca S/ 10.87 y le quedan S/ 2.37 por menú: lo mismo que en 2026. Cincuenta céntimos es un cambio que el cliente casi no siente y que a usted le devuelve los S/ 670.80 del mes.
+Redondeado a **S/ 12.50**, le toca S/ 10.87 y le quedan S/ 2.37 por menú: lo mismo que en 2026. Cincuenta céntimos es un cambio que el cliente casi no siente y que a usted le devuelve los S/ 663 del mes.
 
 Lo que debe saber:
 
@@ -130,14 +130,14 @@ Si los insumos bajan de S/ 5.00 a S/ 4.57 por menú, la ganancia vuelve a S/ 2.3
 
 ### 3. Mantener el precio y aceptar ganar menos
 
-También es una decisión válida, si la toma con los números a la vista. Quizá su competencia no va a subir, o su clientela es muy sensible al precio. Entonces sepa cuánto pone de su bolsillo: en el ejemplo, S/ 670.80 al mes.
+También es una decisión válida, si la toma con los números a la vista. Quizá su competencia no va a subir, o su clientela es muy sensible al precio. Entonces sepa cuánto pone de su bolsillo: en el ejemplo, unos S/ 663 al mes.
 
 Lo que no conviene es no decidir. Mantener el precio sin hacer la cuenta es elegir el camino 3 sin saberlo.
 
 <figure class="fig-compara">
 <p class="fig-rotulo">El mismo menú, lo que le queda a Rosa por plato</p>
 <div class="fig-compara-lados">
-<div class="fig-compara-lado"><p class="fig-compara-nombre">2027, a S/ 12</p><p class="fig-compara-cifra">S/ 1.93</p><ul class="fig-compara-puntos" role="list"><li>Impuesto de S/ 1.57 por menú.</li><li>S/ 670.80 menos al mes que en 2026.</li><li>El cliente no nota ningún cambio.</li></ul></div>
+<div class="fig-compara-lado"><p class="fig-compara-nombre">2027, a S/ 12</p><p class="fig-compara-cifra">S/ 1.93</p><ul class="fig-compara-puntos" role="list"><li>Impuesto de S/ 1.57 por menú.</li><li>Unos S/ 663 menos al mes que en 2026.</li><li>El cliente no nota ningún cambio.</li></ul></div>
 <div class="fig-compara-lado fig-compara-lado--despues"><p class="fig-compara-nombre">2027, a S/ 12.50</p><p class="fig-compara-cifra">S/ 2.37</p><ul class="fig-compara-puntos" role="list"><li>Impuesto de S/ 1.63 por menú.</li><li>Le queda lo mismo que en 2026.</li><li>Cambia la carta y avisa antes.</li></ul></div>
 </div>
 <figcaption>Subir cincuenta céntimos le devuelve a Rosa lo que gana hoy por cada menú. Ejemplo con cifras inventadas.</figcaption>

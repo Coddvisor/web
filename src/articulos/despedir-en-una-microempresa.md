@@ -1,12 +1,12 @@
 ---
 titulo: "Despedir a alguien en una microempresa: los pasos, las cartas y lo que cuesta"
-resumen: "Hay dos caminos para que una persona deje su negocio: por una falta grave, con dos cartas y un plazo para que se defienda, o sin causa, pagando una indemnización. En la micro y la pequeña empresa inscritas en el REMYPE, esa indemnización tiene su propia cuenta y su tope."
+resumen: "Esta guía explica dos caminos para despedir: por una falta grave, con dos cartas y un plazo para que se defienda, o sin causa, pagando una indemnización. En la micro y la pequeña empresa inscritas en el REMYPE, esa indemnización tiene su propia cuenta y su tope."
 categoria: "Planilla y beneficios"
 subtema: "Cuando alguien se va"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Coddvisor guarda la asistencia, los sueldos y las fechas de cada integrante, sede por sede. Cuando alguien se va, sus años, meses y días ya están contados para la liquidación."
+cierre: "Coddvisor registra la asistencia de cada integrante con un código, sede por sede. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo: si es su caso, cuéntenos."
 enlaces:
   - texto: "Calcule las vacaciones truncas"
     href: "/herramientas/vacaciones/"
@@ -35,10 +35,16 @@ fuentes:
     enlace: "https://busquedas.elperuano.pe/api/visor_html/2403115-3"
   - norma: "Congreso, ficha técnica de la Ley 32353 (revisada el 2026-12-23): publicada el 27 de mayo de 2025; rige desde el día siguiente a la publicación de su reglamento, que el Ejecutivo debía aprobar en 70 días; deja sin efecto el D.S. 013-2013-PRODUCE"
     enlace: "https://leyes.congreso.gob.pe/Documentos/2021_2026/ADLP/Ficha_Tecnica_Espanol/32353-FTE.pdf"
+  - norma: "El Peruano, «Sunafil: pequeñas empresas que no estén inscritas en el REMYPE tienen que pagar CTS completa», 13 de mayo de 2026 (revisada el 2026-12-25): en la microempresa no hay CTS, salvo para quienes fueron contratados antes de la inscripción en el REMYPE"
+    enlace: "https://elperuano.pe/noticia/295602"
+  - norma: "TUO del D. Leg. 728, D.S. 003-97-TR, arts. 16, 19, 23 y 31 (revisada el 2026-12-25): el contrato también termina por renuncia, por vencimiento del plazo o por acuerdo por escrito; el rendimiento deficiente es causa de capacidad y, antes de despedir por ella, se dan 30 días naturales para que la persona demuestre su capacidad o corrija"
+    enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35"
 ---
 Lo que se lee en internet sobre despidos casi siempre está pensado para empresas grandes, con un área de personal y un abogado en la oficina de al lado. En una microempresa las cuentas son otras. Lo bueno es que el camino es corto y se puede seguir con papel, lapicero y calma.
 
-Esta guía separa los dos caminos para que alguien deje su negocio: **por una falta grave** o **sin causa**. Cada uno tiene sus cartas, sus plazos y su costo.
+Esta guía separa dos caminos para despedir: **por una falta grave** o **sin causa**. Cada uno tiene sus cartas, sus plazos y su costo.
+
+No son las únicas salidas. La relación también termina si la persona [renuncia](/blog/cuando-alguien-le-renuncia/), si vence su contrato a plazo o si los dos lo acuerdan por escrito (D.S. 003-97-TR, arts. 16 y 19). Y si el problema es que no rinde, eso no es falta grave sino una causa de capacidad: antes de despedir, hay que darle por escrito 30 días naturales para que corrija (arts. 23 y 31).
 
 ## Antes de decidir: converse y deje todo por escrito
 
@@ -111,13 +117,15 @@ Aquí está la diferencia con lo que se lee en internet. Si su negocio está **i
 | Pequeña empresa inscrita | 20 días de sueldo | 120 días de sueldo |
 | Sin inscripción (régimen general) | Un sueldo y medio | 12 sueldos |
 
+**La cuenta de micro y pequeña empresa vale solo para quien entró después de la inscripción.** Quien ya trabajaba con usted antes conserva lo que tenía: para esa persona, no use las dos primeras filas de la tabla.
+
 Los meses que no completan un año se pagan por dozavos: la doceava parte por cada mes (art. 56). El sueldo de un día es el sueldo del mes entre 30.
 
 Ojo: esta protección la tiene quien ya pasó el periodo de prueba, que por lo general es de tres meses (D.S. 003-97-TR, arts. 10 y 38).
 
 ### Un ejemplo con números redondos
 
-Rosa tiene una panadería en Comas, inscrita en el REMYPE como microempresa. Julio trabaja con ella hace **2 años y 6 meses** y gana **S/ 1,500** al mes. Las ventas bajaron y Rosa decide prescindir del puesto. Julio no cometió ninguna falta.
+Rosa tiene una panadería en Comas, inscrita en el REMYPE como microempresa. Julio trabaja con ella hace **2 años y 6 meses** y gana **S/ 1,500** al mes. Entró cuando la panadería ya estaba inscrita. Las ventas bajaron y Rosa decide prescindir del puesto. Julio no cometió ninguna falta.
 
 - Sueldo de un día: S/ 1,500 ÷ 30 = **S/ 50**.
 - Por cada año: 10 × S/ 50 = **S/ 500**.
@@ -156,7 +164,7 @@ Por cualquiera de los dos caminos, la persona se lleva lo que ya ganó trabajand
 
 - **El sueldo de los días trabajados** del último mes.
 - **Las vacaciones**: las ganadas y no tomadas, y la parte trunca del año en curso. En la micro y la pequeña son 15 días por año completo (TUO de la Ley MYPE, art. 55).
-- **La CTS y las gratificaciones truncas**, solo si su negocio es **pequeña empresa** o no está inscrito. La microempresa inscrita no las paga (art. 50).
+- **La CTS y las gratificaciones truncas**, solo si su negocio es **pequeña empresa** o no está inscrito. La microempresa inscrita no las paga (art. 50), salvo a quien ya trabajaba con usted antes de la inscripción: esa persona conserva sus beneficios de antes, también sus días de vacaciones.
 
 Volvamos a Julio. Si sale el último día del mes, con el sueldo ya pagado, y ya tomó las vacaciones de sus dos años completos, le quedan 6 meses de vacaciones truncas: S/ 750 por año ÷ 12 × 6 = **S/ 375**. Con la indemnización, Rosa le paga **S/ 1,625** en total. Las cuentas de cada parte están en la guía de la [liquidación de beneficios](/blog/liquidacion/).
 
@@ -166,7 +174,7 @@ Dentro de las 48 horas de la salida, entregue también los papeles: la liquidaci
 
 Antes de escribir cualquier carta, haga hoy dos cosas:
 
-1. **Confirme si su negocio está en el REMYPE** y si es micro o pequeña. Cambia el costo por completo.
+1. **Confirme si su negocio está en el REMYPE** y si es micro o pequeña. Vea también si la persona entró antes o después de la inscripción. Cambia el costo por completo.
 2. **Saque la cuenta con las fechas reales**: el día en que entró la persona, su sueldo y las vacaciones que tomó. La calculadora gratis de vacaciones le da la parte trunca en un minuto.
 
 Si después de esto todavía duda entre un camino y el otro, consulte con la Autoridad de Trabajo de su región o con un abogado laboralista antes de entregar la primera carta. Una carta bien escrita cuesta menos que un juicio.

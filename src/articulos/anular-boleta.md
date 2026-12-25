@@ -96,7 +96,7 @@ Este cuadro sigue las reglas que rigen desde el **1 de enero de 2027**, cuando e
 Dos avisos sobre el cuadro:
 
 - **Hasta el 31 de diciembre de 2026** rige la regla anterior para dar de baja: si la boleta ya se envió a SUNAT, los siete días se cuentan desde el día siguiente a la constancia de recepción aceptada. Si la constancia llegó el mismo día de la emisión, el plazo es igual.
-- **Los siete días para dar de baja** son la regla para quien emite con un programa propio o con un proveedor de facturación. **El décimo día hábil del mes siguiente** es la regla del portal de SUNAT (SUNAT Operaciones en Línea). Si no sabe cuál le toca, pregúntele a su proveedor o a su contador, y no lo deje para fin de mes.
+- **Los siete días para dar de baja** son la regla para quien emite con un programa propio o con un proveedor de facturación. **El décimo día hábil del mes siguiente** no es un plazo para dar de baja: en el portal de SUNAT (SUNAT Operaciones en Línea), es el plazo de la nota de crédito por otra persona o por descripción equivocada. Si emite en el portal, pregúntele a su contador cómo y hasta cuándo dar de baja, y no lo deje para después.
 
 ## Un ejemplo con números: S/ 150 en lugar de S/ 15
 

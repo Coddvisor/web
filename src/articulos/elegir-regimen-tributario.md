@@ -13,7 +13,7 @@ enlaces:
   - texto: "Calcule el IGV de una venta"
     href: "/herramientas/igv/"
 fuentes:
-  - norma: "Nuevo RUS (D. Leg. 937, texto actualizado por SUNAT), art. 2.1: comprende a personas naturales y sucesiones indivisas; art. 3.1 a) y d): no entra quien vende o compra más de S/ 96,000 en el año o más de S/ 8,000 en un mes; art. 3.1 b) y c): ni quien tiene más de un local o activos fijos de más de S/ 70,000, sin contar predios y vehículos; art. 3.2 a): ni quien presta transporte de carga en vehículos de 2 toneladas o más; arts. 7.1 y 8: categoría 1, hasta S/ 5,000 de ventas y de compras al mes, cuota de S/ 20; categoría 2, hasta S/ 8,000, cuota de S/ 50; art. 12.1: el mes en que pasa un tope, desde ese mes entra al MYPE Tributario, al Especial o al General, y si no elige, al General; art. 13.1: del Nuevo RUS se pasa a otro régimen en cualquier mes; art. 13.2: de otro régimen al Nuevo RUS, solo con la declaración y pago del período enero, dentro de su vencimiento, y se pierden el saldo a favor del IGV y las pérdidas; art. 16: solo emite comprobantes que no dan crédito fiscal ni sustentan gasto; art. 20: no lleva libros contables (revisada el 2026-12-23)"
+  - norma: "Nuevo RUS (D. Leg. 937, texto actualizado por SUNAT), art. 2.1: comprende a personas naturales y sucesiones indivisas; art. 3.1 a) y d): no entra quien vende o compra más de S/ 96,000 en el año o más de S/ 8,000 en un mes; art. 3.1 b) y c): ni quien tiene más de un local o activos fijos de más de S/ 70,000, sin contar predios y vehículos; art. 3.2 a): ni quien presta transporte de carga en vehículos de 2 toneladas o más; arts. 7.1 y 8: categoría 1, hasta S/ 5,000 de ventas y de compras al mes, cuota de S/ 20; categoría 2, hasta S/ 8,000, cuota de S/ 50; art. 12.1: el mes en que pasa un tope, desde ese mes entra al MYPE Tributario, al Especial o al General, y si no elige, al General; art. 13.1: del Nuevo RUS se pasa a otro régimen en cualquier mes; art. 13.2: de otro régimen al Nuevo RUS, solo con la declaración y pago del período enero, dentro de su vencimiento, y se pierden el saldo a favor del IGV y las pérdidas; art. 6.1 b): quien viene del Régimen General o del Especial debe haber dado de baja, como máximo hasta el último día del período anterior al cambio, los comprobantes que dan crédito fiscal o sustentan gasto y los establecimientos anexos; art. 16: solo emite comprobantes que no dan crédito fiscal ni sustentan gasto; art. 20: no lleva libros contables (revisada el 2026-12-23)"
     enlace: "https://www.sunat.gob.pe/legislacion/rus/rus.pdf"
   - norma: "TUO de la Ley del Impuesto a la Renta (D.S. 179-2004-EF), arts. 117 y 118: el Régimen Especial es para personas y empresas con ingresos netos y compras de hasta S/ 525,000 al año, activos fijos de hasta S/ 126,000, sin contar predios y vehículos, y hasta 10 personas por turno; art. 118 b): no entran los contratos de construcción ni el transporte de carga en vehículos de 2 toneladas o más; art. 119: el acogimiento se hace con la declaración y pago de la cuota del período del cambio, dentro de su vencimiento; art. 120: la cuota es el 1.5 % de los ingresos netos del mes y es cancelatoria; art. 121: del Régimen Especial se pasa al MYPE Tributario o al General en cualquier mes, y del MYPE Tributario o del General al Especial solo en enero; art. 124: lleva Registro de Compras y Registro de Ventas (revisada el 2026-12-23)"
     enlace: "https://www.sunat.gob.pe/legislacion/renta/ley/capxv.pdf"
@@ -81,7 +81,7 @@ Si su negocio cabe en los dos, la diferencia está en la cuarta pregunta.
 - **En el RER** paga el 1.5 % de lo que vende, cada mes, y ahí termina. Gane mucho o poco, paga lo mismo.
 - **En el MYPE Tributario** adelanta el 1 % de lo que vende cada mes. Al año, paga el 10 % de su ganancia, si no pasa de 15 UIT, y le restan lo que ya adelantó. Si perdió plata, no paga impuesto a la renta del año.
 
-Haga esta cuenta: de cada S/ 100 que vende, ¿cuánto le queda de ganancia? **Si le quedan menos de S/ 15, el MYPE Tributario le cobra menos renta que el RER.** Con S/ 15 justos, pagan lo mismo. Si le quedan más, el RER cobra menos.
+Haga esta cuenta: de cada S/ 100 que vende, ¿cuánto le queda de ganancia? **Si le quedan menos de S/ 15, el MYPE Tributario le cobra menos renta que el RER.** Con S/ 15 justos, pagan lo mismo. Si le quedan más, el RER cobra menos. Para esa cuenta, reste solo lo que compró o gastó con factura u otro comprobante que sirva ante SUNAT: lo comprado sin comprobante no baja su impuesto.
 
 Esta regla vale mientras su ganancia del año no pase de 15 UIT. Por encima, el MYPE Tributario cobra 29.5 % sobre lo que pasa, y la cuenta cambia: hágala con su contador.
 
@@ -101,10 +101,11 @@ Aquí está la trampa del calendario. Subir es fácil; bajar, solo una vez al a�
 
 **«La declaración de enero» es la del período enero.** Se presenta en febrero, dentro de la fecha de vencimiento que le toca según el último dígito de su RUC. El cambio se hace al declarar y pagar con el régimen nuevo: no hay un formulario aparte. SUNAT cambia el régimen en su ficha RUC, y usted lo puede revisar ahí. Para entrar al RER o al Nuevo RUS, la declaración y el pago van dentro de la fecha de vencimiento: si se pasa, el cambio no vale y sigue un año más donde estaba.
 
-Dos avisos antes de bajar al Nuevo RUS:
+Tres avisos antes de bajar al Nuevo RUS:
 
 1. **Pierde el saldo a favor del IGV** que tenga pendiente y las pérdidas de años anteriores. Pregúntele a su contador si tiene alguno.
 2. **Si un mes pasa de S/ 8,000 en ventas o en compras, sale del Nuevo RUS desde ese mes.** No espera a fin de año. Si no elige otro régimen, SUNAT lo pone en el General.
+3. **Antes hay que dar de baja sus facturas y sus locales anexos.** Si viene del RER o del General, tiene que dar de baja sus facturas y los demás comprobantes que dan crédito fiscal o sustentan gasto, y sus establecimientos anexos, a más tardar el último día del año anterior. Para entrar en 2027, es el jueves 31 de diciembre de 2026. Sin eso no entra. Si viene del MYPE Tributario, confirme con su contador que hace lo mismo.
 
 Lo mismo pasa con los otros topes: el negocio del RER que pasa los S/ 525,000 en el año va al MYPE Tributario o al General desde ese mes. Y el del MYPE Tributario que pasa las 1,700 UIT va al General por todo el año.
 
@@ -165,7 +166,8 @@ Para Carmen la decisión no es de régimen, sino de orden. Si guarda cada factur
 3. **Saque su ganancia del año, o la de un mes típico.** La herramienta gratis [¿Cuánto ganó de verdad este mes?](/herramientas/cuanto-gano-este-mes/) le hace la cuenta con los totales de su cuaderno.
 4. **Haga la cuenta de los S/ 15:** de cada S/ 100 que vende, ¿cuánto le queda?
 5. **Revise en su ficha RUC en qué régimen está hoy.** Con la tabla de «Cuándo puede cambiarse» sabrá si su cambio es de cualquier mes o solo de enero.
-6. **Llévele todo a su contador en la primera quincena de enero.** Así hay tiempo de declarar el período enero, en febrero, con el régimen nuevo y sin apuro.
+6. **Si piensa bajar al Nuevo RUS, no espere a enero:** antes del 31 de diciembre de 2026, dé de baja sus facturas y sus locales anexos.
+7. **Llévele todo a su contador en la primera quincena de enero.** Así hay tiempo de declarar el período enero, en febrero, con el régimen nuevo y sin apuro.
 
 ## Errores que conviene evitar
 

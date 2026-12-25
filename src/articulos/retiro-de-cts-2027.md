@@ -17,7 +17,7 @@ fuentes:
     enlace: "https://leyes.congreso.gob.pe/Documentos/2021_2026/ADLP/Texto_Consolidado/32322-TXM.pdf"
   - norma: "Ley 32322, publicada en El Peruano el 9 de mayo de 2025 (revisada el 2026-12-23)"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2397811-1"
-  - norma: "TUO de la Ley de CTS, D.S. 001-97-TR, texto actualizado por El Peruano al 17-dic-2025 (revisado el 2026-12-23): art. 1 (la CTS es un beneficio de previsión de las contingencias que origina el cese); art. 22 (depósitos en los primeros quince días de mayo y noviembre); art. 37 (los depósitos son intangibles y su abono solo procede al cese, salvo las excepciones de la ley); art. 41, modificado por la Ley 32322 (retiros parciales de hasta el 50 %); art. 42 (los retiros no pueden exceder en su conjunto del 50 % del total depositado y sus intereses, computado desde el inicio de los depósitos, a la fecha en que se pide el retiro); arts. 44 y 45 (al cese se retira todo con la certificación del empleador, que la entrega dentro de las 48 horas); art. 46 (si el empleador no la da, la Autoridad Inspectiva de Trabajo puede extenderla)"
+  - norma: "TUO de la Ley de CTS, D.S. 001-97-TR, texto actualizado por El Peruano al 17-dic-2025 (revisado el 2026-12-23): art. 1 (la CTS es un beneficio de previsión de las contingencias que origina el cese); art. 3 (la CTS del periodo menor a un semestre la paga directamente el empleador dentro de las 48 horas del cese); art. 22 (depósitos en los primeros quince días de mayo y noviembre); art. 37 (los depósitos son intangibles y su abono solo procede al cese, salvo las excepciones de la ley); art. 41, modificado por la Ley 32322 (retiros parciales de hasta el 50 %); art. 42 (los retiros no pueden exceder en su conjunto del 50 % del total depositado y sus intereses, computado desde el inicio de los depósitos, a la fecha en que se pide el retiro); arts. 44 y 45 (al cese se retira todo con la certificación del empleador, que la entrega dentro de las 48 horas); art. 46 (si el empleador no la da, la Autoridad Inspectiva de Trabajo puede extenderla)"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=37"
   - norma: "D.S. 007-2025-TR, que modifica el Reglamento de la Ley de CTS (D.S. 004-97-TR), art. 14 (el tope del 50 % se aplica en conjunto a garantías, retiros parciales y compensación de deudas; no rige para quien tiene enfermedad terminal o cáncer) y art. 14-A (retiro del 100 % con certificado médico; el empleador da la constancia en 2 días hábiles; la transferencia se hace en 2 días hábiles; se calcula con el saldo del día de la solicitud) (revisado el 2026-12-23)"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2469116-4"
@@ -31,6 +31,8 @@ fuentes:
 Hasta el 31 de diciembre de 2026, usted podía sacar toda su CTS, aunque siguiera trabajando. Desde el 1 de enero de 2027, la regla cambia: el retiro tiene tope, y en algunos casos ese tope puede dejarlo en cero.
 
 Esta guía le dice qué cambió, por qué nadie le puede dar todavía una cifra exacta sin mirar su cuenta, y qué preguntarle al banco para salir de la duda en una sola visita.
+
+> **Si lee esto antes del 1 de enero de 2027:** hasta el jueves 31 de diciembre de 2026 todavía puede retirar el 100 % de su CTS. Decida antes de esa fecha.
 
 > **Aviso.** En el Congreso hay un proyecto de ley para volver a permitir el retiro del 100 % hasta el 31 de diciembre de 2028. Al 23 de diciembre de 2026 no está aprobado ni publicado como ley: lo que rige es lo que explica esta guía. Si se aprueba, esta guía se corrige.
 
@@ -87,7 +89,7 @@ Desde su primer depósito, su empleador le depositó en total S/ 10,000, con int
 
 Entre S/ 0 y S/ 2,000, con el mismo saldo. Por eso no conviene planear un gasto con esa plata antes de tener la respuesta del banco por escrito.
 
-Si Rosa deja su trabajo en marzo, la historia cambia: con la certificación de cese puede sacar los S/ 4,000 completos, más lo que le deposite su empleador por el tiempo trabajado. Cuánto le corresponde al irse lo explica la guía de [liquidación de beneficios](/blog/liquidacion/).
+Si Rosa deja su trabajo en marzo, la historia cambia: con la certificación de cese puede sacar los S/ 4,000 completos, más la CTS del tiempo desde el último depósito, que su empleador le paga directamente dentro de las 48 horas (TUO de la Ley de CTS, art. 3). Cuánto le corresponde al irse lo explica la guía de [liquidación de beneficios](/blog/liquidacion/).
 
 ## Tres preguntas para el banco
 

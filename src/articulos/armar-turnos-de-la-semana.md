@@ -6,7 +6,7 @@ subtema: "Horarios y asistencia"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Coddvisor registra la asistencia de cada integrante con un código en la pantalla de la sede. Así ve, semana a semana, cuántas horas lleva cada persona antes de llegar a las 48."
+cierre: "Coddvisor registra la asistencia de cada integrante con un código en la pantalla de la sede. Así no depende de la memoria para saber quién vino."
 enlaces:
   - texto: "Horas extra: cómo se pagan el 25 % y el 35 %"
     href: "/blog/horas-extra/"
@@ -82,7 +82,7 @@ Así queda la semana. Ana descansa el lunes y Beto, el martes:
 | Sábado | Ana | Beto |
 | Domingo | Ana | Beto |
 
-Ana trabaja 6 días de 8 horas: 48 horas. Beto, igual. Rosa cubre dos turnos, el lunes en la mañana y el martes en la tarde. Son las horas que faltaban en la cuenta del comienzo.
+Ana trabaja 6 días de 8 horas: 48 horas. Beto, igual. Rosa cubre dos turnos, el lunes en la mañana y el martes en la tarde. Son 16 horas, más que las 9 de la cuenta del comienzo, porque los dos turnos se cruzan.
 
 Fíjese en un detalle: los dos están justo en 48 horas. No hay margen. Si Beto se queda media hora más para ordenar, esa media hora ya es extra y se paga. Más abajo está cómo.
 

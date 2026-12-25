@@ -1,6 +1,6 @@
 ---
 titulo: "Descanso médico: quién le paga esos días y qué papel no debe perder"
-resumen: "Los primeros 20 días del año los paga su empleador; desde el día 21, EsSalud. Qué certificado guardar, cuándo canjearlo, cómo avisar y qué hacer si nadie hace el trámite."
+resumen: "Los primeros 20 días del año los paga su empleador; desde el día 21, EsSalud, si está asegurado ahí. Qué certificado guardar, cuándo canjearlo, cómo avisar y qué hacer si nadie hace el trámite."
 categoria: "Buscar trabajo"
 subtema: "Antes de aceptar un trabajo"
 lectura: 8
@@ -19,6 +19,8 @@ fuentes:
     enlace: "https://cdn.www.gob.pe/uploads/document/file/7393548/4936482-ley-n-26790-ley-de-modernizacion-de-la-seguridad-social-en-salud-1.pdf"
   - norma: "Ley 26790, art. 10 (revisada el 2026-12-23): hay derecho a las prestaciones con tres meses de aportes seguidos o cuatro no seguidos en los seis meses anteriores al mes en que empezó la contingencia; en caso de accidente basta la afiliación; las declaraciones que el empleador hace tarde no dan cobertura hacia atrás, y si el empleador incumple, EsSalud cubre y luego le cobra a él lo que gastó. Mismo texto publicado en gob.pe"
     enlace: "https://cdn.www.gob.pe/uploads/document/file/7393548/4936482-ley-n-26790-ley-de-modernizacion-de-la-seguridad-social-en-salud-1.pdf"
+  - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, arts. 63 y 64 (revisada el 2026-12-25): los trabajadores de la microempresa se afilian al SIS semicontributivo, que es un seguro de atención de salud; los de la pequeña empresa son asegurados regulares de EsSalud"
+    enlace: "https://busquedas.elperuano.pe/api/visor_html/1033071-5"
   - norma: "Reglamento de la Ley 26790, D.S. 009-97-SA, art. 15 (modificado por el D.S. 020-2006-TR) (revisada el 2026-12-23): los primeros 20 días de incapacidad los paga el empleador y se acumulan los días pagados durante cada año calendario; desde el día 21 paga EsSalud, mientras dure la incapacidad y en tanto la persona no haga trabajo pagado, hasta 11 meses y 10 días consecutivos. Texto publicado por EsSalud en gob.pe"
     enlace: "https://cdn.www.gob.pe/uploads/document/file/7393549/4936482-decreto-supremo-n-009-97-sa-reglamento-de-la-ley-26790-2.pdf"
   - norma: "D.S. 020-2021-TR, servicios prestados en exclusividad por EsSalud, art. 6, num. 6.4, lit. c.1 (revisada el 2026-12-23): para validar un certificado médico particular se presenta copia del certificado con nombres y apellidos, número de documento de identidad, diagnóstico con su código de la Codificación Internacional de Enfermedades, fecha de inicio y de fin de la incapacidad, fecha en que se dio el certificado, firma del médico acorde con RENIEC y su sello legible, más copia de las indicaciones médicas de ese día; num. 6.6: EsSalud responde en un máximo de tres días hábiles"
@@ -37,12 +39,12 @@ fuentes:
 
 Se enfermó y el médico le dio diez días de descanso. Lo primero que se pregunta, todavía con fiebre, es si a fin de mes le van a descontar esos días. La respuesta es no, si está en planilla y si hace bien tres cosas: avisar, entregar el certificado y guardarlo.
 
-**La respuesta corta.** Los primeros 20 días de descanso médico de cada año se los paga su empleador, como si hubiera trabajado. Desde el día 21, le paga EsSalud un subsidio, y su empleador se lo entrega junto con el sueldo. Para cobrar, el papel que manda es el certificado médico. Si se lo dio un médico particular y pasa del día 20, hay que canjearlo en EsSalud.
+**La respuesta corta.** Los primeros 20 días de descanso médico de cada año se los paga su empleador, como si hubiera trabajado. Desde el día 21, si está asegurado en EsSalud, le toca un subsidio, y su empleador se lo entrega junto con el sueldo. Para cobrar, el papel que manda es el certificado médico. Si se lo dio un médico particular y pasa del día 20, hay que canjearlo en EsSalud.
 
 <figure class="fig-cifra">
 <p class="fig-rotulo">Lo que paga su empleador</p>
 <p class="fig-cifra-numero">20 días</p>
-<p class="fig-cifra-frase">de descanso médico por año, sumando todos los descansos. Desde el día 21, paga EsSalud.</p>
+<p class="fig-cifra-frase">de descanso médico por año, sumando todos los descansos. Desde el día 21, paga EsSalud, si usted está asegurado ahí.</p>
 <figcaption>Ley 26790, art. 12, lit. a.3, y su reglamento, D.S. 009-97-SA, art. 15.</figcaption>
 </figure>
 
@@ -71,9 +73,11 @@ Dos cosas más que conviene saber:
 
 Los primeros 20 días los debe su empleador siempre que usted sea su trabajador. El subsidio, en cambio, depende de que esté asegurado en EsSalud y de que se hayan pagado sus aportes.
 
+**Si trabaja en una microempresa que lo aseguró en el SIS y no en EsSalud, no hay subsidio por incapacidad.** Pregunte en qué seguro está.
+
 La regla: tres meses de aportes seguidos, o cuatro no seguidos, dentro de los seis meses anteriores al mes en que se enfermó. Si fue un accidente, basta con estar afiliado.
 
-Aquí está la trampa para quien trabaja «sin papeles». Si el negocio no lo declaró y lo hace recién cuando usted se enferma, esa declaración tardía no le da cobertura hacia atrás. La ley prevé que, si el empleador no cumplió, EsSalud lo atienda igual y después le cobre a él. Pero reclamarlo le costará tiempo y vueltas, justo cuando está enfermo.
+Aquí está la trampa para quien trabaja «sin papeles». Si el negocio no lo declaró y lo hace recién cuando usted se enferma, esa declaración tardía no le da cobertura hacia atrás. La ley prevé que, si el empleador no cumplió, EsSalud lo atienda igual y después le cobre a él. Eso no le asegura el subsidio, y reclamarlo le costará tiempo y vueltas, justo cuando está enfermo.
 
 Por eso este tema va en «Antes de aceptar un trabajo». La pregunta «¿voy a estar en planilla desde el primer día?» también es la pregunta «¿quién me paga si me enfermo?». Si no sabe cómo confirmarlo, lea [cómo saber si está en planilla](/blog/como-saber-si-estoy-en-planilla/).
 
@@ -157,7 +161,7 @@ Pasa más de lo que debería: el negocio no pide el reembolso a EsSalud y, como 
 Lo que usted puede hacer:
 
 1. **Recuerde la regla con amabilidad.** Al trabajador en planilla, el subsidio se lo paga el empleador junto con el sueldo. Que EsSalud le devuelva el dinero al negocio es un trámite del negocio, no suyo.
-2. **Haga el trámite usted.** La página oficial dice que el subsidio lo puede pedir el propio asegurado, no solo la empresa. Se presenta en EsSalud el Formulario 1040, llenado y firmado, con su CITT.
+2. **Pregunte en EsSalud si le pueden pagar directo.** Las páginas oficiales no coinciden: la de EsSalud dice que, para quien está en planilla, paga el empleador y luego pide el reembolso; la ficha de gob.pe dice que el trámite también lo puede hacer el asegurado. Antes de presentar el Formulario 1040 con su CITT, confirme qué le van a pedir y si le van a pagar a usted.
 3. **Cuide el plazo.** Hay **6 meses** desde que terminó su descanso para pedir el subsidio. Si presentó el canje de un certificado particular, ese plazo se detiene hasta que EsSalud le da el CITT.
 4. **Si nada funciona, consulte a SUNAFIL**, la autoridad que inspecciona el trabajo. Lleve sus pruebas: el mensaje con el aviso, la foto del certificado, el cargo y la boleta con el descuento.
 

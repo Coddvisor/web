@@ -25,6 +25,8 @@ fuentes:
     enlace: "https://www.elperuano.pe/noticia/311212-feriados-2027-gobierno-propone-su-reordenamiento-sin-reducir-los-dias-de-descanso"
   - norma: "R.S. 112-2021/SUNAT, art. 6 inc. c): si en un periodo no hay operaciones, el Registro de Ventas e Ingresos Electrónico (SIRE) se presenta sin movimiento (revisada el 2026-12-23)"
     enlace: "https://www.sunat.gob.pe/legislacion/superin/2021/112-2021.pdf"
+  - norma: "D.S. 075-2026-PCM, art. 1.2 (revisada el 2026-12-25): el día no laborable que declara para el sector público se considera hábil para fines tributarios"
+    enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2516156-2"
   - norma: "SUNAT, Orientación tributaria, «Prórroga de vencimientos por estado de emergencia a consecuencia de desastres naturales de las declaraciones y pagos mensuales 2026»: SUNAT puede mover los vencimientos para zonas en emergencia (revisada el 2026-12-23)"
     enlace: "https://orientacion.sunat.gob.pe/Prorroga-de-vencimientos-por-estado-de-emergencia-a-consecuencia-de-desastres-naturales-de-las-declaraciones-y-pagos-mensuales-2026"
   - norma: "R.S. 063-2007/SUNAT, art. 13-B, modificado por la R.S. 000007-2025/SUNAT: en el Régimen General, el MYPE Tributario y el Especial, con ingresos netos del ejercicio anterior de hasta 150 UIT, la multa por declarar tarde se rebaja al 100 % si se declara antes de que SUNAT notifique la infracción (revisada el 2026-12-23)"
@@ -106,11 +108,12 @@ Si es buen contribuyente, su fecha es el día hábil siguiente al de los dígito
 
 Antes de confiar en esta tabla, la pusimos a prueba: con la misma regla sacamos las fechas de 2026 y salieron iguales a las que publicó SUNAT, mes por mes.
 
-**Tres cosas pueden mover una fecha**, y por eso conviene mirarla otra vez unos días antes:
+**Dos cosas pueden mover una fecha**, y por eso conviene mirarla otra vez unos días antes:
 
 1. **Que el Congreso apruebe pasar feriados al lunes.** El Gobierno lo propuso el 16 de diciembre de 2026 y todavía no es ley. Si se aprueba tal como está, solo cambiarían las fechas de julio (lo que vendió en junio): los feriados que se mueven en los otros meses caen antes de las fechas de vencimiento.
-2. **Que el Gobierno declare un día no laborable**, como un puente.
-3. **Que SUNAT dé una prórroga**, como ha hecho para zonas en emergencia.
+2. **Que SUNAT dé una prórroga**, como ha hecho para zonas en emergencia.
+
+Un día no laborable (un puente) no mueve su fecha: los decretos que los declaran dicen que, para efectos tributarios, ese día es hábil.
 
 Cuando SUNAT publique su página de 2027, esta tabla se revisa contra la suya. El periodo diciembre de 2027, que vence en enero de 2028, se agrega ese día.
 

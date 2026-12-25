@@ -13,16 +13,20 @@ enlaces:
   - texto: "Compare dos ofertas"
     href: "/herramientas/compare-dos-ofertas/"
 fuentes:
+  - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, arts. 63 y 64 (revisada el 2026-12-25): los trabajadores de la microempresa se afilian al SIS semicontributivo, que es un seguro de atención de salud; los de la pequeña empresa son asegurados regulares de EsSalud"
+    enlace: "https://busquedas.elperuano.pe/api/visor_html/1033071-5"
   - norma: "Ley 26644, art. 1, modificado por la Ley 30367, art. 2 (revisada el 2026-12-23): la trabajadora gestante tiene 49 días de descanso prenatal y 49 de postnatal; puede diferir el prenatal, en parte o todo, y sumarlo al postnatal, y lo comunica al empleador con no menos de dos meses de anticipación a la fecha probable de parto"
     enlace: "https://busquedas.elperuano.pe/normaslegales/ley-que-protege-a-la-madre-trabajadora-contra-el-despido-arb-ley-n-30367-1315977-1/"
-  - norma: "TUO del D. Leg. 728, D.S. 003-97-TR, art. 29, inc. e), modificado por la Ley 30367, art. 1 (revisada el 2026-12-23): es nulo el despido por el embarazo, el nacimiento y sus consecuencias o la lactancia, si ocurre durante la gestación o dentro de los 90 días posteriores al nacimiento; se presume ese motivo si el empleador no prueba causa justa, siempre que haya sido notificado documentalmente del embarazo antes del despido"
-    enlace: "https://busquedas.elperuano.pe/normaslegales/ley-que-protege-a-la-madre-trabajadora-contra-el-despido-arb-ley-n-30367-1315977-1/"
+  - norma: "TUO del D. Leg. 728, D.S. 003-97-TR, art. 29, inc. e), modificado por la Ley 31152, del 1 de abril de 2021 (revisada el 2026-12-25): es nulo el despido por el embarazo, el nacimiento y sus consecuencias o la lactancia, si ocurre durante la gestación o dentro de los 90 días posteriores al nacimiento; se presume ese motivo si el empleador no prueba causa justa, siempre que haya sido notificado documentalmente del embarazo antes del despido; alcanza también a quien está en período de prueba o trabaja 4 horas al día o menos. Art. 36: el plazo para demandar la nulidad caduca a los treinta días naturales"
+    enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35"
   - norma: "Ley 30709, art. 6 (revisada el 2026-12-23): se prohíbe despedir o no renovar el contrato por motivos vinculados con el embarazo o el período de lactancia"
     enlace: "https://www.leyes.congreso.gob.pe/Documentos/2016_2021/ADLP/Texto_Consolidado/30709-TXM.pdf"
   - norma: "EsSalud en gob.pe, «Requisitos para obtener el subsidio por maternidad» (revisada el 2026-12-23): 98 días, 30 adicionales por parto múltiple o niño con discapacidad; en la trabajadora en planilla, el empleador paga el subsidio con su sueldo y pide el reembolso; plazo de 6 meses para presentarlo; el pago queda disponible 20 días hábiles"
     enlace: "https://www.gob.pe/53164-subsidio-por-maternidad-en-essalud-requisitos-para-obtener-el-subsidio-por-maternidad-en-essalud"
   - norma: "EsSalud, «Subsidio por Maternidad», condiciones (revisada el 2026-12-23): tres meses consecutivos de aportes o cuatro no consecutivos en los seis meses calendario anteriores al mes en que empieza el subsidio, vínculo laboral durante el subsidio y vínculo laboral en el mes de la concepción"
     enlace: "https://www.essalud.gob.pe/maternidad/2/"
+  - norma: "EsSalud, «Subsidio por Lactancia», condiciones (revisada el 2026-12-25): tres meses de aportación consecutivos o cuatro no consecutivos en los seis meses calendario anteriores al mes del nacimiento, vínculo laboral en la fecha del nacimiento y bebé inscrito como derechohabiente"
+    enlace: "https://www.essalud.gob.pe/lactancia/"
   - norma: "EsSalud en gob.pe, «Solicitar subsidio por lactancia» (revisada el 2026-12-23): pago único de S/ 820 por cada bebé, para la madre del recién nacido de un asegurado titular regular o agrario que trabaja en la fecha del nacimiento; plazo de 98 días más 6 meses desde el nacimiento, 30 días más en parto múltiple"
     enlace: "https://www.gob.pe/266-subsidio-por-lactancia-essalud-subsidio-por-maternidad-essalud"
   - norma: "EsSalud en gob.pe, «Solicitar subsidio por lactancia», requisitos y «Lactancia Cero Trámites» (revisada el 2026-12-23): Formulario 1040 y DNI; sin trámite si el bebé nace en un establecimiento con registro del certificado de nacido vivo en línea"
@@ -40,15 +44,15 @@ Le dieron la noticia. Entre la alegría y los nervios aparece una pregunta que c
 
 Antes de hablar con su jefe, conviene saber cuatro cosas: cuántos días de descanso le tocan, quién le paga esos días, qué pasa cuando vuelve y por qué la ley no permite que la despidan por estar embarazada. Aquí está todo, en el orden en que va a pasar.
 
-**La respuesta corta.** Si está en planilla, tiene 98 días de descanso pagados, 49 antes y 49 después del parto, y puede mover parte de los primeros al final. EsSalud paga un subsidio por esos días. Al volver, tiene una hora diaria de lactancia, pagada, hasta que su bebé cumpla un año. El padre, si trabaja, tiene 10 días de licencia. Y desde que avisa por escrito de su embarazo, un despido por ese motivo es nulo.
+**La respuesta corta.** Si está en planilla, tiene 98 días de descanso pagados, 49 antes y 49 después del parto, y puede mover parte de los primeros al final. Si su seguro es EsSalud y cumple los requisitos, hay un subsidio por esos días. Al volver, tiene una hora diaria de lactancia, pagada, hasta que su bebé cumpla un año. El padre, si trabaja, tiene 10 días de licencia. Y desde que avisa por escrito de su embarazo, un despido por ese motivo es nulo.
 
 <figure class="fig-pasos">
 <p class="fig-rotulo">Su año, de la noticia al primer cumpleaños</p>
 <ol class="fig-pasos-lista" role="list">
 <li><span class="fig-pasos-cuando">Al saberlo</span><span class="fig-pasos-titulo">Avise por escrito a su empleador</span><span class="fig-pasos-detalle">Con su constancia médica. Desde ahí la protege la ley contra el despido.</span></li>
 <li><span class="fig-pasos-cuando">Dos meses antes del parto</span><span class="fig-pasos-titulo">Decida si mueve días del descanso</span><span class="fig-pasos-detalle">Si quiere pasar días de antes del parto a después, lo comunica hasta esa fecha.</span></li>
-<li><span class="fig-pasos-cuando">49 días antes del parto</span><span class="fig-pasos-titulo">Empiezan sus 98 días de descanso</span><span class="fig-pasos-detalle">EsSalud paga el subsidio; en planilla, se lo da su empleador con el sueldo.</span></li>
-<li><span class="fig-pasos-cuando">El nacimiento</span><span class="fig-pasos-titulo">Licencia del padre y subsidio por lactancia</span><span class="fig-pasos-detalle">10 días para él y S/ 820 por bebé de EsSalud.</span></li>
+<li><span class="fig-pasos-cuando">49 días antes del parto</span><span class="fig-pasos-titulo">Empiezan sus 98 días de descanso</span><span class="fig-pasos-detalle">Con seguro de EsSalud hay subsidio; en planilla, se lo da su empleador con el sueldo.</span></li>
+<li><span class="fig-pasos-cuando">El nacimiento</span><span class="fig-pasos-titulo">Licencia del padre y subsidio por lactancia</span><span class="fig-pasos-detalle">10 días para él y, si cumplen los requisitos de EsSalud, S/ 820 por bebé.</span></li>
 <li><span class="fig-pasos-cuando">Al volver</span><span class="fig-pasos-titulo">Una hora diaria de lactancia</span><span class="fig-pasos-detalle">Pagada, hasta que su bebé cumpla un año.</span></li>
 </ol>
 <figcaption>Los cinco momentos de esta guía, en orden. Los días y montos salen de la Ley 26644, la Ley 29409, la Ley 27240 y las páginas de EsSalud citadas en las fuentes.</figcaption>
@@ -56,7 +60,9 @@ Antes de hablar con su jefe, conviene saber cuatro cosas: cuántos días de desc
 
 ## Primero, lo que lo hace posible: estar en planilla
 
-Casi todo lo que sigue depende de una condición: que usted esté en planilla, con su seguro de EsSalud pagado por su empleador. Si trabaja «sin papeles», el descanso le corresponde igual, pero EsSalud no le paga el subsidio, y reclamarlo se vuelve una pelea.
+Casi todo lo que sigue depende de una condición: que usted esté en planilla, con su seguro de EsSalud pagado por su empleador. Si trabaja «sin papeles», el descanso le corresponde igual, pero puede que EsSalud no le pague el subsidio, y reclamarlo se vuelve una pelea.
+
+**Ojo si trabaja en una microempresa.** Puede estar en planilla y asegurada en el SIS, no en EsSalud. En ese caso, por su empleo no hay subsidio de maternidad ni de lactancia. Pregunte en qué seguro está.
 
 Por eso esta guía está en «Antes de aceptar un trabajo». Si está embarazada o piensa estarlo pronto y le ofrecen un puesto, pregunte desde cuándo la registran en planilla. Pídalo por escrito.
 
@@ -79,7 +85,7 @@ En esos casos, el total es de 128 días.
 
 Rosa trabaja en un almacén de Ate. Su fecha probable de parto es el 20 de junio de 2027.
 
-- **Sin mover nada:** su descanso empieza el 2 de mayo y termina el 7 de agosto. Vuelve a trabajar el 8 de agosto.
+- **Sin mover nada:** su descanso empieza el 2 de mayo y termina el 7 de agosto. Vuelve a trabajar el lunes 9 de agosto.
 - **Si pasa 20 días al después:** trabaja hasta el 21 de mayo, descansa desde el 22 de mayo y vuelve el 28 de agosto. Son 29 días antes del parto y 69 después. Para eso, avisa a su empleador a más tardar el 20 de abril.
 
 Los 98 días son los mismos. Cambia cuándo los usa. Es un ejemplo inventado: sus fechas salen de lo que diga su médico.
@@ -114,7 +120,7 @@ Si es trabajadora del hogar o está en otro régimen especial de EsSalud, usted 
 
 Este es distinto y mucha gente lo deja pasar. Es un **pago único de S/ 820 por cada bebé**. Si nacen mellizos, son S/ 1,640.
 
-Le corresponde a la madre del recién nacido cuando la madre o el padre es asegurado titular en planilla (regular o agrario) y está trabajando en la fecha del nacimiento. Es decir, aunque usted no trabaje, puede cobrarlo por el seguro del padre.
+Le corresponde a la madre del recién nacido cuando la madre o el padre es asegurado titular en planilla (regular o agrario) y está trabajando en la fecha del nacimiento. Ese titular necesita además tres meses seguidos de aportes, o cuatro no seguidos, en los seis meses anteriores al mes del nacimiento. Es decir, aunque usted no trabaje, puede cobrarlo por el seguro del padre.
 
 **Cómo se cobra:**
 
@@ -138,7 +144,7 @@ Si en su centro de trabajo hay **20 o más mujeres de 15 a 49 años**, el emplea
 
 SUNAFIL aclara que usar el lactario es un derecho distinto al permiso: le da **otra hora diaria pagada**, que puede repartir en bloques más cortos, como dos de 30 minutos. Juntos, pueden ser hasta dos horas al día.
 
-Rosa, del ejemplo, vuelve el 8 de agosto de 2027 y entra a las 8:00 a. m. Acuerda llegar a las 9:00 a. m. por su hora de lactancia, hasta el 20 de junio de 2028. Su sueldo no cambia.
+Rosa, del ejemplo, vuelve el 9 de agosto de 2027 y entra a las 8:00 a. m. Acuerda llegar a las 9:00 a. m. por su hora de lactancia, hasta el 20 de junio de 2028. Su sueldo no cambia.
 
 ## 5. La licencia del padre: cuántos días son hoy
 
@@ -165,6 +171,10 @@ La protección más fuerte dura todo el embarazo y hasta 90 días después del n
 
 Hay una condición que lo cambia todo: **su empleador tiene que haber sido avisado por escrito de su embarazo antes del despido**. Un comentario en el pasillo no basta.
 
+La protege también durante el período de prueba y si trabaja 4 horas al día o menos.
+
+**Si la despiden, tiene 30 días naturales para demandar ante el juez de trabajo** ([D.S. 003-97-TR, art. 36](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35)). Pasado ese plazo, ya no puede pedir volver a su puesto. Busque asesoría ese mismo día.
+
 <figure class="fig-lista">
 <p class="fig-rotulo">Antes de hablar con su jefe, tenga listo</p>
 <ul class="fig-lista-puntos" role="list">
@@ -173,12 +183,12 @@ Hay una condición que lo cambia todo: **su empleador tiene que haber sido avisa
 <li>Dos copias: una para entregar y otra que le firmen con fecha.<span class="fig-lista-porque">Si la entrega por correo, guarde el correo enviado.</span></li>
 <li>Su decisión sobre los días de antes del parto, si quiere moverlos.<span class="fig-lista-porque">El aviso va dos meses antes de la fecha probable.</span></li>
 </ul>
-<figcaption>Lo que conviene llevar al primer aviso, según la Ley 30367 y la Ley 26644.</figcaption>
+<figcaption>Lo que conviene llevar al primer aviso, según el D.S. 003-97-TR, art. 29, y la Ley 26644.</figcaption>
 </figure>
 
 **Si su contrato es temporal.** La Ley 30709 prohíbe despedir o no renovar el contrato por motivos vinculados con el embarazo o la lactancia. Que el contrato venza no es, por sí solo, una excusa para dejarla fuera por estar embarazada.
 
-**Si algo no se cumple.** Estos derechos no se pueden renunciar, aunque firme un papel que diga lo contrario. Puede denunciar ante SUNAFIL si le niegan el descanso, la hora de lactancia o el lactario, o si la despiden.
+**Si algo no se cumple.** Estos derechos no se pueden renunciar, aunque firme un papel que diga lo contrario. Puede denunciar ante SUNAFIL si le niegan el descanso, la hora de lactancia o el lactario, o si la despiden. Pero la denuncia en SUNAFIL no la devuelve a su puesto ni detiene los 30 días para demandar.
 
 ## Lo que más se pregunta
 
@@ -190,6 +200,6 @@ Hay una condición que lo cambia todo: **su empleador tiene que haber sido avisa
 
 ## Su siguiente paso
 
-Si hoy está por aceptar un trabajo, revise la oferta antes de decir que sí: que diga sueldo, horario y desde cuándo entra a planilla. La herramienta [Revise una oferta](/herramientas/revise-una-oferta/) le marca lo que falta en minutos, y es gratis.
+Si hoy está por aceptar un trabajo, revise la oferta antes de decir que sí: que diga sueldo, horario y desde cuándo entra a planilla. La herramienta [Revise una oferta](/herramientas/revise-una-oferta/) ayuda a descartar señales de una oferta falsa, y es gratis.
 
 Si ya tiene el puesto, pregunte desde qué fecha la registraron en planilla y pida su boleta de pago. Con eso, cada derecho de esta guía tiene dónde apoyarse.

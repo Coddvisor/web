@@ -6,15 +6,17 @@ subtema: "Antes de aceptar un trabajo"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Lo mejor es que todo quede claro antes del primer día. Si le ofrecen un puesto, ponga las condiciones por escrito y revíselas con calma: las herramientas de abajo son gratis, no piden cuenta y le dicen qué preguntar."
+cierre: "Lo mejor es que todo quede claro antes del primer día. Si le ofrecen un puesto, ponga las condiciones por escrito y revíselas con calma. Las herramientas de abajo son gratis y no piden cuenta: una ayuda a descartar señales de una oferta falsa y la otra compara dos ofertas."
 enlaces:
   - texto: "Revise una oferta de trabajo"
     href: "/herramientas/revise-una-oferta/"
   - texto: "Compare dos ofertas"
     href: "/herramientas/compare-dos-ofertas/"
 fuentes:
-  - norma: "TUO del D. Leg. 728, Ley de Productividad y Competitividad Laboral, D.S. 003-97-TR: art. 4 (en toda prestación personal de servicios remunerados y subordinados se presume un contrato de trabajo a plazo indeterminado, que puede celebrarse en forma verbal o escrita), art. 5 (el servicio se presta en forma personal y directa), art. 6 (es remuneración lo que el trabajador recibe por sus servicios, en dinero o en especie, siempre que sea de su libre disposición), art. 9 (la subordinación: el empleador dirige el trabajo y da las órdenes), art. 10 (el período de prueba es de tres meses) y art. 72 (los contratos sujetos a modalidad, como los de plazo fijo, deben constar por escrito). Texto actualizado de El Peruano al 5 de junio de 2026 (revisada el 2026-12-23)"
+  - norma: "TUO del D. Leg. 728, Ley de Productividad y Competitividad Laboral, D.S. 003-97-TR: art. 4 (en toda prestación personal de servicios remunerados y subordinados se presume un contrato de trabajo a plazo indeterminado, que puede celebrarse en forma verbal o escrita), art. 5 (el servicio se presta en forma personal y directa), art. 6 (es remuneración lo que el trabajador recibe por sus servicios, en dinero o en especie, siempre que sea de su libre disposición), art. 9 (la subordinación: el empleador dirige el trabajo y da las órdenes), art. 10 (el período de prueba es de tres meses, a cuyo término se alcanza la protección contra el despido arbitrario), art. 36 (el plazo para demandar por despido arbitrario, nulidad u hostilidad caduca a los treinta días naturales) y art. 72 (los contratos sujetos a modalidad, como los de plazo fijo, deben constar por escrito). Texto actualizado de El Peruano al 5 de junio de 2026 (revisada el 2026-12-23)"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35"
+  - norma: "Ley 27321, artículo único (revisada el 2026-12-25): las acciones por derechos derivados de la relación laboral prescriben a los 4 años, contados desde el día siguiente en que se extingue el vínculo laboral"
+    enlace: "https://leyes.congreso.gob.pe/Documentos/Leyes/27321.pdf"
   - norma: "Nueva Ley Procesal del Trabajo, Ley 29497: art. 23, num. 23.2 (acreditada la prestación personal de servicios, se presume la existencia de vínculo laboral a plazo indeterminado, salvo prueba en contrario) y num. 23.4, literal a) (al demandado señalado como empleador le toca probar el pago y el cumplimiento de las normas legales); art. 29 (el juez puede sacar conclusiones en contra de la parte que niega o no exhibe la documentación propia de su actividad). Texto actualizado de El Peruano al 24 de enero de 2026 (revisada el 2026-12-23)"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=48"
   - norma: "SUNAT, «Obligaciones del empleador - T-Registro»: el alta se registra dentro del día en que la persona ingresa a prestar servicios, sin importar la modalidad de contrato ni los días trabajados; la constancia de alta se entrega el día hábil siguiente (revisada el 2026-12-23)"
@@ -141,13 +143,13 @@ Ese mensaje, además, ya es una prueba: dice desde cuándo trabaja y que lo pidi
 
 **3. Si nada cambia, denuncie.** La denuncia se hace en línea en la página de Sunafil y, según gob.pe, es confidencial. Le van a pedir el RUC del negocio, la dirección del local, un correo, su celular y los documentos que la sustenten en PDF. Aquí es donde su carpeta de cinco minutos semanales se convierte en algo muy concreto: capturas de pagos, mensajes y fotos, listos para pasar a PDF.
 
-**No lo deje para después.** Los derechos laborales tienen un plazo para reclamarse, que corre desde que termina la relación de trabajo. Cuanto antes ordene sus pruebas, más fácil es todo.
+**No lo deje para después.** Si lo despiden, tiene **30 días naturales** para demandar ante el juez ([D.S. 003-97-TR, art. 36](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35)); la denuncia en Sunafil no detiene ese plazo. La protección contra el despido sin causa se alcanza pasados los tres meses de prueba (art. 10). Para cobrar lo que le deban tiene hasta 4 años desde que termina la relación de trabajo ([Ley 27321](https://leyes.congreso.gob.pe/Documentos/Leyes/27321.pdf)). En ese caso, busque asesoría ese mismo día.
 
 ## Antes del próximo trabajo, mejor por escrito
 
 Lo ideal es no llegar a nada de esto. Antes de aceptar un puesto, pida que le manden las condiciones por mensaje: puesto, horario, días, sueldo, cuándo y cómo le pagan, y si entra en planilla desde el primer día. Si la respuesta es vaga, esa también es una respuesta.
 
-Para revisarlas con calma, use [Revise una oferta de trabajo](/herramientas/revise-una-oferta/): le marca lo que falta y lo que conviene preguntar. Si duda entre dos puestos, [Compare dos ofertas](/herramientas/compare-dos-ofertas/) le pone uno al lado del otro.
+Para revisarlas con calma, use [Revise una oferta de trabajo](/herramientas/revise-una-oferta/): sirve para descartar señales de una oferta falsa. Si duda entre dos puestos, [Compare dos ofertas](/herramientas/compare-dos-ofertas/) le pone uno al lado del otro.
 
 Y si lo que ha hecho hasta hoy fue sin contrato, no lo esconda en su CV: es experiencia. En [cómo pedir una referencia y contar lo que hizo sin trabajo formal](/talento/guias/referencia-y-experiencia-sin-trabajo-formal/) tiene mensajes para pedir referencias y frases para contarlo bien. Y si quiere ver el registro en planilla desde el lado del negocio, está explicado en [cómo registrar a una persona en planilla (T-Registro)](/blog/t-registro/).
 

@@ -156,7 +156,7 @@ Saberlo antes le evita una desilusión.
 
 ## Si está buscando un trabajo nuevo
 
-Lo vivido sirve para la próxima vez. Antes de aceptar, pregunte cómo y cuándo se paga, si va a estar en planilla y si le darán boleta. Pida que el sueldo quede por escrito, aunque sea en un mensaje. La herramienta [Revise una oferta antes de responder](/herramientas/revise-una-oferta/) le ayuda a ver lo que falta en un aviso.
+Lo vivido sirve para la próxima vez. Antes de aceptar, pregunte cómo y cuándo se paga, si va a estar en planilla y si le darán boleta. Pida que el sueldo quede por escrito, aunque sea en un mensaje. La herramienta [Revise una oferta antes de responder](/herramientas/revise-una-oferta/) ayuda a descartar señales de una oferta falsa.
 
 ## Su siguiente paso
 

@@ -6,7 +6,7 @@ subtema: "Que lo encuentren"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Cuando lleguen los clientes que lo encontraron en el mapa, anote qué compran y cuándo vuelven. En Coddvisor, cada venta queda registrada con su fecha, sede por sede, y sabrá qué días y qué horas se llena su local."
+cierre: "Cuando lleguen los clientes que lo encontraron en el mapa, anote qué compran y cuándo vuelven. En Coddvisor, cada venta queda registrada con su fecha, sede por sede."
 fuentes:
   - norma: "Google, ayuda del Perfil de Negocio, «Cómo agregar o reclamar tu Perfil de Negocio» (revisada el 2026-12-23): se necesita una Cuenta de Google; es para empresas con un local que los clientes visitan o que van donde el cliente, no para las que solo venden en línea; se puede administrar sin cargo"
     enlace: "https://support.google.com/business/answer/3038063?hl=es-419"
@@ -16,7 +16,7 @@ fuentes:
     enlace: "https://support.google.com/business/answer/7039811?hl=es"
   - norma: "Google, ayuda del Perfil de Negocio, «Solicitar la propiedad de un Perfil de Negocio» (revisada el 2026-12-23): se elige «Solicitar acceso» y se envía el formulario; el propietario actual tiene 3 días para responder; si no responde, a veces se puede reclamar con «Ver solicitud» y «Verificar»; si rechaza, se puede sugerir un cambio o apelar"
     enlace: "https://support.google.com/business/answer/4566671?hl=es-419"
-  - norma: "Google, ayuda del Perfil de Negocio, «Verifica tu empresa» (revisada el 2026-12-23): Google elige los métodos (teléfono o SMS, correo electrónico, videollamada en vivo, postal); la revisión puede tardar hasta 5 días hábiles; el código postal suele llegar en 14 días y vence a los 30; mientras se espera, no se cambia el nombre, la dirección ni la categoría, y pedir otro código anula el anterior"
+  - norma: "Google, ayuda del Perfil de Negocio, «Verifica tu empresa» (revisada el 2026-12-23): Google elige los métodos (teléfono o SMS, correo electrónico, videollamada en vivo, grabación de un video, postal); la revisión puede tardar hasta 5 días hábiles; el código postal suele llegar en 14 días y vence a los 30; mientras se espera, no se cambia el nombre, la dirección ni la categoría, y pedir otro código anula el anterior"
     enlace: "https://support.google.com/business/answer/7107242?hl=es-419"
   - norma: "Google, ayuda del Perfil de Negocio, lineamientos para representar su empresa (revisada el 2026-12-23): el nombre es el del letrero, sin palabras clave; la dirección es real; quien va donde el cliente usa área de servicio, de no más de unas 2 horas de viaje; una sola ficha por local; las categorías, pocas y que completen la frase «Esta empresa es…»; la descripción, sin promociones, precios ni enlaces"
     enlace: "https://support.google.com/business/answer/3038177?hl=es-419"
@@ -76,6 +76,7 @@ Hasta que verifique, la ficha no está en sus manos. Google decide qué métodos
 - **Llamada o mensaje de texto** con un código. Tenga a mano el teléfono del negocio: una contestadora automática no recibe el código.
 - **Correo electrónico**, a la dirección que le muestre la pantalla. Tiene que poder abrirlo.
 - **Videollamada en vivo**, no para todos los negocios y solo en su horario de atención, desde el local. Le pedirán mostrar el letrero o la calle, lo que vende o sus herramientas, y algo que solo el dueño puede mostrar: la caja, la cocina, el almacén o abrir el local con sus llaves.
+- **Grabación de un video** del local, que se envía para que lo revisen ([guía oficial](https://support.google.com/business/answer/14271705?hl=es-419)). Si ve el aviso «Revisa los problemas», su video no fue aceptado.
 - **Código por correo postal.** Suele llegar en 14 días y vence a los 30. Mientras espera, no cambie el nombre, la dirección ni la categoría, y no pida otro código: el nuevo anula el anterior.
 
 Después de verificar, la revisión puede tardar hasta 5 días hábiles. Es normal que su ficha no aparezca al minuto.

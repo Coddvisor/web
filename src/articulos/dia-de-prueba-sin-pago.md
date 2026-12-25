@@ -1,12 +1,12 @@
 ---
 titulo: "¿Le piden un «día de prueba» sin pago? Lo que dice la ley y cómo preguntar sin perder el puesto"
-resumen: "Una prueba corta de lo que sabe hacer no es lo mismo que trabajar un turno. Cuándo ese día se paga, la pregunta de cinco palabras para hacer antes de ir y qué hacer si ya trabajó y no le pagaron."
+resumen: "Una prueba corta de lo que sabe hacer no es lo mismo que trabajar un turno. Cuándo ese día se paga, la pregunta de cuatro palabras para hacer antes de ir y qué hacer si ya trabajó y no le pagaron."
 categoria: "Buscar trabajo"
 subtema: "Antes de una cita de trabajo"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Antes de ir a cualquier «prueba», haga la pregunta de cinco palabras y pida que la respuesta quede por escrito. Un buen empleador le contesta en un minuto; el que se molesta por la pregunta ya le dijo lo que necesitaba saber."
+cierre: "Antes de ir a cualquier «prueba», haga la pregunta de cuatro palabras y pida que la respuesta quede por escrito. Un buen empleador le contesta en un minuto; el que se molesta por la pregunta ya le dijo lo que necesitaba saber."
 enlaces:
   - texto: "Revise una oferta antes de responder"
     href: "/herramientas/revise-una-oferta/"
@@ -31,7 +31,7 @@ fuentes:
     enlace: "https://elperuano.pe/noticia/310769-por-una-navidad-y-ano-nuevo-seguros-mininter-recuerda-que-puedes-denunciar-hechos-delictivos-en-la-linea-1818"
 ---
 
-«Venga mañana a las ocho y vemos cómo le va». Usted cuelga contento: por fin una respuesta. Antes de poner la alarma, hay una pregunta de cinco palabras que conviene hacer: **«¿Ese día se paga?»**.
+«Venga mañana a las ocho y vemos cómo le va». Usted cuelga contento: por fin una respuesta. Antes de poner la alarma, hay una pregunta de cuatro palabras que conviene hacer: **«¿Ese día se paga?»**.
 
 No es desconfianza ni mala educación. Es la diferencia entre una prueba de diez minutos y un sábado entero atendiendo clientes gratis. Este artículo le explica cuál es cuál, qué dice la ley, cómo preguntarlo sin sonar a reclamo y qué hacer si ya trabajó y no le pagaron.
 

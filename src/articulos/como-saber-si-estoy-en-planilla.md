@@ -39,6 +39,8 @@ fuentes:
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=47"
   - norma: "SUNAFIL, «Denunciar incumplimientos laborales de una empresa privada», en gob.pe (revisada el 2026-12-23): la denuncia es virtual y confidencial; pide el RUC, la dirección del centro de trabajo, documentos en PDF (boletas, contrato), correo y celular; línea gratuita 0800 16872 para consultas"
     enlace: "https://www.gob.pe/9972-denunciar-incumplimientos-laborales-de-una-empresa-privada"
+  - norma: "TUO de la Ley MYPE, art. 50 (beneficios de la pequeña empresa: media gratificación, CTS de 15 remuneraciones diarias por año), art. 55 (vacaciones de 15 días), arts. 63 y 64 (SIS para la microempresa)"
+    enlace: "https://elperuano.pe/NormasElperuano/2013/12/28/1033071-5.html"
 ---
 Lleva un mes trabajando. Llega a su hora, cumple, cobra. Pero nadie le ha dado un papel, y cuando pregunta por el seguro le dicen «ya, ya, eso está en trámite».
 
@@ -48,7 +50,7 @@ Hay una forma de saber, hoy, si usted existe para la ley como trabajador de ese 
 
 ## Por qué vale la pena mirar, aunque confíe en su jefe
 
-Estar en planilla no es un trámite de oficina. Es lo que hace que cuenten su seguro de salud, sus aportes para la jubilación, su CTS, su gratificación y sus vacaciones. Si usted no figura, para el Estado ese trabajo no existe.
+Estar en planilla no es un trámite de oficina. Es lo que hace que cuenten su seguro de salud, sus aportes para la jubilación, su CTS, su gratificación y sus vacaciones. Cuánto le toca depende del [régimen del negocio](/blog/remype/): en una microempresa inscrita en el REMYPE no hay CTS ni gratificación, y las vacaciones son de 15 días. Si usted no figura, para el Estado ese trabajo no existe.
 
 La ley es clara con el negocio: el alta en el registro de trabajadores de SUNAT, el T-Registro, se hace **el mismo día en que usted empieza**. No a fin de mes, no «cuando pase el periodo de prueba». Vale con cualquier contrato, aunque vaya solo unos días.
 

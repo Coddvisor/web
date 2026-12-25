@@ -25,7 +25,7 @@ fuentes:
     enlace: "https://elperuano.pe/noticia/168117-gratificacion-por-28-condiciones-para-su-pago-a-trabajadores"
   - norma: "Ley 30334, art. 3: bonificación extraordinaria igual al aporte a EsSalud, 9 % de la gratificación (revisada el 2026-12-23)"
     enlace: "https://leyes.congreso.gob.pe/Documentos/ExpVirPal/Texto_Consolidado/30334-TXM.pdf"
-  - norma: "TUO de la Ley de CTS, D.S. 001-97-TR, texto actualizado por El Peruano (revisado el 2026-12-23): art. 2 (la CTS se gana desde el primer mes y, cumplido ese mes, toda fracción se cuenta por treintavos); art. 4 (jornada mínima de 4 horas diarias en promedio); art. 18 (las gratificaciones entran a la remuneración computable a razón de un sexto de lo percibido en el semestre); art. 21 (depósitos de mayo y noviembre: dozavos por meses completos y treintavos por los días, con el sueldo de abril y de octubre); art. 22 (dentro de los primeros 15 días naturales de mayo y noviembre); art. 23 (quien ingresa comunica por escrito su banco hasta el 30 de abril o el 31 de octubre)"
+  - norma: "TUO de la Ley de CTS, D.S. 001-97-TR, texto actualizado por El Peruano (revisado el 2026-12-23): art. 2 (la CTS se gana desde el primer mes y, cumplido ese mes, toda fracción se cuenta por treintavos); art. 4 (jornada mínima de 4 horas diarias en promedio); art. 18 (las gratificaciones entran a la remuneración computable a razón de un sexto de lo percibido en el semestre); art. 21 (depósitos de mayo y noviembre: dozavos por meses completos y treintavos por los días, con el sueldo de abril y de octubre); art. 22 (dentro de los primeros 15 días naturales de mayo y noviembre; si el último día es inhábil, el primer día hábil siguiente); art. 23 (quien ingresa comunica por escrito su banco hasta el 30 de abril o el 31 de octubre)"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=37"
   - norma: "D. Leg. 713, texto actualizado por El Peruano (revisado el 2026-12-23): art. 10 (30 días calendario de vacaciones por cada año completo de servicios, con récord de 260 días de labor efectiva si trabaja seis días a la semana o 210 si trabaja cinco; por acuerdo escrito se pueden adelantar días a cuenta del periodo futuro, texto del D. Leg. 1405); art. 11 (el año se cuenta desde la fecha de ingreso); art. 14 (la fecha de las vacaciones se fija de común acuerdo y, a falta de acuerdo, decide el empleador); art. 16 (la remuneración vacacional se paga antes del descanso); art. 22 (vacaciones truncas por dozavos y treintavos); art. 23 (si no las goza dentro del año siguiente, se paga además una indemnización). Su reglamento, D.S. 012-92-TR, art. 11 (jornada mínima de 4 horas) y art. 23 (para las truncas, al menos un mes de servicios)"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=110007"
@@ -49,7 +49,7 @@ No es un error de su empleador. Así cuentan las normas. Esta guía le pone su p
 <ol class="fig-pasos-lista" role="list">
 <li><span class="fig-pasos-cuando">Enero de 2027</span><span class="fig-pasos-titulo">Empieza a trabajar</span><span class="fig-pasos-detalle">Desde el primer mes ya gana CTS.</span></li>
 <li><span class="fig-pasos-cuando">Hasta el 30 de abril</span><span class="fig-pasos-titulo">Avise por escrito en qué banco quiere su CTS</span></li>
-<li><span class="fig-pasos-cuando">Hasta el 15 de mayo</span><span class="fig-pasos-titulo">Primera CTS</span><span class="fig-pasos-detalle">Por los meses y días de enero a abril.</span></li>
+<li><span class="fig-pasos-cuando">Hasta el 15 de mayo</span><span class="fig-pasos-titulo">Primera CTS</span><span class="fig-pasos-detalle">Por los meses y días de enero a abril. En 2027 el 15 es sábado: puede llegar hasta el lunes 17.</span></li>
 <li><span class="fig-pasos-cuando">Hasta el 15 de julio</span><span class="fig-pasos-titulo">Primera gratificación</span><span class="fig-pasos-detalle">Proporcional: enero no cuenta si entró a mitad de mes.</span></li>
 <li><span class="fig-pasos-cuando">Noviembre y diciembre</span><span class="fig-pasos-titulo">CTS y gratificación completas</span><span class="fig-pasos-detalle">Ya trabajó el semestre entero.</span></li>
 <li><span class="fig-pasos-cuando">Enero de 2028</span><span class="fig-pasos-titulo">Vacaciones ganadas</span><span class="fig-pasos-detalle">30 días, a tomar dentro del año siguiente.</span></li>
@@ -85,7 +85,7 @@ La CTS es un ahorro que su empleador le deposita en un banco dos veces al año. 
 
 Se gana **desde el primer mes**. Cumplido ese mes, cada día suelto se cuenta en treintavos ([TUO de la Ley de CTS, art. 2](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=37)). A diferencia de la gratificación, aquí los días de enero sí valen.
 
-Los depósitos van en mayo y en noviembre, dentro de los primeros 15 días de cada mes (art. 22). El de mayo cubre de noviembre a abril; para usted, del 5 de enero al 30 de abril. Se calcula así (art. 21):
+Los depósitos van en mayo y en noviembre, dentro de los primeros 15 días de cada mes; si el último día es inhábil, pueden hacerse el primer día hábil siguiente (art. 22). El de mayo cubre de noviembre a abril; para usted, del 5 de enero al 30 de abril. Se calcula así (art. 21):
 
 - un dozavo de su sueldo de abril por cada mes completo: febrero, marzo y abril;
 - un treintavo de ese dozavo por cada día suelto: del 5 al 31 de enero son 27 días.
@@ -123,7 +123,7 @@ Así queda su año completo:
 
 | Cuándo | Qué cobra | Cuánto, con S/ 1,230 |
 |---|---|---|
-| Hasta el 15 de mayo | CTS de enero a abril | S/ 399.75 |
+| Hasta el lunes 17 de mayo (el 15 es sábado) | CTS de enero a abril | S/ 399.75 |
 | Hasta el 15 de julio | Gratificación proporcional y bonificación | S/ 1,117.25 |
 | Hasta el 15 de noviembre | CTS de mayo a octubre | S/ 700.42 |
 | Hasta el 15 de diciembre | Gratificación completa y bonificación | S/ 1,340.70 |

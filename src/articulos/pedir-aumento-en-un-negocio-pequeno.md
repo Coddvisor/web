@@ -21,6 +21,8 @@ fuentes:
     enlace: "https://www2.trabajo.gob.pe/el-ministerio-2/sector-trabajo/direccion-general-de-trabajo/boletines/boletines-2017/boletin-no-79/"
   - norma: "D.S. 001-96-TR, art. 12: las 4 horas diarias se cuentan en promedio, dividiendo las horas de la semana entre 6 o entre 5, según los días que trabaja el centro de trabajo"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35"
+  - norma: "D. Leg. 713, descansos remunerados (revisada el 2026-12-23): art. 1 (como mínimo 24 horas consecutivas de descanso en cada semana, preferentemente en domingo), art. 2 (el empleador puede fijar como descanso un día distinto al domingo, individual o colectivo) y art. 3 (quien trabaja su día de descanso sin que se le dé otro en la misma semana cobra lo trabajado más una sobretasa de 100 %)"
+    enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=110007"
 ---
 Lleva un año en el mismo negocio. Abre usted, cierra usted, y desde hace meses hace cosas que nadie le pidió al principio. El sueldo, en cambio, es el mismo del primer día. Lo piensa cada fin de mes, y cada fin de mes se calla.
 
@@ -70,8 +72,8 @@ Un consejo práctico: no lo suelte de golpe. Pida antes un rato para hablar. «D
 
 Antes de la conversación, anote en el celular tres o cuatro cosas concretas. Con fecha, si puede. Por ejemplo:
 
-- **Tareas nuevas.** «Desde marzo hago el pedido al proveedor cada semana.» «Abro yo los domingos.»
-- **Problemas que evita.** «Desde que cuadro la caja al cierre, no ha vuelto a faltar plata.»
+- **Tareas nuevas.** «Desde marzo hago el pedido al proveedor cada semana.» «Cuadro la caja todas las noches.»
+- **Problemas que evita.** «Desde que reviso cada entrega del proveedor, no ha vuelto a faltar mercadería.»
 - **Clientes.** «La señora del restaurante de la esquina me pide a mí; compra cada semana.»
 - **Lo que aprendió.** «Ya sé usar la balanza nueva y enseñé a la chica que entró.»
 - **Su tiempo en el negocio.** «Llevo un año y dos meses, y no he faltado sin avisar.»
@@ -94,16 +96,18 @@ Evite tres cosas: comparar su sueldo con el de un compañero, contar sus deudas 
 
 Lleve un monto. «Un aumento» sin cifra obliga al dueño a negociar contra usted; un número claro le da algo que aceptar o contestar.
 
-Un ejemplo inventado. Lucía trabaja en una ferretería de barrio, de lunes a sábado, y gana S/ 1,400. Lleva un año y medio. Desde hace seis meses atiende sola los domingos de campaña y hace el pedido de pinturas. Decide pedir S/ 150 más: S/ 1,550 al mes.
+Un ejemplo inventado. Lucía trabaja en una ferretería de barrio, de lunes a sábado, y gana S/ 1,400. Lleva un año y medio. Desde marzo cuadra la caja al cierre y hace el pedido de pinturas. Decide pedir S/ 150 más: S/ 1,550 al mes.
 
-Para el dueño, S/ 150 al mes son S/ 1,800 al año. Parece mucho. Pero Lucía lo pone en su tamaño real: son S/ 5 por día. Y del otro lado de la balanza está lo que el dueño ya no hace por ella: abrir los domingos y armar el pedido.
+Para el dueño, S/ 150 al mes son S/ 1,800 al año. Parece mucho. Pero Lucía lo pone en su tamaño real: son S/ 5 por día. Y del otro lado de la balanza está lo que el dueño ya no hace gracias a ella: cuadrar la caja y armar el pedido.
 
 <figure class="fig-cifra">
 <p class="fig-rotulo">Lo que pide Lucía, al día</p>
 <p class="fig-cifra-numero">S/ 5</p>
-<p class="fig-cifra-frase">más al día, a cambio de abrir los domingos y armar el pedido de pinturas.</p>
+<p class="fig-cifra-frase">más al día, por cuadrar la caja y armar el pedido de pinturas.</p>
 <figcaption>S/ 150 al mes entre 30 días. Ejemplo con cifras inventadas.</figcaption>
 </figure>
+
+Ojo: el trabajo en su día de descanso no se negocia como aumento. Si trabaja ese día y no le dan otro en la misma semana, se le paga lo trabajado más una sobretasa de 100 % (D. Leg. 713, art. 3). Está explicado en [cómo armar los turnos de la semana](/blog/armar-turnos-de-la-semana/).
 
 No hace falta que diga «son cinco soles al día» en la conversación. Basta con que usted lo sepa: le da calma para sostener su número.
 
@@ -113,13 +117,13 @@ Pida un monto razonable para su negocio. Un pedido muy por encima de lo que el n
 
 **En persona**, cuando ya tiene sus diez minutos:
 
-> «Don Julio, gracias por el tiempo. Llevo un año y medio aquí y me gusta trabajar con usted. Desde marzo abro los domingos y hago el pedido de pinturas. Quisiera pedirle que mi sueldo pase de S/ 1,400 a S/ 1,550. ¿Lo podemos ver?»
+> «Don Julio, gracias por el tiempo. Llevo un año y medio aquí y me gusta trabajar con usted. Desde marzo cuadro la caja y hago el pedido de pinturas. Quisiera pedirle que mi sueldo pase de S/ 1,400 a S/ 1,550. ¿Lo podemos ver?»
 
 Después de decir el número, calle. Deje que el dueño piense. El silencio no es un no.
 
 **Si el dueño no está en el local** o casi nunca hay un momento tranquilo, puede escribirle. Por WhatsApp, un solo mensaje, de día, y escrito (no un audio):
 
-> «Buenos días, don Julio. Quisiera conversar con usted sobre mi sueldo. Desde marzo abro los domingos y hago el pedido de pinturas, y quisiera pedirle pasar de S/ 1,400 a S/ 1,550. ¿Podemos hablarlo esta semana, cuando usted pueda?»
+> «Buenos días, don Julio. Quisiera conversar con usted sobre mi sueldo. Desde marzo cuadro la caja y hago el pedido de pinturas, y quisiera pedirle pasar de S/ 1,400 a S/ 1,550. ¿Podemos hablarlo esta semana, cuando usted pueda?»
 
 El mensaje sirve también como carta. Si prefiere dejarlo por escrito en papel, use las mismas cuatro partes: saludo, lo que hace, el monto, y el pedido de conversarlo.
 

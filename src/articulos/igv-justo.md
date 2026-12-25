@@ -75,7 +75,7 @@ Para saber cuánto vendió, SUNAT suma la casilla 301 de sus declaraciones mensu
 1. **Tienen deudas con SUNAT en cobranza coactiva por más de 1 UIT.** La UIT de 2026 es S/ 5,500; la de 2027 todavía no se publica al 23 de diciembre de 2026.
 2. **El dueño o algún socio fue condenado por un delito tributario.**
 3. **El negocio está en un proceso concursal** (una reestructuración por deudas ante la autoridad).
-4. **No declararon o no pagaron a tiempo** el IGV o el Impuesto a la Renta en alguno de los últimos doce meses.
+4. **No declararon o no pagaron a tiempo** el IGV o el Impuesto a la Renta en alguno de los 12 meses que SUNAT revisa: los anteriores al día que cae 90 días antes de marcar. En la práctica, mire sus últimos 15 meses.
 
 El cuarto caso tiene salida. Si se atrasó con una declaración o un pago, puede ponerse al día (declarar, pagar o fraccionar) hasta **90 días antes** del día en que marca la prórroga. Pasado ese plazo, el atraso le sigue cerrando la puerta.
 
@@ -83,7 +83,7 @@ El cuarto caso tiene salida. Si se atrasó con una declaración o un pago, puede
 <p class="fig-rotulo">Antes de marcar «SÍ», revise</p>
 <ul class="fig-lista-puntos" role="list">
 <li>¿Vendió hasta 1,700 UIT el año anterior?<span class="fig-lista-porque">Para los meses de 2027, hasta S/ 9,350,000 en 2026.</span></li>
-<li>¿Declaró y pagó a tiempo el IGV y la Renta de los últimos doce meses?<span class="fig-lista-porque">Si no, póngase al día hasta 90 días antes.</span></li>
+<li>¿Declaró y pagó a tiempo el IGV y la Renta de los últimos 15 meses?<span class="fig-lista-porque">Si no, póngase al día hasta 90 días antes.</span></li>
 <li>¿Su deuda en cobranza coactiva es de 1 UIT o menos?</li>
 <li>¿Está presentando la declaración dentro de su fecha?<span class="fig-lista-porque">Después de esa fecha ya no se puede marcar.</span></li>
 </ul>
@@ -137,7 +137,7 @@ Su fecha depende del último dígito de su RUC. Para ver la suya, revise el [cal
 El respiro tiene una condición: pagar en la nueva fecha. Si no paga, pasan tres cosas.
 
 1. **Corren intereses desde el día siguiente** a la nueva fecha, no desde la original. En el ejemplo, desde el 16 de abril de 2027.
-2. **Pierde la prórroga de los meses que vienen.** Un IGV prorrogado que no se paga en su nueva fecha cuenta como atraso, y un atraso en los últimos doce meses lo deja fuera, salvo que se ponga al día hasta 90 días antes de volver a marcar.
+2. **Pierde la prórroga de los meses que vienen.** Un IGV prorrogado que no se paga en su nueva fecha cuenta como atraso, y un atraso dentro de los 12 meses que SUNAT revisa lo deja fuera, salvo que se ponga al día hasta 90 días antes de volver a marcar.
 3. **La deuda puede crecer hacia la cobranza.** Si la deuda llega a cobranza coactiva por más de 1 UIT, también queda fuera por esa razón.
 
 Y aunque SUNAT lo deje marcar, puede revisar después si de verdad cumplía las condiciones, dentro de los plazos que da el Código Tributario. Marque SÍ solo si cumple todo.
@@ -162,7 +162,7 @@ Un truco simple: si usa IGV Justo, separe el IGV el mismo día que declara. Una 
 
 ## Lo que puede hacer hoy
 
-1. **Revise si cumple:** sus ventas del año anterior, sus declaraciones de los últimos doce meses y si tiene deuda en cobranza.
+1. **Revise si cumple:** sus ventas del año anterior, sus declaraciones de los últimos 15 meses y si tiene deuda en cobranza.
 2. **Saque la cuenta de su IGV de diciembre** con la [calculadora de IGV](/herramientas/igv/), venta por venta.
 3. **Busque su fecha de enero y la de abril** en el [calendario SUNAT 2027](/blog/calendario-sunat-2027/).
 4. **Decida con números**, no con apuro: si en abril tendrá esa plata, márquelo. Si no lo sabe, pague en enero.

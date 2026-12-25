@@ -15,6 +15,8 @@ fuentes:
     enlace: "https://www.sunat.gob.pe/legislacion/codigo/textoCompleto-TUO-CT.pdf"
   - norma: "Código Tributario, art. 78 (revisada el 2026-12-23): la orden de pago exige pagar una deuda sin una resolución de determinación previa, entre otros casos por tributos que el propio contribuyente declaró; art. 115, inc. a) y d): es deuda exigible en cobranza coactiva la orden de pago notificada y la resolución de determinación o de multa no reclamada a tiempo; art. 136: para reclamar una orden de pago hay que pagar antes toda la deuda, salvo la excepción del art. 119"
     enlace: "https://www.sunat.gob.pe/legislacion/codigo/textoCompleto-TUO-CT.pdf"
+  - norma: "Código Tributario, art. 62, num. 1, y art. 78, num. 4 (revisada el 2026-12-25): para exhibir documentos, cuando se pide un plazo con razones justificadas, no es menor de dos días hábiles; el requerimiento para declarar lo omitido antes de una orden de pago es de tres días hábiles; y según el art. 106, el requerimiento de exhibición de libros y registros surte efecto el día del depósito"
+    enlace: "https://www.sunat.gob.pe/legislacion/codigo/textoCompleto-TUO-CT.pdf"
   - norma: "Código Tributario, art. 117 (revisada el 2026-12-23): la cobranza coactiva empieza con la notificación de la resolución de ejecución coactiva, que manda pagar en siete días hábiles bajo aviso de embargo; art. 137, num. 2: la reclamación contra una resolución de determinación o de multa se presenta en 20 días hábiles desde el día hábil siguiente a su notificación"
     enlace: "https://www.sunat.gob.pe/legislacion/codigo/textoCompleto-TUO-CT.pdf"
   - norma: "Código Tributario, art. 176, num. 1, y Tabla I (revisada el 2026-12-23): no presentar a tiempo la declaración que determina la deuda se multa con 1 UIT en el Régimen General y el MYPE Tributario"
@@ -60,7 +62,7 @@ Desde el 1 de marzo de 2023, la regla es esta:
 
 Cada documento queda guardado en PDF, con su fecha de depósito, y usted puede imprimir la constancia. Esa fecha es la que manda, no la fecha en que lo abrió.
 
-En 2026, el Tribunal Constitucional le pidió a SUNAT, en un caso, más pruebas de que la empresa se enteró. Pero la regla del Código no cambió: el plazo se cuenta desde el depósito. No apueste su negocio a esa discusión: es más barato entrar una vez por semana.
+En 2026, el Tribunal Constitucional le pidió a SUNAT, en un caso, más pruebas de que la empresa se enteró. Pero la regla del Código no cambió: el plazo se cuenta desde el depósito. No apueste su negocio a esa discusión: es más barato entrar dos veces por semana.
 
 ## Lo que se pierde por no mirar: un ejemplo
 
@@ -73,7 +75,7 @@ Rosa entra al buzón el lunes 22. El curso ya cerró, y la multa que se iba a ev
 <figure class="fig-cifra">
 <p class="fig-rotulo">Lo que dura el acceso al curso</p>
 <p class="fig-cifra-numero">5 días</p>
-<p class="fig-cifra-frase">hábiles, sin prórroga, desde la carta que llega a su buzón. Si lo revisa cada lunes, lo alcanza.</p>
+<p class="fig-cifra-frase">hábiles, sin prórroga, desde la carta que llega a su buzón. Si entra apenas llega el aviso, lo alcanza.</p>
 <figcaption>Plazo de la R.S. 000010-2026/SUNAT, art. 5. Las fechas de Rosa son un ejemplo.</figcaption>
 </figure>
 
@@ -124,14 +126,14 @@ Cuatro ideas para leer esa tabla sin miedo:
 
 Si tiene dudas sobre una carta, llévele el PDF a su contador. Con el documento y su fecha, él sabe cuánto plazo le queda.
 
-## El hábito que lo cuida: el buzón de los lunes
+## El hábito que lo cuida: el buzón de los lunes y jueves
 
-No hace falta vivir pendiente de SUNAT. Basta con un momento fijo a la semana, siempre el mismo.
+No hace falta vivir pendiente de SUNAT. Active los avisos, entre el mismo día en que le llegue uno y, además, tenga dos momentos fijos a la semana.
 
 <figure class="fig-pasos">
-<p class="fig-rotulo">Su buzón, cada lunes, en cinco minutos</p>
+<p class="fig-rotulo">Su buzón, lunes y jueves, en cinco minutos</p>
 <ol class="fig-pasos-lista" role="list">
-<li><span class="fig-pasos-cuando">Lunes temprano</span><span class="fig-pasos-titulo">Entre con su Clave SOL</span><span class="fig-pasos-detalle">Operaciones en Línea, Buzón Electrónico.</span></li>
+<li><span class="fig-pasos-cuando">Lunes y jueves</span><span class="fig-pasos-titulo">Entre con su Clave SOL</span><span class="fig-pasos-detalle">Operaciones en Línea, Buzón Electrónico.</span></li>
 <li><span class="fig-pasos-cuando">Minuto 2</span><span class="fig-pasos-titulo">Revise el buzón y sus deudas</span><span class="fig-pasos-detalle">Lo no leído y los valores pendientes de pago.</span></li>
 <li><span class="fig-pasos-cuando">Una sola vez</span><span class="fig-pasos-titulo">Active los avisos</span><span class="fig-pasos-detalle">Correo y celular al día, y Mis Avisos Electrónicos.</span></li>
 <li><span class="fig-pasos-cuando">El mismo día</span><span class="fig-pasos-titulo">Responda a tiempo</span><span class="fig-pasos-detalle">Anote cada plazo y mande el PDF a su contador.</span></li>
@@ -139,9 +141,9 @@ No hace falta vivir pendiente de SUNAT. Basta con un momento fijo a la semana, s
 <figcaption>Los cuatro pasos de esta guía. Los plazos salen del Código Tributario, arts. 106, 117 y 137.</figcaption>
 </figure>
 
-¿Por qué cada semana? Porque los plazos más cortos son de cinco y siete días hábiles. Si entra cada siete días, ninguna carta se le pasa entera. Si entra una vez al mes, alguna se le va a vencer sin que la vea.
+¿Por qué tan seguido? Porque hay plazos muy cortos: SUNAT puede darle dos o tres días hábiles para mostrar documentos o declarar lo que falta, y el pedido de sus libros y registros surte efecto el mismo día en que se deposita. Una revisión fija sola no alcanza: por eso, cuando llegue un aviso, entre ese mismo día.
 
-Póngase una alarma en el celular para el lunes a las 8:00 a. m., con el nombre «Buzón SOL». Y cuando lo abra, anote en su cuaderno o su calendario cada plazo que encuentre: el día en que vence, no el día en que llegó.
+Póngase una alarma en el celular para el lunes y el jueves a las 8:00 a. m., con el nombre «Buzón SOL». Y cuando lo abra, anote en su cuaderno o su calendario cada plazo que encuentre: el día en que vence, no el día en que llegó.
 
 ## Lo que conviene evitar
 
@@ -153,4 +155,4 @@ Póngase una alarma en el celular para el lunes a las 8:00 a. m., con el nombre 
 
 Si este mes no vendió nada, revise también si le toca declarar: lo explicamos en [cómo declarar en cero](/blog/declarar-en-cero/). Si cobra por Yape o Plin, vea [lo que SUNAT sabe de esos cobros](/blog/yape-plin/). Y desde enero cambia la boleta con DNI: [qué pedirle a su cliente](/blog/boleta-con-dni/).
 
-**Su siguiente paso, hoy:** entre a su buzón, abra lo que no ha leído y active «Mis Avisos Electrónicos». Después, ponga la alarma del lunes.
+**Su siguiente paso, hoy:** entre a su buzón, abra lo que no ha leído y active «Mis Avisos Electrónicos». Después, ponga la alarma del lunes y el jueves.

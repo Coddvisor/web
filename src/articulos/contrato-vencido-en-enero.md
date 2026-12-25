@@ -51,7 +51,7 @@ La SUNAFIL lo recordó en su aviso por la campaña de Navidad de 2024: el contra
 Si el contrato venció y la persona siguió viniendo, ya no tiene un trabajador temporal: tiene un integrante indefinido. Eso no es un castigo. Es otra forma de relación, con otras reglas:
 
 - **Ya no hay fecha de fin.** El trabajo sigue hasta que la persona renuncie o usted tenga una causa justa para despedirla.
-- **Terminar después ya no es un vencimiento: es un despido.** Sin causa justa, le toca pagar una indemnización.
+- **Terminar después ya no es un vencimiento: es un despido.** Pasado el período de prueba (tres meses, por regla, contados desde que la persona empezó), si lo termina sin causa justa le toca pagar una indemnización.
 - **Un papel con fecha de diciembre no lo arregla.** Firmar en enero una renovación «con fecha de antes» es poner una fecha falsa en un documento. Y si la persona demuestra simulación o fraude, la ley también considera indefinido el contrato (art. 77, literal d).
 
 Si eso ya le pasó y no quiere quedarse con la persona, no improvise. Hable primero con su contador o con un abogado laboralista.

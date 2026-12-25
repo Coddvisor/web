@@ -6,7 +6,7 @@ subtema: "Su CV"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Con el certificado en la mano, ármelo en su CV desde el celular, sin crear cuenta, y mande su mensaje para pedir trabajo con el papel que antes le faltaba."
+cierre: "Con el certificado en la mano, agréguelo a su CV y a su mensaje para pedir trabajo: es el papel que antes le faltaba."
 enlaces:
   - texto: "Arme su CV sin cuenta"
     href: "/herramientas/cv-sin-cuenta/"
@@ -159,13 +159,13 @@ El certificado no sirve si nadie lo ve. Póngalo en dos lugares.
 
 Si el certificado dice hasta cuándo vale, agréguelo. Y en «Experiencia», cuente los años de oficio con lo que hacía: «Panadero, 15 años. Pan francés, de molde y pastelería básica; 400 panes por turno». El certificado prueba que sabe; la experiencia, cuánto ha hecho.
 
-Puede [armar su CV en el celular, sin crear cuenta](/herramientas/cv-sin-cuenta/), con esa sección incluida, y bajarlo en PDF.
+Nuestra herramienta para [armar su CV en el celular](/herramientas/cv-sin-cuenta/) todavía no tiene la sección «Certificaciones». Para que salga así, escriba su CV en un editor de documentos y guárdelo en PDF.
 
 **En su mensaje para pedir trabajo**, nómbrelo en la primera o segunda línea, porque es lo que lo distingue:
 
 > Buenos días. Le escribo por el puesto de [puesto]. Tengo [años] de experiencia en [oficio] y certificado de competencias laborales del Ministerio de Trabajo en [perfil]. Puedo empezar [cuándo]. Adjunto mi CV.
 
-Tiene modelos listos para copiar y cambiar en [mensaje para pedir trabajo](/herramientas/mensaje-para-pedir-trabajo/).
+Puede armar su [mensaje para pedir trabajo](/herramientas/mensaje-para-pedir-trabajo/) con la herramienta, copiarlo y agregar a mano la frase del certificado.
 
 **En la entrevista**, lleve el certificado original y una copia. Si le preguntan, explique en una frase: «Me evaluaron en mi oficio, con una prueba de conocimiento y otra práctica, y aprobé».
 
@@ -176,7 +176,7 @@ Esta semana, en este orden:
 1. Entre a Perú Certifica desde su celular y busque su oficio. Anote dos centros.
 2. Llame o escriba a los dos con las cinco preguntas de esta guía. Pida el costo por escrito.
 3. Pida hoy mismo su carta de recomendación a quien conoce su trabajo.
-4. Mientras espera la fecha de la prueba, deje su CV listo con el espacio para el certificado.
+4. Mientras espera la fecha de la prueba, tenga escrita la línea que pondrá en su CV cuando reciba el certificado.
 
 Lo que usted sabe hacer ya vale. Ahora va a tener cómo probarlo.
 

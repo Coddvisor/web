@@ -37,6 +37,8 @@ fuentes:
     enlace: "https://faq.whatsapp.com/833697274483076/?locale=es_LA&cms_platform=android"
   - norma: "Servicio de ayuda de WhatsApp, «Cómo transferir tu cuenta de WhatsApp Messenger a la aplicación WhatsApp Business» (revisada el 2026-12-23): antes, una copia de seguridad; la aplicación reconoce el número y pide permiso para traer el historial de chats y los archivos"
     enlace: "https://faq.whatsapp.com/3059780464322392/?cms_platform=android&locale=es_LA"
+  - norma: "D. Leg. 937 (Nuevo RUS), arts. 13.1, 13.2, 16 y 17: el Nuevo RUS solo emite comprobantes sin crédito fiscal ni gasto; si emite factura, pasa de inmediato al Régimen MYPE Tributario o al General desde ese mes y paga impuestos por todas sus ventas; puede cambiar de régimen en cualquier mes; volver al Nuevo RUS solo se puede en enero del año siguiente"
+    enlace: "https://www.sunat.gob.pe/legislacion/rus/rus.pdf"
 ---
 Le preguntan el precio cuarenta veces al día. Escríbalo una vez.
 
@@ -115,11 +117,12 @@ Estas son las diez preguntas que más se repiten en una tienda de barrio. Cambie
 | /pedido | Le confirmo su pedido: [productos]. Total: S/ [monto]. ¿Está bien así? |
 | /gracias | ¡Gracias por su compra, [nombre]! Cualquier cosa, aquí estamos. |
 
-Tres cuidados que vienen de la ley y le ahorran un reclamo:
+Cuatro cuidados que vienen de la ley y le ahorran un problema:
 
 - **El precio que dice es el precio final.** Con impuestos incluidos. No diga «S/ 10 más IGV» a un cliente de su tienda (Código del Consumidor, art. 4.1).
 - **El delivery se avisa antes, con su precio.** Un cobro aparte, como el transporte, se informa antes de cerrar la venta y el cliente tiene que aceptarlo (art. 4.2). Por eso la respuesta /delivery termina con una pregunta.
 - **Si cobra distinto por Yape o con tarjeta, avíselo antes.** Con un cartel visible en la tienda. Si no lo avisó, cobra el mismo precio (art. 7.1).
+- **En el Nuevo RUS no ofrezca factura.** Ahí no se puede emitir: cambie la respuesta /boleta por «Sí, le damos boleta. No emitimos factura». Lo explica [boleta o factura](/blog/boleta-o-factura/).
 
 Sobre el pago con Yape: entregue cuando vea el pago en **su** aplicación, no con una captura que le mandan. Cómo reconocer un pago falso lo explica [esta guía](/blog/yape-plin/#cuidado-con-los-pagos-falsos).
 
