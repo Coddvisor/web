@@ -8,6 +8,8 @@ verificada: "2026-12-23"
 publicada: "2026-12-23"
 cierre: "Antes de decir que sí a un trabajo lejos, haga la cuenta con sus pasajes y sus horas de viaje reales. Cinco minutos con la calculadora del celular le dicen si ese sueldo más alto es de verdad más plata, o solo más horas fuera de casa."
 enlaces:
+  - texto: "¿Me conviene ir hasta allá?"
+    href: "/herramientas/me-conviene-ir-hasta-alla/"
   - texto: "Compare dos ofertas de trabajo"
     href: "/herramientas/compare-dos-ofertas/"
   - texto: "Revise una oferta antes de responder"
@@ -135,4 +137,4 @@ Una nota para 2027: está anunciado un segundo tramo del sueldo mínimo, hasta S
 - Un sueldo más alto lejos puede dejarle menos plata y menos tiempo que uno más bajo cerca.
 - Use su número para negociar: ayuda para el pasaje, otro horario, otra sede o un día menos de viaje.
 
-**Su siguiente paso:** escriba hoy, para cada oferta que tenga, cuánto paga de pasaje al día y cuánto demora de puerta a puerta. Si tiene dos ofertas, use [Compare dos ofertas de trabajo](/herramientas/compare-dos-ofertas/) para ponerlas lado a lado. Y antes de responder cualquier oferta, pásela por [Revise una oferta antes de responder](/herramientas/revise-una-oferta/), para descartar las señales de alerta.
+**Su siguiente paso:** escriba hoy, para cada oferta que tenga, cuánto paga de pasaje al día y cuánto demora de puerta a puerta. Si quiere que la cuenta la haga una calculadora, use [¿Me conviene ir hasta allá?](/herramientas/me-conviene-ir-hasta-alla/) para un solo trabajo, o [Compare dos ofertas de trabajo](/herramientas/compare-dos-ofertas/) para ponerlas lado a lado. Y antes de responder cualquier oferta, pásela por [Revise una oferta antes de responder](/herramientas/revise-una-oferta/), para descartar las señales de alerta.

@@ -464,6 +464,18 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   También avisa del mínimo de noche, desde 4 horas al día con medio tiempo y de más de 48 horas a la
   semana, con las cifras y normas de `jornadaLegal` (`src/datos/laboral.ts`).
   Prueba: `pruebas/arme-su-aviso.test.mjs`.
+- **¿Me conviene ir hasta allá?** (`/herramientas/me-conviene-ir-hasta-alla/`, 23-dic-2026): para quien
+  busca trabajo. De uno o dos trabajos (sueldo, pasaje de ida y vuelta por día, días a la semana, horas de
+  trabajo y de viaje al día) saca lo que le queda al mes después de pasajes, las horas fuera de casa y lo que
+  gana por cada una, con una barra de cuánto de ese tiempo es viaje; con dos, cuál deja más por hora y la
+  diferencia al mes. Nunca dice si aceptar. Es la hermana corta de «Compare dos ofertas»: usa sus mismas
+  semanas del mes (`ofertas.convencion`, tomadas en `src/datos/ir-hasta-alla.ts`) y la enlaza para sumar
+  comida u otros gastos. Fracciones exactas (BigInt) y un solo redondeo, mitad hacia arriba, en
+  `ir-hasta-alla-cuenta.js`, que lee los montos con `montos.js`; pantalla en `ir-hasta-alla.js`. No guarda ni
+  envía nada (prueba de silencio). Muestra como referencia el sueldo mínimo de `minimaVigente()`
+  (`src/datos/laboral.ts`), con su norma y su fecha; la cuenta no lo usa. Se comparte por WhatsApp sin número
+  o se imprime (`imprimir.js`; al imprimir sale solo el resultado). Prueba: `pruebas/ir-hasta-alla.test.mjs`
+  (los seis casos de la ficha, y las cifras de la guía cruzadas con la cuenta).
 - **Mensajes de WhatsApp para su negocio** (`/herramientas/mensajes-de-whatsapp-para-su-negocio/`, 23-dic-2026):
   para el dueño. Escribe el nombre, el rubro, el horario de cada día, los medios de pago, si hace delivery y en
   qué zona, su política de cambios y su celular. Salen, cada uno con su botón de copiar, la bienvenida, el
