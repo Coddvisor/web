@@ -6,7 +6,7 @@ subtema: "Cuando alguien se va"
 lectura: 5
 publicada: "2026-11-23"
 verificada: "2026-11-22"
-cierre: "Coddvisor arma la planilla con la asistencia de cada integrante, sede por sede. Cuando alguien se va, sus meses y días ya están registrados."
+cierre: "Estamos construyendo Coddvisor para que los meses y los días de cada integrante ya estén registrados cuando alguien se vaya. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - { texto: "Calcule la gratificación trunca", href: "/herramientas/gratificacion/" }
   - { texto: "Calcule las vacaciones truncas", href: "/herramientas/vacaciones/" }

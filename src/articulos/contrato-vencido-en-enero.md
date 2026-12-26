@@ -6,7 +6,7 @@ subtema: "Contratar a alguien"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Coddvisor guarda la fecha de inicio y de fin de cada integrante, sede por sede. Antes de que un contrato venza, usted ya sabe cuál es y le queda tiempo para decidir."
+cierre: "Anote hoy las fechas de inicio y de fin de cada integrante. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo: si es su caso, cuéntenos."
 enlaces:
   - texto: "Liquidación de beneficios: qué pagar a quien se va"
     href: "/blog/liquidacion/"

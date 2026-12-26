@@ -6,7 +6,7 @@ subtema: "Declarar y pagar"
 lectura: 6
 verificada: "2026-11-22"
 publicada: "2026-11-24"
-cierre: "En Coddvisor, lo que se vende entra a la caja y queda en las cuentas, sede por sede: al cerrar el mes sabe si tuvo ventas y cuánto."
+cierre: "Estamos construyendo Coddvisor para que cada venta entre a la caja y quede en las cuentas, y al cerrar el mes usted sepa si tuvo ventas y cuánto. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces: []
 fuentes:
   - norma: "R.S. 203-2006/SUNAT, art. 3, sustituido por la R.S. 272-2016/SUNAT: en el Régimen General, el MYPE Tributario y el Especial no se presenta la declaración mensual de Renta e IGV si en el mes no hay ingresos gravados y no hay operaciones gravadas ni compras con crédito fiscal, o si hay compras pero no se anotan en el Registro de Compras de ese mes; quien suspendió temporalmente sus actividades tampoco declara Renta, IGV ni Nuevo RUS"

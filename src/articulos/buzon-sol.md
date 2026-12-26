@@ -6,7 +6,7 @@ subtema: "Obligaciones que se olvidan"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "En Coddvisor, cada venta sale con su boleta electrónica y queda en la caja del día. Si una carta de SUNAT le pregunta por un mes, usted ya tiene a mano lo que vendió."
+cierre: "Estamos construyendo Coddvisor para que cada venta quede en la caja del día. Así, si una carta de SUNAT le pregunta por un mes, tendrá a mano lo que vendió. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces: []
 fuentes:
   - norma: "Código Tributario (TUO, D.S. 133-2013-EF), art. 87, num. 1 (revisada el 2026-12-23): quien se inscribe en el RUC obtiene la Clave SOL que da acceso a su buzón electrónico y está obligado a consultarlo periódicamente; art. 86-A, num. 1: SUNAT asigna la Clave SOL que permite acceder al buzón"

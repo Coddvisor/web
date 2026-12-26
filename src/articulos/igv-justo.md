@@ -6,7 +6,7 @@ subtema: "IGV y compras"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "En Coddvisor, lo que vende y lo que compra queda anotado el mismo día, sede por sede: antes de declarar sabe cuánto IGV le toca y si le conviene dejarlo para después."
+cierre: "Estamos construyendo Coddvisor para que lo que vende y lo que gasta quede anotado el mismo día, y antes de declarar tenga sus cifras a mano. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Calcule el IGV de una venta"
     href: "/herramientas/igv/"

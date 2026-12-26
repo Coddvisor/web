@@ -6,7 +6,7 @@ subtema: "Precios"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "En Coddvisor, cada venta de la caja queda registrada el mismo día, sede por sede. Así sabe cuántos platos vendió sin contarlos a mano en la noche."
+cierre: "Estamos construyendo Coddvisor para que cada venta de la caja quede registrada el mismo día, y usted sepa cuántos platos vendió sin contarlos a mano en la noche. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Costo de un plato, gratis"
     href: "/herramientas/costo-por-plato/"

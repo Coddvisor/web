@@ -6,7 +6,7 @@ subtema: "Cuando alguien se va"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Coddvisor registra la asistencia de cada integrante con un código, sede por sede. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo: si es su caso, cuéntenos."
+cierre: "Estamos construyendo Coddvisor para que la asistencia de cada integrante quede registrada, sede por sede. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - texto: "Liquidación de beneficios: qué pagar a quien se va"
     href: "/blog/liquidacion/"

@@ -8,7 +8,7 @@ publicada: "2026-11-24"
 verificada: "2026-12-13"
 vence: "2028-01-01"
 vencido: "La lista de feriados de esta guía es la de 2027. La forma de pagar el feriado sigue igual; para las fechas que vienen, consulte el calendario oficial en gob.pe/feriados."
-cierre: "Coddvisor registra la asistencia de cada integrante con un código y calcula la planilla, sede por sede. Quien trabajó el feriado queda anotado ese mismo día."
+cierre: "Estamos construyendo Coddvisor para que quien trabajó el feriado quede anotado ese mismo día. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - { texto: "Calcule las vacaciones de su equipo", href: "/herramientas/vacaciones/" }
   - { texto: "Calcule la gratificación", href: "/herramientas/gratificacion/" }
