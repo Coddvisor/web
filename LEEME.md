@@ -1417,8 +1417,8 @@ de «Qué hace»: si cambia una venta, cambia en todas partes.
   que vende. Al tocar una parte, o al pasar el mouse o el teclado, se marcan sus cintas, de golpe,
   y se explica con montos. Se arma alargado desde 960 px y vertical por debajo. Hay una tabla
   oculta con los mismos datos para lectores de pantalla.
-- **«Lo que ya funciona»** (`Modulos.astro`): cada parte que la portada dice que existe, con una
-  mini pantalla quieta. Compras y Producción en taller van «EN DESARROLLO».
+- **«Lo que estamos construyendo»** (`Modulos.astro`): cada parte que la portada anuncia, contada
+  en futuro, con una mini pantalla quieta. Compras y Producción en taller van «EN DESARROLLO».
 - **«Todo conectado»** (`Conectado.astro`): el núcleo con cada parte alrededor y un mapa del Perú
   hecho de puntos con tres sedes ilustrativas. Los puntos salen de `src/datos/mapa-peru.ts`
   (Natural Earth, dominio público).

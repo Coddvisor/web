@@ -1,7 +1,7 @@
 ---
 // Sección «Todo conectado»: dos ilustraciones quietas (la calma, guía de marca versión 6).
 // 1. El núcleo: Coddvisor al centro y cada parte del sistema alrededor, unidas por una línea.
-//    Solo entran las partes que ya funcionan (las mismas que dice la portada).
+//    Son las partes que se están construyendo o vienen después (las mismas que dice la portada).
 // 2. El mapa: un Perú hecho de puntos con tres sedes ilustrativas y la venta del día de cada una.
 //    Los montos suman S/ 4,320.50, igual que el panel de la portada. Datos inventados.
 import { ancho, alto, puntos, sedes } from '../datos/mapa-peru';
@@ -32,17 +32,17 @@ const pN = pct(sedes.norte), pC = pct(sedes.centro), pS = pct(sedes.sur);
   <div class="col">
     <div>
       <p class="rotulo">Todo conectado</p>
-      <h2 class="titular titular--ancho" id="conectado-t">Todo pasa por el mismo lugar. Esté donde esté cada sede.</h2>
+      <h2 class="titular titular--ancho" id="conectado-t">Todo pasará por el mismo lugar, esté donde esté cada sede.</h2>
     </div>
 
     <div class="bento">
       <article class="bloque">
         <div class="bloque-tx">
           <h3>Un solo sistema</h3>
-          <p>Venta, caja, inventario, asistencia y planilla usan los mismos datos. Lo que pasa en una parte ya está en las demás.</p>
+          <p>Venta, gastos, caja e inventario usarán los mismos datos. La asistencia y la planilla se sumarán después. Lo que pase en una parte se verá en las demás.</p>
         </div>
         <div class="nucleo">
-          <svg viewBox={`-50 0 ${NW + 100} ${NH}`} role="img" aria-label={`Coddvisor al centro, conectado con: ${partes.join(', ')}.`}>
+          <svg viewBox={`-50 0 ${NW + 100} ${NH}`} role="img" aria-label={`Así queremos conectar todo, con Coddvisor al centro: ${partes.join(', ')}.`}>
             <circle class="nucleo-orbita" cx={ncx} cy={ncy} r="120" />
             <circle class="nucleo-orbita" cx={ncx} cy={ncy} r="190" />
             <g class="nucleo-lineas">
@@ -67,7 +67,7 @@ const pN = pct(sedes.norte), pC = pct(sedes.centro), pS = pct(sedes.sur);
       <article class="bloque">
         <div class="bloque-tx">
           <h3>Varias sedes, un solo resumen</h3>
-          <p>Cada sede con su caja y su stock. Usted ve todas juntas en una pantalla, desde donde esté.</p>
+          <p>Cada sede tendrá su caja y su stock. Queremos que usted vea todas juntas en una pantalla, desde donde esté.</p>
         </div>
         <div class="mapa">
           <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} aria-hidden="true">

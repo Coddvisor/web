@@ -55,7 +55,7 @@ export const menu: Grupo[] = [
   {
     texto: 'Producto',
     enlaces: productos,
-    recorrido: { texto: 'Cómo funciona, parte por parte', href: caminos.funciona.href },
+    recorrido: { texto: 'Cómo funcionará, parte por parte', href: caminos.funciona.href },
   },
   {
     texto: 'Recursos',
@@ -84,8 +84,8 @@ export const pie: { titulo: string; enlaces: EntradaPie[]; conLibro?: boolean }[
     enlaces: [
       ...porRubro.map(({ texto, href }) => ({ texto: `Para ${texto.toLowerCase()}`, href })),
       ...productos,
-      { texto: 'Cómo una venta mueve todo', href: '/como-funciona/#recorrido' },
-      { texto: 'Cómo funciona', href: caminos.funciona.href },
+      { texto: 'Cómo una venta moverá todo', href: '/como-funciona/#recorrido' },
+      { texto: 'Cómo funcionará', href: caminos.funciona.href },
     ],
   },
   {
