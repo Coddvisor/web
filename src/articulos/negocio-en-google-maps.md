@@ -6,7 +6,7 @@ subtema: "Que lo encuentren"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Cuando lleguen los clientes que lo encontraron en el mapa, anote qué compran y cuándo vuelven. En Coddvisor, cada venta queda registrada con su fecha, sede por sede."
+cierre: "Cuando lleguen los clientes que lo encontraron en el mapa, anote qué compran y cuándo vuelven. Estamos construyendo Coddvisor para que cada venta quede registrada con su fecha. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 fuentes:
   - norma: "Google, ayuda del Perfil de Negocio, «Cómo agregar o reclamar tu Perfil de Negocio» (revisada el 2026-12-23): se necesita una Cuenta de Google; es para empresas con un local que los clientes visitan o que van donde el cliente, no para las que solo venden en línea; se puede administrar sin cargo"
     enlace: "https://support.google.com/business/answer/3038063?hl=es-419"

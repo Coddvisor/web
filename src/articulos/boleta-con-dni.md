@@ -6,7 +6,7 @@ subtema: "Boletas y facturas"
 lectura: 6
 verificada: "2026-12-14"
 publicada: "2026-12-14"
-cierre: "En Coddvisor usted vende y cobra con boleta electrónica, y pone el nombre y el DNI de su cliente cuando se lo pide."
+cierre: "Estamos construyendo Coddvisor para que usted venda, cobre y emita la boleta electrónica con el nombre y el DNI de su cliente cuando se lo pida. Las boletas electrónicas vendrán después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - texto: "Calcule el IGV de una venta"
     href: "/herramientas/igv/"

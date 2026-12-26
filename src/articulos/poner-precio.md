@@ -6,7 +6,7 @@ subtema: "Precios"
 lectura: 11
 verificada: "2026-11-28"
 publicada: "2026-11-28"
-cierre: "En Coddvisor, cada producto tiene su precio en la caja, y cada venta descuenta el stock y entra a la caja, sede por sede."
+cierre: "Estamos construyendo Coddvisor para que cada producto tenga su precio en la caja, y cada venta descuente el stock. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Calculadora de precio y margen"
     href: "/herramientas/precio-y-margen/"

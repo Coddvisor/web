@@ -6,7 +6,7 @@ subtema: "IGV y compras"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "En Coddvisor, la tasa del IGV de cada año es un dato del sistema, no un número escrito a mano: el 1 de enero, cada boleta sale con la tasa que corresponde, y usted ve lo que le deja cada plato con su precio de hoy."
+cierre: "Estamos construyendo Coddvisor para que cada venta quede registrada con su precio. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Calculadora del IGV"
     href: "/herramientas/igv/"

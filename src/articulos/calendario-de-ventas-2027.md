@@ -8,7 +8,7 @@ publicada: "2026-12-13"
 verificada: "2026-12-13"
 vence: "2028-01-01"
 vencido: "Este calendario es el de 2027. Las fechas fijas se repiten cada año, pero los días de la semana y las fechas que se mueven (Semana Santa, el Día de la Madre, el Día del Padre) ya son otras."
-cierre: "En Coddvisor, cada venta queda anotada con su fecha, sede por sede. Al llegar la próxima campaña, sabrá qué se vendió en la anterior y cuánto le quedó en stock."
+cierre: "Estamos construyendo Coddvisor para que cada venta quede anotada con su fecha, sede por sede, y en la próxima campaña usted sepa qué vendió en la anterior. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Calcule la gratificación"
     href: "/herramientas/gratificacion/"

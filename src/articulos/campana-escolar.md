@@ -8,7 +8,7 @@ publicada: "2026-12-14"
 verificada: "2026-12-22"
 vence: "2027-04-30"
 vencido: "Esta guía es la de la campaña escolar de 2027. La forma de calcular la compra sigue sirviendo, pero la fecha de inicio de clases de cada año es otra."
-cierre: "En Coddvisor, cada venta descuenta el stock de su talla y color, sede por sede. Al llegar la próxima campaña, sabrá cuánto vendió de cada talla en la anterior y cuánto le sobró."
+cierre: "Estamos construyendo Coddvisor para que cada venta descuente el stock de su talla y color, y en la próxima campaña usted sepa cuánto vendió de cada talla. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Calcule cuánto ganó este mes"
     href: "/herramientas/cuanto-gano-este-mes/"

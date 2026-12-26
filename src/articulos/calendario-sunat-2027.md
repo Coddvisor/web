@@ -8,7 +8,7 @@ verificada: "2026-12-23"
 publicada: "2026-12-23"
 vence: "2027-12-31"
 vencido: "Estas fechas son las de 2027. La regla que las fija sigue igual, pero los días cambian cada año: para el año que corre, revise el cronograma de SUNAT."
-cierre: "En Coddvisor, lo que se vende entra a la caja y queda en las cuentas, sede por sede: al cerrar el mes sabe cuánto vendió antes de que llegue su fecha."
+cierre: "Estamos construyendo Coddvisor para que cada venta entre a la caja y quede en las cuentas, y al cerrar el mes usted sepa cuánto vendió antes de que llegue su fecha. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Calcule el IGV de una venta"
     href: "/herramientas/igv/"

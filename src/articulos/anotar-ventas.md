@@ -6,7 +6,7 @@ subtema: "Cierre de caja"
 lectura: 10
 verificada: "2026-11-28"
 publicada: "2026-11-28"
-cierre: "En Coddvisor, cada venta se registra una sola vez en la caja, con su medio de pago. Al cerrar el turno, la caja sabe cuánto debe haber en efectivo y cuánto en Yape o Plin."
+cierre: "Estamos construyendo Coddvisor para que cada venta se registre una sola vez, con su medio de pago, y al cerrar el turno la caja diga cuánto debe haber en efectivo y cuánto en Yape o Plin. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Cierre de caja gratis"
     href: "/herramientas/cierre-de-caja/"

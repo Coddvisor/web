@@ -6,7 +6,7 @@ subtema: "Sueldo, horas extra y feriados"
 lectura: 4
 publicada: "2026-11-23"
 verificada: "2026-11-22"
-cierre: "Coddvisor arma la planilla con la asistencia de cada integrante, sede por sede. Cuando cambia el mínimo, lo ve en cada persona del equipo."
+cierre: "Estamos construyendo Coddvisor para preparar la planilla de su equipo. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - { texto: "Calcule la gratificación de diciembre", href: "/herramientas/gratificacion/" }
   - { texto: "Calcule el costo real de un integrante", href: "/herramientas/costo-real-de-un-integrante/" }

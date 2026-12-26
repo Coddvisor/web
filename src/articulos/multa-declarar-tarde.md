@@ -6,7 +6,7 @@ subtema: "Obligaciones que se olvidan"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "En Coddvisor, lo que se vende entra a la caja y queda en las cuentas, sede por sede: cuando llega la fecha de declarar, ya sabe cuánto vendió en el mes."
+cierre: "Estamos construyendo Coddvisor para que cada venta entre a la caja y quede en las cuentas, y cuando llegue la fecha de declarar usted ya sepa cuánto vendió en el mes. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Calcule el IGV de una venta"
     href: "/herramientas/igv/"

@@ -6,7 +6,7 @@ subtema: "Cobros"
 lectura: 8
 verificada: "2026-12-14"
 publicada: "2026-12-14"
-cierre: "En Coddvisor, cada venta se registra una sola vez en la caja, con su medio de pago. Al cerrar el turno, la caja sabe cuánto debe haber en efectivo y cuánto en Yape o Plin."
+cierre: "Estamos construyendo Coddvisor para que cada venta se registre una sola vez, con su medio de pago, y al cerrar el turno la caja diga cuánto debe haber. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Hoja de fiado para imprimir"
     href: "/herramientas/hoja-de-fiado/"

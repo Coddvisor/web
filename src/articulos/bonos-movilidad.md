@@ -6,7 +6,7 @@ subtema: "Sueldo, horas extra y feriados"
 lectura: 5
 publicada: "2026-11-23"
 verificada: "2026-11-21"
-cierre: "Coddvisor arma la planilla con la asistencia de cada integrante, sede por sede. Así la movilidad por día asistido sale de los días que de verdad vino cada persona."
+cierre: "Estamos construyendo Coddvisor para que la planilla se prepare con la asistencia de cada integrante, y la movilidad por día asistido salga de los días que de verdad vino. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - { texto: "Calcule el costo real de un integrante", href: "/herramientas/costo-real-de-un-integrante/" }
   - { texto: "Calcule la gratificación", href: "/herramientas/gratificacion/" }
