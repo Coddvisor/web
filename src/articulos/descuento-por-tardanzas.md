@@ -6,7 +6,7 @@ subtema: "Horarios y asistencia"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Coddvisor registra la asistencia de cada integrante con un código, sede por sede. La hora de entrada de cada día queda anotada el mismo día, con sus minutos."
+cierre: "Coddvisor está en desarrollo. Queremos que cada integrante marque su entrada con un código en la sede, para que la hora y sus minutos queden anotados ese mismo día y no se reconstruyan a fin de mes."
 enlaces:
   - texto: "Horas extra: cómo se pagan el 25 % y el 35 %"
     href: "/blog/horas-extra/"

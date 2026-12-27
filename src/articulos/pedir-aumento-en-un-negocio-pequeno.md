@@ -17,6 +17,12 @@ fuentes:
     enlace: "https://busquedas.elperuano.pe/dispositivo/EX/2559163-1"
   - norma: "El Peruano, 1-oct-2026 (revisada el 2026-12-23): desde ese día rige la remuneración mínima de S/ 1,230; el segundo aumento, hasta S/ 1,300, queda para un decreto del primer semestre de 2027"
     enlace: "https://elperuano.pe/noticia/305879-desde-hoy-rige-la-nueva-rmv-sueldo-minimo-sube-a-s-1230-y-cambia-otros-conceptos-laborales"
+  - norma: "Ley 25129, arts. 1 y 2 (revisada el 2026-12-25): la asignación familiar es el 10 % del ingreso mínimo legal, para trabajadores de la actividad privada con hijos a cargo cuyas remuneraciones no se regulan por negociación colectiva"
+    enlace: "https://leyes.congreso.gob.pe/Documentos/Leyes/25129.pdf"
+  - norma: "El Peruano, 1-oct-2026 (revisada el 2026-12-25): la asignación familiar pasa de S/ 113 a S/ 123 mensuales desde octubre"
+    enlace: "https://elperuano.pe/noticia/305879-desde-hoy-rige-la-nueva-rmv-sueldo-minimo-sube-a-s-1230-y-cambia-otros-conceptos-laborales"
+  - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, art. 50 (revisada el 2026-12-25): la asignación familiar no está en la lista del régimen especial; la pequeña empresa sí tiene CTS y gratificaciones, a la mitad"
+    enlace: "https://busquedas.elperuano.pe/api/visor_html/1033071-5"
   - norma: "R.M. 091-92-TR, art. 3, transcrito en el Boletín N.° 79 del MTPE (revisada el 2026-12-23): quien trabaja menos de 4 horas diarias recibe la parte proporcional de la remuneración mínima, con base en la jornada ordinaria del centro de trabajo"
     enlace: "https://www2.trabajo.gob.pe/el-ministerio-2/sector-trabajo/direccion-general-de-trabajo/boletines/boletines-2017/boletin-no-79/"
   - norma: "D.S. 001-96-TR, art. 12: las 4 horas diarias se cuentan en promedio, dividiendo las horas de la semana entre 6 o entre 5, según los días que trabaja el centro de trabajo"
@@ -98,7 +104,7 @@ Lleve un monto. «Un aumento» sin cifra obliga al dueño a negociar contra uste
 
 Un ejemplo inventado. Lucía trabaja en una ferretería de barrio, de lunes a sábado, y gana S/ 1,400. Lleva un año y medio. Desde marzo cuadra la caja al cierre y hace el pedido de pinturas. Decide pedir S/ 150 más: S/ 1,550 al mes.
 
-Para el dueño, S/ 150 al mes son S/ 1,800 al año. Parece mucho. Pero Lucía lo pone en su tamaño real: son S/ 5 por día. Y del otro lado de la balanza está lo que el dueño ya no hace gracias a ella: cuadrar la caja y armar el pedido.
+Para el dueño, S/ 150 al mes son S/ 1,800 al año solo de sueldo. Si usted está en planilla en una pequeña empresa o en el régimen general, al dueño le cuesta más que eso, porque también suben las gratificaciones, la CTS y EsSalud. Parece mucho. Pero Lucía lo pone en su tamaño real: son S/ 5 por día. Y del otro lado de la balanza está lo que el dueño ya no hace gracias a ella: cuadrar la caja y armar el pedido.
 
 <figure class="fig-cifra">
 <p class="fig-rotulo">Lo que pide Lucía, al día</p>
@@ -166,6 +172,8 @@ Dos cosas que conviene tener claras:
 - **Si gana el mínimo**, cuando salga el nuevo decreto, el sueldo sube al nuevo monto desde la fecha que diga. Revise su primera boleta después de esa fecha.
 - **Si gana más que el mínimo**, la subida del mínimo no obliga al dueño a subir su sueldo. Ahí, el aumento sí se conversa, con todo lo de esta guía.
 
+Ojo con la asignación familiar, que va aparte del sueldo. Si tiene hijos que le dan derecho, está en planilla en el régimen general y su sueldo no se fija por convenio colectivo, desde octubre le toca S/ 123 al mes en lugar de S/ 113, gane lo que gane (Ley 25129). En el régimen especial de micro y pequeña empresa, la lista de la ley no la incluye. Los detalles están en [asignación familiar: cómo pedirla](/blog/asignacion-familiar-como-pedirla/).
+
 Si quiere ver cómo se lo explican a los dueños de negocio, está en [Sueldo mínimo S/ 1,230: qué ajustar en su planilla](/blog/sueldo-minimo/).
 
 ## Errores que cierran la puerta
@@ -187,7 +195,7 @@ Si quiere ver cómo se lo explican a los dueños de negocio, está en [Sueldo m�
 
 **Me dijeron que sí, pero de palabra.** Pida que el nuevo monto salga en su próxima boleta de pago. Si trabaja sin planilla, al menos confírmelo por escrito: «Gracias, don Julio, quedamos en S/ 1,550 desde enero.»
 
-**¿Me suben el sueldo si sube el mínimo y yo gano un poco más?** No por ley. Si gana más que el nuevo mínimo, su sueldo puede quedarse igual. Si gana menos que el nuevo mínimo, tiene que subir hasta ese monto.
+**¿Me suben el sueldo si sube el mínimo y yo gano un poco más?** No por ley. Si gana más que el nuevo mínimo, su sueldo puede quedarse igual (la asignación familiar, si le toca, sí sube). Si gana menos que el nuevo mínimo, tiene que subir hasta ese monto.
 
 ## Qué sigue
 

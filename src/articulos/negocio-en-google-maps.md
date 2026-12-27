@@ -6,7 +6,7 @@ subtema: "Que lo encuentren"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Cuando lleguen los clientes que lo encontraron en el mapa, anote qué compran y cuándo vuelven. En Coddvisor, cada venta queda registrada con su fecha, sede por sede."
+cierre: "Cuando lleguen los clientes que lo encontraron en el mapa, anote qué compran y cuándo vuelven. Coddvisor está en desarrollo y queremos que cada venta quede anotada con su fecha, sede por sede."
 fuentes:
   - norma: "Google, ayuda del Perfil de Negocio, «Cómo agregar o reclamar tu Perfil de Negocio» (revisada el 2026-12-23): se necesita una Cuenta de Google; es para empresas con un local que los clientes visitan o que van donde el cliente, no para las que solo venden en línea; se puede administrar sin cargo"
     enlace: "https://support.google.com/business/answer/3038063?hl=es-419"
@@ -159,7 +159,7 @@ Una ficha que nadie toca envejece. Los datos viejos, las categorías mal elegida
 - **Fotos nuevas cada mes.** El plato nuevo, la vitrina de Navidad, la fachada recién pintada. Muestran que el negocio está vivo.
 - **El horario al día.** Antes de cada feriado, márquelo. Si un día cierra por algo imprevisto, cámbielo esa misma mañana.
 - **Responda cada opinión.** A la buena, con un gracias que nombre algo concreto. A la mala, con calma: reconozca lo que pasó, diga qué hará y ofrezca un número o un WhatsApp para resolverlo. Quien escribió la opinión recibe un aviso cuando usted responde, y los que leen después ven cómo trata a sus clientes. Si se equivocó al responder, puede editar o borrar su respuesta.
-- **Pida opiniones sin regalar nada a cambio.** Al cobrar, diga: «Si le gustó, nos ayuda mucho una opinión en Google». Pídasela a todos, no solo a quien se ve contento, y sin descuentos ni regalos por escribirla: las reglas de la plataforma no permiten ninguna de las dos cosas. En [cómo vender más empezando por su cliente](/blog/vender-mas-cliente/) hay más sobre que el cliente vuelva y lo recomiende, y en [su lista de clientes](/blog/lista-clientes/), cómo anotarlos para avisarles de lo nuevo.
+- **Pida opiniones sin regalar nada a cambio.** Al cobrar, diga: «¿Nos deja su opinión en Google? Nos ayuda mucho saber cómo le fue». Pídasela a todos, no solo a quien se ve contento, y sin descuentos ni regalos por escribirla: las reglas de la plataforma no permiten ninguna de las dos cosas. En [cómo vender más empezando por su cliente](/blog/vender-mas-cliente/) hay más sobre que el cliente vuelva y lo recomiende, y en [su lista de clientes](/blog/lista-clientes/), cómo anotarlos para avisarles de lo nuevo.
 
 ## Los pasos cambian seguido: revíselos el día que lo haga
 

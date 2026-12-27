@@ -6,7 +6,7 @@ subtema: "Flujo de caja"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "En Coddvisor, cada venta y cada pago entran a la caja el mismo día, sede por sede. Lo que entró y lo que salió ya está anotado cuando usted arma la semana que viene."
+cierre: "Coddvisor está en desarrollo. Queremos que cada venta y cada gasto entren a la caja el mismo día, sede por sede, para que al armar la semana que viene lo pasado ya esté anotado."
 enlaces:
   - texto: "Cuánto ganó este mes, gratis"
     href: "/herramientas/cuanto-gano-este-mes/"

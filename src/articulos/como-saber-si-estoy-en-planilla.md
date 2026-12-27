@@ -25,6 +25,12 @@ fuentes:
     enlace: "https://www.essalud.gob.pe/%C2%BFcomo-saber-si-su-seguro-de-essalud-esta-activo/"
   - norma: "EsSalud, «Acreditación de tu seguro en EsSalud», en gob.pe (revisada el 2026-12-23): no figurar activo suele pasar cuando el nuevo empleador aún no ingresó sus datos o no se pagaron los aportes; con el DNI y la última o penúltima boleta de pago se pide la acreditación en la oficina de seguros (OSPE), y el seguro se puede usar 24 horas después"
     enlace: "https://www.gob.pe/52303-acreditacion-de-tu-seguro-en-essalud"
+  - norma: "Ley 26790, art. 10, modificado por la Ley 31469, en el Compendio de normas laborales del régimen privado del Ministerio de Trabajo (revisada el 2026-12-25): las prestaciones de EsSalud piden 3 meses de aportación consecutivos o 4 no consecutivos dentro de los 6 meses anteriores; en caso de accidente basta la afiliación, y en la gestación la cobertura es inmediata desde la afiliación"
+    enlace: "https://cdn.www.gob.pe/uploads/document/file/4001522/Compendio%20de%20Normas%20Laborales%20del%20R%C3%A9gimen%20Privado.pdf"
+  - norma: "TUO del D. Leg. 728, D.S. 003-97-TR, art. 4 (revisada el 2026-12-25): en toda prestación personal de servicios remunerados y subordinados se presume un contrato de trabajo a plazo indeterminado"
+    enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35"
+  - norma: "Ley 29497, Nueva Ley Procesal del Trabajo, art. 23, num. 23.2 (revisada el 2026-12-25): acreditada la prestación personal de servicios, se presume el vínculo laboral a plazo indeterminado, salvo prueba en contrario"
+    enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=48"
   - norma: "SIS, «Verificar si está afiliado al SIS», en gob.pe (revisada el 2026-12-23): la Consulta del asegurado muestra si tiene alguno de los cinco planes, entre ellos SIS Microempresas"
     enlace: "https://www.gob.pe/10337-verificar-si-estas-afiliado-al-sis"
   - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, art. 63: la microempresa afilia a su equipo al SIS semicontributivo y la pequeña empresa, a EsSalud"
@@ -44,13 +50,13 @@ fuentes:
 ---
 Lleva un mes trabajando. Llega a su hora, cumple, cobra. Pero nadie le ha dado un papel, y cuando pregunta por el seguro le dicen «ya, ya, eso está en trámite».
 
-Hay una forma de saber, hoy, si usted existe para la ley como trabajador de ese negocio. Son dos consultas gratuitas, se hacen desde el celular y no tiene que pedirle permiso a nadie.
+Hay una forma de saber, hoy, si su empleador lo registró como trabajador de ese negocio. Son dos consultas gratuitas, se hacen desde el celular y no tiene que pedirle permiso a nadie.
 
 **La respuesta corta.** Entre a [Verifica tu Chamba](https://www.gob.pe/11525-verificar-si-estas-en-planilla), de SUNAFIL, con su DNI y el RUC del negocio: le dice si lo registraron en la planilla electrónica. Después revise en EsSalud, en «¿Dónde me atiendo?», si su seguro de salud está activo. Si no aparece, primero converse; si no se corrige, puede denunciar, y la ley protege su identidad.
 
 ## Por qué vale la pena mirar, aunque confíe en su jefe
 
-Estar en planilla no es un trámite de oficina. Es lo que hace que cuenten su seguro de salud, sus aportes para la jubilación, su CTS, su gratificación y sus vacaciones. Cuánto le toca depende del [régimen del negocio](/blog/remype/): en una microempresa inscrita en el REMYPE no hay CTS ni gratificación, y las vacaciones son de 15 días. Si usted no figura, para el Estado ese trabajo no existe.
+Estar en planilla no es un trámite de oficina. Es lo que hace que cuenten su seguro de salud, sus aportes para la jubilación, su CTS, su gratificación y sus vacaciones. Cuánto le toca depende del [régimen del negocio](/blog/remype/): en una microempresa inscrita en el REMYPE no hay CTS ni gratificación, y las vacaciones son de 15 días. Si usted no figura, sus derechos siguen, pero puede tocarle probar que trabajó ahí.
 
 La ley es clara con el negocio: el alta en el registro de trabajadores de SUNAT, el T-Registro, se hace **el mismo día en que usted empieza**. No a fin de mes, no «cuando pase el periodo de prueba». Vale con cualquier contrato, aunque vaya solo unos días.
 
@@ -110,7 +116,9 @@ Estar en el registro es un paso. Que su seguro funcione el día que lo necesite 
 
 **Si empezó hace poco y sale «no activo».** No se alarme todavía. EsSalud explica que suele pasar cuando el nuevo empleador aún no ingresó sus datos. Vuelva a mirar en unas semanas. Si ya cobró uno o dos sueldos y sigue sin seguro, es momento de preguntar.
 
-**Si necesita atenderse y sale inactivo.** Con su DNI y su última o penúltima boleta de pago puede ir a la oficina de seguros de EsSalud más cercana y pedir que lo acrediten. Según EsSalud, desde las 24 horas siguientes ya puede usar el seguro.
+**Si necesita atenderse y sale inactivo.** Con su DNI y su última o penúltima boleta de pago puede ir a la oficina de seguros de EsSalud más cercana y pedir que lo acrediten. Según EsSalud, el seguro se puede usar 24 horas después.
+
+**Ojo con el plazo de espera.** Aunque esté en planilla, la atención en EsSalud se abre, por regla general, con 3 meses de aportes seguidos, o 4 no seguidos, dentro de los 6 meses anteriores. Los accidentes se cubren con solo estar afiliado, y el embarazo, desde la afiliación. La acreditación no salta ese plazo ([Ley 26790, art. 10](https://cdn.www.gob.pe/uploads/document/file/4001522/Compendio%20de%20Normas%20Laborales%20del%20R%C3%A9gimen%20Privado.pdf)).
 
 | Consulta | Dónde | Qué le pide | Qué le dice |
 |---|---|---|---|

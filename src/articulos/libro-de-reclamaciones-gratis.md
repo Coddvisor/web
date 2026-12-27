@@ -6,7 +6,7 @@ subtema: "Cambios y reclamos"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Un reclamo respondido a tiempo es una venta que se salva. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo: si es su caso, cuéntenos."
+cierre: "Un reclamo respondido a tiempo es una venta que se salva. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo cuando esté listo; el sistema sigue en desarrollo. Si es su caso, cuéntenos."
 enlaces:
   - texto: "Su lista de clientes en Excel, con el permiso de la ley"
     href: "/blog/lista-clientes/"
@@ -23,8 +23,10 @@ fuentes:
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=17"
   - norma: "Reglamento del Libro de Reclamaciones (D.S. 011-2011-PCM), arts. 6, 6-A.2 b) y 6-B, en el texto del D.S. 101-2022-PCM (revisada el 2026-12-23): reclamos y quejas se responden en no más de quince días hábiles, por carta o correo electrónico, según lo pidió el consumidor; si lo marcado como queja es un reclamo, se tramita como reclamo; una propuesta de solución suspende el plazo hasta cinco días hábiles y, si el consumidor no la acepta en ese tiempo, se tiene por rechazada y se da la respuesta formal; la queja no es una denuncia"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2095978-1"
-  - norma: "Reglamento del Libro de Reclamaciones (D.S. 011-2011-PCM), arts. 4-A, 4-B, 9 y 12, en el texto del D.S. 006-2014-PCM (revisada el 2026-12-23): quien usa libro virtual en un local abierto al público tiene además un libro físico de respaldo; el libro virtual va en la página de inicio y la hoja se envía sola al correo del consumidor; el aviso va en un lugar visible del local y, en internet, en la página de inicio con un vínculo al libro; las hojas y sus respuestas se guardan por lo menos dos años, y su pérdida se denuncia a la policía en 48 horas"
+  - norma: "Reglamento del Libro de Reclamaciones (D.S. 011-2011-PCM), arts. 4-A, 4-B, 5, 9 y 12, en el texto del D.S. 006-2014-PCM (revisada el 2026-12-25): quien usa libro virtual en un local abierto al público tiene además un libro físico de respaldo, y lo anotado en él, con el número de hoja, se ingresa al virtual en un día calendario desde que este vuelve a estar habilitado; el libro virtual va en la página de inicio y la hoja se puede imprimir y se envía sola al correo del consumidor; cada hoja física tiene tres ejemplares desglosables: el original para el consumidor, una copia para el proveedor y otra para el Indecopi cuando la pida; el aviso va en un lugar visible del local y, en internet, en la página de inicio con un vínculo al libro; las hojas y sus respuestas se guardan por lo menos dos años, y su pérdida se denuncia a la policía en 48 horas"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/1041477-1"
+  - norma: "D.S. 058-2017-PCM, que incorpora al Reglamento del Libro de Reclamaciones el art. 6-A.2 a) (El Peruano, 29-may-2017; revisada el 2026-12-25): en una solución presencial, el proveedor anota lo ofrecido en «Observaciones y acciones adoptadas por el proveedor», el consumidor declara su conformidad y firma ahí, el proveedor firma en «Firma del Proveedor» y entrega un ejemplar"
+    enlace: "https://busquedas.elperuano.pe/dispositivo/NL/1525945-8"
   - norma: "Indecopi, nota de prensa «Los emprendedores ya pueden generar su Libro de Reclamaciones de manera rápida y sencilla, sin costo alguno», 24-nov-2025 (revisada el 2026-12-23): la herramienta gratuita «Tu Libro de Reclamaciones» genera en minutos el formato oficial de la hoja y el aviso, físico o virtual, desde el celular"
     enlace: "https://www.gob.pe/institucion/indecopi/noticias/1296574-los-emprendedores-ya-pueden-generar-su-libro-de-reclamaciones-de-manera-rapida-y-sencilla-sin-costo-alguno"
   - norma: "Indecopi, «Tu Libro de Reclamaciones», herramienta educativa para proveedores (revisada el 2026-12-23): pide RUC 10, 15, 20 o 90, nombre o razón social y domicilios; el formato que se descarga es editable; la hoja física es desglosable, autocopiativa y numerada; el aviso se imprime en tamaño A4 como mínimo; un libro por cada local; acuerdo inmediato con la frase «Acuerdo aceptado para solucionar el reclamo»"
@@ -49,7 +51,7 @@ El Código de Protección y Defensa del Consumidor (Ley 29571, art. 150) lo pide
 En la práctica:
 
 - **Tiene un local abierto al público** (bodega, tienda, restaurante, taller): necesita libro y aviso visible. Si tiene dos locales, un libro en cada uno.
-- **Tiene un local y prefiere el libro virtual**: además necesita un libro físico «de respaldo» en el local, para cuando el virtual no funcione (Reglamento, art. 4-A).
+- **Tiene un local y prefiere el libro virtual**: además necesita un libro físico «de respaldo» en el local, para cuando el virtual no funcione (Reglamento, art. 4-A). Lo que se anote ahí, con su número de hoja, páselo al libro virtual dentro del día siguiente a que vuelva a funcionar.
 - **Vende por una página web o una aplicación propia**: el libro va en internet, con un enlace visible en la página de inicio.
 
 El reclamo es cuando el cliente no está conforme con el producto o el servicio. La queja es cuando el malestar es con la atención. Las dos se responden con la misma seriedad.
@@ -64,7 +66,7 @@ El Indecopi tiene una herramienta gratuita, «Tu Libro de Reclamaciones», que f
 2. Elija el tipo de libro: **físico** o **virtual**.
 3. Llene sus datos y genere el formato de la hoja de reclamación. Se descarga y es editable.
 4. Baje el **aviso**. Para el local se imprime en tamaño A4 como mínimo y se pega donde el cliente lo vea sin preguntar. Para internet, el aviso va en la página de inicio.
-5. **Si eligió el libro físico:** las hojas deben ser desglosables, autocopiativas (las que sacan copia sin papel carbón) y numeradas. El original es para el cliente; la copia, para usted. El formato es gratis; imprimirlo así en una imprenta tiene su costo.
+5. **Si eligió el libro físico:** cada hoja tiene tres ejemplares desglosables: el original es para el cliente, una copia se queda usted y la otra es para el Indecopi, que se la entrega cuando la pida. Las copias son autocopiativas (sacan copia sin papel carbón) y las hojas van numeradas. El formato es gratis; imprimirlo así en una imprenta tiene su costo.
 6. Guarde el formato en su correo. Cuando se acaben las hojas, imprima más con la numeración siguiente.
 
 Un detalle que evita problemas: el libro se entrega apenas lo piden, sin condiciones. No se puede pedir que primero pague, ni que vuelva otro día (Código, art. 24.3).
@@ -92,7 +94,7 @@ El Indecopi, en su nota del 11 de noviembre de 2025, dijo que la norma entraría
 **Si vende por internet, su libro virtual debe cumplir tres cosas** (Reglamento, arts. 4-B y 9):
 
 1. Un enlace visible en la página de inicio, con el nombre «Libro de Reclamaciones».
-2. Al enviar la hoja, una copia llega sola al correo del cliente.
+2. Al enviar la hoja, el cliente puede imprimirla y una copia llega sola a su correo.
 3. Cada hoja con su número correlativo, su fecha y su hora.
 
 Si vende por redes, ponga ese mismo enlace en su perfil. No lo obliga una norma vigente, pero es lo que pide el proyecto y le ahorra explicaciones.
@@ -116,7 +118,7 @@ Así se cuenta:
 
 Tres reglas más que conviene saber (Reglamento, arts. 6, 6-A y 6-B):
 
-- **Si se arreglan en el momento,** escriba en la hoja «Acuerdo aceptado para solucionar el reclamo» y que el cliente lo vea. Si no acepta, usted responde formalmente.
+- **Si se arreglan en el momento,** anote lo que ofrece en la hoja, en «Observaciones y acciones adoptadas por el proveedor». El cliente escribe ahí «Acuerdo aceptado para solucionar el reclamo» y firma; usted firma también y le entrega un ejemplar. Si no acepta o no firma, responda por escrito dentro del plazo.
 - **Si le manda una propuesta de solución,** el plazo se detiene hasta cinco días hábiles. Si el cliente no la acepta en ese tiempo, se tiene por rechazada y usted responde.
 - **Si marcó «queja» pero es un reclamo,** se atiende como reclamo.
 

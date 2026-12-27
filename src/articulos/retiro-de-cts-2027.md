@@ -59,9 +59,9 @@ Lo demás no cambia: su empleador sigue depositando en los primeros quince días
 
 ## El 50 %, ¿de qué? Lo que dice la ley y lo que no
 
-Aquí está la parte que confunde. El tope no es simplemente «la mitad de lo que tiene hoy». El [TUO de la Ley de CTS, art. 42](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=37) dice, palabra por palabra:
+Aquí está la parte que confunde. El tope no es simplemente «la mitad de lo que tiene hoy». El [TUO de la Ley de CTS, art. 42](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=37) dice, palabra por palabra (el «artículo anterior» es el 41, el de los retiros parciales):
 
-> «En ningún caso los retiros […] podrán exceder en su conjunto del 50% del total de la compensación por tiempo de servicios depositada y sus intereses computada desde el inicio de los depósitos. El cálculo se efectuará a la fecha en que el trabajador solicite al depositario el retiro parcial.»
+> «En ningún caso los retiros a que se refiere el artículo anterior podrán exceder en su conjunto del 50% del total de la compensación por tiempo de servicios depositada y sus intereses computada desde el inicio de los depósitos. El cálculo se efectuará a la fecha en que el trabajador solicite al depositario el retiro parcial.»
 
 Tres ideas salen de ese texto:
 

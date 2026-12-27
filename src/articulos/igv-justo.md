@@ -6,14 +6,14 @@ subtema: "IGV y compras"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "En Coddvisor, lo que vende y lo que compra queda anotado el mismo día, sede por sede: antes de declarar sabe cuánto IGV le toca y si le conviene dejarlo para después."
+cierre: "Junte cada semana lo que vendió y lo que compró, con sus comprobantes: así llega a la declaración sabiendo si le conviene dejar el pago para después. Coddvisor está en desarrollo y todavía no calcula su IGV."
 enlaces:
   - texto: "Calcule el IGV de una venta"
     href: "/herramientas/igv/"
 fuentes:
   - norma: "Ley 30524, Ley de prórroga del pago del IGV para la micro y pequeña empresa, art. 2 (modifica el art. 30 de la Ley del IGV para que la micro y pequeña empresa con ventas anuales de hasta 1,700 UIT pueda postergar el pago del IGV hasta tres meses) y art. 3 (quedan fuera quien tiene deudas en cobranza coactiva por más de 1 UIT, quien tiene a su titular o socios condenados por delito tributario, quien está en proceso concursal y quien no declaró o no pagó IGV o Renta en los doce meses anteriores, salvo que lo regularice) (revisada el 2026-12-23)"
     enlace: "https://busquedas.elperuano.pe/normaslegales/ley-de-prorroga-del-pago-del-impuesto-general-a-las-ventas-ley-n-30524-1462922-1/"
-  - norma: "Reglamento de la Ley del IGV, art. 8, num. 3, incorporado por el D.S. 026-2017-EF y modificado por el D.S. 029-2017-EF: las ventas anuales se suman de enero a diciembre del año anterior al mes que se prorroga, con la UIT de ese año anterior; quien empezó a vender en el mismo año no tiene límite; las condiciones se revisan el último día del mes que se prorroga; se miran los doce meses anteriores a la fecha límite de regularización, que es 90 días antes de acogerse; la opción se marca mes a mes en el formulario de la declaración y solo hasta la fecha de vencimiento; el pago pasa a la fecha de vencimiento del tercer mes siguiente y los intereses corren desde el día siguiente a esa fecha; no pagar el IGV prorrogado hasta la nueva fecha cuenta como incumplimiento; SUNAT puede verificarlo después, dentro de los plazos de prescripción (revisada el 2026-12-23)"
+  - norma: "Reglamento de la Ley del IGV, art. 8, num. 3, incorporado por el D.S. 026-2017-EF y modificado por el D.S. 029-2017-EF: las ventas anuales se suman de enero a diciembre del año anterior al mes que se prorroga, con la UIT de ese año anterior; quien empezó a vender en el mismo año no tiene límite; las condiciones se revisan el último día del mes que se prorroga; se miran los doce meses anteriores a la fecha límite de regularización, que es 90 días antes de acogerse; si se regulariza fraccionando, la resolución que aprueba el fraccionamiento debe estar notificada hasta esa fecha; la opción se marca mes a mes en el formulario de la declaración y solo hasta la fecha de vencimiento; el pago pasa a la fecha de vencimiento del tercer mes siguiente y los intereses corren desde el día siguiente a esa fecha; no pagar el IGV prorrogado hasta la nueva fecha cuenta como incumplimiento; SUNAT puede verificarlo después, dentro de los plazos de prescripción (revisada el 2026-12-25)"
     enlace: "https://www.sunat.gob.pe/legislacion/igv/regla/cap7.pdf"
   - norma: "SUNAT, Orientación tributaria, «03. Contribuyentes que pueden acceder al beneficio»: las ventas del año anterior se suman con la casilla 301 del Formulario 621 (Régimen General, Especial y MYPE Tributario) (revisada el 2026-12-23)"
     enlace: "https://orientacion.sunat.gob.pe/node/1814"
@@ -77,7 +77,7 @@ Para saber cuánto vendió, SUNAT suma la casilla 301 de sus declaraciones mensu
 3. **El negocio está en un proceso concursal** (una reestructuración por deudas ante la autoridad).
 4. **No declararon o no pagaron a tiempo** el IGV o el Impuesto a la Renta en alguno de los 12 meses que SUNAT revisa: los anteriores al día que cae 90 días antes de marcar. En la práctica, mire sus últimos 15 meses.
 
-El cuarto caso tiene salida. Si se atrasó con una declaración o un pago, puede ponerse al día (declarar, pagar o fraccionar) hasta **90 días antes** del día en que marca la prórroga. Pasado ese plazo, el atraso le sigue cerrando la puerta.
+El cuarto caso tiene salida. Si se atrasó con una declaración o un pago, puede ponerse al día (declarar, pagar o fraccionar) hasta **90 días antes** del día en que marca la prórroga. Si fracciona, no basta con pedirlo: la resolución que lo aprueba debe haberle llegado a más tardar en esa fecha. Pasado ese plazo, el atraso le sigue cerrando la puerta.
 
 <figure class="fig-lista">
 <p class="fig-rotulo">Antes de marcar «SÍ», revise</p>
@@ -155,7 +155,7 @@ IGV Justo no es un descuento. Es plata del Estado que usted guarda tres meses. S
 **No le conviene cuando:**
 
 - **No sabe si en tres meses tendrá esa plata.** Si abril también es flojo, el problema solo cambió de mes.
-- **Lo marca todos los meses sin pensar.** La primera vez gana tres meses. Si lo marca cada mes, cada IGV se paga tres meses después, y no gana nada más. Y el mes en que deja de marcarlo paga dos IGV juntos: el prorrogado de hace tres meses y el del mes que acaba de declarar.
+- **Lo marca todos los meses sin pensar.** La primera vez gana tres meses. Si lo marca cada mes, cada IGV se paga tres meses después, y no gana nada más. Y cuando deja de marcarlo, durante los tres meses siguientes puede tocarle pagar dos IGV juntos cada mes: el del mes que declara y el que dejó para después tres meses antes.
 - **Está atrasado con SUNAT.** Primero póngase al día. Marcar SÍ sin cumplir solo trae sorpresas.
 
 Un truco simple: si usa IGV Justo, separe el IGV el mismo día que declara. Una cuenta aparte, un sobre, lo que le sirva. Esa plata ya no es suya; solo la está guardando.

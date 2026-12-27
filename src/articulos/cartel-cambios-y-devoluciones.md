@@ -53,7 +53,7 @@ Tres ideas de esa resolución que le conviene saber:
 
 No es un caso aislado. Indecopi también declaró abusiva la política de una cadena que exigía productos «sellados, sin señales de uso y con todos sus accesorios y empaques originales»: muchas veces el cliente solo puede revisar lo que compró después de abrirlo.
 
-¿Cuánto puede costar? La ley permite multas de hasta 450 UIT (art. 110). Para una microempresa hay un tope: no más del 10 % de sus ventas del año anterior, si las acredita, no es reincidente y el caso no toca la salud o la seguridad del cliente. En 2026 la UIT fue de S/ 5,500. El valor para 2027 todavía no se ha publicado.
+¿Cuánto puede costar? La ley permite multas de hasta 450 UIT (art. 110). Para la micro y la pequeña empresa hay un tope según sus ventas del año anterior: 10 % para la microempresa y 20 % para la pequeña, si las acredita, no es reincidente y el caso no toca la vida, la salud o la integridad del cliente. En 2026 la UIT fue de S/ 5,500. Ese valor cambia cada año: antes de hacer la cuenta, mire la UIT vigente.
 
 ## La ley no le obliga a aceptar todo cambio
 

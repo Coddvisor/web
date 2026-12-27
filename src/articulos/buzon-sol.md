@@ -6,14 +6,14 @@ subtema: "Obligaciones que se olvidan"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "En Coddvisor, cada venta sale con su boleta electrónica y queda en la caja del día. Si una carta de SUNAT le pregunta por un mes, usted ya tiene a mano lo que vendió."
+cierre: "Coddvisor está en desarrollo. Queremos que cada venta quede anotada en la caja del día y, más adelante, salga con su boleta electrónica: así, si SUNAT le pregunta por un mes, usted tendrá a mano lo que vendió."
 enlaces: []
 fuentes:
   - norma: "Código Tributario (TUO, D.S. 133-2013-EF), art. 87, num. 1 (revisada el 2026-12-23): quien se inscribe en el RUC obtiene la Clave SOL que da acceso a su buzón electrónico y está obligado a consultarlo periódicamente; art. 86-A, num. 1: SUNAT asigna la Clave SOL que permite acceder al buzón"
     enlace: "https://www.sunat.gob.pe/legislacion/codigo/textoCompleto-TUO-CT.pdf"
   - norma: "Código Tributario, art. 104, inc. b), segundo párrafo, modificado por el D. Leg. 1523 y vigente desde el 1 de marzo de 2023 (revisada el 2026-12-23): la notificación por un medio electrónico aprobado por SUNAT se considera efectuada en la fecha del depósito del documento; art. 106: surte efecto desde el día hábil siguiente al del depósito y, por excepción, en el momento del depósito cuando se traban o levantan medidas cautelares (embargos) y en los demás actos inmediatos"
     enlace: "https://www.sunat.gob.pe/legislacion/codigo/textoCompleto-TUO-CT.pdf"
-  - norma: "Código Tributario, art. 78 (revisada el 2026-12-23): la orden de pago exige pagar una deuda sin una resolución de determinación previa, entre otros casos por tributos que el propio contribuyente declaró; art. 115, inc. a) y d): es deuda exigible en cobranza coactiva la orden de pago notificada y la resolución de determinación o de multa no reclamada a tiempo; art. 136: para reclamar una orden de pago hay que pagar antes toda la deuda, salvo la excepción del art. 119"
+  - norma: "Código Tributario, art. 78 (revisada el 2026-12-23): la orden de pago exige pagar una deuda sin una resolución de determinación previa, entre otros casos por tributos que el propio contribuyente declaró; art. 115, inc. a) y d): es deuda exigible en cobranza coactiva la orden de pago notificada y la resolución de determinación o de multa no reclamada a tiempo; art. 136: para reclamar una orden de pago hay que pagar antes toda la deuda, salvo la excepción del art. 119: si hay circunstancias que muestran que la cobranza podría ser improcedente y se reclama dentro de 20 días hábiles de notificada, la cobranza se suspende y solo se acredita el pago de la parte no reclamada (art. 119, inc. a, num. 3, y art. 136 revisados otra vez el 2026-12-25)"
     enlace: "https://www.sunat.gob.pe/legislacion/codigo/textoCompleto-TUO-CT.pdf"
   - norma: "Código Tributario, art. 62, num. 1, y art. 78, num. 4 (revisada el 2026-12-25): para exhibir documentos, cuando se pide un plazo con razones justificadas, no es menor de dos días hábiles; el requerimiento para declarar lo omitido antes de una orden de pago es de tres días hábiles; y según el art. 106, el requerimiento de exhibición de libros y registros surte efecto el día del depósito"
     enlace: "https://www.sunat.gob.pe/legislacion/codigo/textoCompleto-TUO-CT.pdf"
@@ -113,14 +113,14 @@ Las cartas de SUNAT tienen nombres que asustan. En una frase, esto es cada una:
 | La carta | Qué le dice SUNAT | Qué hacer y en qué plazo |
 |---|---|---|
 | Esquela o carta de SUNAT | Le avisa algo, le pide un dato o lo cita a presentarse | Haga lo que pide dentro del plazo que trae la misma carta. Si lo citan y no va, hay multa |
-| Orden de pago | Debe un monto que usted mismo declaró, o un pago a cuenta | Pague o pida fraccionarla. Para reclamarla, primero tiene que pagarla |
+| Orden de pago | Debe un monto que usted mismo declaró, o un pago a cuenta | Pague o pida fraccionarla. Para reclamarla, primero tiene que pagarla, salvo una excepción (vea abajo) |
 | Resolución de multa o de determinación | Lo multa, o dice que debe más de lo que declaró | Pague o reclame dentro de 20 días hábiles. Si no reclama, pasa a cobranza |
 | Resolución de ejecución coactiva | Empieza la cobranza forzosa de una deuda | Pague en 7 días hábiles o pueden embargarle |
 
 Cuatro ideas para leer esa tabla sin miedo:
 
 - **La esquela no siempre trae deuda.** Muchas veces le pide revisar una declaración o mandar un papel. Pero no comparecer cuando lo citan tiene su propia multa: 50 % de la UIT en el Régimen General y el MYPE Tributario, 25 % en el Especial, y en el Nuevo RUS el 0.3 % de sus ingresos o el cierre.
-- **La orden de pago casi siempre viene de su propia declaración.** Declaró, pero no pagó o pagó menos. Por eso no se discute sin pagar antes, y desde que se notifica ya se puede cobrar por la fuerza.
+- **La orden de pago casi siempre viene de su propia declaración.** Declaró, pero no pagó o pagó menos. Por eso, como regla, no se discute sin pagar antes, y desde que se notifica ya se puede cobrar por la fuerza. La excepción: si hay razones que muestran que el cobro podría estar mal hecho y reclama dentro de 20 días hábiles de notificada, no tiene que pagar antes lo que reclama (el resto sí) y la cobranza se suspende. Véalo con su contador el mismo día.
 - **La resolución de multa sí se puede discutir.** Tiene 20 días hábiles desde el día siguiente a la notificación. Si no está de acuerdo, hable ese mismo día con su contador.
 - **La ejecución coactiva es la última llamada.** Si llega, ya pasaron otras cartas. Siete días hábiles es poco: entre al buzón hoy, no la próxima semana.
 

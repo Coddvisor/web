@@ -19,7 +19,7 @@ fuentes:
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=8"
   - norma: "Decreto Supremo 018-2020-TR, procedimiento de autorización previa del trabajo adolescente por cuenta ajena (revisada el 2026-12-23): art. 4 (autoriza la Dirección o Gerencia Regional de Trabajo del lugar donde se trabaja), art. 7 (los cuatro documentos, más la resolución del juez solo si el trabajo es de noche; la solicitud la firman el adolescente y su padre, madre o tutor, se presenta en persona o por vía electrónica y no se exige la presencia de ninguno de los dos), art. 8 (por correo, la oficina confirma la recepción en hasta 3 días hábiles), art. 9 (15 días hábiles para evaluar), art. 11 (silencio negativo a los 15 días hábiles), art. 13 (la autorización dura lo mismo que el contrato), art. 14 (la ampliación, de aprobación automática, si el contrato se alarga con las mismas condiciones) y art. 17 (el trámite es gratuito)"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/1879511-6"
-  - norma: "Decreto Supremo 009-2022-MIMP, relación de trabajos y actividades peligrosas o nocivas para los adolescentes (revisada el 2026-12-23): art. 1, incisos 1.1 y 1.3 (la lista de trabajos prohibidos, entre ellos los trabajos agrícolas del régimen de la Ley 31110, cargar más de 15 kilos, trabajar en altura desde 1.80 metros, vender o servir alcohol en locales de consumo, el transporte de pasajeros, la vía pública, el trabajo doméstico y el horario de 19:00 a 7:00) e inciso 1.2 (las tareas administrativas no se prohíben). Su disposición derogatoria única deja sin efecto el D.S. 003-2010-MIMDES"
+  - norma: "Decreto Supremo 009-2022-MIMP, relación de trabajos y actividades peligrosas o nocivas para los adolescentes (revisada el 2026-12-23): art. 1, incisos 1.1 y 1.3 (la lista de trabajos prohibidos, entre ellos las actividades mineras, los trabajos en mares, lagos, lagunas y ríos, la operación de maquinaria pesada y la conducción de vehículos, los trabajos agrícolas del régimen de la Ley 31110, cargar más de 15 kilos, trabajar en altura desde 1.80 metros, vender o servir alcohol en locales de consumo, el transporte de pasajeros, la vía pública, el trabajo doméstico y el horario de 19:00 a 7:00) e inciso 1.2 (las tareas administrativas no se prohíben). Su disposición derogatoria única deja sin efecto el D.S. 003-2010-MIMDES"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2089459-3"
   - norma: "MTPE, «Autorización de trabajo para adolescentes», en gob.pe (revisada el 2026-12-23): los requisitos, la atención en la sede del Ministerio en Jesús María, la Mesa de Partes Virtual y el plazo de 15 días hábiles con silencio negativo"
     enlace: "https://www.gob.pe/22874-autorizacion-de-trabajo-para-adolescentes"
@@ -55,9 +55,9 @@ Aquí está lo que más sorprende. No hay una sola edad para todo: el Código de
 
 Fuente: Código de los Niños y Adolescentes, art. 51, leído el 2026-12-23.
 
-Ojo con el campo: aunque el Código pone 15 años, la lista de trabajos peligrosos de 2022 prohíbe a los adolescentes el trabajo agrícola del régimen agrario (Ley 31110), el de los fundos y las empresas agroexportadoras. Antes de aceptar un trabajo en el campo, pregunte en la oficina regional.
+Ojo con el campo: aunque el Código pone 15 años, la lista de trabajos peligrosos de 2022 prohíbe a los adolescentes el trabajo agrícola del régimen agrario (Ley 31110), el de los fundos y las empresas agroexportadoras. Antes de aceptar un trabajo en el campo, pregunte en la oficina regional. La misma lista prohíbe los trabajos en mares, lagos, lagunas y ríos, y las actividades mineras (bajo tierra, a tajo abierto o en canteras, entre otras), aunque el Código fije una edad.
 
-Eso quiere decir que, si tiene 15 años y le ofrecen atender en una tienda (una labor comercial), la ley pide 16. Con 16 o 17, ese mismo puesto sí se puede autorizar.
+Según la tabla, si tiene 15 años y le ofrecen atender en una tienda (una labor comercial), la ley pide 16. Con 16 o 17, ese mismo puesto sí se puede autorizar.
 
 Si su trabajo no entra claro en ninguna fila (un puesto de oficina, por ejemplo), no adivine: pregunte en la oficina regional antes de presentar los papeles. Ellos evalúan cada caso.
 
@@ -131,7 +131,7 @@ La lista completa está en el Decreto Supremo 009-2022-MIMP, que reemplazó a la
 - **Trabajar en un vehículo de transporte de pasajeros,** como cobrador.
 - **Trabajar en la vía pública:** repartir volantes o vender en la calle, por ejemplo.
 - **Trabajo en altura,** desde 1.80 metros: escaleras, andamios, techos.
-- **Manejar vehículos o máquinas pesadas,** o usar herramientas eléctricas o a motor.
+- **Manejar cualquier vehículo** (también una moto de reparto), operar máquinas pesadas o usar herramientas eléctricas o a motor.
 - **Cuidar a personas o vigilar** un local o bienes de valor.
 - **Trabajo doméstico** en casa ajena.
 - **Recoger o seleccionar basura y reciclaje.**

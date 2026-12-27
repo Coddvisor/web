@@ -17,6 +17,8 @@ fuentes:
     enlace: "https://busquedas.elperuano.pe/api/visor_html/1033071-5"
   - norma: "Ley 26644, art. 1, modificado por la Ley 30367, art. 2 (revisada el 2026-12-23): la trabajadora gestante tiene 49 días de descanso prenatal y 49 de postnatal; puede diferir el prenatal, en parte o todo, y sumarlo al postnatal, y lo comunica al empleador con no menos de dos meses de anticipación a la fecha probable de parto"
     enlace: "https://busquedas.elperuano.pe/normaslegales/ley-que-protege-a-la-madre-trabajadora-contra-el-despido-arb-ley-n-30367-1315977-1/"
+  - norma: "Reglamento de la Ley 26644, D.S. 005-2011-TR, art. 5, modificado por el D.S. 001-2015-TR, texto actualizado de El Peruano (revisada el 2026-12-25): el aplazamiento del descanso prenatal se comunica por escrito al empleador hasta dos meses antes de la fecha probable de parto, indicando el número de días que se pasan al postnatal y acompañando el informe médico que certifique que la postergación no afecta a la trabajadora gestante ni al concebido; no requiere aceptación del empleador"
+    enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=92"
   - norma: "TUO del D. Leg. 728, D.S. 003-97-TR, art. 29, inc. e), modificado por la Ley 31152, del 1 de abril de 2021 (revisada el 2026-12-25): es nulo el despido por el embarazo, el nacimiento y sus consecuencias o la lactancia, si ocurre durante la gestación o dentro de los 90 días posteriores al nacimiento; se presume ese motivo si el empleador no prueba causa justa, siempre que haya sido notificado documentalmente del embarazo antes del despido; alcanza también a quien está en período de prueba o trabaja 4 horas al día o menos. Art. 36: el plazo para demandar la nulidad caduca a los treinta días naturales"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35"
   - norma: "Ley 30709, art. 6 (revisada el 2026-12-23): se prohíbe despedir o no renovar el contrato por motivos vinculados con el embarazo o el período de lactancia"
@@ -44,14 +46,14 @@ Le dieron la noticia. Entre la alegría y los nervios aparece una pregunta que c
 
 Antes de hablar con su jefe, conviene saber cuatro cosas: cuántos días de descanso le tocan, quién le paga esos días, qué pasa cuando vuelve y por qué la ley no permite que la despidan por estar embarazada. Aquí está todo, en el orden en que va a pasar.
 
-**La respuesta corta.** Si está en planilla, tiene 98 días de descanso pagados, 49 antes y 49 después del parto, y puede mover parte de los primeros al final. Si su seguro es EsSalud y cumple los requisitos, hay un subsidio por esos días. Al volver, tiene una hora diaria de lactancia, pagada, hasta que su bebé cumpla un año. El padre, si trabaja, tiene 10 días de licencia. Y desde que avisa por escrito de su embarazo, un despido por ese motivo es nulo.
+**La respuesta corta.** Si está en planilla, tiene 98 días de descanso, 49 antes y 49 después del parto, y puede mover parte de los primeros al final. Si su seguro es EsSalud y cumple los requisitos, hay un subsidio por esos días; con SIS, común en la microempresa, no lo hay: pregunte antes si le pagarán algo. Al volver, tiene una hora diaria de lactancia, pagada, hasta que su bebé cumpla un año. El padre, si trabaja, tiene 10 días de licencia. Y desde que avisa por escrito de su embarazo, un despido por ese motivo es nulo.
 
 <figure class="fig-pasos">
 <p class="fig-rotulo">Su año, de la noticia al primer cumpleaños</p>
 <ol class="fig-pasos-lista" role="list">
 <li><span class="fig-pasos-cuando">Al saberlo</span><span class="fig-pasos-titulo">Avise por escrito a su empleador</span><span class="fig-pasos-detalle">Con su constancia médica. Desde ahí la protege la ley contra el despido.</span></li>
-<li><span class="fig-pasos-cuando">Dos meses antes del parto</span><span class="fig-pasos-titulo">Decida si mueve días del descanso</span><span class="fig-pasos-detalle">Si quiere pasar días de antes del parto a después, lo comunica hasta esa fecha.</span></li>
-<li><span class="fig-pasos-cuando">49 días antes del parto</span><span class="fig-pasos-titulo">Empiezan sus 98 días de descanso</span><span class="fig-pasos-detalle">Con seguro de EsSalud hay subsidio; en planilla, se lo da su empleador con el sueldo.</span></li>
+<li><span class="fig-pasos-cuando">Dos meses antes del parto</span><span class="fig-pasos-titulo">Decida si mueve días del descanso</span><span class="fig-pasos-detalle">Si quiere pasar días de antes del parto a después, lo comunica por escrito, con el número de días y el informe médico, hasta esa fecha.</span></li>
+<li><span class="fig-pasos-cuando">49 días antes del parto</span><span class="fig-pasos-titulo">Empiezan sus 98 días de descanso</span><span class="fig-pasos-detalle">Con EsSalud hay subsidio, que en planilla le entrega su empleador; con SIS no.</span></li>
 <li><span class="fig-pasos-cuando">El nacimiento</span><span class="fig-pasos-titulo">Licencia del padre y subsidio por lactancia</span><span class="fig-pasos-detalle">10 días para él y, si cumplen los requisitos de EsSalud, S/ 820 por bebé.</span></li>
 <li><span class="fig-pasos-cuando">Al volver</span><span class="fig-pasos-titulo">Una hora diaria de lactancia</span><span class="fig-pasos-detalle">Pagada, hasta que su bebé cumpla un año.</span></li>
 </ol>
@@ -70,9 +72,9 @@ Hay un detalle que pocos conocen. Para el subsidio de maternidad, EsSalud pide q
 
 ## 1. Sus 98 días de descanso, y cómo moverlos
 
-La ley le da 49 días de descanso antes de la fecha probable de parto y 49 después. En total, 98 días seguidos, pagados.
+La ley le da 49 días de descanso antes de la fecha probable de parto y 49 después. En total, 98 días seguidos.
 
-Lo que muchas no saben: usted decide si quiere trabajar más cerca del parto y quedarse más tiempo con su bebé. Puede pasar parte o todos los días de antes al después. Solo tiene que comunicarlo a su empleador **con al menos dos meses de anticipación** a la fecha probable de parto. EsSalud indica que se hace con autorización de su médico.
+Lo que muchas no saben: usted decide si quiere trabajar más cerca del parto y quedarse más tiempo con su bebé. Puede pasar parte o todos los días de antes al después. Comuníquelo **por escrito** a su empleador hasta **dos meses antes** de la fecha probable de parto, diga cuántos días va a pasar y adjunte el informe médico que certifique que no afecta su salud ni la del bebé. El empleador no tiene que aprobarlo.
 
 Si el bebé llega con más necesidades, el descanso crece:
 
@@ -86,17 +88,17 @@ En esos casos, el total es de 128 días.
 Rosa trabaja en un almacén de Ate. Su fecha probable de parto es el 20 de junio de 2027.
 
 - **Sin mover nada:** su descanso empieza el 2 de mayo y termina el 7 de agosto. Vuelve a trabajar el lunes 9 de agosto.
-- **Si pasa 20 días al después:** trabaja hasta el 21 de mayo, descansa desde el 22 de mayo y vuelve el 28 de agosto. Son 29 días antes del parto y 69 después. Para eso, avisa a su empleador a más tardar el 20 de abril.
+- **Si pasa 20 días al después:** trabaja hasta el 21 de mayo, descansa desde el 22 de mayo y vuelve el 28 de agosto. Son 29 días antes del parto y 69 después. Para eso, avisa por escrito a su empleador que pasa 20 días, con el informe médico, a más tardar el 20 de abril.
 
 Los 98 días son los mismos. Cambia cuándo los usa. Es un ejemplo inventado: sus fechas salen de lo que diga su médico.
 
 ## 2. Quién le paga esos días: el subsidio de EsSalud
 
-Durante el descanso usted no trabaja, pero no se queda sin ingreso. EsSalud paga un **subsidio por maternidad**, que reemplaza su sueldo de esos días. El monto lo calcula EsSalud con lo que usted ganó en los meses anteriores.
+Durante el descanso usted no trabaja. Si su seguro es EsSalud y cumple los requisitos, EsSalud paga un **subsidio por maternidad**, que reemplaza su sueldo de esos días. El monto lo calcula EsSalud con lo que usted ganó en los meses anteriores.
 
 ### Qué necesita para que le toque
 
-Si está en planilla, EsSalud pide tres cosas:
+Si está en planilla y asegurada en EsSalud, se piden tres cosas:
 
 1. **Aportes:** tres meses seguidos, o cuatro sueltos, dentro de los seis meses anteriores al mes en que empieza el subsidio.
 2. **Vínculo laboral en el mes de la concepción.**
@@ -106,14 +108,14 @@ Además, el descanso tiene que estar respaldado por el **CITT**, el Certificado 
 
 ### Cómo le llega la plata
 
-Aquí hay una buena noticia para quien está en planilla: **usted no hace el trámite de cobro**. Su empleador le paga el subsidio el mismo día y de la misma forma que su sueldo, y después le pide a EsSalud que se lo devuelva.
+Aquí hay una buena noticia para quien está en planilla y asegurada en EsSalud: **usted no hace el trámite de cobro**. Su empleador le paga el subsidio el mismo día y de la misma forma que su sueldo, y después le pide a EsSalud que se lo devuelva.
 
 Si es trabajadora del hogar o está en otro régimen especial de EsSalud, usted misma lo pide con el Formulario 1040, su DNI y el CITT.
 
 ### Los plazos que no debe dejar pasar
 
 - Para pedir el subsidio hay **6 meses** desde que termina el descanso (30 días más en parto múltiple o bebé con discapacidad).
-- EsSalud paga en dos partes: la primera al cumplirse los primeros 49 días; la segunda, al terminar el descanso.
+- Si le paga EsSalud directamente (no es su caso si su empleador se lo paga con su sueldo), lo hace en dos partes: la primera al cumplirse los primeros 49 días; la segunda, al terminar el descanso.
 - Si lo cobra usted en el banco, el pago queda disponible **20 días hábiles**. Si se le pasa, tiene que pedir que lo habiliten de nuevo.
 
 ## 3. Un pago aparte al nacer: el subsidio por lactancia
@@ -181,9 +183,9 @@ La protege también durante el período de prueba y si trabaja 4 horas al día o
 <li>Una constancia médica de su embarazo, con la fecha probable de parto.<span class="fig-lista-porque">Es lo que respalda su aviso y sus 98 días.</span></li>
 <li>Una carta corta que diga que está embarazada.<span class="fig-lista-porque">Con esa carta empieza la protección contra el despido.</span></li>
 <li>Dos copias: una para entregar y otra que le firmen con fecha.<span class="fig-lista-porque">Si la entrega por correo, guarde el correo enviado.</span></li>
-<li>Su decisión sobre los días de antes del parto, si quiere moverlos.<span class="fig-lista-porque">El aviso va dos meses antes de la fecha probable.</span></li>
+<li>Su decisión sobre los días de antes del parto, si quiere moverlos.<span class="fig-lista-porque">Por escrito, con el número de días y el informe médico, dos meses antes de la fecha probable.</span></li>
 </ul>
-<figcaption>Lo que conviene llevar al primer aviso, según el D.S. 003-97-TR, art. 29, y la Ley 26644.</figcaption>
+<figcaption>Lo que conviene llevar al primer aviso, según el D.S. 003-97-TR, art. 29, la Ley 26644 y su reglamento.</figcaption>
 </figure>
 
 **Si su contrato es temporal.** La Ley 30709 prohíbe despedir o no renovar el contrato por motivos vinculados con el embarazo o la lactancia. Que el contrato venza no es, por sí solo, una excusa para dejarla fuera por estar embarazada.
@@ -194,7 +196,7 @@ La protege también durante el período de prueba y si trabaja 4 horas al día o
 
 **¿Tengo que contar en la entrevista que estoy embarazada?** El embarazo no es un requisito para un trabajo, y no la pueden despedir por él. Cuándo contarlo es su decisión. Lo que sí importa es avisarlo por escrito una vez que trabaja, porque desde ese aviso la protege la ley contra el despido.
 
-**¿Puedo seguir trabajando hasta el día del parto?** Puede pasar todos los días de antes al después, si avisa con dos meses de anticipación y su médico lo autoriza.
+**¿Puedo seguir trabajando hasta el día del parto?** Puede pasar parte o todos los días de antes al después, si lo comunica por escrito dos meses antes, con el número de días y el informe médico.
 
 **¿Me pagan el subsidio si me retiro durante el descanso?** No: el subsidio se corta al perder el vínculo laboral. Si piensa cambiar de trabajo, hágalo después del descanso.
 

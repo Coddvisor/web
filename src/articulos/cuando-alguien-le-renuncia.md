@@ -6,7 +6,7 @@ subtema: "Cuando alguien se va"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Coddvisor registra la asistencia de cada integrante con un código, sede por sede. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo: si es su caso, cuéntenos."
+cierre: "El sistema está en desarrollo: queremos que la asistencia de cada integrante quede anotada con un código, sede por sede. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo cuando esté listo: si es su caso, cuéntenos."
 enlaces:
   - texto: "Liquidación de beneficios: qué pagar a quien se va"
     href: "/blog/liquidacion/"
@@ -31,7 +31,7 @@ fuentes:
     enlace: "https://leyes.congreso.gob.pe/Documentos/Leyes/27735.pdf"
   - norma: "D.S. 012-2016-TR, art. 5 (revisada el 2026-12-23): la bonificación extraordinaria del 9 % también se paga con la gratificación trunca"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/1436137-3"
-  - norma: "D. Leg. 713, art. 22 (revisada el 2026-12-23): quien cesa con el año y el récord cumplidos sin haber descansado recibe la remuneración vacacional completa; el récord trunco se paga por dozavos y treintavos de la remuneración. D.S. 012-92-TR, art. 23: se necesita un mes de servicios"
+  - norma: "D. Leg. 713, art. 22 y art. 23 (revisada el 2026-12-25): quien no descansa dentro del año siguiente a aquel en que adquiere el derecho recibe además una indemnización de una remuneración (su reglamento, D.S. 012-92-TR, art. 24, excluye a los gerentes o representantes que decidieron no descansar); quien cesa con el año y el récord cumplidos sin haber descansado recibe la remuneración vacacional completa; el récord trunco se paga por dozavos y treintavos de la remuneración. D.S. 012-92-TR, art. 23: se necesita un mes de servicios"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=110007"
   - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, art. 50 (el régimen de la microempresa no incluye CTS ni gratificaciones; la pequeña empresa paga CTS de 15 remuneraciones diarias por año y gratificaciones de media remuneración) y art. 55 (15 días de vacaciones por año en la micro y pequeña empresa) (revisada el 2026-12-23)"
     enlace: "https://busquedas.elperuano.pe/api/visor_html/1033071-5"
@@ -105,7 +105,7 @@ La liquidación es lo que la persona ya ganó y todavía no cobró. Quien renunc
 
 1. **Los días trabajados del último mes.** Sueldo ÷ 30 × días.
 2. **La gratificación trunca, con su 9 %.** Un sexto del sueldo por cada mes calendario completo del semestre en curso. Necesita al menos un mes completo.
-3. **Las vacaciones truncas.** Un doceavo del sueldo por mes y un treintavo por día del año que no llegó a completar. Si además tenía vacaciones ganadas y no tomadas, se pagan completas.
+3. **Las vacaciones truncas.** Un doceavo del sueldo por mes y un treintavo por día del año que no llegó a completar. Si además tenía vacaciones ganadas y no tomadas, se pagan completas. Y si ya pasó el año siguiente a aquel en que las ganó sin que las tomara, puede corresponder además una indemnización: consulte a su contador.
 4. **La CTS trunca.** La del tiempo desde el último depósito, con el sueldo más un sexto de la última gratificación.
 
 Todo se paga **dentro de las 48 horas** desde que la persona deja de trabajar. Lo más ordenado es tener la cuenta lista desde que llega la carta: tiene hasta 30 días para prepararla.

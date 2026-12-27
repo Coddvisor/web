@@ -6,14 +6,14 @@ subtema: "Su régimen tributario"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "En Coddvisor, sus ventas y sus compras de cada mes quedan anotadas con su comprobante. Cuando llegue enero, tendrá a mano las cifras para elegir su régimen con su contador."
+cierre: "Junte las ventas y las compras de cada mes con sus comprobantes: con esas cifras, su contador le ayuda a elegir bien. Coddvisor está en desarrollo y empieza por la venta, los gastos, la caja y el inventario."
 enlaces:
   - texto: "Cuánto ganó este mes, gratis"
     href: "/herramientas/cuanto-gano-este-mes/"
   - texto: "Calcule el IGV de una venta"
     href: "/herramientas/igv/"
 fuentes:
-  - norma: "Nuevo RUS (D. Leg. 937, texto actualizado por SUNAT), art. 2.1: comprende a personas naturales y sucesiones indivisas; art. 3.1 a) y d): no entra quien vende o compra más de S/ 96,000 en el año o más de S/ 8,000 en un mes; art. 3.1 b) y c): ni quien tiene más de un local o activos fijos de más de S/ 70,000, sin contar predios y vehículos; art. 3.2 a): ni quien presta transporte de carga en vehículos de 2 toneladas o más; arts. 7.1 y 8: categoría 1, hasta S/ 5,000 de ventas y de compras al mes, cuota de S/ 20; categoría 2, hasta S/ 8,000, cuota de S/ 50; art. 12.1: el mes en que pasa un tope, desde ese mes entra al MYPE Tributario, al Especial o al General, y si no elige, al General; art. 13.1: del Nuevo RUS se pasa a otro régimen en cualquier mes; art. 13.2: de otro régimen al Nuevo RUS, solo con la declaración y pago del período enero, dentro de su vencimiento, y se pierden el saldo a favor del IGV y las pérdidas; art. 6.1 b): quien viene del Régimen General o del Especial debe haber dado de baja, como máximo hasta el último día del período anterior al cambio, los comprobantes que dan crédito fiscal o sustentan gasto y los establecimientos anexos; art. 16: solo emite comprobantes que no dan crédito fiscal ni sustentan gasto; art. 20: no lleva libros contables (revisada el 2026-12-23)"
+  - norma: "Nuevo RUS (D. Leg. 937, texto actualizado por SUNAT), art. 2.1: comprende a personas naturales y sucesiones indivisas; art. 3.1 a) y d): no entra quien vende o compra más de S/ 96,000 en el año o más de S/ 8,000 en un mes; art. 3.1 b) y c): ni quien tiene más de un local o activos fijos de más de S/ 70,000, sin contar predios y vehículos; art. 3.2 a): ni quien presta transporte de carga en vehículos de 2 toneladas o más; arts. 7.1 y 8: categoría 1, hasta S/ 5,000 de ventas y de compras al mes, cuota de S/ 20; categoría 2, hasta S/ 8,000, cuota de S/ 50; arts. 7.2 y 8: Categoría Especial, cuota de S/ 0, para quien únicamente vende frutas, hortalizas, legumbres, tubérculos, raíces, semillas y demás bienes del Apéndice I de la Ley del IGV en mercados de abastos, o se dedica exclusivamente a cultivar y vender sus productos en estado natural, con ingresos y compras de hasta S/ 60,000 al año cada uno, y declaración anual informativa; art. 12.1: el mes en que pasa un tope, desde ese mes entra al MYPE Tributario, al Especial o al General, y si no elige, al General; art. 13.1: del Nuevo RUS se pasa a otro régimen en cualquier mes; art. 13.2: de otro régimen al Nuevo RUS, solo con la declaración y pago del período enero, dentro de su vencimiento, y se pierden el saldo a favor del IGV y las pérdidas; art. 6.1 b): quien viene del Régimen General, del Especial o del MYPE Tributario debe haber dado de baja, como máximo hasta el último día del período anterior al cambio, los comprobantes que dan crédito fiscal o sustentan gasto y los establecimientos anexos; art. 16: solo emite comprobantes que no dan crédito fiscal ni sustentan gasto; art. 20: no lleva libros contables (revisada el 2026-12-23)"
     enlace: "https://www.sunat.gob.pe/legislacion/rus/rus.pdf"
   - norma: "TUO de la Ley del Impuesto a la Renta (D.S. 179-2004-EF), arts. 117 y 118: el Régimen Especial es para personas y empresas con ingresos netos y compras de hasta S/ 525,000 al año, activos fijos de hasta S/ 126,000, sin contar predios y vehículos, y hasta 10 personas por turno; art. 118 b): no entran los contratos de construcción ni el transporte de carga en vehículos de 2 toneladas o más; art. 119: el acogimiento se hace con la declaración y pago de la cuota del período del cambio, dentro de su vencimiento; art. 120: la cuota es el 1.5 % de los ingresos netos del mes y es cancelatoria; art. 121: del Régimen Especial se pasa al MYPE Tributario o al General en cualquier mes, y del MYPE Tributario o del General al Especial solo en enero; art. 124: lleva Registro de Compras y Registro de Ventas (revisada el 2026-12-23)"
     enlace: "https://www.sunat.gob.pe/legislacion/renta/ley/capxv.pdf"
@@ -55,7 +55,7 @@ Y elegir no es cosa de suerte ni de lo que le dijo el vecino. Bastan cuatro preg
 
 ## Los tres regímenes, lado a lado
 
-Las ventas y las compras se cuentan sin IGV. Los topes del MYPE Tributario van en UIT, la Unidad Impositiva Tributaria. Al 23 de diciembre de 2026 todavía no se publica la UIT de 2027: por eso aquí no van esos topes en soles. Su contador los pasará a soles cuando salga el decreto.
+En el RER y el MYPE Tributario, las ventas y las compras se cuentan sin IGV. En el Nuevo RUS no se resta nada: cuente todo lo que cobra y todo lo que paga, con el impuesto incluido. Los topes del MYPE Tributario van en UIT, la Unidad Impositiva Tributaria. Al 23 de diciembre de 2026 todavía no se publica la UIT de 2027: por eso aquí no van esos topes en soles. Su contador los pasará a soles cuando salga el decreto.
 
 | | Nuevo RUS | RER (Régimen Especial) | MYPE Tributario |
 |---|---|---|---|
@@ -69,6 +69,8 @@ Las ventas y las compras se cuentan sin IGV. Los topes del MYPE Tributario van e
 | Otros límites | Un solo local y equipos por hasta S/ 70,000 | Hasta 10 trabajadores por turno y equipos por hasta S/ 126,000 | Ninguno de esos |
 
 En el Nuevo RUS, la categoría 1 es para quien vende y compra hasta S/ 5,000 al mes, y paga S/ 20. La categoría 2 llega hasta S/ 8,000, y paga S/ 50. En los «equipos» no se cuentan el local ni los vehículos.
+
+Hay además una Categoría Especial, con cuota de S/ 0. Es para quien solo vende frutas, verduras, tubérculos y otros productos del campo sin IGV (los del Apéndice I de la Ley del IGV) en un mercado de abastos, o solo vende lo que cultiva, en estado natural. No puede pasar de S/ 60,000 al año en ventas ni en compras, y cada año presenta una declaración informativa.
 
 Ojo con su rubro: el Nuevo RUS y el RER dejan fuera el transporte de carga en vehículos de 2 toneladas o más, y el RER también los contratos de construcción. Hay otras actividades excluidas: revise la suya con su contador.
 
@@ -105,13 +107,13 @@ Tres avisos antes de bajar al Nuevo RUS:
 
 1. **Pierde el saldo a favor del IGV** que tenga pendiente y las pérdidas de años anteriores. Pregúntele a su contador si tiene alguno.
 2. **Si un mes pasa de S/ 8,000 en ventas o en compras, sale del Nuevo RUS desde ese mes.** No espera a fin de año. Si no elige otro régimen, SUNAT lo pone en el General.
-3. **Antes hay que dar de baja sus facturas y sus locales anexos.** Si viene del RER o del General, tiene que dar de baja sus facturas y los demás comprobantes que dan crédito fiscal o sustentan gasto, y sus establecimientos anexos, a más tardar el último día del año anterior. Para entrar en 2027, es el jueves 31 de diciembre de 2026. Sin eso no entra. Si viene del MYPE Tributario, confirme con su contador que hace lo mismo.
+3. **Antes hay que dar de baja sus facturas y sus locales anexos.** Si viene del MYPE Tributario, del RER o del General, tiene que dar de baja sus facturas y los demás comprobantes que dan crédito fiscal o sustentan gasto, y sus establecimientos anexos, a más tardar el último día del año anterior. Para entrar en 2027, es el jueves 31 de diciembre de 2026. Sin eso no entra.
 
 Lo mismo pasa con los otros topes: el negocio del RER que pasa los S/ 525,000 en el año va al MYPE Tributario o al General desde ese mes. Y el del MYPE Tributario que pasa las 1,700 UIT va al General por todo el año.
 
 ## Tres negocios de ejemplo
 
-Los tres son inventados, con cifras redondas. Las ventas y las compras van sin IGV.
+Los tres son inventados, con cifras redondas. En el de Rosa, que mira el Nuevo RUS, las ventas y las compras son lo que cobra y paga, con el impuesto incluido. En los de Jorge y Carmen van sin IGV.
 
 ### Rosa, bodega en Comas
 
@@ -161,7 +163,7 @@ Para Carmen la decisión no es de régimen, sino de orden. Si guarda cada factur
 
 ## Lo que se hace antes de la declaración de enero
 
-1. **Saque sus cifras de 2026:** ventas y compras de cada mes, sin IGV. Marque su mes más alto.
+1. **Saque sus cifras de 2026:** ventas y compras de cada mes, con el IGV aparte: para el Nuevo RUS cuenta el total; para el RER y el MYPE Tributario, sin IGV. Marque su mes más alto.
 2. **Cuente a cuántos clientes les dio factura**, o a cuántos se la negó porque estaba en el Nuevo RUS.
 3. **Saque su ganancia del año, o la de un mes típico.** La herramienta gratis [¿Cuánto ganó de verdad este mes?](/herramientas/cuanto-gano-este-mes/) le hace la cuenta con los totales de su cuaderno.
 4. **Haga la cuenta de los S/ 15:** de cada S/ 100 que vende, ¿cuánto le queda?
@@ -173,6 +175,6 @@ Para Carmen la decisión no es de régimen, sino de orden. Si guarda cada factur
 
 1. **Elegir solo por la cuota más baja.** La cuota de S/ 20 no sirve si sus clientes le piden factura: los perderá o se saldrá del régimen.
 2. **Mirar solo el total del año.** En el Nuevo RUS, un solo mes de más de S/ 8,000 lo saca.
-3. **Contar las ventas con IGV.** Los topes y los porcentajes van sobre sus ventas sin IGV.
+3. **Confundir las ventas con IGV y sin IGV.** En el RER y el MYPE Tributario, los topes y los porcentajes van sin IGV. En el Nuevo RUS, el tope es sobre todo lo que cobra.
 4. **Creer que el RER siempre es más barato.** Si gana poco por cada venta, el MYPE Tributario suele cobrarle menos.
 5. **Dejar el cambio para marzo.** Bajar al Nuevo RUS, o del MYPE Tributario al RER, solo se hace con la declaración de enero, dentro de su vencimiento.

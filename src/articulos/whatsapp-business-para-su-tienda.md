@@ -6,7 +6,7 @@ subtema: "WhatsApp y redes"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Estos mensajes sirven con el WhatsApp que ya usa. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo: si es su caso, cuéntenos."
+cierre: "Estos mensajes sirven con el WhatsApp que ya usa. Coddvisor está empezando y busca a los primeros negocios que quieran probar el sistema cuando esté listo: hoy está en desarrollo. Si es su caso, cuéntenos."
 enlaces:
   - texto: "Mensajes de WhatsApp para su negocio"
     href: "/herramientas/mensajes-de-whatsapp-para-su-negocio/"

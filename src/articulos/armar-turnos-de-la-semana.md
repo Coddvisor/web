@@ -6,7 +6,7 @@ subtema: "Horarios y asistencia"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Coddvisor registra la asistencia de cada integrante con un código en la pantalla de la sede. Así no depende de la memoria para saber quién vino."
+cierre: "Coddvisor está en desarrollo. Queremos que cada integrante marque su asistencia con un código en la pantalla de la sede, para que usted no dependa de la memoria para saber quién vino."
 enlaces:
   - texto: "Horas extra: cómo se pagan el 25 % y el 35 %"
     href: "/blog/horas-extra/"
