@@ -6,7 +6,7 @@ subtema: "Contratar a alguien"
 lectura: 7
 verificada: "2026-11-21"
 publicada: "2026-11-24"
-cierre: "Coddvisor registra la asistencia de cada integrante con un código en la pantalla de la sede. Así tiene la hora real de ingreso y salida de cada turno."
+cierre: "Estamos construyendo Coddvisor para que la hora de ingreso y de salida de cada turno quede registrada. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - { texto: "Calcule el costo real de un integrante", href: "/herramientas/costo-real-de-un-integrante/" }
 fuentes:

@@ -6,7 +6,7 @@ subtema: "Contratar a alguien"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Anote hoy en su calendario la fecha de fin de cada contrato, con un aviso dos semanas antes. Así decide con tiempo, y no cuando la persona ya volvió a trabajar."
+cierre: "Anote hoy las fechas de inicio y de fin de cada integrante. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo: si es su caso, cuéntenos."
 enlaces:
   - texto: "Liquidación de beneficios: qué pagar a quien se va"
     href: "/blog/liquidacion/"

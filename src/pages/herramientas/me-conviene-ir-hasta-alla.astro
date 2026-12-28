@@ -1,0 +1,284 @@
+---
+// Herramienta: «¿Me conviene ir hasta allá?». La herramienta arriba y su guía debajo.
+// Promesa: quien busca trabajo escribe, de uno o dos trabajos, el sueldo del aviso, el pasaje de ida y vuelta
+// de un día, los días a la semana, las horas de trabajo y las de viaje al día, y ve lo que le queda al mes
+// después de pasajes, las horas que pasa fuera de casa y lo que gana por cada una. Con dos, cuál deja más por
+// hora y cuánta diferencia hay al mes. No dice si debe aceptar. Sin cuenta, sin enviar nada y sin guardar nada.
+//
+// La cuenta vive en public/herramientas/ir-hasta-alla-cuenta.js y la pantalla en ir-hasta-alla.js. Lo que puede
+// variar (las semanas del mes, los topes, el enlace de WhatsApp, el ejemplo) está en src/datos/ir-hasta-alla.ts;
+// las semanas del mes son las de src/datos/ofertas.ts. El sueldo mínimo de referencia sale de
+// src/datos/laboral.ts (minimaVigente): aquí no se escribe ninguna cifra suya.
+// Es hermana de «Compare dos ofertas de trabajo», más corta: sin comida ni otros gastos, con las horas por día.
+// Como las demás herramientas para quien busca trabajo, no lleva «Preguntas de otros dueños» ni el cierre de
+// Coddvisor: la única invitación es la de Talento, apagada con su bandera hasta que abra.
+// Pruebas: pruebas/ir-hasta-alla.test.mjs.
+import Base from '../../layouts/Base.astro';
+import EncabezadoInterior from '../../components/EncabezadoInterior.astro';
+import InvitacionTalento from '../../components/InvitacionTalento.astro';
+import SigaCon from '../../components/SigaCon.astro';
+import { herramientas, autor, fechaLarga } from '../../datos/herramientas';
+import { irHastaAlla, conOrigen } from '../../datos/ir-hasta-alla';
+import { minimaVigente, solesCortos } from '../../datos/laboral';
+import { conVersion } from '../../layouts/version';
+
+const h = herramientas.find((x) => x.href === '/herramientas/me-conviene-ir-hasta-alla/')!;
+const minima = minimaVigente();
+
+// La convención de las semanas del mes, escrita desde su dato: «52 ÷ 12 = 4.33».
+const { semanas, meses } = irHastaAlla.convencion;
+const centesimas = Math.floor((semanas * 100 + meses / 2) / meses);
+const semanasPorMes = `${Math.floor(centesimas / 100)}.${String(centesimas % 100).padStart(2, '0')}`;
+const diasAlMes = (dias: number) => (dias * semanas) / meses;
+
+const datos = { ...irHastaAlla, enlace: conOrigen(new URL(h.href, Astro.site).href, irHastaAlla.compartir.alCompartir) };
+
+const TRABAJOS = [
+  { l: 'a', titulo: 'Primer trabajo' },
+  { l: 'b', titulo: 'Segundo trabajo', nota: '(si quiere comparar)' },
+];
+const CAMPOS = [
+  { n: 'sueldo', et: 'Sueldo del mes', soles: true, nota: 'El que dice el aviso.' },
+  { n: 'pasaje', et: 'Pasaje de ida y vuelta, por día', soles: true, nota: 'Sume cada micro o combi. Si camina, 0.' },
+  { n: 'dias', et: 'Días de trabajo a la semana', nota: 'Si son cinco y medio, escriba 5.5.' },
+  { n: 'horas', et: 'Horas de trabajo al día', nota: 'De que entra a que sale.' },
+  { n: 'viaje', et: 'Horas de viaje al día', nota: 'Ida más vuelta. Media hora es 0.5.' },
+];
+---
+<Base
+  titulo="¿Me conviene ir hasta allá? Lo que le queda después del pasaje | Coddvisor"
+  descripcion="Escriba el sueldo, el pasaje y las horas de viaje de un trabajo lejos y vea cuánto le queda al mes y cuánto gana por cada hora fuera de casa. Compare dos trabajos. No le cuesta nada.">
+<link slot="cabeza" rel="stylesheet" href={conVersion('/herramientas/herramienta.css')}>
+
+<EncabezadoInterior rotulo="Herramienta para quien busca trabajo" titulo="¿Me conviene ir hasta allá?" id="ir-t">
+  <p class="bajada">Un sueldo más alto lejos de casa puede dejarle menos que uno cerca. Escriba el sueldo, el pasaje y las horas de viaje, y vea lo que gana de verdad por cada hora fuera de casa.</p>
+  <ul class="confianza">
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le cuesta nada</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No le pedimos su correo ni que se registre</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo que escribe no sale de su teléfono ni se guarda</li>
+  </ul>
+</EncabezadoInterior>
+
+<section class="her-sec" aria-label="¿Me conviene ir hasta allá?">
+  <div class="col col--ancho">
+    <div class="lienzo">
+      <!-- method="dialog" y sin «action»: aunque no cargue el programa, Enter no manda lo escrito a ninguna dirección. -->
+      <form class="ir-form" id="ir" method="dialog" autocomplete="off" novalidate data-calculadora>
+        <div class="ir-trabajos">
+          {TRABAJOS.map((t) => (
+            <fieldset class="paso ir-trabajo">
+              <legend class="ir-leyenda"><i>{t.l.toUpperCase()}</i>{t.titulo}{t.nota && <small> {t.nota}</small>}</legend>
+              <div class="ir-campos">
+                {CAMPOS.map((c) => (
+                  <div class="campo">
+                    <label for={`ir-${t.l}-${c.n}`}>{c.et}</label>
+                    {c.soles
+                      ? <div class="monto"><span>S/</span><input id={`ir-${t.l}-${c.n}`} name={`${t.l}-${c.n}`} type="text" inputmode="decimal" aria-describedby={`ir-${t.l}-${c.n}-n`}></div>
+                      : <input id={`ir-${t.l}-${c.n}`} name={`${t.l}-${c.n}`} type="text" inputmode="decimal" aria-describedby={`ir-${t.l}-${c.n}-n`}>}
+                    <small class="campo-nota" id={`ir-${t.l}-${c.n}-n`}>{c.nota}</small>
+                  </div>
+                ))}
+              </div>
+              <p class="paso-ayuda ir-aviso" data-r={`aviso-${t.l}`} role="status" hidden></p>
+            </fieldset>
+          ))}
+        </div>
+
+        <aside class="veredicto ir-res" aria-labelledby="ir-res-t">
+          <p class="igv-et" id="ir-res-t">Resultado</p>
+          <div class="ver-estado" data-e="vacio" role="status" aria-live="polite">
+            <p class="ver-v" data-r="veredicto">Escriba un trabajo</p>
+            <p class="ver-l" data-r="linea">Escriba el sueldo, el pasaje, los días y las horas. Con un segundo trabajo verá cuál deja más por hora.</p>
+          </div>
+
+          <div class="ir-tarjetas">
+            {TRABAJOS.map((t) => (
+              <div class="ir-tarjeta" data-r={`tarjeta-${t.l}`} hidden>
+                <p class="ir-tarjeta-t">Trabajo {t.l.toUpperCase()}</p>
+                <dl class="ir-cifras">
+                  <div class="ir-cifra ir-cifra--grande"><dt>Gana por cada hora fuera de casa</dt><dd data-r={`hora-${t.l}`}></dd></div>
+                  <div class="ir-cifra"><dt>Le queda al mes después de pasajes</dt><dd data-r={`neto-${t.l}`}></dd></div>
+                  <div class="ir-cifra"><dt>Pasajes del mes</dt><dd data-r={`pasajes-${t.l}`}></dd></div>
+                  <div class="ir-cifra"><dt>Horas fuera de casa al mes</dt><dd data-r={`fuera-${t.l}`}></dd></div>
+                </dl>
+                <div class="ir-barra" aria-hidden="true">
+                  <span class="ir-barra-trabajo" data-r={`barra-trabajo-${t.l}`}></span><span class="ir-barra-viaje" data-r={`barra-viaje-${t.l}`}></span>
+                </div>
+                <p class="ir-leyenda-barra"><span class="ir-punto ir-punto--trabajo"></span>Trabajo <span class="ir-punto ir-punto--viaje"></span>Viaje</p>
+                <p class="ir-nota-viaje" data-r={`texto-viaje-${t.l}`}></p>
+              </div>
+            ))}
+          </div>
+
+          <p class="paso-ayuda ir-comparacion" data-r="comparacion" hidden></p>
+          <p class="paso-ayuda ir-aviso" data-r="explica" hidden></p>
+
+          <div class="ver-acc">
+            <a class="boton-claro ir-wa" data-r="whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-sin-contacto hidden>Compartir por WhatsApp</a>
+            <button type="button" class="boton-claro" data-imprimir hidden>Imprimir</button>
+            <button type="button" class="boton-claro" data-accion="ejemplo">Probar con un ejemplo</button>
+            <button type="button" class="enlace-boton" data-accion="borrar">Empezar de nuevo</button>
+          </div>
+          <p class="ver-nota">No le dice si debe aceptar un trabajo: muestra la cuenta con los números que usted escribió. Qué pesa más, el dinero, el tiempo o lo que aprende, lo decide usted.</p>
+          <p class="ver-nota">Referencia: el sueldo mínimo para una jornada completa es {solesCortos(minima.rmv)} al mes desde el {fechaLarga(minima.desde)} ({minima.norma}).</p>
+          <p class="ver-nota">Lo que escribe no sale de su teléfono y no se guarda. Al compartir, usted elige a quién se lo manda.</p>
+        </aside>
+      </form>
+    </div>
+  </div>
+</section>
+
+<SigaCon href={h.href}>
+  <InvitacionTalento />
+</SigaCon>
+
+<article class="guia guia-nueva" aria-labelledby="guia-t">
+  <div class="col">
+    <header class="guia-cab guia-in">
+      <p class="rotulo">Guía: {h.categoria}</p>
+      <h2 class="titular guia-t" id="guia-t">{h.guia}</h2>
+      <p class="guia-meta">{autor}, <time datetime={h.publicada}>{fechaLarga(h.publicada)}</time>, {h.lectura} min de lectura</p>
+    </header>
+
+    <nav class="guia-indice" aria-label="En esta guía">
+      <a href="#g-resumen" data-ind="g-resumen">En 30 segundos</a>
+      <a href="#g-ejemplo" data-ind="g-ejemplo">Un ejemplo</a>
+      <a href="#g-pasos" data-ind="g-pasos">La cuenta</a>
+      <a href="#g-medir" data-ind="g-medir">Cómo medir el viaje</a>
+      <a href="#g-minimo" data-ind="g-minimo">El sueldo mínimo</a>
+      <a href="#g-preguntas" data-ind="g-preguntas">Preguntas</a>
+    </nav>
+
+    <div class="resumen30 guia-sec" id="g-resumen">
+      <b class="r">EN 30 SEGUNDOS</b>
+      <p>Al sueldo réstele los pasajes del mes. Lo que queda, divídalo entre todas las horas que pasa fuera de casa: las de trabajo y las de viaje. Ese número es lo que gana de verdad por cada hora. A veces un sueldo S/ 150 más alto, lejos, deja menos por hora que uno cerca.</p>
+    </div>
+
+    <section class="guia-sec" id="g-ejemplo" aria-labelledby="g-ejemplo-t">
+      <h3 class="guia-sec-t" id="g-ejemplo-t">¿Por qué un sueldo más alto puede dejarle menos?</h3>
+      <div class="guia-texto">
+        <p>Porque el aviso dice cuánto le pagan, pero no cuánto le cuesta llegar ni cuánto tiempo se le va en el camino. Ese tiempo también es suyo: son horas que no está en su casa, no descansa ni hace otra cosa.</p>
+        <p><b>Un ejemplo.</b> Carmen tiene dos avisos. El primero paga S/ 1,400 al mes, lejos: S/ 8.00 de pasaje al día entre ida y vuelta, seis días a la semana, ocho horas de trabajo y tres de viaje. El segundo paga S/ 1,250, a quince minutos caminando: sin pasaje y media hora de ida y vuelta.</p>
+        <p>Al mes son {diasAlMes(6)} días. En el primero gasta S/ 208.00 en pasajes y le quedan <b>S/ 1,192.00</b>, en 286 horas fuera de casa: gana <b>S/ 4.17</b> por cada hora. En el segundo le quedan <b>S/ 1,250.00</b> en 221 horas: <b>S/ 5.66</b> por hora. El que paga menos le deja S/ 58.00 más al mes y 65 horas más en su casa. Es el ejemplo que sale al tocar «Probar con un ejemplo».</p>
+        <p>Eso no quiere decir que Carmen deba elegir el segundo: quizá el primero le enseña un oficio o tiene más futuro. La cuenta le muestra el precio de esa decisión.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-pasos" aria-labelledby="g-pasos-t">
+      <h3 class="guia-sec-t" id="g-pasos-t">¿Cómo se hace la cuenta?</h3>
+      <div class="guia-pro">
+        <ol class="pasos-pro" data-pasos>
+          <li data-paso="0"><span class="n">PASO 1</span><h4>Pase los días al mes.</h4><p>Los días a la semana por {semanasPorMes}, las semanas que tiene un mes. Seis días a la semana son {diasAlMes(6)} días al mes.</p></li>
+          <li data-paso="1"><span class="n">PASO 2</span><h4>Reste los pasajes.</h4><p>El pasaje de un día por los días del mes. Del sueldo, réstelo: eso es lo que le queda.</p></li>
+          <li data-paso="2"><span class="n">PASO 3</span><h4>Cuente las horas fuera de casa.</h4><p>Las horas de trabajo más las de viaje de un día, por los días del mes.</p></li>
+          <li data-paso="3"><span class="n">PASO 4</span><h4>Divida.</h4><p>Lo que le queda entre las horas fuera de casa. Eso gana por cada hora.</p></li>
+        </ol>
+        <div class="escena" aria-hidden="true">
+          <p class="igv-et">El primer trabajo de Carmen</p>
+          <div class="ecu">
+            <p class="ecu-l ecu-fila" data-l="0"><span>Días al mes: 6 × {semanasPorMes}</span><span>{diasAlMes(6)}</span></p>
+            <p class="ecu-l ecu-fila" data-l="1"><span>Pasajes: {diasAlMes(6)} × 8.00</span><span>− 208.00</span></p>
+            <p class="ecu-l ecu-fila" data-l="1"><span>Le queda: 1,400.00 − 208.00</span><span>1,192.00</span></p>
+            <p class="ecu-l ecu-fila" data-l="2"><span>Horas fuera: (8 + 3) × {diasAlMes(6)}</span><span>286</span></p>
+            <p class="ecu-l ecu-fila tot" data-l="3"><span>Por hora: 1,192.00 ÷ 286</span><span class="ok">4.17 ✓</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-medir" aria-labelledby="g-medir-t">
+      <h3 class="guia-sec-t" id="g-medir-t">¿Cómo mido el pasaje y el tiempo de viaje?</h3>
+      <div class="guia-texto">
+        <p><b>El pasaje.</b> Sume lo que paga en un día, de ida y de vuelta, con cada micro, combi, mototaxi o tren. Si algunos días toma taxi, ponga un promedio. Si camina o va en bicicleta, escriba 0.</p>
+        <p><b>El tiempo.</b> Cuente de la puerta de su casa a la puerta del trabajo, a la hora en que viajaría de verdad, y súmele la vuelta. Si no lo sabe, haga el viaje una vez antes de decidir, o pregúntele a alguien que lo haga. La hora punta cambia mucho la cuenta.</p>
+        <p><b>Las horas en decimales.</b> Media hora es 0.5, un cuarto de hora es 0.25 y una hora y cuarenta y cinco minutos es 1.75. Puede escribir el punto o la coma: 0,5 y 0.5 se leen igual.</p>
+        <p><b>Lo que esta cuenta no incluye.</b> La comida que gasta de más, un uniforme o una ayuda de movilidad que le den. Para sumarlos, o para comparar tres ofertas, use <a href="/herramientas/compare-dos-ofertas/">Compare dos ofertas de trabajo</a>.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-minimo" aria-labelledby="g-minimo-t">
+      <h3 class="guia-sec-t" id="g-minimo-t">¿Y el sueldo mínimo?</h3>
+      <div class="guia-texto">
+        <p>Para una jornada completa, el sueldo mínimo es <b>{solesCortos(minima.rmv)}</b> al mes desde el {fechaLarga(minima.desde)}, según el {minima.norma}. Esa misma norma anuncia un segundo aumento que todavía no tiene fecha: se fijará con otro decreto. Cuando se publique, esta página lo tomará de los datos del sitio.</p>
+        <p>Es solo una referencia: la cuenta no lo usa. Sirve para saber si lo que dice el aviso está por debajo del mínimo para el tiempo que le piden. Si es así, pregunte antes de ir.</p>
+      </div>
+    </section>
+
+    <section class="guia-sec" id="g-preguntas" aria-labelledby="g-preguntas-t">
+      <h3 class="guia-sec-t" id="g-preguntas-t">Preguntas frecuentes</h3>
+      <div class="faq guia-faq">
+        <details>
+          <summary>¿Por qué sale menos de lo que dice el aviso?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Porque al sueldo se le restan los pasajes y porque las horas incluyen el viaje. El aviso cuenta solo las horas de trabajo y no descuenta nada.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si los pasajes son más que el sueldo?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>La herramienta lo muestra con un menos delante y le dice cuánto pondría de su bolsillo cada mes. Pasa con sueldos por pocos días o pocas horas y viajes largos.</p>
+        </details>
+        <details>
+          <summary>¿Y si me pagan por día?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>Multiplique lo que le pagan al día por los días del mes ({diasAlMes(6)} si va seis días a la semana) y escriba ese total en el sueldo.</p>
+        </details>
+        <details>
+          <summary>¿Alguien ve mis números?<span class="mas" aria-hidden="true">+</span></summary>
+          <p>No. La cuenta se hace en su teléfono o en su computadora y no se guarda. Nosotros solo contamos cuántas personas abren la página y si escribieron algo, nunca lo que escribieron. Al compartir por WhatsApp, el mensaje lleva el resumen que ve y usted elige a quién se lo manda.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</article>
+
+<script is:inline define:vars={{ datos }}>window.CODDVISOR_IR = datos;</script>
+<script is:inline src={conVersion('/herramientas/montos.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/ir-hasta-alla-cuenta.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/ir-hasta-alla.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/imprimir.js')} defer></script>
+<script is:inline src={conVersion('/herramientas/guia.js')} defer></script>
+</Base>
+
+<style>
+  /* Los dos trabajos: uno debajo del otro en el celular, lado a lado en la computadora. */
+  .ir-trabajos { display:grid; gap:18px; min-width:0; }
+  @media (min-width:56rem) { .ir-trabajos { grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:start; } }
+  .ir-trabajo { min-width:0; }
+  .ir-leyenda { display:flex; align-items:center; gap:10px; font-size:19px; font-weight:700; letter-spacing:-.01em; }
+  .ir-leyenda small { font-size:14px; font-weight:500; color:var(--texto-2); }
+  .ir-leyenda i { flex:none; width:28px; height:28px; border-radius:9px; display:inline-grid; place-items:center; background:var(--hielo); color:var(--azul-real); font:700 13px var(--mono); font-style:normal; }
+  .ir-campos { margin-top:12px; display:grid; gap:14px; }
+  .ir-aviso { margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--aviso-fondo); color:var(--aviso); font-size:14px; line-height:1.45; }
+  .ir-aviso[hidden], .ir-tarjeta[hidden], .ir-comparacion[hidden] { display:none !important; }
+
+  /* El resultado va debajo, a todo el ancho. Cada trabajo, una tarjeta clara con sus cifras y su barra. */
+  .ir-res { position:static; margin-top:clamp(20px, 3vw, 36px); }
+  .ir-tarjetas { margin-top:16px; display:grid; gap:14px; }
+  @media (min-width:56rem) { .ir-tarjetas { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  .ir-tarjeta { padding:18px; border-radius:18px; background:var(--superficie); border:1px solid var(--borde); min-width:0; }
+  .ir-tarjeta-t { font:700 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--texto-2); }
+  .ir-cifras { margin-top:10px; display:grid; gap:8px; }
+  .ir-cifra { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:15px; }
+  .ir-cifra dt { color:var(--texto-2); }
+  .ir-cifra dd { margin:0; font-family:var(--mono); font-weight:700; color:var(--tinta); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .ir-cifra--grande { padding-bottom:10px; border-bottom:1px solid var(--borde); }
+  .ir-cifra--grande dd { font-size:24px; color:var(--cobalto); }
+  .ir-barra { margin-top:14px; display:flex; height:12px; border-radius:6px; overflow:hidden; background:var(--borde); }
+  .ir-barra span { display:block; height:100%; }
+  .ir-barra-trabajo { background:var(--grafico); }
+  .ir-barra-viaje { background:var(--resalte); }
+  .ir-leyenda-barra { margin-top:8px; display:flex; align-items:center; gap:6px; font-size:13px; color:var(--texto-2); }
+  .ir-punto { display:inline-block; width:10px; height:10px; border-radius:3px; }
+  .ir-punto--trabajo { background:var(--grafico); }
+  .ir-punto--viaje { margin-left:10px; background:var(--resalte); }
+  .ir-nota-viaje { margin-top:6px; font-size:14px; color:var(--texto-2); }
+  .ir-comparacion { margin-top:14px; font-size:16px; line-height:1.5; color:var(--tinta); }
+  .ir-wa { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
+  .ir-wa[hidden], .ir-res [data-imprimir][hidden] { display:none; }
+  .ir-res .ver-acc { grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); align-items:center; }
+  .ir-res .ver-acc > .enlace-boton { grid-column:1 / -1; }
+
+  /* Al imprimir sale solo el resultado: los trabajos y la cuenta, sin la página alrededor. */
+  @media print {
+    :global(body:has(#ir) .aviso), :global(body:has(#ir) .cab), :global(body:has(#ir) .pie), :global(body:has(#ir) main > :not(.her-sec)) { display:none !important; }
+    .ir-trabajos, .ir-res .ver-acc { display:none !important; }
+    .ir-barra span, .ir-punto { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>

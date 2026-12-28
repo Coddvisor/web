@@ -1,7 +1,7 @@
 ---
-// Sección «Lo que ya funciona»: cada parte que el sistema ya tiene, con una mini pantalla quieta en
+// Sección «Lo que estamos construyendo»: cada parte del sistema, con una mini pantalla quieta en
 // su estado final (la calma, guía de marca versión 6: nada aparece, cuenta ni se repite solo). Solo
-// entra lo que la portada ya dice que existe; Compras y Producción en taller van marcadas
+// entra lo que la portada ya anuncia, en futuro (nada está disponible todavía); Compras y Producción en taller van marcadas
 // «EN DESARROLLO», como en «También lleva».
 // Todas las mini pantallas son maquetas con datos inventados (lo dice el rótulo de abajo).
 // El ✓ de un estado que está bien y la flecha de lo que subió: el estado se dice con ícono y texto, no
@@ -12,15 +12,15 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
 <section class="seccion modulos" aria-labelledby="modulos-t">
   <div class="col">
     <div>
-      <p class="rotulo">Lo que ya funciona</p>
-      <h2 class="titular titular--ancho" id="modulos-t">Todo esto, en el mismo sistema.</h2>
+      <p class="rotulo">Lo que estamos construyendo</p>
+      <h2 class="titular titular--ancho" id="modulos-t">Todo esto, en un mismo sistema.</h2>
     </div>
 
     <ul class="bento">
       <li class="bloque bloque--2">
         <div class="bloque-tx">
-          <h3>Venda con boleta o factura electrónica</h3>
-          <p>Efectivo, Yape, Plin y tarjeta, con cambios y devoluciones.</p>
+          <h3>Venta con boleta o factura electrónica</h3>
+          <p>Efectivo, Yape, Plin y tarjeta, con cambios y devoluciones. Las boletas y facturas electrónicas vendrán después.</p>
         </div>
         <div class="mini mini-venta" aria-hidden="true">
           <div class="mini-fila"><span>Blusa Emma, talla M</span><b>S/ 89.90</b></div>
@@ -33,8 +33,8 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
 
       <li class="bloque">
         <div class="bloque-tx">
-          <h3>Cuadre la caja</h3>
-          <p>Apertura y cierre en cada sede.</p>
+          <h3>Cuadre de caja</h3>
+          <p>Tendrá apertura y cierre en cada sede.</p>
         </div>
         <div class="mini" aria-hidden="true">
           <p class="mini-et">CIERRE, SEDE NORTE</p>
@@ -47,7 +47,7 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
       <li class="bloque">
         <div class="bloque-tx">
           <h3>Inventario por talla y color</h3>
-          <p>En el piso y en el almacén de cada sede.</p>
+          <p>Mostrará el piso y el almacén de cada sede.</p>
         </div>
         <!-- Ya hecho el traslado: la XL bajó del almacén al piso. -->
         <div class="mini" aria-hidden="true">
@@ -62,8 +62,8 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
 
       <li class="bloque">
         <div class="bloque-tx">
-          <h3>Marque asistencia con código</h3>
-          <p>Sin huellas ni fotos del rostro.</p>
+          <h3>Asistencia con código</h3>
+          <p>Vendrá después, sin huellas ni fotos del rostro.</p>
         </div>
         <div class="mini mini-codigo" aria-hidden="true">
           <p class="mini-et">CÓDIGO DE LA SEDE</p>
@@ -73,8 +73,8 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
 
       <li class="bloque bloque--2">
         <div class="bloque-tx">
-          <h3>Pague la planilla</h3>
-          <p>Régimen de la pequeña empresa, con las tardanzas según su reglamento interno.</p>
+          <h3>Planilla</h3>
+          <p>Vendrá después: régimen de la pequeña empresa, con las tardanzas según su reglamento interno.</p>
         </div>
         <div class="mini" aria-hidden="true">
           <div class="mini-fila"><span>Planilla de noviembre</span><b class="mini-estado"><i set:html={ok}></i>Lista</b></div>
@@ -90,7 +90,7 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
       <li class="bloque">
         <div class="bloque-tx">
           <h3>Gastos</h3>
-          <p>Lo que sale, sede por sede.</p>
+          <p>Registrará lo que sale, sede por sede.</p>
         </div>
         <div class="mini" aria-hidden="true">
           <div class="mini-fila"><span>Bolsas y etiquetas</span><b>S/ 64.00</b></div>
@@ -102,7 +102,7 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
       <li class="bloque">
         <div class="bloque-tx">
           <h3>Cuentas de dinero</h3>
-          <p>Cuánto hay en efectivo, en Yape y en el banco.</p>
+          <p>Mostrará cuánto hay en efectivo, en Yape y en el banco.</p>
         </div>
         <div class="mini" aria-hidden="true">
           <div class="mini-cta" style="--v:.38"><span>Efectivo</span><b>S/ 1,640.20</b><i></i></div>
@@ -114,7 +114,7 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
       <li class="bloque bloque--2">
         <div class="bloque-tx">
           <h3>Estados financieros por sede</h3>
-          <p>Se arman con lo que ya pasó, sin pasar cifras a mano.</p>
+          <p>Se armarán con lo que ya pasó, sin pasar cifras a mano.</p>
         </div>
         <div class="mini mini-estados" aria-hidden="true">
           <div class="mini-col mini-col--primera" style="--v:1"><i></i><span>Centro</span></div>
@@ -127,11 +127,11 @@ const ok = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="
       <li class="bloque bloque--des">
         <div class="bloque-tx">
           <h3>Compras <span class="etq-des">EN DESARROLLO</span></h3>
-          <p>Todavía no está lista.</p>
+          <p>Vendrá más adelante.</p>
         </div>
         <div class="bloque-tx bloque-tx--sep">
           <h3>Producción en taller <span class="etq-des">EN DESARROLLO</span></h3>
-          <p>Todavía no está lista.</p>
+          <p>Vendrá más adelante.</p>
         </div>
       </li>
     </ul>

@@ -6,7 +6,7 @@ subtema: "Pagos y control del mes"
 lectura: 4
 verificada: "2026-11-22"
 publicada: "2026-11-24"
-cierre: "En Coddvisor, la asistencia se marca con un código, las tardanzas se calculan según su reglamento y la planilla queda calculada en una tarde."
+cierre: "Estamos construyendo Coddvisor para que la asistencia se marque con un código y de ahí salga la planilla. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces: []
 fuentes:
   - norma: "Ley 32413 (El Peruano, 12 de julio de 2025), arts. 3, 4 y 5: la billetera digital es medio de pago válido de los sueldos, cuando la persona y el empleador lo acuerdan, al firmar el contrato o después"

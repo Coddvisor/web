@@ -21,7 +21,7 @@ const VENTANA = { CODDVISOR_PLATO: plato };
 const w = cargar(ARCHIVOS, { ...VENTANA });
 const P = w.CoddvisorPlato;
 const leer = (ruta) => readFileSync(new URL(`../${ruta}`, import.meta.url), 'utf8');
-const PAGINA = () => leer('src/pages/herramientas/costo-de-un-plato.astro');
+const PAGINA = () => leer('src/pages/herramientas/costo-por-plato.astro');
 const plano = (x) => JSON.parse(JSON.stringify(x, (k, v) => (typeof v === 'bigint' ? String(v) : v)));
 
 // Un ingrediente como lo escribe la persona.
@@ -293,7 +293,7 @@ test('si no cargó la cuenta, dice qué hacer', () => {
 test('todo lo que el programa busca existe en la página', () => {
   const p = pagina();
   ejemplo(p);
-  assert.deepEqual(faltanEnLaPagina(p.pedidos, 'costo-de-un-plato.astro'), []);
+  assert.deepEqual(faltanEnLaPagina(p.pedidos, 'costo-por-plato.astro'), []);
 });
 
 /* ---------- En el sitio ---------- */

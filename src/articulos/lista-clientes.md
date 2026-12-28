@@ -6,7 +6,7 @@ subtema: "Que vuelva"
 lectura: 12
 verificada: "2026-11-25"
 publicada: "2026-11-26"
-cierre: "En Coddvisor, cada venta sale con su comprobante electrónico y descuenta el stock de esa talla y color en su sede. Cuando un cliente le pide que le avise, usted ve si su talla está en el piso o en el almacén antes de escribirle."
+cierre: "Estamos construyendo Coddvisor para que usted vea si la talla está en el piso o en el almacén antes de escribirle a su cliente. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces: []
 fuentes:
   - norma: "Ley 29733, de Protección de Datos Personales, arts. 7, 8, 13, 14.5, 18 y 39: solo los datos necesarios, por el tiempo necesario, con consentimiento informado; la excepción para lo necesario para cumplir una compra (art. 14.5) no tiene opinión de la ANPD, por eso el aviso también pide permiso; multas de 0.5 a 100 UIT, sin pasar del 10 % de los ingresos brutos del año anterior"

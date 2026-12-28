@@ -2,10 +2,10 @@
 // De esta lista salen el grupo «Rubros» del menú, el pie, la sección de rubros de la portada y una
 // página por rubro (/rubros/<clave>/, armada por src/pages/rubros/[rubro].astro).
 //
-// Regla: un rubro entra cuando el sistema ya sirve para él, con su plantilla. Mientras dure el primer
-// alcance hay uno solo: ropa y calzado (decisión de la fundadora, 6-dic-2026). Sumar otro es agregar
-// una entrada aquí, sin tocar páginas. Cada problema dice lo que el sistema ya hace hoy, nada más.
-// Lo que todavía no está va marcado «En desarrollo» o no va.
+// Regla: mientras dure el primer alcance hay un solo rubro: ropa y calzado (decisión de la fundadora,
+// 6-dic-2026). Sumar otro es agregar una entrada aquí, sin tocar páginas. El sistema todavía no está
+// disponible: la bajada lo dice y cada problema cuenta en futuro lo que estamos construyendo. Nada se
+// presenta como disponible (pruebas/cierres.test.mjs).
 
 export type Problema = {
   /** Lo que dice el dueño, con sus palabras. */
@@ -39,28 +39,28 @@ export const rubros: Rubro[] = [
     clave: 'ropa-y-calzado',
     nombre: 'Ropa y calzado',
     frase: 'Tallas y colores, piso y almacén, cambios y devoluciones',
-    titulo: 'Software para tiendas de ropa y calzado | Coddvisor',
+    titulo: 'Software en desarrollo para tiendas de ropa y calzado | Coddvisor',
     descripcion:
-      'Venta con boleta o factura, stock por talla y color en el piso y el almacén de cada sede, caja que cuadra al cierre y la planilla de su equipo.',
+      'Estamos construyendo un sistema para tiendas de ropa y calzado: venta, gastos, caja e inventario por talla y color. Las boletas electrónicas y la planilla vendrán después.',
     encabezado: ['Para tiendas de ropa y calzado,', 'talla por talla.'],
     bajada:
-      'Cada venta descuenta la talla y el color que salió, en la sede donde salió. Usted ve qué hay en el piso, qué hay en el almacén y qué falta, sin contar a mano.',
+      'Estamos construyendo Coddvisor para que cada venta descuente la talla y el color que salió, en su sede, y usted vea qué hay en el piso, qué hay en el almacén y qué falta. Todavía no está disponible.',
     problemas: [
       {
         dice: 'Me piden una talla y no sé si la tengo.',
-        cambia: 'Ve cuánto hay de cada producto, por talla y color, en el piso y en el almacén de cada sede.',
+        cambia: 'Verá cuánto hay de cada producto, por talla y color, en el piso y en el almacén de cada sede.',
       },
       {
         dice: 'En el piso falta lo que sobra en el almacén.',
-        cambia: 'Ve de un vistazo qué talla no está en el piso y traslada del almacén o de otra sede.',
+        cambia: 'Verá de un vistazo qué talla no está en el piso y podrá trasladarla del almacén o de otra sede.',
       },
       {
         dice: 'Los cambios y las devoluciones me descuadran la caja.',
-        cambia: 'Se registran en la venta: el stock vuelve a su talla y la caja sabe cuánto debe haber.',
+        cambia: 'Se registrarán en la venta: el stock volverá a su talla y la caja sabrá cuánto debe haber.',
       },
       {
         dice: 'Tengo dos tiendas y cada una lleva sus cuentas.',
-        cambia: 'Cada sede con su caja y su stock, y un resumen de todas en una sola pantalla.',
+        cambia: 'Cada sede tendrá su caja y su stock, con un resumen de todas en una sola pantalla.',
       },
     ],
     lecturas: ['/blog/inventario-talla-color/', '/herramientas/cierre-de-caja/', '/herramientas/igv/'],

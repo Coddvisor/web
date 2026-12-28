@@ -131,7 +131,7 @@ test('el flujo de cada sol pide sus colores por nombre: ningún color escrito a 
   assert.doesNotMatch(queda, /correcto|error|aviso/, '«Queda para el negocio» no es un estado: no va en verde');
 });
 
-test('en «Lo que ya funciona», un estado no se dice solo con el color', () => {
+test('en «Lo que estamos construyendo», un estado no se dice solo con el color', () => {
   const modulos = leer('src/components/Modulos.astro');
   // «Al día» lleva su ✓, como «Cuadra» y «Lista».
   assert.match(modulos, /<p class="mini-resul">[\s\S]*?<b[^>]*>\s*<i\b[^>]*set:html=\{ok\}[^>]*><\/i>\s*Al día<\/b>/);

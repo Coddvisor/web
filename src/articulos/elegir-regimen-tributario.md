@@ -6,7 +6,7 @@ subtema: "Su régimen tributario"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Junte las ventas y las compras de cada mes con sus comprobantes: con esas cifras, su contador le ayuda a elegir bien. Coddvisor está en desarrollo y empieza por la venta, los gastos, la caja y el inventario."
+cierre: "Estamos construyendo Coddvisor para que sus ventas y sus gastos de cada mes queden anotados, y en enero usted tenga las cifras a mano para elegir su régimen con su contador. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Cuánto ganó este mes, gratis"
     href: "/herramientas/cuanto-gano-este-mes/"

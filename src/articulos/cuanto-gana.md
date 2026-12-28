@@ -6,7 +6,7 @@ subtema: "¿Su negocio gana?"
 lectura: 14
 verificada: "2026-11-28"
 publicada: "2026-11-28"
-cierre: "En Coddvisor, las ventas y los gastos de cada sede quedan registrados el mismo día. El resultado del mes se arma con lo que ya pasó, sin pasar cifras a mano."
+cierre: "Estamos construyendo Coddvisor para que las ventas y los gastos de cada sede queden registrados el mismo día, y el resultado del mes se arme sin pasar cifras a mano. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Cuánto ganó este mes, gratis"
     href: "/herramientas/cuanto-gano-este-mes/"

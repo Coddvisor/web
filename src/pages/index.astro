@@ -36,7 +36,7 @@ const problemas = [
   { dice: 'Sé cuánto vendí recién cuando cierro.', cambia: 'Verá la venta del día sede por sede, mientras vende, y cuánto le falta para la meta.', ir: vender },
   { dice: 'La caja nunca cuadra y no sé por qué.', cambia: 'Al cierre, la caja le dirá cuánto debe haber en efectivo y en cada medio de pago.', ir: vender },
   { dice: 'Me entero de que algo se acabó cuando el cliente lo pide.', cambia: 'Verá cuánto queda de cada producto, por talla y color, en el piso y en el almacén.', ir: inventario },
-  { dice: 'Anoto en un cuaderno y después lo paso a mano.', cambia: 'La venta se registrará una vez: bajará el stock, entrará a la caja y quedará en las cuentas.', ir: { texto: 'Cómo una venta mueve todo', href: '/como-funciona/#recorrido' } },
+  { dice: 'Anoto en un cuaderno y después lo paso a mano.', cambia: 'La venta se registrará una vez: bajará el stock, entrará a la caja y quedará en las cuentas.', ir: { texto: 'Cómo una venta moverá todo', href: '/como-funciona/#recorrido' } },
   { dice: 'Cada sede lleva sus cuentas y nunca las veo juntas.', cambia: 'Cada sede tendrá su caja y su stock, con un resumen de todas en una sola pantalla.', ir: caminos.funciona },
   { dice: 'Calculo la planilla a mano y las tardanzas de memoria.', cambia: 'Su equipo marcará asistencia con un código en la pantalla de la sede, y con eso se preparará la planilla.', ir: planilla },
 ];
@@ -159,7 +159,7 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
     <div class="seccion-cab">
       <p class="rotulo">En desarrollo</p>
       <h2 class="titular titular--ancho" id="producto-t">Tres partes del negocio, una sola fuente de verdad.</h2>
-      <p class="bajada">Así queremos que funcione. Todavía no está disponible, y la planilla viene después.</p>
+      <p class="bajada">Así queremos que funcione. Todavía no está disponible; las boletas electrónicas y la planilla vienen después.</p>
     </div>
 
     <div class="producto-cuerpo" id="producto-cuerpo">
@@ -249,7 +249,6 @@ const ld = estructurados(Astro.site!, [organizacion(Astro.site!), sitioWeb(Astro
     <div class="tambien">
       <p class="tambien-t">También queremos sumar:</p>
       <ul class="tambien-lista">
-        <li><span class="ico40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span>Gastos</li>
         <li><span class="ico40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg></span>Cuentas de dinero</li>
         <li><span class="ico40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>Estados financieros por sede</li>
         <li><span class="ico40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>Compras</li>

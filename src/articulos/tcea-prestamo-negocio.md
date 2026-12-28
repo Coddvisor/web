@@ -6,7 +6,7 @@ subtema: "Préstamos y crédito"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Antes de comprometer una cuota, sume las ventas y los gastos de sus últimos meses. Coddvisor está en desarrollo: queremos que esas cifras queden anotadas cada día, para que usted sepa cuánto gana de verdad."
+cierre: "Estamos construyendo Coddvisor para que las ventas y los gastos de cada día queden registrados, y usted sepa cuánto gana de verdad antes de comprometer una cuota. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "¿Cuánto debo vender?, gratis"
     href: "/herramientas/cuanto-debo-vender/"

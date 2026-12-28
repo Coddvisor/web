@@ -6,17 +6,17 @@
 import { ventasDelRecorrido, pasosDeLaVenta } from '../datos/dia-de-ejemplo';
 const primeraVenta = pasosDeLaVenta(ventasDelRecorrido[0]);
 const pasos = [
-  { t: 'Se vende', p: 'La caja cobra con cualquier medio de pago y emite la boleta electrónica en el mismo momento.' },
-  { t: 'Baja el stock', p: 'Se descuenta de esa talla, ese color y esa sede. Nadie lo anota en un cuaderno.' },
-  { t: 'Entra a la caja', p: 'Al cierre, la caja sabe cuánto debe haber en efectivo y cuánto en cada medio de pago.' },
-  { t: 'Queda en las cuentas', p: 'Los estados financieros de cada sede se arman con lo que ya pasó, sin pasar cifras a mano.' },
+  { t: 'Se vende', p: 'La caja cobrará en efectivo, Yape, Plin o tarjeta. Más adelante, ahí mismo emitirá la boleta electrónica.' },
+  { t: 'Baja el stock', p: 'Se descontará de esa talla, ese color y esa sede. Nadie tendrá que anotarlo en un cuaderno.' },
+  { t: 'Entra a la caja', p: 'Al cierre, la caja le dirá cuánto debe haber en efectivo y en cada medio de pago.' },
+  { t: 'Queda en las cuentas', p: 'Los estados financieros de cada sede se armarán con lo que ya pasó, sin pasar cifras a mano.' },
 ];
 ---
 <section class="seccion recorrido" id="recorrido" aria-labelledby="recorrido-t">
   <div class="col">
     <div>
-      <p class="rotulo">Cómo una venta mueve todo el negocio</p>
-      <h2 class="titular titular--ancho" id="recorrido-t">Se registra una vez. Llega sola a donde tiene que llegar.</h2>
+      <p class="rotulo">Cómo una venta moverá todo el negocio</p>
+      <h2 class="titular titular--ancho" id="recorrido-t">Se registrará una vez. Llegará sola a donde tiene que llegar.</h2>
     </div>
     <ol class="recorrido-pasos">
       {pasos.map((paso, k) => (

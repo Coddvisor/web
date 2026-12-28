@@ -6,7 +6,7 @@ subtema: "Conocer a su cliente"
 lectura: 9
 verificada: "2026-11-28"
 publicada: "2026-11-25"
-cierre: "En Coddvisor, cada venta se registra una sola vez, con su comprobante electrónico: descuenta el stock de esa talla y color, entra a la caja y queda en las cuentas, sede por sede."
+cierre: "Estamos construyendo Coddvisor para que cada venta se registre una sola vez: descuente el stock, entre a la caja y quede en las cuentas. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces: []
 fuentes:
   - norma: "Reglamento de Comprobantes de Pago (R.S. 007-99/SUNAT), art. 10, num. 1.1, 1.3 y 1.4: la nota de crédito se emite por anulaciones, descuentos, bonificaciones y devoluciones, al mismo comprador y para modificar un comprobante ya emitido; en ventas a consumidores finales, el descuento consta en el mismo comprobante"

@@ -6,7 +6,7 @@ subtema: "Flujo de caja"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Coddvisor está en desarrollo. Queremos que cada venta y cada gasto entren a la caja el mismo día, sede por sede, para que al armar la semana que viene lo pasado ya esté anotado."
+cierre: "Estamos construyendo Coddvisor para que cada venta y cada gasto queden anotados el mismo día, y lo que entró y salió ya esté a la vista cuando arme la semana que viene. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Cuánto ganó este mes, gratis"
     href: "/herramientas/cuanto-gano-este-mes/"

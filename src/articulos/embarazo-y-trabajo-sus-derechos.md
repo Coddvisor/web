@@ -175,7 +175,7 @@ Hay una condición que lo cambia todo: **su empleador tiene que haber sido avisa
 
 La protege también durante el período de prueba y si trabaja 4 horas al día o menos.
 
-**Si la despiden, tiene 30 días naturales para demandar ante el juez de trabajo** ([D.S. 003-97-TR, art. 36](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35)). Pasado ese plazo, ya no puede pedir volver a su puesto. Busque asesoría ese mismo día.
+**Si la despiden, tiene 30 días naturales para demandar ante el juez de trabajo** ([D.S. 003-97-TR, art. 36](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35)). No se confíe: busque asesoría ese mismo día y demande cuanto antes. Y si ya pasaron 30 días del calendario, consulte igual antes de darlo por perdido.
 
 <figure class="fig-lista">
 <p class="fig-rotulo">Antes de hablar con su jefe, tenga listo</p>

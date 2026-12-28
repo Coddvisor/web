@@ -6,7 +6,7 @@ subtema: "Contratar a alguien"
 lectura: 5
 verificada: "2026-11-21"
 publicada: "2026-11-24"
-cierre: "Coddvisor registra la asistencia de cada integrante con un código y calcula la planilla, sede por sede. Desde el primer día de alguien nuevo, su asistencia ya queda anotada."
+cierre: "Estamos construyendo Coddvisor para que la asistencia de alguien nuevo quede anotada desde su primer día. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - { texto: "¿Su negocio está en el REMYPE?", href: "/blog/remype/" }
   - { texto: "Liquidación de beneficios: qué pagar a quien se va", href: "/blog/liquidacion/" }

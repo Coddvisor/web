@@ -8,7 +8,7 @@ publicada: "2026-11-23"
 verificada: "2026-12-22"
 vence: "2026-12-31"
 vencido: "El decreto de este subsidio rigió hasta el 31 de diciembre de 2026. Dejamos el artículo como referencia. Si su negocio estaba en la lista y no ve el dinero, consulte gratis al 0800-16872."
-cierre: "Coddvisor arma la planilla con la asistencia de cada integrante, sede por sede. Así sabe en todo momento quién está en planilla y cuánto gana."
+cierre: "Estamos construyendo Coddvisor para que sepa en todo momento quién está en planilla y cuánto gana. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - { texto: "Calcule el costo real de un integrante", href: "/herramientas/costo-real-de-un-integrante/" }
   - { texto: "Calcule la gratificación de diciembre", href: "/herramientas/gratificacion/" }

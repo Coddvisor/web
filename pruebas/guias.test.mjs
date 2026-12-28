@@ -35,7 +35,8 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { herramientas } from '../src/datos/herramientas.ts';
 
 const MARCA = /<!-- cuenta-del-dia -->\n([\s\S]*?)\n<!-- \/cuenta-del-dia -->/;
 
@@ -50,4 +51,15 @@ test('la cuenta del día es la misma en «¿Cuánto gana?» y en «Cómo anotar 
   const enGana = bloque('cuanto-gana.md');
   assert.ok(enGana.includes('1. En la mañana'), 'el bloque debe traer los pasos de la cuenta');
   assert.equal(bloque('anotar-ventas.md'), enGana, 'Cambie la cuenta del día en las dos guías a la vez.');
+});
+
+// El sistema carga en la comunidad una guía por código, y el código es el final de la dirección, tanto
+// de un artículo como de una herramienta. Si los dos se llaman igual, se detienen las revisiones de
+// Coddvisor/coddvisor (pasó el 25-dic-2026 con «costo-de-un-plato»).
+test('ninguna herramienta termina en la misma dirección que un artículo', () => {
+  const articulos = new Set(readdirSync(new URL('../src/articulos/', import.meta.url))
+    .filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)));
+  const codigos = herramientas.map((h) => h.href.split('/').at(-2));
+  assert.ok(articulos.size > 0 && codigos.length > 0);
+  assert.deepEqual(codigos.filter((c) => articulos.has(c)), []);
 });

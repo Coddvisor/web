@@ -6,7 +6,7 @@ subtema: "IGV y compras"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Hoy mismo, divida el precio de su plato más vendido entre 1.15 y réstele lo que le cuesta: eso le quedará con la tasa de 2027. Desde el 1 de enero, la calculadora del IGV usa la tasa nueva. Y revise que su primera boleta del año salga bien."
+cierre: "Estamos construyendo Coddvisor para que cada venta quede registrada con su precio. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Calculadora del IGV"
     href: "/herramientas/igv/"

@@ -6,7 +6,7 @@ subtema: "Cuando alguien se va"
 lectura: 5
 publicada: "2026-11-23"
 verificada: "2026-11-22"
-cierre: "Coddvisor arma la planilla con la asistencia de cada integrante, sede por sede. Cuando alguien se va, sus meses y días ya están registrados."
+cierre: "Estamos construyendo Coddvisor para que los meses y los días de cada integrante ya estén registrados cuando alguien se vaya. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - { texto: "Calcule la gratificación trunca", href: "/herramientas/gratificacion/" }
   - { texto: "Calcule las vacaciones truncas", href: "/herramientas/vacaciones/" }
@@ -41,7 +41,7 @@ Es el pago final a quien se va, renuncie o sea despedido. Se llama *trunca* a la
 
 1. **Sueldo de los días trabajados del último mes.** Sueldo ÷ 30 × días.
 2. **Gratificación trunca, con su bonificación del 9 %.** Un sexto del sueldo por cada mes completo del semestre en curso. Necesita al menos un mes completo.
-3. **Vacaciones truncas.** Las del año que no llegó a completar: un doceavo del sueldo por mes y un treintavo por día. Si además tenía vacaciones ganadas y no tomadas, se pagan completas.
+3. **Vacaciones truncas.** Las del año que no llegó a completar: un doceavo del sueldo por mes y un treintavo por día. Si además tenía vacaciones ganadas y no tomadas, se pagan completas. Y si ya pasó el año siguiente a aquel en que las ganó sin que las tomara, puede corresponder además una indemnización ([D. Leg. 713, art. 23](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=110007)): consulte a su contador.
 4. **CTS trunca.** La del tiempo desde el último depósito, con el sueldo más un sexto de la última gratificación.
 5. **Indemnización, solo si hubo despido sin causa.** No corresponde si la persona renunció.
 

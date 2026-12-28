@@ -6,7 +6,7 @@ subtema: "Cobros"
 lectura: 10
 verificada: "2026-11-22"
 publicada: "2026-11-24"
-cierre: "En Coddvisor, la caja cobra con Yape y emite la boleta electrónica en el mismo momento. Al cierre, la caja sabe cuánto debe haber en efectivo y cuánto en cada medio de pago, y a usted solo le queda revisar las diferencias."
+cierre: "Estamos construyendo Coddvisor para que la caja anote cada cobro con Yape o Plin y al cierre diga cuánto debe haber en cada medio de pago. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces: []
 fuentes:
   - norma: "Ley 32413 (El Peruano, 12 de julio de 2025), arts. 4 y 5: la billetera digital es medio de pago de los sueldos por acuerdo entre la persona y el empleador"

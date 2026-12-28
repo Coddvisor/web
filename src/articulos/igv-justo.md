@@ -6,7 +6,7 @@ subtema: "IGV y compras"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Junte cada semana lo que vendió y lo que compró, con sus comprobantes: así llega a la declaración sabiendo si le conviene dejar el pago para después. Coddvisor está en desarrollo y todavía no calcula su IGV."
+cierre: "Estamos construyendo Coddvisor para que lo que vende y lo que gasta quede anotado el mismo día, y antes de declarar tenga sus cifras a mano. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Calcule el IGV de una venta"
     href: "/herramientas/igv/"

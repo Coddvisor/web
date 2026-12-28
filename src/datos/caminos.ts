@@ -22,8 +22,8 @@ export const caminos = {
     href: '/herramientas/',
   },
   funciona: {
-    texto: 'Vea cómo funciona',
-    frase: 'Cada parte del sistema con un día de ejemplo: la venta, la caja, el stock y la planilla.',
+    texto: 'Vea cómo funcionará',
+    frase: 'Cómo queremos que funcione, con un día de ejemplo: la venta, la caja, el stock y la planilla.',
     href: '/como-funciona/',
   },
   probar: {

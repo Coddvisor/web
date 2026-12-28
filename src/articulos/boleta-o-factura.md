@@ -6,7 +6,7 @@ subtema: "Boletas y facturas"
 lectura: 6
 verificada: "2026-11-22"
 publicada: "2026-11-24"
-cierre: "En Coddvisor usted vende y cobra con boleta o factura electrónica, en efectivo, con Yape, con Plin o con tarjeta."
+cierre: "Estamos construyendo Coddvisor para que usted venda, cobre y emita boleta o factura electrónica desde la caja, al momento de vender. Las boletas electrónicas vendrán después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces: []
 fuentes:
   - norma: "Reglamento de Comprobantes de Pago (R.S. 007-99/SUNAT), art. 4, num. 1, inc. 1.1 a) y b): la factura se emite cuando el comprador es sujeto del IGV con derecho a crédito fiscal o cuando la pide para sustentar gasto o costo; inc. 1.2: solo a quien tiene RUC"

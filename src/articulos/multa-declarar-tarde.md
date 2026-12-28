@@ -6,7 +6,7 @@ subtema: "Obligaciones que se olvidan"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Anote hoy en su celular la fecha de su próxima declaración, con un aviso unos días antes. Coddvisor está en desarrollo: queremos que sus ventas queden anotadas cada día y llegue a esa fecha sabiendo cuánto vendió."
+cierre: "Estamos construyendo Coddvisor para que cada venta entre a la caja y quede en las cuentas, y cuando llegue la fecha de declarar usted ya sepa cuánto vendió en el mes. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Calcule el IGV de una venta"
     href: "/herramientas/igv/"

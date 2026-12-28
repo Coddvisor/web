@@ -6,7 +6,7 @@ subtema: "Su régimen laboral"
 lectura: 6
 publicada: "2026-11-23"
 verificada: "2026-11-19"
-cierre: "Coddvisor arma la planilla del régimen de la pequeña empresa con la asistencia de cada integrante, sede por sede. Lo que pasa cada día queda registrado."
+cierre: "Estamos construyendo Coddvisor para que la planilla de la pequeña empresa se prepare con la asistencia de cada integrante. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - { texto: "Calcule la gratificación", href: "/herramientas/gratificacion/" }
   - { texto: "Calcule las vacaciones", href: "/herramientas/vacaciones/" }

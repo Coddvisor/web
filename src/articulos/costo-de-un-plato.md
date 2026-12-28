@@ -6,10 +6,10 @@ subtema: "Precios"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "La herramienta Costo de un plato es gratis y no pide cuenta: escriba sus ingredientes y vea cuánto le cuesta cada porción. Repita la cuenta cada vez que suba un insumo."
+cierre: "Estamos construyendo Coddvisor para que cada venta de la caja quede registrada el mismo día, y usted sepa cuántos platos vendió sin contarlos a mano en la noche. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces:
   - texto: "Costo de un plato, gratis"
-    href: "/herramientas/costo-de-un-plato/"
+    href: "/herramientas/costo-por-plato/"
   - texto: "Calculadora de precio y margen"
     href: "/herramientas/precio-y-margen/"
 fuentes:
@@ -126,7 +126,7 @@ Si el precio que sale es más alto que el que puede cobrar en su zona, tiene cua
 3. **Subir el precio de a poco.** Con S/ 10.50 y S/ 0.40 menos de insumos, le quedan 2.30 + 0.50 + 0.40 = **S/ 3.20**: justo lo que necesita.
 4. **Vender más menús.** El alquiler y la luz no suben si vende 35 en vez de 30. Cada menú carga menos de esos gastos. El gas y los descartables, en cambio, sí suben con cada plato.
 
-La [calculadora de precio y margen](/herramientas/precio-y-margen/) le dice cuánto le deja cada precio. Y la herramienta gratis [Costo de un plato](/herramientas/costo-de-un-plato/) arma la ficha por usted: escriba cada ingrediente, lo que compró, a cuánto, lo que usa y la parte que se pierde al limpiar o cocinar, y le da el costo de la porción.
+La [calculadora de precio y margen](/herramientas/precio-y-margen/) le dice cuánto le deja cada precio. Y la herramienta gratis [Costo de un plato](/herramientas/costo-por-plato/) arma la ficha por usted: escriba cada ingrediente, lo que compró, a cuánto, lo que usa y la parte que se pierde al limpiar o cocinar, y le da el costo de la porción.
 
 ## Compruebe su ficha con la semana real
 

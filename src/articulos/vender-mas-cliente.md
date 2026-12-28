@@ -6,7 +6,7 @@ subtema: "Conocer a su cliente"
 lectura: 8
 verificada: "2026-11-24"
 publicada: "2026-11-25"
-cierre: "En Coddvisor, cada venta descuenta el stock de esa talla y color y entra a la caja, sede por sede: antes de prometerle una prenda a su cliente, sabe cuánto le queda en el piso y en el almacén."
+cierre: "Estamos construyendo Coddvisor para que antes de prometerle una prenda a su cliente usted sepa cuánto le queda en el piso y en el almacén. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces: []
 fuentes:
   - norma: "Código de Protección y Defensa del Consumidor (Ley 29571), arts. 4.1, 5.1 y 6: el precio exhibido es el total, con impuestos; cada producto lleva su precio a la vista; si se anuncia en dólares, va también en soles, con un cartel del tipo de cambio, y el cliente elige la moneda"

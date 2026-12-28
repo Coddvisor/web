@@ -139,6 +139,17 @@ export const herramientas: Herramienta[] = [
     lectura: 4,
   },
   {
+    nombre: '¿Me conviene ir hasta allá?',
+    frase: 'Lo que le queda después del pasaje y lo que gana por cada hora fuera de casa',
+    href: '/herramientas/me-conviene-ir-hasta-alla/',
+    guia: '¿Me conviene un trabajo lejos? Cuánto le queda después del pasaje',
+    resumen: 'Por qué un sueldo más alto lejos de casa puede dejarle menos por hora, cómo medir el pasaje y el viaje, y cómo comparar dos trabajos.',
+    categoria: 'Buscar trabajo',
+    subtema: 'Antes de aceptar un trabajo',
+    publicada: '2026-12-23',
+    lectura: 4,
+  },
+  {
     nombre: 'Aviso a un familiar antes de ir',
     frase: 'El lugar y la hora de su cita de trabajo, para un familiar',
     href: '/herramientas/aviso-a-un-familiar/',
@@ -163,7 +174,7 @@ export const herramientas: Herramienta[] = [
   {
     nombre: 'Costo de un plato',
     frase: 'Cuánto le cuesta cada porción, con la merma, y cuánto le queda de su precio',
-    href: '/herramientas/costo-de-un-plato/',
+    href: '/herramientas/costo-por-plato/',
     guia: 'Cómo calcular el costo de un plato, con la merma, paso a paso',
     resumen: 'Escriba lo que compró, lo que pagó y lo que usa de cada ingrediente, y sepa cuánto le cuesta cada porción y qué parte de su precio se va en costo.',
     categoria: 'Finanzas del negocio',
@@ -259,7 +270,8 @@ export const caminoDeLaBusqueda: PasoDeLaBusqueda[] = [
   { href: '/herramientas/mensaje-para-pedir-trabajo/', siga: '/herramientas/revise-una-oferta/', porque: 'Cuando le respondan, revise la oferta antes de contestar.' },
   { href: '/herramientas/revise-una-oferta/', siga: '/herramientas/prepare-su-entrevista/', porque: 'Si la oferta pasa la revisión, practique su entrevista.' },
   { href: '/herramientas/prepare-su-entrevista/', siga: '/herramientas/aviso-a-un-familiar/', porque: 'Antes de salir a la cita, avise a alguien a dónde va.' },
-  { href: '/herramientas/aviso-a-un-familiar/', siga: '/herramientas/compare-dos-ofertas/', porque: 'Si le ofrecen el puesto, vea cuánto le queda al mes.' },
+  { href: '/herramientas/aviso-a-un-familiar/', siga: '/herramientas/me-conviene-ir-hasta-alla/', porque: 'Si le ofrecen el puesto, vea cuánto le queda después del pasaje.' },
+  { href: '/herramientas/me-conviene-ir-hasta-alla/', siga: '/herramientas/compare-dos-ofertas/', porque: 'Si tiene dos ofertas, compárelas lado a lado.' },
   { href: '/herramientas/compare-dos-ofertas/', siga: '/herramientas/revise-una-oferta/', porque: 'Antes de decir que sí, revise la oferta que eligió.' },
 ];
 

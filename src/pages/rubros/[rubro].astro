@@ -1,7 +1,7 @@
 ---
 // Una página por rubro: /rubros/<clave>/. Se arma entera con su entrada de src/datos/rubros.ts, así
 // que sumar un rubro no pide una página nueva. Le habla al dueño de ese tipo de negocio de principio
-// a fin: lo que le pasa hoy, lo que ya hace el sistema, guías que le sirven y los tres caminos.
+// a fin: lo que le pasa hoy, lo que estamos construyendo, guías que le sirven y los tres caminos.
 // La calma (guía de marca, versión 6): un encabezado claro partido en dos (el texto y el teléfono) y
 // secciones que alternan gris azulado y blanco, sin dos iguales seguidas. Sin bloque fuerte: el cierre
 // son los tres caminos.
@@ -49,12 +49,12 @@ const lecturas = r.lecturas.map((href) => {
   </div>
 </section>
 
-<Problemas id="rubro-problemas-t" rotulo="Lo que le pasa hoy" titulo={`Lo que se repite en una tienda de ${r.nombre.toLowerCase()}. Y lo que cambia.`} problemas={r.problemas} columnas={2} />
+<Problemas id="rubro-problemas-t" rotulo="Lo que le pasa hoy" titulo={`Lo que se repite en una tienda de ${r.nombre.toLowerCase()}. Y lo que queremos cambiar.`} problemas={r.problemas} columnas={2} />
 
 <section class="seccion seccion--alterna" aria-labelledby="rubro-partes-t">
   <div class="col">
     <div class="seccion-cab">
-      <p class="rotulo">Lo que ya funciona</p>
+      <p class="rotulo">Lo que estamos construyendo</p>
       <h2 class="titular titular--ancho" id="rubro-partes-t">Tres partes, una sola tienda.</h2>
     </div>
     <ol class="partes">

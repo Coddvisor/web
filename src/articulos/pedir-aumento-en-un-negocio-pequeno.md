@@ -172,7 +172,7 @@ Dos cosas que conviene tener claras:
 - **Si gana el mínimo**, cuando salga el nuevo decreto, el sueldo sube al nuevo monto desde la fecha que diga. Revise su primera boleta después de esa fecha.
 - **Si gana más que el mínimo**, la subida del mínimo no obliga al dueño a subir su sueldo. Ahí, el aumento sí se conversa, con todo lo de esta guía.
 
-Ojo con la asignación familiar, que va aparte del sueldo. Si tiene hijos que le dan derecho, está en planilla en el régimen general y su sueldo no se fija por convenio colectivo, desde octubre le toca S/ 123 al mes en lugar de S/ 113, gane lo que gane (Ley 25129). En el régimen especial de micro y pequeña empresa, la lista de la ley no la incluye. Los detalles están en [asignación familiar: cómo pedirla](/blog/asignacion-familiar-como-pedirla/).
+Ojo con la asignación familiar, que va aparte del sueldo. Si tiene hijos que le dan derecho, está en planilla en el régimen general y su sueldo no se fija por convenio colectivo, desde octubre le toca S/ 123 al mes en lugar de S/ 113, gane lo que gane (Ley 25129). Si hay convenio colectivo, no la dé por perdida: los jueces la han reconocido también en ese caso. En el régimen especial de micro y pequeña empresa, la lista de la ley no la incluye. Los detalles están en [asignación familiar: cómo pedirla](/blog/asignacion-familiar-como-pedirla/).
 
 Si quiere ver cómo se lo explican a los dueños de negocio, está en [Sueldo mínimo S/ 1,230: qué ajustar en su planilla](/blog/sueldo-minimo/).
 

@@ -6,7 +6,7 @@ subtema: "Contratar a alguien"
 lectura: 5
 verificada: "2026-11-21"
 publicada: "2026-11-24"
-cierre: "Coddvisor registra la asistencia de cada integrante con un código y calcula la planilla, sede por sede. Así tiene ordenado, cada mes, lo que gana cada persona de su equipo."
+cierre: "Estamos construyendo Coddvisor para que lo que gana cada persona de su equipo quede ordenado mes a mes. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - { texto: "Cómo registrar a una persona en planilla (T-Registro)", href: "/blog/t-registro/" }
   - { texto: "¿Su negocio está en el REMYPE?", href: "/blog/remype/" }

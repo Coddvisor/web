@@ -13,14 +13,14 @@ import Caminos from '../components/Caminos.astro';
 // El encabezado claro y corto de las páginas interiores (guía de marca, versión 6, sección 11).
 import EncabezadoInterior from '../components/EncabezadoInterior.astro';
 // Los fondos alternan sin dos iguales seguidos: el encabezado gris azulado, el recorrido blanco, el
-// flujo gris, lo que ya funciona blanco, lo conectado gris y los tres caminos blancos. Esta página no
+// flujo gris, lo que estamos construyendo blanco, lo conectado gris y los tres caminos blancos. Esta página no
 // lleva bloque fuerte: su cierre son los tres caminos.
 ---
 <Base
-  titulo="Cómo funciona: venta, caja, inventario y planilla en un solo sistema | Coddvisor"
-  descripcion="Qué hace Coddvisor parte por parte: a dónde va cada sol de una venta, todo lo que ya funciona y cómo se conectan las sedes. Con ejemplos de datos inventados.">
-<EncabezadoInterior rotulo="Cómo funciona" titulo="Cada parte del negocio, en un solo sistema." id="cf-t" alterna>
-  <p class="bajada">Una venta se registra una vez y llega sola a la caja, al inventario y a las cuentas de su sede. Aquí está el detalle, parte por parte.</p>
+  titulo="Cómo funcionará: venta, caja, inventario y planilla en un solo sistema | Coddvisor"
+  descripcion="Cómo queremos que funcione Coddvisor, parte por parte: a dónde va cada sol de una venta y cómo se conectan las sedes. Todavía en desarrollo; ejemplos con datos inventados.">
+<EncabezadoInterior rotulo="Cómo funcionará" titulo="Todo su negocio estará en un solo sistema." id="cf-t" alterna>
+  <p class="bajada">Estamos construyendo Coddvisor para que una venta se registre una vez y llegue sola a la caja, al inventario y a las cuentas de su sede. Todavía no está disponible; así queremos que funcione.</p>
 </EncabezadoInterior>
 
 <Recorrido />
@@ -29,6 +29,6 @@ import EncabezadoInterior from '../components/EncabezadoInterior.astro';
 <Conectado />
 
 <!-- El cierre: los tres caminos, sin el que trae a esta misma página. -->
-<Caminos titulo={['¿Quiere verlo con los datos de su negocio?', 'Elija cómo seguir.']} omitir="funciona" />
+<Caminos titulo={['¿Quiere probarlo cuando esté listo?', 'Elija cómo seguir.']} omitir="funciona" />
 
 </Base>

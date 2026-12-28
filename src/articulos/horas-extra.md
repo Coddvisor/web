@@ -6,7 +6,7 @@ subtema: "Sueldo, horas extra y feriados"
 lectura: 5
 verificada: "2026-11-21"
 publicada: "2026-11-24"
-cierre: "Coddvisor registra la asistencia de cada integrante con un código y calcula la planilla, sede por sede. Las horas de cada día quedan anotadas el mismo día."
+cierre: "Estamos construyendo Coddvisor para que las horas de cada integrante queden anotadas el mismo día. La planilla vendrá después de la venta, los gastos, la caja y el inventario: si quiere probar Coddvisor entre los primeros, cuéntenos."
 enlaces:
   - { texto: "Cuánto se paga por trabajar un feriado", href: "/blog/feriado-trabajado/" }
   - { texto: "Calcule la gratificación de diciembre", href: "/herramientas/gratificacion/" }

@@ -6,7 +6,7 @@ subtema: "Contar el inventario"
 lectura: 6
 verificada: "2026-11-22"
 publicada: "2026-11-25"
-cierre: "En Coddvisor, el inventario muestra cuánto hay de cada producto, por talla y color, en el piso y en el almacén de cada sede, y lo que se vende descuenta el stock."
+cierre: "Estamos construyendo Coddvisor para que usted vea cuánto hay de cada producto, por talla y color, en el piso y en el almacén de cada sede, y cada venta descuente el stock. Todavía no está disponible: si quiere probarlo entre los primeros, cuéntenos."
 enlaces: []
 fuentes:
   - norma: "Reglamento de la Ley del Impuesto a la Renta (D.S. 122-94-EF), art. 35, texto del D.S. 134-2004-EF: con ingresos brutos del año anterior de más de 1,500 UIT, sistema de costos con inventario permanente valorizado; de 500 a 1,500 UIT, Registro de Inventario Permanente en Unidades Físicas; con menos de 500 UIT, inventario físico al cierre del año; el inventario físico lo refrenda el contador o el responsable y lo aprueba el representante legal"

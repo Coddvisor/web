@@ -353,7 +353,7 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   navegador** (a diferencia de las otras, que lo guardan para no perderlo): nada se guarda sin que la persona lo
   pida. Pruebas: `pruebas/cuanto-debo-vender.test.mjs`, con los casos de la ficha comprobados aparte con
   fracciones exactas. Sin datos de ley: no tiene fecha de revisión.
-- **Costo de un plato** (`/herramientas/costo-de-un-plato/`, 23-dic-2026): para quien vende comida. Por cada
+- **Costo de un plato** (`/herramientas/costo-por-plato/`, 23-dic-2026): para quien vende comida. Por cada
   ingrediente (filas que se agregan y se quitan, hasta el tope): cuánto compró y en qué unidad, cuánto pagó,
   cuánto usa y su merma (0 a 90 %). Sale el costo de cada ingrediente, el de la receta, el costo por porción
   con los otros gastos, qué parte del precio de venta se va en costo y cuánto le queda por plato, con una
@@ -464,6 +464,18 @@ con capturas de cómo estaban antes, está en `docs/propuestas-herramientas/` de
   También avisa del mínimo de noche, desde 4 horas al día con medio tiempo y de más de 48 horas a la
   semana, con las cifras y normas de `jornadaLegal` (`src/datos/laboral.ts`).
   Prueba: `pruebas/arme-su-aviso.test.mjs`.
+- **¿Me conviene ir hasta allá?** (`/herramientas/me-conviene-ir-hasta-alla/`, 23-dic-2026): para quien
+  busca trabajo. De uno o dos trabajos (sueldo, pasaje de ida y vuelta por día, días a la semana, horas de
+  trabajo y de viaje al día) saca lo que le queda al mes después de pasajes, las horas fuera de casa y lo que
+  gana por cada una, con una barra de cuánto de ese tiempo es viaje; con dos, cuál deja más por hora y la
+  diferencia al mes. Nunca dice si aceptar. Es la hermana corta de «Compare dos ofertas»: usa sus mismas
+  semanas del mes (`ofertas.convencion`, tomadas en `src/datos/ir-hasta-alla.ts`) y la enlaza para sumar
+  comida u otros gastos. Fracciones exactas (BigInt) y un solo redondeo, mitad hacia arriba, en
+  `ir-hasta-alla-cuenta.js`, que lee los montos con `montos.js`; pantalla en `ir-hasta-alla.js`. No guarda ni
+  envía nada (prueba de silencio). Muestra como referencia el sueldo mínimo de `minimaVigente()`
+  (`src/datos/laboral.ts`), con su norma y su fecha; la cuenta no lo usa. Se comparte por WhatsApp sin número
+  o se imprime (`imprimir.js`; al imprimir sale solo el resultado). Prueba: `pruebas/ir-hasta-alla.test.mjs`
+  (los seis casos de la ficha, y las cifras de la guía cruzadas con la cuenta).
 - **Mensajes de WhatsApp para su negocio** (`/herramientas/mensajes-de-whatsapp-para-su-negocio/`, 23-dic-2026):
   para el dueño. Escribe el nombre, el rubro, el horario de cada día, los medios de pago, si hace delivery y en
   qué zona, su política de cambios y su celular. Salen, cada uno con su botón de copiar, la bienvenida, el
@@ -1405,8 +1417,8 @@ de «Qué hace»: si cambia una venta, cambia en todas partes.
   que vende. Al tocar una parte, o al pasar el mouse o el teclado, se marcan sus cintas, de golpe,
   y se explica con montos. Se arma alargado desde 960 px y vertical por debajo. Hay una tabla
   oculta con los mismos datos para lectores de pantalla.
-- **«Lo que ya funciona»** (`Modulos.astro`): cada parte que la portada dice que existe, con una
-  mini pantalla quieta. Compras y Producción en taller van «EN DESARROLLO».
+- **«Lo que estamos construyendo»** (`Modulos.astro`): cada parte que la portada anuncia, contada
+  en futuro, con una mini pantalla quieta. Compras y Producción en taller van «EN DESARROLLO».
 - **«Todo conectado»** (`Conectado.astro`): el núcleo con cada parte alrededor y un mapa del Perú
   hecho de puntos con tres sedes ilustrativas. Los puntos salen de `src/datos/mapa-peru.ts`
   (Natural Earth, dominio público).

@@ -27,7 +27,7 @@ const INTERIORES = [
   'src/pages/herramientas/prepare-su-entrevista.astro',
   'src/pages/herramientas/revise-una-oferta.astro',
   'src/pages/herramientas/cierre-de-caja.astro',
-  'src/pages/herramientas/costo-de-un-plato.astro',
+  'src/pages/herramientas/costo-por-plato.astro',
   'src/pages/herramientas/cuanto-debo-vender.astro',
   'src/pages/herramientas/compare-dos-ofertas.astro',
   'src/pages/herramientas/costo-real-de-un-integrante.astro',

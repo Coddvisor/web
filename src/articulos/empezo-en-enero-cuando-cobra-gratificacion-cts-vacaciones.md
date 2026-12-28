@@ -146,6 +146,7 @@ Además del año, hay que cumplir un mínimo de días trabajados, que la ley lla
 
 - Si trabaja seis días a la semana: al menos 260 días de trabajo en el año.
 - Si trabaja cinco días a la semana: al menos 210.
+- Si trabaja tres o cuatro días a la semana: no pasar de 10 faltas injustificadas.
 
 Lo que conviene saber de sus primeras vacaciones:
 
