@@ -6,7 +6,7 @@ subtema: "Boletas y facturas"
 lectura: 9
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Revisar antes de emitir no pide un programa: pide un hábito y cinco segundos. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo: si es su caso, cuéntenos."
+cierre: "Revisar antes de emitir no pide un programa: pide un hábito y cinco segundos. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo cuando esté listo, porque todavía está en desarrollo. Si es su caso, cuéntenos."
 enlaces:
   - texto: "Cierre de caja gratis"
     href: "/herramientas/cierre-de-caja/"
@@ -33,7 +33,7 @@ fuentes:
     enlace: "https://www.gob.pe/17414-emitir-nota-de-credito-electronica"
   - norma: "Ley 32123, art. 36, num. 36.1 (revisada el 2026-12-23): la boleta de venta electrónica y sus notas de crédito o débito llevan el nombre y el DNI del comprador para el aporte por consumo"
     enlace: "https://busquedas.elperuano.pe/normaslegales/ley-de-modernizacion-del-sistema-previsional-peruano-ley-n-32123-2328060-1/"
-  - norma: "D.S. 189-2025-EF, Reglamento de la Ley 32123, art. 75 (revisada el 2026-12-23): si el nombre de la boleta no coincide, vale el del DNI; las notas cuentan si se emiten hasta el 31 de diciembre del año de la boleta"
+  - norma: "D.S. 189-2025-EF, Reglamento de la Ley 32123, art. 75 (revisada el 2026-12-25): el aporte es para los afiliados al sistema de pensiones; no cuentan las boletas de más de S/ 700; si el nombre de la boleta no coincide, vale el del DNI; las notas cuentan si se emiten hasta el 31 de diciembre del año de la boleta"
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2435408-1"
   - norma: "R.S. 045-2020/SUNAT, art. 1, num. 1.1, que cambia la R.S. 300-2014/SUNAT, art. 4, num. 4.2.4 c) (revisada el 2026-12-23): las boletas impresas en contingencia que no se entregaron se dan de baja con la comunicación de baja o con el resumen diario marcado «anulación»"
     enlace: "https://www.sunat.gob.pe/legislacion/superin/2020/045-2020.pdf"
@@ -56,7 +56,7 @@ Lo que decide el camino es una sola pregunta: **¿la boleta ya llegó a manos de
 Casi todo lo que sale mal en caja cabe en tres escenas:
 
 1. **El monto mal escrito.** Un cero de más, un precio de otro producto, una cantidad equivocada. Es el que más pesa: esa venta inflada se suma a lo que usted declara.
-2. **El cliente equivocado.** Un dígito cambiado en el DNI, el nombre de otra persona, el RUC de la empresa del lado. Desde 2027 este error le cuesta a su cliente, como verá más abajo.
+2. **El cliente equivocado.** Un dígito cambiado en el DNI, el nombre de otra persona, el RUC de la empresa del lado. Desde 2027 este error le puede costar a su cliente, como verá más abajo.
 3. **La devolución.** La venta estuvo bien hecha, pero el cliente devuelve el producto o una parte. Aquí no hay error que borrar: hay una venta que ya no es la misma.
 
 Cada escena tiene su camino. Antes, entienda los dos.
@@ -87,11 +87,11 @@ Este cuadro sigue las reglas que rigen desde el **1 de enero de 2027**, cuando e
 | El error | ¿Ya la entregó? | Qué hacer | Hasta cuándo |
 |---|---|---|---|
 | Monto, producto o cantidad equivocados | No | Dar de baja y emitir una boleta nueva | Hasta el séptimo día calendario contado desde el día siguiente a la emisión |
-| Monto, producto o cantidad equivocados | Sí | Nota de crédito que anula la boleta, y boleta nueva correcta | Sin tope general: hágalo el mismo día. Con boleta con DNI, antes del 31 de diciembre de ese año |
+| Monto, producto o cantidad equivocados | Sí | Nota de crédito que anula la boleta, y boleta nueva correcta | Sin tope general: hágalo el mismo día. Con boleta con DNI, para que cuente en el aporte, hasta el 31 de diciembre de ese año |
 | DNI o nombre de otra persona | No | Dar de baja y emitir una boleta nueva | Hasta el séptimo día calendario contado desde el día siguiente a la emisión |
 | DNI o nombre de otra persona | Sí | Nota de crédito por persona distinta, y boleta nueva a nombre del comprador | En el sistema de SUNAT Operaciones en Línea, hasta el décimo día hábil del mes siguiente |
 | Descripción que no corresponde a lo vendido | Sí | Nota de crédito que corrige la descripción | En el sistema de SUNAT Operaciones en Línea, hasta el décimo día hábil del mes siguiente |
-| El cliente devuelve todo o una parte | Sí | Nota de crédito por devolución, por el monto devuelto | Sin tope general: hágalo el mismo día. Con boleta con DNI, antes del 31 de diciembre de ese año |
+| El cliente devuelve todo o una parte | Sí | Nota de crédito por devolución, por el monto devuelto | Sin tope general: hágalo el mismo día. Con boleta con DNI, para que cuente en el aporte, hasta el 31 de diciembre de ese año |
 
 Dos avisos sobre el cuadro:
 
@@ -110,11 +110,11 @@ Julio tiene una ferretería en Ate. El lunes 4 de enero de 2027 vende una llave 
 
 ## Boleta con DNI desde 2027: un dígito cambia todo
 
-Desde el 1 de enero de 2027, la boleta electrónica con el nombre y el DNI del cliente le suma a él un aporte para su pensión: es el aporte por consumo de la Ley 32123. A usted no le cuesta nada, pero le pide más cuidado. Los detalles están en [Boleta con DNI desde 2027](/blog/boleta-con-dni/).
+Desde el 1 de enero de 2027, la boleta electrónica de hasta S/ 700 con el nombre y el DNI del cliente puede sumarle a él un aporte para su pensión, si está afiliado a la ONP o a una AFP: es el aporte por consumo de la Ley 32123. A usted no le cuesta nada, pero le pide más cuidado. Los detalles están en [Boleta con DNI desde 2027](/blog/boleta-con-dni/).
 
 Lo que cambia para sus errores:
 
-- **Un DNI equivocado le quita el aporte a su cliente** y se lo cuenta a otra persona. Corríjalo con el camino del cuadro: baja si no la entregó, nota de crédito por persona distinta si ya la entregó.
+- **Un DNI equivocado puede quitarle el aporte a su cliente** y dárselo a otra persona. Corríjalo con el camino del cuadro: baja si no la entregó, nota de crédito por persona distinta si ya la entregó.
 - **Un nombre mal escrito con el DNI correcto no le quita nada.** Si el nombre no coincide, vale el que figura en el DNI.
 - **La nota de crédito también lleva el nombre y el DNI del cliente.** Así el aporte se calcula con lo que de verdad pagó.
 - **Las notas cuentan si se emiten hasta el 31 de diciembre** del año de la boleta. Una devolución de fines de diciembre conviene atenderla antes del 31.
@@ -149,7 +149,7 @@ Si su duda es otra, por ejemplo cuándo dar boleta y cuándo factura, lea [¿Bol
 Darla de baja, no: ya la entregó. Le toca la nota de crédito.
 
 **¿La nota de crédito se puede emitir en cualquier momento?**
-El Reglamento de Comprobantes de Pago no le pone un tope general. Los casos especiales sí tienen plazo, y en la boleta con DNI la nota debe salir hasta el 31 de diciembre. Lo práctico es emitirla el mismo día en que nota el error.
+El Reglamento de Comprobantes de Pago no le pone un tope general. Los casos especiales sí tienen plazo, y en la boleta con DNI la nota cuenta para el aporte solo si sale hasta el 31 de diciembre. Lo práctico es emitirla el mismo día en que nota el error.
 
 **¿Puedo usar una nota de crédito para hacerle un descuento a un cliente después de la venta?**
 No, si es consumidor final. El descuento va en la misma boleta.

@@ -17,6 +17,8 @@ enlaces:
 fuentes:
   - norma: "Reglamento de Gestión de Conducta de Mercado del Sistema Financiero (Res. SBS 3274-2017 y modificatorias), art. 13.1 (revisada el 2026-12-23): la TCEA es la tasa que permite comparar el costo total de un crédito; se calcula igualando el valor actual de todas las cuotas con el monto que efectivamente se recibió, e incluye el principal, los intereses, las comisiones y los gastos que se trasladan al cliente; los seguros entran en el cálculo solo en los créditos de consumo e hipotecarios para vivienda; no entran los pagos a terceros que el cliente paga directamente ni los tributos. Art. 11.2: la tasa de interés compensatorio se expresa en forma efectiva anual (TEA)"
     enlace: "https://intranet2.sbs.gob.pe/intranet/INT_CN/DV_INT_CN/1731/v12.0/Adjuntos/3274-2017.R.pdf"
+  - norma: "Reglamento de Gestión de Conducta de Mercado del Sistema Financiero (Res. SBS 3274-2017 y modificatorias), art. 17 y Anexo 3, num. 6 y 8 (revisada el 2026-12-25): la evaluación, la celebración del contrato, el desembolso, la administración del crédito y las gestiones de cobro son servicios esenciales, sin comisión ni gasto; no se pueden cobrar cargos por desembolso ni por evaluación crediticia; sí proceden gastos por seguros, servicios notariales, tasación y registros, según el producto"
+    enlace: "https://intranet2.sbs.gob.pe/intranet/INT_CN/DV_INT_CN/1731/v13.0/Adjuntos/3274-2017.R.pdf"
   - norma: "Reglamento de Gestión de Conducta de Mercado del Sistema Financiero, art. 25.1 y 25.2 (revisada el 2026-12-23): en todo crédito se entrega una hoja resumen, como parte del contrato, con el monto, la tasa de interés compensatorio efectiva anual, la tasa moratoria y el monto y detalle de las comisiones y gastos, y de los seguros; art. 25.3: en los créditos en cuotas, la hoja resumen trae un cronograma con cada cuota separada en capital, intereses, comisiones y gastos, la cantidad total a pagar y la TCEA; art. 20, num. 6: el personal que ofrece el crédito está obligado a informar la TCEA que le resultaría aplicable al cliente y a explicar su composición"
     enlace: "https://intranet2.sbs.gob.pe/intranet/INT_CN/DV_INT_CN/1731/v12.0/Adjuntos/3274-2017.R.pdf"
   - norma: "Reglamento de Gestión de Conducta de Mercado del Sistema Financiero, art. 29.1 y 29.2 (revisada el 2026-12-23): el cliente puede pagar por encima de la cuota sin condiciones ni comisiones, gastos o penalidades; el pago anticipado va al capital y reduce los intereses, las comisiones y los gastos, y el adelanto de cuotas no los reduce; art. 29.3: un pago mayor a dos cuotas es pago anticipado, y el cliente elige si baja el monto de las cuotas o el número de cuotas"
@@ -38,18 +40,20 @@ Cuando le ofrecen un préstamo, le van a hablar de una tasa. Casi siempre es la 
 
 Pero un préstamo puede costar más que sus intereses:
 
-- **Comisiones:** por desembolsar, por evaluar, por administrar la cuenta cada mes.
-- **Gastos:** lo que la entidad le traslada por trámites del crédito.
+- **Comisiones:** por servicios adicionales que usted haya aceptado.
+- **Gastos:** seguros, notaría, tasación o registros, según el préstamo.
 - **Plata que no le llega:** si le descuentan algo al depositar, usted paga intereses por S/ 5,000, pero en la mano tiene menos.
 
-La **TCEA**, la tasa de costo efectivo anual, junta todo eso en un solo número. La norma de la SBS la define así: es la tasa que permite comparar el costo total de un crédito, y se calcula con todas las cuotas y con la plata que **de verdad** recibió.
+Ojo: según la norma de la SBS, una entidad que ella supervisa no puede cobrarle por evaluarlo, por desembolsar, por administrar el crédito ni por las gestiones para cobrarle las cuotas. Si ve uno de esos cargos en la hoja resumen, reclame antes de firmar.
+
+La **TCEA**, la tasa de costo efectivo anual, junta los intereses, las comisiones y los gastos en un solo número. La norma de la SBS la define así: es la tasa que permite comparar el costo total de un crédito, y se calcula con todas las cuotas y con la plata que **de verdad** recibió.
 
 Dicho simple:
 
 - **La TEA** responde: ¿cuánto me cobran de intereses?
-- **La TCEA** responde: ¿cuánto me cuesta este préstamo, con todo?
+- **La TCEA** responde: ¿cuánto me cuesta este préstamo, con sus cargos?
 
-Por eso, entre dos ofertas, la que tiene la TEA más baja no siempre es la más barata. La que tiene la **TCEA más baja**, sí.
+Por eso, entre dos ofertas, la que tiene la TEA más baja no siempre es la más barata. La que tiene la **TCEA más baja** suele serlo. En un préstamo para su negocio, confírmelo con el total a pagar, porque la TCEA puede no incluir los seguros.
 
 ## Dónde está la TCEA en los papeles
 
@@ -68,9 +72,9 @@ Pida los dos **antes** de firmar, con el monto y el plazo que usted necesita. Si
 
 **Ejemplo.** Rosa tiene una bodega en Comas. Quiere S/ 5,000 para surtir la tienda antes de la campaña, y pagarlos en 12 meses. Le hacen dos ofertas.
 
-**Oferta A.** TEA de 40 %, sin comisiones. Le depositan los S/ 5,000 completos. Paga 12 cuotas de S/ 497.63.
+**Oferta A.** TEA de 40 %, sin cargos extra. Le depositan los S/ 5,000 completos. Paga 12 cuotas de S/ 497.63.
 
-**Oferta B.** TEA de 30 %. Suena mejor. Pero le cobran una comisión de S/ 300 al desembolsar, que le descuentan del préstamo: le depositan S/ 4,700. Y cada cuota lleva S/ 19 de comisión mensual: S/ 478.93 de capital e intereses, más S/ 19, son S/ 497.93.
+**Oferta B.** TEA de 30 %. Suena mejor. Pero tiene un gasto notarial de S/ 300, que le descuentan del préstamo: le depositan S/ 4,700. Y cada cuota lleva S/ 19 de seguro: S/ 478.93 de capital e intereses, más S/ 19, son S/ 497.93.
 
 Las dos cuotas son casi iguales: unos S/ 498. Rosa estaba a punto de elegir la B, por su tasa más baja. Ahora haga la cuenta que importa:
 
@@ -83,15 +87,15 @@ Las dos cuotas son casi iguales: unos S/ 498. Rosa estaba a punto de elegir la B
 | 12 cuotas de | S/ 497.63 | S/ 497.93 |
 | Total que paga | S/ 5,971.56 | S/ 5,975.16 |
 | Lo que le cuesta | S/ 971.56 | S/ 1,275.16 |
-| TCEA, cerca de | 40 % | 58 % |
+| TCEA, cerca de | 40 % | 47 % (sin el seguro) |
 
-La oferta con la tasa «más baja» le cuesta **S/ 303.60 más**. Y encima le da S/ 300 menos para surtir. La TCEA lo decía desde el principio: 58 % contra 40 %.
+La oferta con la tasa «más baja» le cuesta **S/ 303.60 más**. Y encima le da S/ 300 menos para surtir. La TCEA ya lo avisaba: 47 % contra 40 %. Y eso sin contar el seguro, que en un préstamo para negocio no entra en esa cuenta.
 
 <figure class="fig-barras">
 <p class="fig-rotulo">Lo que le cuesta cada préstamo de S/ 5,000 a 12 meses</p>
 <ul class="fig-barras-lista" role="list">
-<li class="fig-barras-fila fig-barras-fila--resalte"><span class="fig-barras-nombre">Oferta B: TEA de 30 %, con comisiones</span><span class="fig-barras-monto">S/ 1,275.16</span><span class="fig-barras-pista" aria-hidden="true"><span class="fig-barras-relleno" style="--fig-ancho:100%"></span></span></li>
-<li class="fig-barras-fila"><span class="fig-barras-nombre">Oferta A: TEA de 40 %, sin comisiones</span><span class="fig-barras-monto">S/ 971.56</span><span class="fig-barras-pista" aria-hidden="true"><span class="fig-barras-relleno" style="--fig-ancho:76%"></span></span></li>
+<li class="fig-barras-fila fig-barras-fila--resalte"><span class="fig-barras-nombre">Oferta B: TEA de 30 %, con notaría y seguro</span><span class="fig-barras-monto">S/ 1,275.16</span><span class="fig-barras-pista" aria-hidden="true"><span class="fig-barras-relleno" style="--fig-ancho:100%"></span></span></li>
+<li class="fig-barras-fila"><span class="fig-barras-nombre">Oferta A: TEA de 40 %, sin cargos extra</span><span class="fig-barras-monto">S/ 971.56</span><span class="fig-barras-pista" aria-hidden="true"><span class="fig-barras-relleno" style="--fig-ancho:76%"></span></span></li>
 </ul>
 <figcaption>Con casi la misma cuota, la oferta de tasa más baja cuesta S/ 303.60 más: su TCEA es la más alta. Ejemplo con cifras inventadas.</figcaption>
 </figure>

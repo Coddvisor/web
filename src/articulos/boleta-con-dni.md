@@ -30,7 +30,7 @@ fuentes:
   - norma: "SUNAT, Orientación, Boleta de venta electrónica desde la App Emprender SUNAT: se emite con Clave SOL y el tipo y número de documento del cliente, y se envía por WhatsApp o correo"
     enlace: "https://orientacion.sunat.gob.pe/sites/default/files/inline-files/IM_021_Boleta%20Venta%20App%20Emprender.pdf"
 ---
-Desde el 1 de enero de 2027, cada boleta electrónica con el nombre y el DNI de su cliente le suma un aporte para su pensión. Ese aporte lo paga el Estado: a su negocio no le cuesta nada y su IGV no cambia. Lo que cambia está en su caja: más clientes le pedirán **boleta con DNI**.
+Desde el 1 de enero de 2027, cada boleta electrónica de hasta S/ 700 con el nombre y el DNI de su cliente puede sumarle un aporte para su pensión, si está afiliado a la ONP o a una AFP. Ese aporte lo paga el Estado: a su negocio no le cuesta nada y su IGV no cambia. Lo que cambia está en su caja: más clientes le pedirán **boleta con DNI**.
 
 Es el «aporte por consumo» de la Ley 32123 y su reglamento, el D.S. 189-2025-EF. Este artículo es para usted, que emite la boleta, no para el cliente que quiere su aporte.
 

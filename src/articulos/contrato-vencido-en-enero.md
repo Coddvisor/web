@@ -15,7 +15,7 @@ enlaces:
   - texto: "Cuánto le cuesta de verdad un integrante"
     href: "/herramientas/costo-real-de-un-integrante/"
 fuentes:
-  - norma: "TUO del D. Leg. 728, D.S. 003-97-TR (revisada el 2026-12-23): art. 16, literal c) (el vencimiento del plazo extingue el contrato celebrado bajo modalidad), art. 67 (el contrato de temporada, para necesidades del negocio que se repiten en ciertas épocas del año), art. 69 (dos temporadas consecutivas o tres alternadas dan derecho a ser contratado en las temporadas siguientes), art. 72 (por escrito y por triplicado, con su duración y sus causas objetivas), art. 74 (contratos por períodos menores que, sumados, no pasen los límites; en conjunto, hasta 5 años), art. 76 (si el empleador lo termina sin causa antes de su fecha, una remuneración y media por cada mes que faltaba, con tope de 12) y art. 77, literales a) y d) (si la persona sigue trabajando después del vencimiento, o si demuestra simulación o fraude, el contrato se considera de duración indeterminada)"
+  - norma: "TUO del D. Leg. 728, D.S. 003-97-TR (revisada el 2026-12-23): art. 16, literal c) (el vencimiento del plazo extingue el contrato celebrado bajo modalidad), art. 22 (la causa justa es indispensable para despedir a quien labora cuatro o más horas diarias para un mismo empleador), art. 67 (el contrato de temporada, para necesidades del negocio que se repiten en ciertas épocas del año), art. 69 (dos temporadas consecutivas o tres alternadas dan derecho a ser contratado en las temporadas siguientes), art. 72 (por escrito y por triplicado, con su duración y sus causas objetivas), art. 74 (contratos por períodos menores que, sumados, no pasen los límites; en conjunto, hasta 5 años), art. 76 (si el empleador lo termina sin causa antes de su fecha, una remuneración y media por cada mes que faltaba, con tope de 12) y art. 77, literales a) y d) (si la persona sigue trabajando después del vencimiento, o si demuestra simulación o fraude, el contrato se considera de duración indeterminada)"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35"
   - norma: "Reglamento de la Ley de Fomento del Empleo, D.S. 001-96-TR (revisada el 2026-12-23): art. 83 (copia del contrato a la persona dentro de 3 días hábiles desde que empieza, modificado por el D.S. 007-2017-TR) y art. 84 (el período de prueba solo va en el primer contrato, salvo una labor notoriamente distinta). Texto leído en el compendio de normas laborales del MTPE"
     enlace: "https://cdn.www.gob.pe/uploads/document/file/4001522/Compendio%20de%20Normas%20Laborales%20del%20R%C3%A9gimen%20Privado.pdf?v=1672260464"
@@ -23,8 +23,14 @@ fuentes:
     enlace: "https://cdn.www.gob.pe/uploads/document/file/4001522/Compendio%20de%20Normas%20Laborales%20del%20R%C3%A9gimen%20Privado.pdf?v=1672260464"
   - norma: "SUNAT, «03. Obligaciones del empleador - T-Registro» (revisada el 2026-12-23): plazos del alta, la modificación de datos y la baja, y de sus constancias"
     enlace: "https://orientacion.sunat.gob.pe/03-obligaciones-del-empleador-t-registro"
-  - norma: "TUO de la Ley de CTS, D.S. 001-97-TR, art. 3 (revisada el 2026-12-23): la CTS del tiempo no depositado se paga directamente dentro de las 48 horas del cese"
+  - norma: "TUO de la Ley de CTS, D.S. 001-97-TR, art. 3 (revisada el 2026-12-23): la CTS del tiempo no depositado se paga directamente dentro de las 48 horas del cese; art. 45: la constancia de cese se entrega en ese mismo plazo (revisado el 2026-12-25)"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=37"
+  - norma: "D.S. 001-96-TR, tercera disposición complementaria (revisada el 2026-12-25): extinguido el contrato, la persona recibe dentro de las 48 horas un certificado con su tiempo de servicios y las labores que desempeñó. Texto leído en el compendio de normas laborales del MTPE"
+    enlace: "https://cdn.www.gob.pe/uploads/document/file/4001522/Compendio%20de%20Normas%20Laborales%20del%20R%C3%A9gimen%20Privado.pdf?v=1672260464"
+  - norma: "SUNAFIL, «Conoce los pagos y documentos que debe darte tu empleador tras cesarte» (revisada el 2026-12-25): la liquidación de beneficios sociales se paga en un plazo máximo de 48 horas; además se entregan el certificado de trabajo y la carta de liberación de CTS"
+    enlace: "https://www.gob.pe/institucion/sunafil/noticias/1396896-conoce-los-pagos-y-documentos-que-debe-darte-tu-empleador-tras-cesarte"
+  - norma: "El Peruano, 7 de julio de 2014 (revisada el 2026-12-25): la Corte Suprema, en su II Pleno Jurisdiccional Laboral, trata la demanda de reposición por despido sin causa o fraudulento y fija en 30 días hábiles el plazo para presentarla"
+    enlace: "https://elperuano.pe/noticia/20049-fijan-plazo-de-caducidad-para-interponer-demanda-de-reposicion"
   - norma: "Reglamento de la Ley General de Inspección del Trabajo, D.S. 019-2006-TR, num. 25.5 (revisada el 2026-12-23): es infracción muy grave incumplir lo dispuesto sobre la contratación a plazo determinado, su desnaturalización y su uso fraudulento. Texto leído en el compendio de normas laborales del MTPE"
     enlace: "https://cdn.www.gob.pe/uploads/document/file/4001522/Compendio%20de%20Normas%20Laborales%20del%20R%C3%A9gimen%20Privado.pdf?v=1672260464"
   - norma: "SUNAFIL, nota de prensa del 9 de diciembre de 2024, «¿Vas a contratar personal por época navideña?» (revisada el 2026-12-23): el contrato indeterminado es la regla y los contratos a plazo fijo, la excepción; no celebrar por escrito el contrato o no entregarle un ejemplar a la persona son infracciones muy graves"
@@ -51,7 +57,7 @@ La SUNAFIL lo recordó en su aviso por la campaña de Navidad de 2024: el contra
 Si el contrato venció y la persona siguió viniendo, ya no tiene un trabajador temporal: tiene un integrante indefinido. Eso no es un castigo. Es otra forma de relación, con otras reglas:
 
 - **Ya no hay fecha de fin.** El trabajo sigue hasta que la persona renuncie o usted tenga una causa justa para despedirla.
-- **Terminar después ya no es un vencimiento: es un despido.** Pasado el período de prueba (tres meses, por regla, contados desde que la persona empezó), si lo termina sin causa justa le toca pagar una indemnización.
+- **Terminar después ya no es un vencimiento: es un despido.** Pasado el período de prueba (tres meses, por regla, contados desde que la persona empezó), si trabaja 4 horas o más al día para usted y lo termina sin causa justa, la persona puede cobrar una indemnización o pedir al juez volver a su puesto.
 - **Un papel con fecha de diciembre no lo arregla.** Firmar en enero una renovación «con fecha de antes» es poner una fecha falsa en un documento. Y si la persona demuestra simulación o fraude, la ley también considera indefinido el contrato (art. 77, literal d).
 
 Si eso ya le pasó y no quiere quedarse con la persona, no improvise. Hable primero con su contador o con un abogado laboralista.
@@ -68,9 +74,9 @@ Si todavía necesita a la persona y la causa temporal sigue siendo real, firme u
 
 Si ya no la necesita, deje que el contrato termine en su fecha. La ley no le pide un aviso previo, pero nuestro consejo es entregar una carta corta unos días antes, con copia firmada por la persona:
 
-> [Nombre]: le recordamos que su contrato de trabajo vence el [fecha]. Ese será su último día. Su liquidación estará lista el [fecha]. Gracias por su trabajo en esta campaña.
+> [Nombre]: le recordamos que su contrato de trabajo vence el [fecha]. Ese será su último día. Le pagaremos su liquidación dentro de las 48 horas siguientes. Gracias por su trabajo en esta campaña.
 
-Así nadie llega el 2 de enero «por si acaso». Después, pague su liquidación: el sueldo de los últimos días, las vacaciones truncas, la CTS que no se depositó y la gratificación, si todavía le debe alguna. La CTS se paga dentro de las 48 horas de la salida ([TUO de la Ley de CTS, art. 3](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=37)). Cómo calcular cada parte está en la guía de la [liquidación](/blog/liquidacion/).
+Así nadie llega el 2 de enero «por si acaso». Después, pague su liquidación: el sueldo de los últimos días, las vacaciones truncas, la CTS que no se depositó y la gratificación, si todavía le debe alguna. Pague toda la liquidación dentro de las 48 horas de la salida ([TUO de la Ley de CTS, art. 3](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=37), y [SUNAFIL](https://www.gob.pe/institucion/sunafil/noticias/1396896-conoce-los-pagos-y-documentos-que-debe-darte-tu-empleador-tras-cesarte)). En ese plazo entregue también el certificado de trabajo (D.S. 001-96-TR) y la constancia de cese, con la que la persona retira su CTS del banco (TUO de la Ley de CTS, art. 45). Cómo calcular cada parte está en la guía de la [liquidación](/blog/liquidacion/).
 
 ### 3. Quedarse con la persona, sabiendo lo que significa
 
@@ -84,7 +90,7 @@ Antes de decidir, haga la cuenta de lo que le cuesta un integrante al año con l
 <li><span class="fig-pasos-cuando">Antes del 31</span><span class="fig-pasos-titulo">Revise las fechas</span><span class="fig-pasos-detalle">Haga la lista de los contratos que vencen y anote el día exacto de cada uno.</span></li>
 <li><span class="fig-pasos-cuando">Antes del 31</span><span class="fig-pasos-titulo">Decida</span><span class="fig-pasos-detalle">Renovar, terminar o quedarse con la persona como indefinida.</span></li>
 <li><span class="fig-pasos-cuando">Antes del último día</span><span class="fig-pasos-titulo">Firme o avise por escrito</span><span class="fig-pasos-detalle">El contrato nuevo, o la carta que dice cuál es el último día.</span></li>
-<li><span class="fig-pasos-cuando">En los días siguientes</span><span class="fig-pasos-titulo">Registre y pague</span><span class="fig-pasos-detalle">La baja o el cambio en el T-Registro, y la liquidación de quien se va.</span></li>
+<li><span class="fig-pasos-cuando">En los días siguientes</span><span class="fig-pasos-titulo">Registre y pague</span><span class="fig-pasos-detalle">La baja o el cambio en el T-Registro, y la liquidación de quien se va, dentro de las 48 horas.</span></li>
 </ol>
 <figcaption>Los cuatro pasos de esta guía. Se basan en el TUO del D. Leg. 728, arts. 72 y 77, y en el D.S. 018-2007-TR, art. 4-A.</figcaption>
 </figure>
@@ -170,3 +176,5 @@ Entonces el contrato termina en su fecha, igual que si usted no renovara. Le pag
 2. **Decida uno por uno**, antes del jueves 31: renovar, terminar o quedarse con la persona como indefinida.
 3. **Firme o entregue la carta** antes de la fecha de fin, con copia para la persona.
 4. **Ponga en su agenda el lunes 4 de enero** para las bajas en el T-Registro, y prepare las liquidaciones para pagarlas a tiempo.
+
+**Si el 31 de diciembre ya pasó**, revise hoy quién siguió viniendo sin un contrato nuevo. No firme nada con fecha atrasada: por regla, esa persona ya tiene un contrato indefinido. Actualice su registro en el T-Registro cuanto antes y, si pensaba terminar la relación, hable primero con su contador o un abogado. Si la persona no volvió, registre su baja y pague la liquidación que esté pendiente sin esperar más.

@@ -161,7 +161,7 @@ Pasa más de lo que debería: el negocio no pide el reembolso a EsSalud y, como 
 Lo que usted puede hacer:
 
 1. **Recuerde la regla con amabilidad.** Al trabajador en planilla, el subsidio se lo paga el empleador junto con el sueldo. Que EsSalud le devuelva el dinero al negocio es un trámite del negocio, no suyo.
-2. **Pregunte en EsSalud si le pueden pagar directo.** Las páginas oficiales no coinciden: la de EsSalud dice que, para quien está en planilla, paga el empleador y luego pide el reembolso; la ficha de gob.pe dice que el trámite también lo puede hacer el asegurado. Antes de presentar el Formulario 1040 con su CITT, confirme qué le van a pedir y si le van a pagar a usted.
+2. **Pida por escrito que cumpla.** Si su empleador no paga, el pago sigue siendo su obligación. Pregunte en EsSalud cómo proceder.
 3. **Cuide el plazo.** Hay **6 meses** desde que terminó su descanso para pedir el subsidio. Si presentó el canje de un certificado particular, ese plazo se detiene hasta que EsSalud le da el CITT.
 4. **Si nada funciona, consulte a SUNAFIL**, la autoridad que inspecciona el trabajo. Lleve sus pruebas: el mensaje con el aviso, la foto del certificado, el cargo y la boleta con el descuento.
 

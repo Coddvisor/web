@@ -116,7 +116,7 @@ No quiere decir que deba pedir exactamente eso. Quiere decir que ahora sabe **cu
 Si el sueldo no se mueve, hay otras cosas que cambian su cuenta:
 
 1. **Una ayuda para el pasaje.** Si le dan S/ 10 por cada día que va, Luis recupera los S/ 260. Aun así, cada hora fuera de casa le saldría en S/ 4.90: mejor, pero todavía por debajo del trabajo cerca. Sirve para ver que el viaje en sí también pesa.
-2. **Un horario que esquive la hora punta.** Entrar a las 10 de la mañana en lugar de a las 8 puede bajar el viaje de hora y media a una hora. Eso le devuelve 26 horas al mes.
+2. **Un horario que esquive la hora punta.** Entrar a las 10 de la mañana en lugar de a las 8 puede bajar la ida de hora y media a una hora: son 13 horas al mes. Si la salida también esquiva la hora punta, son 26.
 3. **Trabajar en la sede más cercana**, si el negocio tiene más de una.
 4. **Cinco días en vez de seis.** Un día menos de viaje a la semana es un día menos de pasaje y de horas en el carro.
 

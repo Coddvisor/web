@@ -130,7 +130,7 @@ Este paso toma un minuto y le evita los errores que más se notan. Antes de envi
 - ¿El PDF abre? ¿Se ve su nombre arriba y su celular?
 - ¿Quedó algún corchete sin cambiar?
 
-Si todo está bien, reenvíe ese mismo correo al correo del aviso, o repita los pasos. Al reenviar, revise que el asunto no haya quedado con «RV:» o «Fwd:» delante: bórrelo.
+Si todo está bien, escriba un correo nuevo para la empresa, con el mismo asunto, mensaje y PDF. No use «Reenviar»: la empresa vería que es un correo de prueba que usted se mandó.
 
 <figure class="fig-lista">
 <p class="fig-rotulo">Antes de enviar, revise</p>
@@ -150,7 +150,7 @@ Toque «Enviar» y espere unos segundos con buena señal o con wifi. Un PDF tard
 
 Luego abra la carpeta **«Enviados»** (en algunos celulares está en el menú de las tres rayas). Si su correo está ahí, salió. Si está en **«Bandeja de salida»** o en **«Borradores»**, no salió: revise su conexión y tóquelo para enviarlo de nuevo.
 
-Si a los pocos minutos le llega un correo que dice que el mensaje «no se pudo entregar», casi siempre es el correo del aviso mal copiado. Vuelva al aviso, cópielo otra vez y reenvíe.
+Si a los pocos minutos le llega un correo que dice que el mensaje «no se pudo entregar», casi siempre es el correo del aviso mal copiado. Vuelva al aviso, cópielo otra vez y envíelo de nuevo.
 
 Anote en su celular o en un cuaderno a qué empresa escribió, el puesto y la fecha. Cuando postule a varios avisos a la vez, esa lista le dice a quién insistir y cuándo.
 

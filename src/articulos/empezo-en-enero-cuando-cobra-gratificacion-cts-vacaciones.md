@@ -29,6 +29,8 @@ fuentes:
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=37"
   - norma: "D. Leg. 713, texto actualizado por El Peruano (revisado el 2026-12-23): art. 10 (30 días calendario de vacaciones por cada año completo de servicios, con récord de 260 días de labor efectiva si trabaja seis días a la semana o 210 si trabaja cinco; por acuerdo escrito se pueden adelantar días a cuenta del periodo futuro, texto del D. Leg. 1405); art. 11 (el año se cuenta desde la fecha de ingreso); art. 14 (la fecha de las vacaciones se fija de común acuerdo y, a falta de acuerdo, decide el empleador); art. 16 (la remuneración vacacional se paga antes del descanso); art. 22 (vacaciones truncas por dozavos y treintavos); art. 23 (si no las goza dentro del año siguiente, se paga además una indemnización). Su reglamento, D.S. 012-92-TR, art. 11 (jornada mínima de 4 horas) y art. 23 (para las truncas, al menos un mes de servicios)"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=110007"
+  - norma: "SUNAFIL, nota del 17 de enero de 2025 (revisada el 2026-12-25): con menos de 4 horas diarias, el descanso «se limitará a sólo seis días de descanso, de acuerdo al Convenio N° 52 de la OIT»"
+    enlace: "https://www.gob.pe/institucion/sunafil/noticias/1092181-cuando-te-corresponden-vacaciones-todo-lo-que-necesitas-saber-para-planificar-tu-descanso"
   - norma: "D.S. 015-2026-TR, art. 1 (El Peruano, 28 de septiembre de 2026; revisado el 2026-12-23): la remuneración mínima sube a S/ 1,230 desde el 1 de octubre de 2026; un segundo tramo de S/ 70, hasta S/ 1,300, se fijará por decreto supremo a emitirse en el primer semestre de 2027"
     enlace: "https://busquedas.elperuano.pe/dispositivo/EX/2559163-1"
   - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, art. 50 (pequeña empresa: media gratificación y CTS de 15 remuneraciones diarias por año) y art. 55 (vacaciones de 15 días) (revisado el 2026-12-23)"
@@ -50,7 +52,7 @@ No es un error de su empleador. Así cuentan las normas. Esta guía le pone su p
 <li><span class="fig-pasos-cuando">Enero de 2027</span><span class="fig-pasos-titulo">Empieza a trabajar</span><span class="fig-pasos-detalle">Desde el primer mes ya gana CTS.</span></li>
 <li><span class="fig-pasos-cuando">Hasta el 30 de abril</span><span class="fig-pasos-titulo">Avise por escrito en qué banco quiere su CTS</span></li>
 <li><span class="fig-pasos-cuando">Hasta el 15 de mayo</span><span class="fig-pasos-titulo">Primera CTS</span><span class="fig-pasos-detalle">Por los meses y días de enero a abril. En 2027 el 15 es sábado: puede llegar hasta el lunes 17.</span></li>
-<li><span class="fig-pasos-cuando">Hasta el 15 de julio</span><span class="fig-pasos-titulo">Primera gratificación</span><span class="fig-pasos-detalle">Proporcional: enero no cuenta si entró a mitad de mes.</span></li>
+<li><span class="fig-pasos-cuando">Hasta el 15 de julio</span><span class="fig-pasos-titulo">Primera gratificación</span><span class="fig-pasos-detalle">Proporcional: enero solo cuenta si lo trabajó completo.</span></li>
 <li><span class="fig-pasos-cuando">Noviembre y diciembre</span><span class="fig-pasos-titulo">CTS y gratificación completas</span><span class="fig-pasos-detalle">Ya trabajó el semestre entero.</span></li>
 <li><span class="fig-pasos-cuando">Enero de 2028</span><span class="fig-pasos-titulo">Vacaciones ganadas</span><span class="fig-pasos-detalle">30 días, a tomar dentro del año siguiente.</span></li>
 </ol>
@@ -92,7 +94,7 @@ Los depósitos van en mayo y en noviembre, dentro de los primeros 15 días de ca
 
 **Una tarea antes del 30 de abril.** Dígale a su empleador, por escrito y con cargo, en qué banco quiere su CTS, en qué tipo de cuenta y en qué moneda (art. 23). Si no lo hace, su empleador elige por usted y la pone a plazo fijo.
 
-Ojo con las horas. La CTS solo corresponde si trabaja **4 horas diarias o más**, en promedio (art. 4). Lo mismo pasa con las vacaciones.
+Ojo con las horas. La CTS solo corresponde si trabaja **4 horas diarias o más**, en promedio (art. 4). Con menos de 4 horas tampoco le tocan los 30 días de vacaciones, pero SUNAFIL reconoce [al menos 6 días de descanso al año](https://www.gob.pe/institucion/sunafil/noticias/1092181-cuando-te-corresponden-vacaciones-todo-lo-que-necesitas-saber-para-planificar-tu-descanso).
 
 ## El ejemplo, en soles
 
@@ -144,6 +146,7 @@ Además del año, hay que cumplir un mínimo de días trabajados, que la ley lla
 
 - Si trabaja seis días a la semana: al menos 260 días de trabajo en el año.
 - Si trabaja cinco días a la semana: al menos 210.
+- Si trabaja tres o cuatro días a la semana: no pasar de 10 faltas injustificadas.
 
 Lo que conviene saber de sus primeras vacaciones:
 

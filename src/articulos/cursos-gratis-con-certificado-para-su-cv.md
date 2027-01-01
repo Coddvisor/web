@@ -15,7 +15,7 @@ enlaces:
 fuentes:
   - norma: "Ministerio de Trabajo y Promoción del Empleo, campaña «Capacíta-T» en gob.pe (revisada el 2026-12-23): es la plataforma de capacitación virtual, gratuita y masiva del Ministerio; «la formación y la certificación son totalmente gratuitas»; los cursos son asincrónicos, y cada certificado lleva un código QR para que el empleador compruebe que es auténtico"
     enlace: "https://www.gob.pe/institucion/mtpe/campa%C3%B1as/126727-capacita-t"
-  - norma: "Capacíta-T, plataforma oficial del Ministerio de Trabajo y Promoción del Empleo, «Preguntas frecuentes» (revisada el 2026-12-23): los cursos y la certificación son gratuitos; la duración de cada curso figura en su descripción; el avance se guarda solo; el certificado se descarga después de completar el contenido y aprobar todas las evaluaciones, y dice las horas de la descripción del curso"
+  - norma: "Capacíta-T, plataforma oficial del Ministerio de Trabajo y Promoción del Empleo, «Preguntas frecuentes» (revisada el 2026-12-25): los cursos y la certificación son gratuitos; además del Ministerio, dictan cursos otras instituciones aliadas; la duración de cada curso figura en su descripción; el avance se guarda solo; el certificado se descarga después de completar el contenido y aprobar todas las evaluaciones, y dice las horas de la descripción del curso"
     enlace: "https://capacitacionlaboral.trabajo.gob.pe/preguntas-frecuentes/"
   - norma: "gob.pe, «Obtener capacitación y certificación en Empleos Perú» (revisada el 2026-12-23): cursos gratuitos con certificación, en línea, con usuario de Empleos Perú; en los cursos del Ministerio, el certificado pide un promedio de 13 o más, y con 11 o 12 solo se descarga una constancia de participación"
     enlace: "https://www.gob.pe/23794-obtener-capacitacion-y-certificacion-en-empleos-peru"
@@ -108,7 +108,9 @@ En el CV, el curso va en una línea propia, en una parte que se llame **Cursos**
 
 Use este molde:
 
-> [Nombre del curso, tal como sale en el certificado]. Ministerio de Trabajo y Promoción del Empleo, Capacíta-T. [Mes y año]. [Horas] horas. Certificado con código QR.
+> [Nombre del curso, tal como sale en el certificado]. [Entidad que figura en el certificado], en Capacíta-T. [Mes y año]. [Horas] horas. Certificado con código QR.
+
+No todos los cursos de la plataforma son del Ministerio: también hay de instituciones aliadas. Ponga la entidad que figura en su certificado.
 
 Y debajo, si le cabe, una frase con lo que aprendió a hacer:
 
@@ -128,9 +130,9 @@ El mensaje es donde un curso pesa más, porque quien lo lee todavía no abrió s
 
 Por WhatsApp, por ejemplo:
 
-> Buenas tardes. Vi su aviso de cajera. Vivo en Comas y puedo trabajar en las tardes. Este mes terminé un curso de atención al cliente del Ministerio de Trabajo, con certificado. Le adjunto mi CV. ¿Puedo pasar a conversar?
+> Buenas tardes. Vi su aviso de cajera. Vivo en Comas y puedo trabajar en las tardes. Este mes terminé un curso de atención al cliente en Capacíta-T, con certificado. Le adjunto mi CV. ¿Puedo pasar a conversar?
 
-Fíjese en lo que hace esa línea: dice qué curso, de quién es y que ya está terminado. No dice «tengo muchos cursos». Dice uno, y lo une al puesto.
+Fíjese en lo que hace esa línea: dice qué curso, dónde lo llevó y que ya está terminado. No dice «tengo muchos cursos». Dice uno, y lo une al puesto.
 
 En la entrevista, prepare una respuesta corta para cuando le pregunten por él: qué aprendió y un caso en que lo usaría. Por ejemplo: «Aprendí a responder a un cliente molesto sin discutir. Si alguien reclama un vuelto, primero lo escucho y luego reviso la caja con él».
 
@@ -141,7 +143,7 @@ Según el Ministerio, en Capacíta-T el curso y el certificado son gratuitos. Si
 <figure class="fig-lista">
 <p class="fig-rotulo">Antes de inscribirse, revise</p>
 <ul class="fig-lista-puntos" role="list">
-<li>¿Entró desde la página oficial?<span class="fig-lista-porque">La dirección termina en trabajo.gob.pe o es gob.pe.</span></li>
+<li>¿Entró desde la página oficial?<span class="fig-lista-porque">Empiece en una dirección de trabajo.gob.pe o gob.pe. Un curso de una institución aliada puede abrirse en la plataforma de ella.</span></li>
 <li>¿Le pidieron un pago, un depósito o un Yape?<span class="fig-lista-porque">El curso y el certificado son gratis: no pague.</span></li>
 <li>¿Le prometen trabajo si paga el curso?<span class="fig-lista-porque">Pedir dinero para acceder a un puesto es una señal de alerta.</span></li>
 <li>¿Le pidieron su clave o un código que le llegó por mensaje?<span class="fig-lista-porque">No los comparta con nadie.</span></li>

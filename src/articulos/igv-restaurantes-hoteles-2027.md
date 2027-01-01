@@ -19,8 +19,10 @@ fuentes:
     enlace: "https://busquedas.elperuano.pe/dispositivo/NL/2357993-3"
   - norma: "Ley 31556, art. 2 (revisada el 2026-12-23): alcanza a personas naturales o jurídicas con rentas de empresa cuya actividad principal es restaurantes, hoteles o alojamientos turísticos, con al menos el 70 % de sus ingresos de esas actividades (art. 2.2); solo a micro y pequeñas empresas afectas al IGV según el art. 5 del D.S. 013-2013-PRODUCE (art. 2.3); no a las que tienen vinculación económica con otras empresas o forman un grupo económico que en conjunto no cumple (art. 2.4)"
     enlace: "https://leyes.congreso.gob.pe/Documentos/2021_2026/ADLP/Texto_Consolidado/31556-TXM.pdf"
-  - norma: "SUNAT, Orientación tributaria, «10. Reducción del IGV para micro y pequeñas empresas de las actividades de restaurantes, hoteles y alojamientos turísticos» (revisada el 2026-12-23): en 2026, 8 % de IGV más 2.5 % de Impuesto de Promoción Municipal, 10.5 % en total; en 2027, 12 % más 3 %, 15 % en total. Ventas de hasta 1,700 UIT; si deja de cumplir un requisito, paga el 18 % desde el mes siguiente; se declara con el Formulario Virtual 621"
+  - norma: "SUNAT, Orientación tributaria, «10. Reducción del IGV para micro y pequeñas empresas de las actividades de restaurantes, hoteles y alojamientos turísticos» (revisada el 2026-12-23): en 2026, 8 % de IGV más 2.5 % de Impuesto de Promoción Municipal, 10.5 % en total; en 2027, 12 % más 3 %, 15 % en total. Ventas de hasta 1,700 UIT; si deja de cumplir los límites, paga el 18 % desde el mes subsiguiente al último que se usó para verificarlos; se declara con el Formulario Virtual 621"
     enlace: "https://orientacion.sunat.gob.pe/reduccion-del-igv-para-restaurantes-hoteles-y-alojamiento-turisticos-1"
+  - norma: "D.S. 237-2022-EF, reglamento de la Ley 31556, art. 6.1 (revisada el 2026-12-25, copia de la separata de El Peruano publicada por un tercero, LP Derecho): si se incumple el límite máximo de ventas o el mínimo de ingresos, la tasa especial se pierde desde el primer día calendario del mes subsiguiente al último que se empleó para la verificación"
+    enlace: "https://img.lpderecho.pe/wp-content/uploads/2022/10/Decreto-supremo-237-2022-EF-LPDerecho.pdf"
   - norma: "Ley 32387, art. 2 (revisada el 2026-12-23): el Impuesto de Promoción Municipal sube de forma gradual, 0.5 puntos por año desde 2026; la tasa general sigue en 18 % en total. Publicada en El Peruano el 16 de junio de 2025"
     enlace: "https://busquedas.elperuano.pe/dispositivo/EX/2410141-1"
   - norma: "TUO de la Ley del IGV (D.S. 055-99-EF), art. 4, incs. a) y c) (revisada el 2026-12-23): el impuesto nace en la venta de bienes cuando se emite el comprobante o se entrega el bien, y en los servicios cuando se emite el comprobante o se cobra, lo que ocurra primero"
@@ -43,7 +45,7 @@ La tasa especial no es para cualquier restaurante u hotel. Es para los que cumpl
 
 **Si está en el Nuevo RUS, esto no le cambia nada.** Su cuota mensual ya reemplaza al IGV. Sus precios se quedan como están.
 
-Si un mes deja de cumplir un requisito, desde el mes siguiente paga el 18 % general. Si no está seguro de estar dentro, pregúntele a su contador antes del 1 de enero. Es la pregunta más barata del año.
+Si deja de cumplir el tope de ventas o el 70 %, pierde la tasa especial y paga el 18 % desde el mes subsiguiente al último que se usó para comprobarlo: no desde el mes que sigue, sino desde el otro ([D.S. 237-2022-EF, art. 6.1](https://img.lpderecho.pe/wp-content/uploads/2022/10/Decreto-supremo-237-2022-EF-LPDerecho.pdf)). Pídale a su contador la fecha exacta. Si no está seguro de estar dentro, pregúntele a su contador antes del 1 de enero. Es la pregunta más barata del año.
 
 ## De 10.5 % a 15 %: lo que dice la ley y hasta cuándo dura
 
@@ -100,7 +102,7 @@ Son S/ 0.43 menos por menú. Parece poco, pero es casi una de cada cinco monedas
 
 **Si tiene un hotel o un hospedaje,** la cuenta es la misma. Una habitación de S/ 100 la noche le deja S/ 90.50 en 2026 (S/ 100 ÷ 1.105) y S/ 86.96 en 2027 (S/ 100 ÷ 1.15). Son S/ 3.54 menos por noche, con la misma cama y la misma limpieza.
 
-Haga la suya con sus precios en la [calculadora del IGV](/herramientas/igv/): elija la tasa especial y el año, y escriba su precio.
+Haga la suya con sus precios: para 2027, divida su precio entre 1.15. La [calculadora del IGV](/herramientas/igv/) usa la tasa del año en que la abre: con la tasa especial elegida, calcula con 10.5 % hasta el 31 de diciembre de 2026 y con 15 % desde el 1 de enero de 2027.
 
 ## Tres caminos para su precio, con sus cuentas
 
@@ -158,6 +160,8 @@ El cambio de tasa no es solo una cuenta: su caja tiene que emitir bien desde la 
 
 ## Su siguiente paso, hoy
 
-Tome su plato más vendido y haga tres números: lo que le queda hoy, lo que le quedará el 1 de enero con el mismo precio y el precio que necesita para quedarse igual. Le toma cinco minutos con la [calculadora del IGV](/herramientas/igv/).
+Tome su plato más vendido y haga tres números: lo que le queda hoy, lo que le quedará el 1 de enero con el mismo precio y el precio que necesita para quedarse igual. Le toma cinco minutos con la calculadora del celular: divida su precio entre 1.105 para lo de hoy y entre 1.15 para 2027, y a cada resultado réstele sus costos. Para el precio que lo deja igual, multiplique por 1.15 lo que le toca hoy de ese precio.
 
 Con esos tres números, decida uno de los tres caminos antes del 31 de diciembre. Cambie la tasa en su sistema, ponga el cartel si sube y revise la primera boleta del año. Así el 1 de enero no le sorprende a usted: a lo más, le cambia la pizarra a su cliente.
+
+**Si el 1 de enero ya pasó**, revise hoy las boletas emitidas desde ese día. Si salieron con 10.5 %, cambie la tasa en su sistema y pregunte a su contador cómo corregirlas y declarar esas ventas, porque desde el 1 de enero les toca 15 %. Después decida su precio con los mismos tres números.

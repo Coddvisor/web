@@ -25,6 +25,8 @@ fuentes:
     enlace: "https://elperuano.pe/noticia/305879-desde-hoy-rige-la-nueva-rmv-sueldo-minimo-sube-a-s-1230-y-cambia-otros-conceptos-laborales"
   - norma: "MTPE, Guía «Asignación familiar» (2023; revisada el 2026-12-23), que resume el D.S. 035-90-TR, arts. 3, 4, 5, 6, 7, 8 y 10, y la Ley 31600: requisitos (vínculo laboral vigente, sueldo no fijado por negociación colectiva y acreditar la existencia del hijo); se paga desde que el trabajador acredita al hijo y en la misma forma que el sueldo; si madre y padre trabajan en la misma empresa, la reciben los dos; con dos empleadores, se recibe en cada uno; es remunerativa y entra en el cálculo de gratificaciones, vacaciones y CTS; algunos regímenes especiales no la incluyen; no pagarla es infracción grave (D.S. 019-2006-TR, art. 24.4); consulta gratuita 0800 1 6872"
     enlace: "https://cdn.www.gob.pe/uploads/document/file/4526096/guia_asignacion_familiar%202023.pdf"
+  - norma: "El Peruano, 20 de enero de 2026, columna de un abogado laboralista (revisada el 2026-12-25): a partir de la Casación Laboral 2630-2009 Huaura, los jueces reconocen la asignación familiar aun a quien está afiliado a un sindicato o se beneficia de un convenio colectivo; la Casación 14443-2015 Junín y otras señalan que el derecho nace por la sola existencia de la condición, se haya comunicado o no, por lo que un juez podría disponer el pago retroactivo"
+    enlace: "https://www.elperuano.pe/noticia/287527-tienes-hijos-revisa-si-te-corresponde-asignacion-familiar-y-exigela-hoy-en-planilla"
   - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, art. 50 (revisada el 2026-12-23): el régimen laboral especial de la micro y pequeña empresa comprende remuneración, jornada, horario y sobretiempo, descanso semanal, vacaciones, feriados y protección contra el despido; a la pequeña empresa le suma seguro de riesgo, seguro de vida, utilidades, CTS y gratificaciones. La asignación familiar no está en la lista; el mismo artículo permite pactar mejores condiciones. La Ley 32353, art. 44, repite esa lista; según su novena disposición final, entra en vigencia al día siguiente de publicado su reglamento"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=76"
 ---
@@ -57,7 +59,7 @@ Tres cosas que sorprenden a casi todos:
 Le corresponde si cumple las tres condiciones que lista la guía del Ministerio de Trabajo (MTPE):
 
 1. **Trabaja en planilla en una empresa privada**, con contrato vigente. No importa desde cuándo.
-2. **Su sueldo no lo fija un convenio colectivo.** Si su sueldo se negocia por convenio, lo que reciba por sus hijos depende de ese convenio.
+2. **Su sueldo no lo fija un convenio colectivo, aunque los jueces han ido más allá.** La condición es la que dicen la ley y la guía. Pero, a partir de una casación de la Corte Suprema (Cas. Lab. 2630-2009 Huaura), un juez puede reconocerla también a quien está en un sindicato o tiene convenio. Si es su caso, no la dé por perdida: revise qué le da su convenio por sus hijos y consulte al MTPE.
 3. **Tiene a su cargo al menos un hijo** en alguno de estos casos:
    - Menor de 18 años.
    - Mayor de 18 que sigue estudios superiores o universitarios, hasta que termine o hasta los 24 años.
@@ -74,7 +76,7 @@ Es la pregunta que más se repite. Sí le toca, mientras su hijo siga en un inst
 
 ## Qué entregar para empezar a cobrar
 
-La norma pide algo simple: que usted **acredite la existencia de su hijo**. Y fija desde cuándo se paga: desde el momento en que lo acredita, junto con su sueldo, en la misma forma en que se lo pagan.
+La norma pide algo simple: que usted **acredite la existencia de su hijo**. Según la guía del MTPE, se paga desde el momento en que lo acredita, junto con su sueldo, en la misma forma en que se lo pagan. Sobre los meses anteriores, vea «Si no se la pagan».
 
 En la práctica, lleve:
 
@@ -82,17 +84,17 @@ En la práctica, lleve:
 - **Hijo de 18 a 24 que estudia:** lo anterior y una constancia de estudios del instituto o la universidad, del ciclo en curso.
 - **Hijo con discapacidad severa:** lo anterior y el certificado de discapacidad emitido por la autoridad de salud.
 
-Entréguelo por escrito y guarde la prueba: un correo con el adjunto o una copia firmada como «recibido». Esa fecha es la que cuenta.
+Entréguelo por escrito y guarde la prueba: un correo con el adjunto o una copia firmada como «recibido». Así puede demostrar cuándo avisó.
 
 <figure class="fig-pasos">
 <p class="fig-rotulo">Cómo pedir la asignación familiar</p>
 <ol class="fig-pasos-lista" role="list">
 <li><span class="fig-pasos-cuando">Hoy</span><span class="fig-pasos-titulo">Revise su boleta</span><span class="fig-pasos-detalle">Busque la línea «Asignación familiar».</span></li>
 <li><span class="fig-pasos-cuando">Esta semana</span><span class="fig-pasos-titulo">Junte el documento</span><span class="fig-pasos-detalle">Partida o DNI del hijo, y constancia de estudios si es mayor de 18.</span></li>
-<li><span class="fig-pasos-cuando">Al entregarlo</span><span class="fig-pasos-titulo">Mándelo por escrito</span><span class="fig-pasos-detalle">Guarde la fecha: desde ahí se le debe.</span></li>
+<li><span class="fig-pasos-cuando">Al entregarlo</span><span class="fig-pasos-titulo">Mándelo por escrito</span><span class="fig-pasos-detalle">Guarde la prueba de la entrega.</span></li>
 <li><span class="fig-pasos-cuando">El próximo pago</span><span class="fig-pasos-titulo">Revise la boleta otra vez</span><span class="fig-pasos-detalle">Deben ser S/ 123 más.</span></li>
 </ol>
-<figcaption>Los cuatro pasos de esta guía. Se paga desde que acredita a su hijo: D.S. 035-90-TR, art. 10, según la guía del MTPE.</figcaption>
+<figcaption>Los cuatro pasos de esta guía. Se paga desde que acredita a su hijo: D.S. 035-90-TR, art. 10, según la guía del MTPE. Sobre los meses anteriores, vea «Si no se la pagan».</figcaption>
 </figure>
 
 ## Un mensaje para pedirla
@@ -101,7 +103,7 @@ No hace falta un abogado ni un tono de reclamo. Casi siempre, la asignación no 
 
 > Buenos días, [nombre de quien ve la planilla]. Le escribo para pedir que se incluya la asignación familiar en mi sueldo. Tengo a mi cargo a mi hijo [nombre], de [edad] años. Le adjunto su [partida de nacimiento / DNI] [y su constancia de estudios]. ¿Me confirma desde qué pago la verá en mi boleta? Gracias. [Su nombre y DNI]
 
-Si le responden que «no corresponde», pida con amabilidad que le digan por qué, también por escrito. Hay razones válidas (un convenio colectivo, el régimen de microempresa, que vemos abajo) y otras que no lo son.
+Si le responden que «no corresponde», pida con amabilidad que le digan por qué, también por escrito. Algunas razones pueden ser válidas, como el régimen de microempresa, que vemos abajo, y otras no. Si le dicen que es por un convenio colectivo, recuerde que un juez puede reconocerla igual.
 
 ## En la micro y pequeña empresa: lo que dice la norma y lo que no
 
@@ -139,11 +141,11 @@ Y aquí viene lo que casi nadie cuenta: como es remunerativa, **también entra e
 Vaya por partes, de lo más simple a lo más formal:
 
 1. **Pregunte y entregue el documento**, con el mensaje de arriba. Casi siempre se arregla ahí.
-2. **Si le dicen que no, pida la razón por escrito.** Revise si es por el régimen de microempresa o por un convenio.
+2. **Si le dicen que no, pida la razón por escrito.** Revise si es por el régimen de microempresa o por un convenio; con convenio, todavía puede corresponderle.
 3. **Consulte gratis al MTPE** (0800 1 6872) con su boleta y su contrato a la mano.
 4. **Si le corresponde y no se la pagan**, la norma califica como infracción grave no pagar completos y a tiempo los beneficios que da la ley. Puede presentar una denuncia ante la SUNAFIL.
 
-¿Y los meses que ya pasaron? La norma dice que se paga desde que usted acredita a su hijo. Si cree que le deben meses anteriores, plantéelo en su consulta al MTPE: depende de su caso.
+¿Y los meses que ya pasaron? La guía del MTPE dice que se paga desde que usted acredita a su hijo. Pero la Corte Suprema, en casos como la Casación 14443-2015 Junín, ha señalado que el derecho nace por tener al hijo, se haya avisado o no, y un juez puede ordenar el pago de meses anteriores. No los dé por perdidos: plantéelo en su consulta al MTPE.
 
 ## Antes de aceptar un trabajo
 

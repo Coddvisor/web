@@ -15,6 +15,10 @@ enlaces:
 fuentes:
   - norma: "D. Leg. 713, art. 10, modificado por el D. Leg. 1405 (revisada el 2026-12-23): en el régimen general, 30 días calendario por cada año completo de servicios, con el récord de 260 días de trabajo efectivo (seis días a la semana) o 210 (cinco días); por acuerdo escrito se pueden adelantar días, y si la persona se va, lo adelantado que no cubran sus vacaciones truncas no se le cobra"
     enlace: "https://busquedas.elperuano.pe/api/visor_html/1690481-1"
+  - norma: "D. Leg. 713, arts. 10 (inc. c) y 12 (revisada el 2026-12-25): con 3 o 4 días de trabajo a la semana, el límite es de 10 faltas injustificadas; para el récord cuentan, entre otros, hasta 60 días al año de enfermedad o accidente, el descanso pre y posnatal, las faltas autorizadas y las vacaciones del año anterior"
+    enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=110007"
+  - norma: "SUNAFIL, nota «¿Cuándo te corresponden vacaciones?», 17 de enero de 2025 (revisada el 2026-12-25): quien trabaja menos de 4 horas diarias tiene 6 días de descanso, de acuerdo al Convenio N.° 52 de la OIT"
+    enlace: "https://www.gob.pe/institucion/sunafil/noticias/1092181-cuando-te-corresponden-vacaciones-todo-lo-que-necesitas-saber-para-planificar-tu-descanso"
   - norma: "D. Leg. 713, art. 17, modificado por el D. Leg. 1405 (revisada el 2026-12-23): a pedido escrito de la persona, 15 días se toman seguidos o en un tramo de 7 y otro de 8, y el resto puede tomarse en tramos desde un día; el orden se fija por acuerdo escrito"
     enlace: "https://busquedas.elperuano.pe/api/visor_html/1690481-1"
   - norma: "D. Leg. 713, art. 19, modificado por el D. Leg. 1405 (revisada el 2026-12-23): el descanso puede reducirse de 30 a 15 días con la compensación de 15 días de remuneración, por acuerdo escrito, y solo sobre los días que se pueden tomar sueltos"
@@ -55,7 +59,9 @@ Por cada año completo de trabajo le corresponden:
 
 Fíjese en la palabra «inscrita». Si la empresa pequeña no está en el registro, el régimen especial no se le aplica: le debe sus vacaciones como cualquier empresa del régimen general, aunque venda poco ([D.S. 008-2008-TR, art. 29](https://www.sunat.gob.pe/orientacion/mypes/normas/ds008-2008.pdf)). Cómo averiguarlo en un minuto, con el RUC de la empresa, lo explica la guía del [REMYPE](/blog/remype/).
 
-Hay una condición más: el récord. Para ganar sus días, durante ese año debe haber trabajado de verdad al menos 260 días si su semana es de seis días, o 210 si es de cinco. Vale para los dos regímenes.
+Hay una condición más: el récord. Para ganar sus días, durante ese año debe haber trabajado al menos 260 días si su semana es de seis días, o 210 si es de cinco. Si trabaja 3 o 4 días por semana, basta no pasar de 10 faltas injustificadas. Vale para los dos regímenes.
+
+Para ese récord no solo cuentan los días en que fue: también el descanso médico (hasta 60 días al año), el pre y posnatal, las faltas autorizadas y las vacaciones del año anterior, entre otros ([D. Leg. 713, art. 12](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=110007)). Y si trabaja menos de 4 horas al día, SUNAFIL explica que le tocan 6 días de vacaciones, por el Convenio N.° 52 de la OIT ([nota de SUNAFIL](https://www.gob.pe/institucion/sunafil/noticias/1092181-cuando-te-corresponden-vacaciones-todo-lo-que-necesitas-saber-para-planificar-tu-descanso)).
 
 **Calendario, no hábiles.** Los días de vacaciones son calendario: cuentan los domingos y los feriados que caigan dentro. Quince días son dos semanas y un día, no tres semanas de trabajo.
 
@@ -86,7 +92,7 @@ El acuerdo para partirlas tiene tres requisitos ([D.S. 002-2019-TR, art. 9](http
 
 **En el régimen general:** el descanso puede bajar de 30 a 15 días, con un pago de 15 días de remuneración, por acuerdo escrito ([D. Leg. 713, art. 19](https://busquedas.elperuano.pe/api/visor_html/1690481-1)). Ese es el tope: más de 15 días no se pueden vender.
 
-Un detalle que conviene leer dos veces: Lo que se vende sale **solo de los 15 días que se pueden tomar sueltos**, nunca del bloque de 15 ([D.S. 002-2019-TR, art. 10](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=42)). En la práctica, si vende 15 días, los otros 15 los descansa de corrido o en un tramo de 7 y otro de 8.
+Un detalle que conviene leer dos veces: lo que se vende sale **solo de los 15 días que se pueden tomar sueltos**, nunca del bloque de 15 ([D.S. 002-2019-TR, art. 10](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=42)). En la práctica, si vende 15 días, los otros 15 los descansa de corrido o en un tramo de 7 y otro de 8.
 
 **En una micro o pequeña empresa del REMYPE:** se puede acordar bajar el descanso de 15 a 7 días, «recibiendo la respectiva compensación económica». El acuerdo es individual y por escrito ([D.S. 008-2008-TR, art. 37](https://www.sunat.gob.pe/orientacion/mypes/normas/ds008-2008.pdf)). La norma no dice el monto exacto de esa compensación: pida que el papel lo diga en soles.
 
@@ -126,7 +132,7 @@ Entonces, sí: la empresa puede fijar sus vacaciones en una fecha que usted no e
 
 El 24 de noviembre de 2026, El Peruano contó un caso del Tribunal de Fiscalización Laboral de la SUNAFIL (Resolución 0847-2026-SUNAFIL/TFL-Primera Sala). La empresa usaba un sistema en internet. La persona proponía sus fechas y el jefe las aprobaba, cambiaba o rechazaba. [El Tribunal lo dio por válido](https://elperuano.pe/noticia/309644-puede-la-empresa-aprobar-vacaciones-fraccionadas-por-internet-conoce-el-criterio-de-sunafil), porque el sistema dejaba **constancia verificable** de cada pedido y de cada respuesta, sin que nadie pudiera alterarla.
 
-La nota no habla de WhatsApp ni del correo. Lo que importa es la idea: **un pedido digital vale si deja huella clara de quién pidió qué y quién lo aprobó**. El mismo caso dice que si el jefe no acepta la fecha que usted propuso, no le violan ningún derecho: se vuelve a la regla de que, sin acuerdo, decide el empleador.
+La nota no habla de WhatsApp ni del correo. Lo que importa es la idea: **un pedido digital vale si deja huella clara de quién pidió qué y quién lo aprobó**. La nota dice además que no se viola ningún derecho porque el sistema permita al jefe no estar de acuerdo con la fecha propuesta. Si no hay acuerdo, el empleador decide la fecha, pero en el régimen general no puede decidir en cuántos pedazos (D. Leg. 713, art. 14; D.S. 002-2019-TR, art. 7).
 
 Qué hacer en la práctica:
 

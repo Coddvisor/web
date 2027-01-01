@@ -21,7 +21,7 @@ fuentes:
     enlace: "https://www.gob.pe/institucion/sunafil/noticias/1206124-sabes-que-tipo-de-denuncias-puedes-presentar-en-la-sunafil"
   - norma: "El Peruano, nota del 31 de julio de 2026 sobre la denuncia virtual ante SUNAFIL (revisada el 2026-12-23): la pueden presentar trabajadores y extrabajadores del sector privado; para una trabajadora del hogar se pide el DNI del empleador; las denuncias son confidenciales"
     enlace: "https://elperuano.pe/noticia/301522-no-respetan-tus-derechos-laborales-presenta-tu-denuncia-virtual-ante-sunafil-paso-a-paso"
-  - norma: "El Peruano, nota del 12 de septiembre de 2026 (revisada el 2026-12-23): de enero a esa fecha se registraron 17,596 denuncias laborales en la aplicación Sunafil en tus Manos, en su mayoría por falta de pago de remuneraciones; siguen la CTS, las gratificaciones y los actos de hostilidad"
+  - norma: "El Peruano, nota del 12 de septiembre de 2026 (revisada el 2026-12-23): de enero a esa fecha se registraron 17,596 denuncias laborales en la aplicación Sunafil en tus Manos, sobre todo por falta de pago de remuneraciones; siguen la CTS, las gratificaciones y los actos de hostilidad"
     enlace: "https://elperuano.pe/noticia/304590-sunafil-incumplimientos-por-pago-de-sueldos-fue-lo-mas-denunciado-de-enero-a-la-fecha"
   - norma: "SUNAFIL, nota de prensa del 12 de setiembre de 2026 (revisada el 2026-12-23): de enero a esa fecha, la aplicación «Sunafil en tus Manos» registró 17 596 denuncias laborales, la mayoría por el pago de remuneraciones, la CTS, las gratificaciones y los actos de hostilidad; está para Android y, al terminar, envía al correo la confirmación con un número de Hoja de Ruta para seguir el expediente"
     enlace: "https://www.gob.pe/institucion/sunafil/noticias/1442912-sunafil-incumplimientos-por-pago-de-remuneraciones-fue-lo-mas-denunciado-a-traves-de-la-aplicacion-sunafil-en-tus-manos"
@@ -41,12 +41,12 @@ Pasó el 15 de diciembre. Quizá ya es enero. La gratificación no llegó, o lle
 
 Esta guía le da un orden. Primero se pide con calma y por escrito. Después se juntan las pruebas. Si eso no basta, se denuncia ante SUNAFIL, gratis y desde el celular. No necesita abogado para ninguno de estos tres pasos.
 
-No es un caso raro. De enero a mediados de septiembre de 2026, SUNAFIL registró miles de denuncias solo en su aplicación, y la mayoría fue por sueldos que no se pagaron.
+No es un caso raro. De enero a mediados de septiembre de 2026, SUNAFIL registró miles de denuncias solo en su aplicación, y lo más denunciado fue el pago de sueldos.
 
 <figure class="fig-cifra">
 <p class="fig-rotulo">Denuncias laborales en 2026, hasta el 12 de septiembre</p>
 <p class="fig-cifra-numero">17,596</p>
-<p class="fig-cifra-frase">llegaron a SUNAFIL por su aplicación, y la mayoría fue por sueldos que no se pagaron.</p>
+<p class="fig-cifra-frase">llegaron a SUNAFIL por su aplicación, y lo más denunciado fue el pago de sueldos.</p>
 <figcaption>Solo cuenta las denuncias hechas por la aplicación. Cifra de SUNAFIL, nota de prensa del 12 de setiembre de 2026, que también recogió El Peruano.</figcaption>
 </figure>
 

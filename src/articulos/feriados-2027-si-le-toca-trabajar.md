@@ -80,7 +80,7 @@ Tres cosas que conviene saber:
 - **No le quitan días.** Siguen siendo 16 descansos pagados, y según la propuesta no hay que recuperar las horas.
 - **El pago no cambia.** Si trabaja el día de descanso movido, la propuesta mantiene su derecho a otro día libre o al pago adicional.
 
-Esta página se pondrá al día el mismo día en que el Congreso apruebe o archive la propuesta. Mientras tanto, si va a pedir permiso, comprar un pasaje o aceptar un turno para julio o diciembre, confirme la fecha en gob.pe/feriados antes.
+Esta página se pondrá al día el mismo día en que el Congreso apruebe o archive la propuesta. Mientras tanto, si va a pedir permiso, comprar un pasaje o aceptar un turno para fines de junio, julio, agosto, octubre o diciembre, confirme la fecha en gob.pe/feriados antes.
 
 ## Si le toca trabajar: cuánto le deben pagar
 

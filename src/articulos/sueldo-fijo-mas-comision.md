@@ -6,7 +6,7 @@ subtema: "Metas y comisiones"
 lectura: 8
 verificada: "2026-12-23"
 publicada: "2026-12-23"
-cierre: "Una comisión bien escrita se paga sola y no deja dudas a fin de mes. Coddvisor está empezando y busca a los primeros negocios que quieran probarlo: si es su caso, cuéntenos."
+cierre: "Una comisión bien escrita se paga sola y no deja dudas a fin de mes. Coddvisor está empezando y busca a los primeros negocios que quieran probar el sistema, que todavía está en desarrollo. Si es su caso, cuéntenos."
 enlaces:
   - texto: "Calcule el costo real de un integrante"
     href: "/herramientas/costo-real-de-un-integrante/"
@@ -15,8 +15,10 @@ enlaces:
 fuentes:
   - norma: "D.S. 015-2026-TR, art. 1 (El Peruano, 28-sep-2026; revisada el 2026-12-23): la remuneración mínima vital de la actividad privada sube a S/ 1,230 desde el 1 de octubre de 2026; un segundo tramo de S/ 70, hasta S/ 1,300, se fijará por decreto supremo en el primer semestre de 2027"
     enlace: "https://busquedas.elperuano.pe/dispositivo/EX/2559163-1"
-  - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, art. 52 (revisada el 2026-12-23): quienes trabajan en la micro y pequeña empresa tienen derecho a percibir por lo menos la remuneración mínima vital"
+  - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, art. 52 (revisada el 2026-12-25): los trabajadores de la microempresa tienen derecho a percibir por lo menos la remuneración mínima vital"
     enlace: "https://busquedas.elperuano.pe/api/visor_html/1033071-5"
+  - norma: "SUNAT, «Régimen laboral» de la micro y pequeña empresa (revisada el 2026-12-25): la remuneración mínima vital es un derecho tanto en la microempresa como en la pequeña empresa"
+    enlace: "https://www.sunat.gob.pe/orientacion/mypes/regimenLaboral.html"
   - norma: "TUO del D. Leg. 728, D.S. 003-97-TR, art. 6 (revisada el 2026-12-23): es remuneración para todo efecto legal el íntegro de lo que la persona recibe por sus servicios, en dinero o en especie, cualquiera sea su forma o denominación, siempre que sea de su libre disposición"
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35"
   - norma: "TUO de la Ley de CTS, D.S. 001-97-TR, art. 16 (las remuneraciones complementarias variables o imprecisas entran si se cobraron al menos tres meses de cada seis; se suman y se dividen entre seis), art. 17 (para comisionistas, la base es el promedio de las comisiones del semestre) y art. 18 (las gratificaciones entran a razón de un sexto) (revisada el 2026-12-23)"
@@ -36,7 +38,7 @@ Esta guía le muestra cómo armar un pago de fijo más comisión que empuje a ve
 
 ## La regla: la suma del mes, no solo el fijo
 
-Desde el 1 de octubre de 2026, el sueldo mínimo es **S/ 1,230** al mes ([D.S. 015-2026-TR, art. 1](https://busquedas.elperuano.pe/dispositivo/EX/2559163-1)). Vale también en la micro y la pequeña empresa: la persona tiene derecho a recibir por lo menos ese monto ([TUO de la Ley MYPE, art. 52](https://busquedas.elperuano.pe/api/visor_html/1033071-5)).
+Desde el 1 de octubre de 2026, el sueldo mínimo es **S/ 1,230** al mes ([D.S. 015-2026-TR, art. 1](https://busquedas.elperuano.pe/dispositivo/EX/2559163-1)). Vale también en la micro y la pequeña empresa: la persona tiene derecho a recibir por lo menos ese monto ([SUNAT, Régimen laboral](https://www.sunat.gob.pe/orientacion/mypes/regimenLaboral.html); para la microempresa lo dice además el [art. 52 de la Ley MYPE](https://busquedas.elperuano.pe/api/visor_html/1033071-5)).
 
 ¿Y la comisión entra en esa cuenta? Sí. Para la ley, sueldo es todo lo que la persona recibe por su trabajo y puede usar como quiera, se llame como se llame ([TUO del D. Leg. 728, art. 6](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35)). La comisión es parte de su sueldo. Por eso el fijo puede ser menor que el mínimo, siempre que fijo y comisión juntos lleguen a S/ 1,230.
 

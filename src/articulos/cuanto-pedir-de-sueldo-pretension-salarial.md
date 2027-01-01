@@ -23,12 +23,16 @@ fuentes:
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35"
   - norma: "TUO del D. Leg. 854, Ley de Jornada de Trabajo, Horario y Trabajo en Sobretiempo, D.S. 007-2002-TR, art. 1: la jornada ordinaria máxima es de 8 horas diarias o 48 semanales"
     enlace: "https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/34CB632FA0BEB31E05257E2300593BE4/$FILE/1_DECRETO_SUPREMO_007_04_07_2002.pdf"
+  - norma: "D.S. 007-2002-TR, art. 8 (revisada el 2026-12-25): la jornada nocturna va de las 10:00 p.m. a las 6:00 a.m.; quien labora en horario nocturno no puede percibir menos que la remuneración mínima vital con una sobretasa de 35 %"
+    enlace: "https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/34CB632FA0BEB31E05257E2300593BE4/$FILE/1_DECRETO_SUPREMO_007_04_07_2002.pdf"
+  - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, arts. 53 y 62 (revisada el 2026-12-25): en la micro y la pequeña empresa del régimen laboral especial (REMYPE), en los centros de trabajo cuya jornada se desarrolla habitualmente en horario nocturno no se aplica la sobretasa del 35 %"
+    enlace: "https://busquedas.elperuano.pe/api/visor_html/1033071-5"
 ---
 Va bien la entrevista. Le preguntaron por su experiencia, por su horario, por qué quiere el puesto. Y entonces llega: «¿Cuánto quiere ganar?». Se le seca la boca. Si dice mucho, teme que lo descarten. Si dice poco, teme quedarse con eso un año entero.
 
 Esa pregunta no se adivina. Se responde con una cuenta de tres líneas que usted hace en su casa, con lápiz o con la calculadora del celular, antes de salir.
 
-**La respuesta corta.** Su número sale de tres líneas: el piso que pone la ley (S/ 1,230 al mes desde el 1 de octubre de 2026, si trabaja 4 horas diarias o más), lo que le cuesta ir a trabajar ahí (pasajes y comida del mes) y lo que deja de ganar si se cambia. Súmele un margen para conversar, y antes de decirlo, pregunte el horario, los días y si va en planilla.
+**La respuesta corta.** Su número sale de tres líneas: el piso que pone la ley (S/ 1,230 al mes desde el 1 de octubre de 2026, si trabaja 4 horas diarias o más; de noche puede ser más), lo que le cuesta ir a trabajar ahí (pasajes y comida del mes) y lo que deja de ganar si se cambia. Súmele un margen para conversar, y antes de decirlo, pregunte el horario, los días y si va en planilla.
 
 ## Por qué conviene llevar el número pensado
 
@@ -47,6 +51,8 @@ Tres cosas que conviene saber de ese piso:
 - **Se paga entero desde 4 horas diarias.** No hace falta llegar a 8: con 4 horas al día o más, en promedio, el sueldo no puede ser menor de S/ 1,230. Y la jornada máxima es de 8 horas al día o 48 a la semana.
 - **Si trabaja menos de 4 horas diarias en promedio, el mínimo va en proporción** a sus horas. Las horas se promedian: se suman las de la semana y se dividen entre los días que trabaja el local, 6 o 5.
 - **Va a subir en 2027.** El mismo decreto anuncia un segundo aumento de S/ 70, hasta S/ 1,300, que debe fijarse con otro decreto en el primer semestre de 2027. Al 23 de diciembre de 2026 ese decreto todavía no se ha publicado, así que no tiene fecha. Hasta entonces, el piso es S/ 1,230.
+
+**Si trabaja de noche, el piso es más alto.** Cuando su jornada es en horario nocturno, entre las 10 p. m. y las 6 a. m., el sueldo mensual no puede ser menor que el mínimo más 35 %: hoy, **S/ 1,660.50** por jornada completa (D.S. 007-2002-TR, art. 8). Hay una excepción: si el negocio está inscrito como micro o pequeña empresa (en el registro REMYPE) y su local funciona habitualmente de noche, ese recargo no se aplica.
 
 El piso no es su número. Es el suelo debajo del cual no se negocia. Si para un puesto de tiempo completo le ofrecen menos, ya sabe algo importante de ese lugar.
 
@@ -136,7 +142,7 @@ Pida una sola vez, con un número entre lo que le ofrecen y lo que pidió. Si no
 
 **Si le ofrecen menos del mínimo:**
 
-> «Entiendo. Con 4 horas diarias o más, el sueldo mínimo es S/ 1,230. ¿El horario sería menor?»
+> «Entiendo. Con 4 horas diarias o más, de día, el sueldo mínimo es S/ 1,230. ¿El horario sería menor?»
 
 Sin pelear. Lo dice como dato, y la respuesta le cuenta mucho del lugar.
 

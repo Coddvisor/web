@@ -1,6 +1,6 @@
 ---
 titulo: "Despedir a alguien en una microempresa: los pasos, las cartas y lo que cuesta"
-resumen: "Esta guía explica dos caminos para despedir: por una falta grave, con dos cartas y un plazo para que se defienda, o sin causa, pagando una indemnización. En la micro y la pequeña empresa inscritas en el REMYPE, esa indemnización tiene su propia cuenta y su tope."
+resumen: "Esta guía explica dos caminos para despedir: por una falta grave, con dos cartas y un plazo para que se defienda, o sin causa, pagando una indemnización, aunque la persona puede pedir al juez volver a su puesto. En la micro y la pequeña empresa inscritas en el REMYPE, esa indemnización tiene su propia cuenta y su tope."
 categoria: "Planilla y beneficios"
 subtema: "Cuando alguien se va"
 lectura: 9
@@ -25,8 +25,12 @@ fuentes:
     enlace: "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=35"
   - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, art. 56 (revisada el 2026-12-23): la indemnización por despido injustificado es de 10 remuneraciones diarias por año completo, con un máximo de 90, en la microempresa, y de 20 por año, con un máximo de 120, en la pequeña empresa; las fracciones de año se pagan por dozavos"
     enlace: "https://busquedas.elperuano.pe/api/visor_html/1033071-5"
-  - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, arts. 50 y 55 (revisada el 2026-12-23): el régimen especial incluye la protección contra el despido; vacaciones de 15 días por año completo, con lo que dispone el D. Leg. 713; la CTS y las gratificaciones solo están en la lista de la pequeña empresa"
+  - norma: "TUO de la Ley MYPE, D.S. 013-2013-PRODUCE, arts. 50 y 55 (revisada el 2026-12-23): el régimen especial incluye la protección contra el despido; vacaciones de 15 días por año completo, con lo que dispone el D. Leg. 713; la CTS y las gratificaciones solo están en la lista de la pequeña empresa, con CTS de 15 remuneraciones diarias por año y gratificaciones de media remuneración"
     enlace: "https://busquedas.elperuano.pe/api/visor_html/1033071-5"
+  - norma: "V Pleno Jurisdiccional Supremo en materia laboral y previsional, acuerdo sobre despido incausado y fraudulento, copia del texto publicado (revisado el 2026-12-25): la persona puede demandar la reposición en el empleo y, además, una indemnización por daños"
+    enlace: "https://img.lpderecho.pe/wp-content/uploads/2017/08/V-Pleno-jurisdiccional-supremo-en-materia-laboral-y-previsional-legis.pe_.pdf"
+  - norma: "El Peruano, 7 de julio de 2014 (revisada el 2026-12-25): la Corte Suprema, en su II Pleno Jurisdiccional Laboral, fijó en 30 días hábiles el plazo para demandar la reposición por despido sin causa o fraudulento"
+    enlace: "https://elperuano.pe/noticia/20049-fijan-plazo-de-caducidad-para-interponer-demanda-de-reposicion"
   - norma: "SUNAT, «Régimen laboral» de las MYPE (revisada el 2026-12-23): indemnización por despido de 10 días de remuneración por año, con tope de 90, en la microempresa, y de 20 días por año, con tope de 120, en la pequeña empresa"
     enlace: "https://www.sunat.gob.pe/orientacion/mypes/regimenLaboral.html"
   - norma: "El Peruano, nota del 25 de enero de 2023 sobre lo que explica SUNAFIL del despido por causa justa (revisada el 2026-12-23): carta de preaviso con un plazo no menor de 6 días, descargo, despido y, dentro de las 48 horas siguientes, la liquidación de beneficios, la constancia de cese para retirar la CTS y el certificado de trabajo"
@@ -69,7 +73,7 @@ Para despedir a quien trabaja cuatro horas diarias o más, la ley pide una **cau
 La falta grave es una de esas causas. No es cualquier error: es romper un deber tan importante que ya no es razonable seguir trabajando juntos (art. 25). La ley trae la lista. Algunas de las más comunes en un negocio pequeño:
 
 - Quedarse con plata, mercadería o cosas del negocio, sin importar cuánto valgan.
-- Faltar más de tres días seguidos, o más de cinco días sin justificar en treinta días.
+- Abandonar el trabajo por más de tres días seguidos, o faltar sin justificación más de cinco días en treinta.
 - Agredir o insultarlo a usted, a quien lo representa o a un compañero.
 - Dañar a propósito las máquinas, el local o la mercadería.
 - Llegar reiteradamente tarde, después de amonestaciones escritas y suspensiones.
@@ -107,7 +111,9 @@ Si la falta grave está comprobada, **no se paga indemnización** (D.S. 003-97-T
 
 ## Camino 2: el despido sin causa
 
-A veces no hay falta. Las ventas bajaron, el puesto ya no hace falta o simplemente no funcionó. La ley lo permite, pero tiene un precio: la **indemnización por despido**. Lo mismo pasa si usted alega una falta y después no la puede probar (art. 34).
+A veces no hay falta. Las ventas bajaron, el puesto ya no hace falta o simplemente no funcionó. La ley de despidos le pone un precio a eso: la **indemnización por despido**. Lo mismo pasa si usted alega una falta y después no la puede probar (art. 34).
+
+**Ojo: la indemnización no le asegura que la relación termine.** Si despide sin expresar causa, o con una causa falsa, la persona puede pedir al juez volver a su puesto, además de una indemnización por daños (V Pleno Jurisdiccional Supremo Laboral). Antes de hacerlo, consulte a un abogado laboralista, o acuerden la salida por escrito.
 
 Aquí está la diferencia con lo que se lee en internet. Si su negocio está **inscrito en el REMYPE**, la indemnización se cuenta en sueldos de un día, no de un mes (TUO de la Ley MYPE, art. 56):
 
@@ -143,14 +149,14 @@ Si la panadería **no estuviera inscrita**, la cuenta sería de un sueldo y medi
 <div class="fig-compara-lado"><p class="fig-compara-nombre">Por falta grave comprobada</p><p class="fig-compara-cifra">S/ 0</p><ul class="fig-compara-puntos" role="list"><li>Dos cartas y un plazo de al menos 6 días para que se defienda.</li><li>La falta debe estar en la ley y se debe poder probar.</li><li>Se paga igual lo que ya ganó.</li></ul></div>
 <div class="fig-compara-lado fig-compara-lado--despues"><p class="fig-compara-nombre">Sin causa, en una microempresa inscrita</p><p class="fig-compara-cifra">S/ 1,250</p><ul class="fig-compara-puntos" role="list"><li>Una carta con la fecha de cese.</li><li>10 días de sueldo por año, con tope de 90.</li><li>También se paga lo que ya ganó.</li></ul></div>
 </div>
-<figcaption>Con 2 años y 6 meses y un sueldo de S/ 1,500, despedir a Julio sin causa cuesta S/ 1,250 de indemnización en una microempresa inscrita. Ejemplo con cifras inventadas; la cuenta sigue el TUO de la Ley MYPE, art. 56.</figcaption>
+<figcaption>Con 2 años y 6 meses y un sueldo de S/ 1,500, despedir a Julio sin causa cuesta S/ 1,250 de indemnización en una microempresa inscrita. Ojo: él puede, en cambio, pedir al juez volver a su puesto. Ejemplo con cifras inventadas; la cuenta sigue el TUO de la Ley MYPE, art. 56.</figcaption>
 </figure>
 
 ### Lo que no se puede hacer, por ningún camino
 
 La ley llama **nulo** al despido por ciertos motivos: el embarazo o la lactancia, haber presentado una queja ante las autoridades, estar en un sindicato o cualquier discriminación (D.S. 003-97-TR, art. 29). Ahí no basta con pagar: si un juez le da la razón a la persona, vuelve a su puesto (art. 34).
 
-Y quien se siente despedido sin razón tiene **30 días naturales** para ir al juez (art. 36). Si sus papeles están en orden, ese plazo no tiene por qué preocuparle.
+Y quien se siente despedido sin razón tiene **30 días** para ir al juez (art. 36). La ley dice «naturales», pero para pedir que le devuelvan el puesto la [Corte Suprema los ha contado como hábiles](https://elperuano.pe/noticia/20049-fijan-plazo-de-caducidad-para-interponer-demanda-de-reposicion), así que el plazo puede ser más largo de lo que parece. Si sus papeles están en orden, ese plazo no tiene por qué preocuparle.
 
 ## ¿Y la ley MYPE nueva? Todavía no rige
 
@@ -164,7 +170,7 @@ Por cualquiera de los dos caminos, la persona se lleva lo que ya ganó trabajand
 
 - **El sueldo de los días trabajados** del último mes.
 - **Las vacaciones**: las ganadas y no tomadas, y la parte trunca del año en curso. En la micro y la pequeña son 15 días por año completo (TUO de la Ley MYPE, art. 55).
-- **La CTS y las gratificaciones truncas**, solo si su negocio es **pequeña empresa** o no está inscrito. La microempresa inscrita no las paga (art. 50), salvo a quien ya trabajaba con usted antes de la inscripción: esa persona conserva sus beneficios de antes, también sus días de vacaciones.
+- **La CTS y las gratificaciones truncas**, solo si su negocio es **pequeña empresa** inscrita (a la mitad de las del régimen general) o si no está inscrito (completas). La microempresa inscrita no las paga (art. 50). En los dos casos, quien ya trabajaba con usted antes de la inscripción conserva sus beneficios de antes, también sus días de vacaciones.
 
 Volvamos a Julio. Si sale el último día del mes, con el sueldo ya pagado, y ya tomó las vacaciones de sus dos años completos, le quedan 6 meses de vacaciones truncas: S/ 750 por año ÷ 12 × 6 = **S/ 375**. Con la indemnización, Rosa le paga **S/ 1,625** en total. Las cuentas de cada parte están en la guía de la [liquidación de beneficios](/blog/liquidacion/).
 
