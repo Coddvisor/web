@@ -180,18 +180,28 @@
 
   /* ---------- Dos trabajos ---------- */
   /** Cuál deja más por cada hora fuera de casa ('a', 'b' o null si empatan), por cuánto (céntimos por hora,
-      siempre positivo) y cuánto más le queda al mes con el segundo (céntimos; negativo si le queda menos). */
+      siempre positivo) y cuánto más le queda al mes con el segundo (céntimos; negativo si le queda menos).
+      Si en alguno no queda nada, no hay «por hora» que comparar: `sinPorHora` dice en cuál ('a', 'b' o 'ambos').
+      `casi`: no son iguales, pero se ven iguales en las dos tarjetas o la diferencia no llega a un céntimo. */
   P.comparar = function (a, b) {
+    var alMes = redondea(resta(b._exacto.neto, a._exacto.neto), 1);
+    if (a.sinNada || b.sinNada) return { sinPorHora: a.sinNada && b.sinNada ? 'ambos' : a.sinNada ? 'a' : 'b', masPorHora: null, porHora: null, alMes: alMes };
     var c = compara(b._exacto.porHora, a._exacto.porHora);
     var dif = resta(b._exacto.porHora, a._exacto.porHora);
     if (dif.n < CERO) dif = { n: -dif.n, d: dif.d };
-    return { masPorHora: c > 0 ? 'b' : c < 0 ? 'a' : null, porHora: redondea(dif, 1), alMes: redondea(resta(b._exacto.neto, a._exacto.neto), 1) };
+    var porHora = redondea(dif, 1);
+    return { masPorHora: c > 0 ? 'b' : c < 0 ? 'a' : null, porHora: porHora, casi: c !== 0 && (porHora === 0 || a.porHora === b.porHora), alMes: alMes };
   };
 
   /** La comparación en una frase, sin decir cuál aceptar. */
   P.comparacionEnPalabras = function (x, y, c) {
-    var hora = c.masPorHora === null
-      ? 'Los dos le dejan lo mismo por cada hora fuera de casa.'
+    if (c.sinPorHora === 'ambos') {
+      return 'En ninguno de los dos le queda nada después de pasajes.' +
+        (c.alMes === 0 ? '' : ' Con el trabajo ' + (c.alMes > 0 ? y : x) + ' pondría ' + M.soles(Math.abs(c.alMes)) + ' menos de su bolsillo al mes.');
+    }
+    var hora = c.sinPorHora ? 'En el trabajo ' + (c.sinPorHora === 'a' ? x : y) + ' no le queda nada, así que no hay cuánto comparar por hora.'
+      : c.masPorHora === null ? 'Los dos le dejan lo mismo por cada hora fuera de casa.'
+      : c.casi ? 'Por cada hora fuera de casa, los dos le dejan casi lo mismo.'
       : 'El trabajo ' + (c.masPorHora === 'a' ? x : y) + ' le deja ' + M.soles(c.porHora) + ' más por cada hora fuera de casa.';
     var mes = c.alMes === 0 ? ' Al mes, los dos le dejan lo mismo después de pasajes.'
       : ' Al mes, después de pasajes, el trabajo ' + y + ' le deja ' + M.soles(Math.abs(c.alMes)) + (c.alMes > 0 ? ' más' : ' menos') + ' que el ' + x + '.';

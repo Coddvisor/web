@@ -154,6 +154,53 @@ test('la comparación también cuando el primero gana más por hora, y cuando em
   assert.match(P.comparacionEnPalabras('A', 'B', igual), /lo mismo/);
 });
 
+// Un trabajo donde no queda nada no tiene «por hora»: la pantalla no lo muestra y la frase no puede compararlo.
+const PIERDE = { sueldo: '200', pasaje: '10', dias: '6', horas: '8', viaje: '2' }; // neto − 60
+const PIERDE_MENOS = con(PIERDE, { pasaje: '9' }); // neto − 34
+const EN_CERO = con(PIERDE, { sueldo: '260' }); // neto 0
+const frase = (a, b) => P.comparacionEnPalabras('A', 'B', P.comparar(P.trabajo(a), P.trabajo(b)));
+
+test('si en un trabajo no queda nada, no se compara por hora: solo lo que queda al mes', () => {
+  for (const otro of [PIERDE, EN_CERO]) {
+    for (const [a, b, letra] of [[UNO, otro, 'B'], [otro, UNO, 'A']]) {
+      const texto = frase(a, b);
+      assert.match(texto, new RegExp(`En el trabajo ${letra} no le queda nada`));
+      assert.doesNotMatch(texto, /más por cada hora/);
+      assert.match(texto, /Al mes, después de pasajes/);
+    }
+  }
+  assert.match(frase(UNO, PIERDE), /el trabajo B le deja S\/ 1,252\.00 menos que el A/);
+});
+
+test('si no queda nada en ninguno, dice con cuál pone menos de su bolsillo', () => {
+  assert.equal(frase(PIERDE, PIERDE_MENOS), 'En ninguno de los dos le queda nada después de pasajes. Con el trabajo B pondría S/ 26.00 menos de su bolsillo al mes.');
+  assert.match(frase(PIERDE_MENOS, PIERDE), /Con el trabajo A pondría S\/ 26\.00 menos/);
+  assert.equal(frase(PIERDE, PIERDE), 'En ninguno de los dos le queda nada después de pasajes.');
+});
+
+test('cuando por hora es casi igual, la frase no contradice las dos tarjetas', () => {
+  const t = (sueldo, pasaje, dias, horas, viaje) => ({ sueldo, pasaje, dias, horas, viaje });
+  const casos = [
+    [UNO, con(UNO, { sueldo: '1400.01' }), 0], // las dos tarjetas, igual
+    [t('1200', '0', '5', '8', '2'), t('1295', '0', '6', '8', '1'), 1], // tarjetas 5.54 y 5.53, diferencia exacta menor que un céntimo
+    [t('1200', '0', '5', '8', '1'), t('1350', '7', '5', '8', '1'), 0], // tarjetas 6.15 y 6.15, diferencia exacta que redondea a 0.01
+  ];
+  for (const [a, b, entreTarjetas] of casos) {
+    assert.equal(Math.abs(P.trabajo(a).porHora - P.trabajo(b).porHora), entreTarjetas);
+    const texto = frase(a, b);
+    assert.match(texto, /los dos le dejan casi lo mismo\./);
+    assert.doesNotMatch(texto, /más por cada hora|céntimo/);
+  }
+});
+
+test('la pantalla y el WhatsApp tampoco comparan por hora un trabajo donde no queda nada', () => {
+  const p = abrir({ campos: llenar(UNO, PIERDE) });
+  assert.match(p.r('comparacion'), /En el trabajo B no le queda nada/);
+  assert.doesNotMatch(p.r('comparacion'), /más por cada hora/);
+  const texto = P.resumen([{ letra: 'A', r: P.trabajo(PIERDE) }, { letra: 'B', r: P.trabajo(EN_CERO) }], ENLACE);
+  assert.match(texto, /Diferencia: En ninguno de los dos le queda nada después de pasajes\. Con el trabajo B pondría S\/ 60\.00 menos/);
+});
+
 test('el resumen para WhatsApp lleva los números, el enlace y no pide número de teléfono', () => {
   const texto = P.resumen([{ letra: 'A', r: P.trabajo(UNO) }, { letra: 'B', r: P.trabajo(DOS) }], ENLACE);
   assert.match(texto, /S\/ 1,192\.00/);
